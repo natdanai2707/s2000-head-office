@@ -117,10 +117,14 @@ spiral:       # front spiral stair, U-shape in plan (p9): starts on the west (bu
   risers: 20
 
 truss:        # bar facade truss (placeholder only, real design in Phase 3)
-  y_front: 0.30
-  y_back: 6.05
-  z_bot: 3.55          # chord centre lines: bottom chord H300 top flange = 2F level +3.70
-  z_top: 6.15          # top chord H300 top flange = roof level +6.30
+  # top-most and bottom-most members of the 2F are steel beams all round the bar (Surf, p20):
+  # bottom ring H-600x300, top flange = 2F +3.70 (bottom +3.10); top ring H-600x300, top = +7.30 (bottom +6.70)
+  ring_d: 0.60
+  ring_bf: 0.30
+  y_front: 0.15
+  y_back: 6.10
+  z_bot: 3.40
+  z_top: 7.00
   posts: [-1.75, 1.10, 4.10, 10.00, 11.50, 17.20, 23.00, 29.05]   # end posts inside the end-wall cladding
   # panel pattern per bay: '/' '\' 'V' (apex down) 'A' (apex up)
   pattern: ['\', '/', 'V', '-', 'A', 'A', 'A']

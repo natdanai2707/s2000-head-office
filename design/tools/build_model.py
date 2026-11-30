@@ -167,6 +167,8 @@ def build_rooms(fl):
     zfl = zf(fl); rooms = [r for r in ROOMS if r[1] == fl]
     for n, _, x0, x1, y0, y1, area, fin in rooms:
         o = new(f'floor {n}', 'slab', fl, n); o['walkable'] = True
+        if fl == '2F':   # stop the slab inside the ring beams (flange face is the outer face)
+            bb = P['bar']; x0 = max(x0, bb['x0'] + 0.15); x1 = min(x1, bb['x1'] - 0.15)
         box(o, RC, x0, x1, y0, y1, zfl - (0.15 if fl == '1F' else 0.40), zfl - 0.02)
         box(o, FLOOR[fin], x0, x1, y0, y1, zfl - 0.02, zfl)
     # walls from room edges (common space and corridors are bounded by their neighbours)
@@ -234,7 +236,7 @@ build_rooms('1F')
 # main entrance (y 5.85) and factory entrance (y 23.60): open, no glass (p19, p22, p23, p26)
 # RC piers under the bar
 for i, (px, py0, py1) in enumerate(FP['piers']):
-    box(new(f'RC pier P{i+1}', 'structure_rc', '1F'), RC, px - 0.15, px + 0.15, py0, py1, 0.0, L['bar_soffit'])
+    box(new(f'RC pier P{i+1}', 'structure_rc', '1F'), RC, px - 0.15, px + 0.15, py0, py1, 0.0, P['truss']['z_bot'] - P['truss']['ring_d'] / 2)
 # front steps footpath +0.15 -> +0.60
 st = P['steps_front']; n = st['n']; rise = (L['ground'] - L['footpath']) / n; dep = (st['y1'] - st['y0']) / n
 o = new('main entrance steps', 'stair', '1F', 'Common Space'); o['walkable'] = True
@@ -319,41 +321,38 @@ B = P['bar']
 build_rooms('2F')
 o = new('core slab 2F', 'slab', '2F', 'Restroom 2F')
 # bar slab zone (structure) under the rooms and the front ledge
-o = new('bar floor zone', 'slab', '2F', ''); box(o, RC, B['x0'], B['x1'], B['y0'], B['glass_y'], L['bar_soffit'], L['f2'])
+o = new('bar floor zone', 'slab', '2F', ''); box(o, RC, B['x0'] + 0.3, B['x1'] - 0.3, B['y0'] + 0.3, B['glass_y'], L['bar_soffit'], L['f2'] - 0.02)
 o['walkable'] = False
-o = new('bar soffit', 'ceiling', '1F', ''); box(o, SOFFIT, B['x0'], B['x1'], B['y0'], B['y1'], L['bar_soffit'] - 0.02, L['bar_soffit'])
-o = new('bar roof', 'roof', '2F', ''); box(o, SHEET, B['x0'], B['x1'], B['y0'], B['y1'], L['roof_bar'], L['roof_bar'] + 0.25)
+o = new('bar soffit', 'ceiling', '1F', ''); box(o, SOFFIT, B['x0'] + 0.3, B['x1'] - 0.3, B['y0'] + 0.3, B['y1'] - 0.3, L['bar_soffit'] - 0.02, L['bar_soffit'])
+o = new('bar roof', 'roof', '2F', ''); box(o, SHEET, B['x0'] + 0.3, B['x1'] - 0.3, B['y0'] + 0.3, B['y1'] - 0.3, L['roof_bar'], L['roof_bar'] + 0.05)
 o = new('bar ceiling 2F', 'ceiling', '2F', ''); box(o, GYP, B['x0'] + 0.2, B['x1'] - 0.2, B['glass_y'], B['y1'] - 0.1, 6.00, 6.02)
-o = new('bar parapet', 'wall', '2F', '')
-for (a, b_, c0, c1) in ((B['x0'], B['x1'], B['y0'], B['y0'] + 0.15), (B['x0'], B['x1'], B['y1'] - 0.15, B['y1']),
-                        (B['x0'], B['x0'] + 0.15, B['y0'], B['y1']), (B['x1'] - 0.15, B['x1'], B['y0'], B['y1'])):
-    box(o, PANEL, a, b_, c0, c1, L['roof_bar'], L['parapet'])
-box(o, PANEL, B['x0'], B['x1'], B['y0'] - 0.05, B['y0'] + 0.05, L['roof_bar'] + 0.25, L['parapet'])
-box(o, PANEL, B['x0'], B['x1'], B['y0'] - 0.05, B['y0'] + 0.05, L['bar_soffit'], L['f2'] - 0.25)      # bottom fascia
-# end walls (solid blue, with sign plate)
+T = P['truss']; posts = T['posts']; RD_ = T['ring_d']; RB_ = T['ring_bf']
+Z_RB = T['z_bot'] - RD_ / 2      # underside of the bottom ring beam (+3.10)
+Z_RT = T['z_top'] - RD_ / 2      # underside of the top ring beam (+6.70)
+# end walls: light-blue cladding between the bottom and top ring beams, sign plate near the front top (p17, p20)
 for xx, sgn in ((B['x0'], 1), (B['x1'], -1)):
     o = new('bar end wall', 'wall', '2F', 'Meeting R. 2F' if sgn > 0 else 'CEO R. 30')
-    box(o, PANEL, xx - sgn * 0.03, xx + sgn * 0.17 if False else xx - sgn * 0.03 + sgn * 0.20, B['y0'] - 0.02, B['y1'] + 0.02, L['bar_soffit'] - 0.02, L['parapet'])
+    box(o, PANEL, xx + sgn * 0.02, xx + sgn * 0.20, B['y0'] + 0.3, B['y1'] - 0.3, L['f2'], Z_RT)
     so_ = new('S2000 sign plate', 'sign', '2F', '')
-    box(so_, LETTER, xx - sgn * 0.05, xx, 2.2, 5.2, 6.30, 7.05)
+    box(so_, LETTER, xx - sgn * 0.02, xx + sgn * 0.02, 0.55, 2.05, Z_RT - 0.85, Z_RT - 0.25)
 # front curtain wall y = glass_y
 cw = new('bar curtain wall', 'glass', '2F', '')
 GAP = (S['x0'], S['x1'])     # Landing 2F: open slot through the bar to the spiral (no glass)
 for ca, cb in ((B['x0'] + 0.2, GAP[0]), (GAP[1], B['x1'] - 0.2)):
-    box(cw, GLASS, ca, cb, B['glass_y'] - 0.006, B['glass_y'] + 0.006, L['f2'], L['roof_bar'])
+    box(cw, GLASS, ca, cb, B['glass_y'] - 0.006, B['glass_y'] + 0.006, L['f2'], Z_RT)
     n_ = max(1, round((cb - ca) / 1.45))
     for i in range(n_ + 1):
         s_ = ca + (cb - ca) * i / n_
-        box(cw, FRAME, s_ - 0.03, s_ + 0.03, B['glass_y'] - 0.05, B['glass_y'] + 0.05, L['f2'], L['roof_bar'])
+        box(cw, FRAME, s_ - 0.03, s_ + 0.03, B['glass_y'] - 0.05, B['glass_y'] + 0.05, L['f2'], Z_RT)
     box(cw, FRAME, ca, cb, B['glass_y'] - 0.05, B['glass_y'] + 0.05, L['f2'], L['f2'] + 0.08)
-    box(cw, FRAME, ca, cb, B['glass_y'] - 0.05, B['glass_y'] + 0.05, L['roof_bar'] - 0.08, L['roof_bar'])
+    box(cw, FRAME, ca, cb, B['glass_y'] - 0.05, B['glass_y'] + 0.05, Z_RT - 0.08, Z_RT)
 # back wall y = bar y1 (blue cladding) except the stair arrival and the void
 bw_ops = [(d[2], d[3], L['f2'], L['f2'] + 2.10, d[5], d[4]) for d in P['doors_2f'] if d[0] == 'y' and abs(d[1] - B['y1']) < 1e-3]
 bw_ops.append((S['x0'], P['void']['x1'], L['f2'], 5.90, 'open', ''))
 def _ins(fl, axis, c, a, b, zb, zt, kind, room, t, _orig=insert):
     if kind != 'open': _orig(fl, axis, c, a, b, zb, zt, kind, room, t)
 insert_bak = insert; insert = _ins
-wall_run('bar back wall', '2F', 'y', B['y1'], B['x0'], B['x1'], L['f2'], L['roof_bar'], 0.20, PANEL, '', bw_ops)
+wall_run('bar back wall', '2F', 'y', B['y1'] + 0.06, B['x0'] + 0.2, B['x1'] - 0.2, L['f2'], Z_RT, 0.12, PANEL, '', bw_ops)
 insert = insert_bak
 # core (restroom + service) walls are from rooms_2f; core roof
 o = new('core roof', 'roof', '2F', ''); box(o, SHEET, cf['x0'], cf['x1'], cf['y0'], cf['y1'], L['roof_bar'], L['roof_bar'] + 0.2)
@@ -361,31 +360,41 @@ o = new('core soffit', 'ceiling', '1F', ''); box(o, SOFFIT, cf['x0'], cf['x1'], 
 o = new('core floor zone', 'slab', '2F', ''); box(o, RC, cf['x0'], cf['x1'], cf['y0'], cf['y1'], L['bar_soffit'], L['f2'] - 0.42)
 # front ledge (blue) between facade truss and glass
 o = new('bar front ledge', 'wall', '2F', '')
-for ca, cb in ((B['x0'], GAP[0]), (GAP[1], B['x1'])): box(o, NAVY, ca, cb, B['y0'], B['glass_y'], L['f2'] - 0.25, L['f2'] + 0.05)
+for ca, cb in ((B['x0'] + 0.3, GAP[0]), (GAP[1], B['x1'] - 0.3)): box(o, NAVY, ca, cb, B['y0'] + 0.3, B['glass_y'], L['f2'] - 0.012, L['f2'])
 
-# truss placeholder (front + back) and floor/roof beams
-T = P['truss']; posts = T['posts']
+# ring beams (top-most and bottom-most members of the 2F, all four sides) + truss (front + back)
+o = new('bar ring beams', 'steel_placeholder', '2F', ''); o['assembly'] = 'RB'
+o['sections'] = dict(bottom_ring='H-600x300 (top +3.70)', top_ring='H-600x300 (top +7.30)')
+xr0, xr1 = posts[0], posts[-1]
+for zc in (T['z_bot'], T['z_top']):
+    for yy in (T['y_front'], T['y_back']):
+        hbeam(o, NAVY, [xr0 - RB_ / 2, yy, zc], [xr1 + RB_ / 2, yy, zc], RD_, RB_)
+    for xx in (xr0, xr1):
+        hbeam(o, NAVY, [xx, T['y_front'] + RB_ / 2, zc], [xx, T['y_back'] - RB_ / 2, zc], RD_, RB_)
 for yy, side in ((T['y_front'], 'front'), (T['y_back'], 'back')):
     o = new(f'bar truss {side}', 'steel_placeholder', '2F', ''); o['assembly'] = f'TR-{side}'
-    o['sections'] = dict(chord='H-300x300', post='H-300x300', diagonal='H-250x250')
-    hbeam(o, NAVY, [posts[0] - 0.15, yy, T['z_bot']], [posts[-1] + 0.15, yy, T['z_bot']], 0.30, 0.30)      # bottom chord = 2F edge beam
-    hbeam(o, NAVY, [posts[0] - 0.15, yy, T['z_top']], [posts[-1] + 0.15, yy, T['z_top']], 0.30, 0.30)      # top chord = roof edge beam
-    for px in posts: hbeam(o, NAVY, [px, yy, T['z_bot'] + 0.15], [px, yy, T['z_top'] - 0.15], 0.30, 0.30, depth_dir=(1, 0, 0))
+    o['sections'] = dict(post='H-300x300', diagonal='H-300x300', chords='ring beams H-600x300')
+    zb, zt = L['f2'], Z_RT
+    for px in posts: hbeam(o, NAVY, [px, yy, zb], [px, yy, zt], 0.30, 0.30, depth_dir=(1, 0, 0))
     for i, pt in enumerate(T['pattern']):
-        a, b_ = posts[i], posts[i + 1]; m_ = (a + b_) / 2; zb, zt = T['z_bot'] + 0.15, T['z_top'] - 0.15
+        a, b_ = posts[i], posts[i + 1]; m_ = (a + b_) / 2
         segs = {'/': [((a, zb), (b_, zt))], '\\': [((a, zt), (b_, zb))], 'V': [((a, zt), (m_, zb)), ((m_, zb), (b_, zt))],
                 'A': [((a, zb), (m_, zt)), ((m_, zt), (b_, zb))], '-': []}[pt]
-        for (x_a, z_a), (x_b, z_b) in segs: hbeam(o, NAVY, [x_a, yy, z_a], [x_b, yy, z_b], 0.25, 0.25, depth_dir=(0, 0, 1))
+        for (x_a, z_a), (x_b, z_b) in segs: hbeam(o, NAVY, [x_a, yy, z_a], [x_b, yy, z_b], 0.30, 0.30, depth_dir=(0, 0, 1))
+for xx in (xr0, xr1):     # end frames: posts at the corners are shared; one vertical in the middle of each end
+    o = new('bar end frame', 'steel_placeholder', '2F', ''); o['assembly'] = 'TR-end'
+    ym = (T['y_front'] + T['y_back']) / 2
+    hbeam(o, NAVY, [xx, ym, L['f2']], [xx, ym, Z_RT], 0.30, 0.30, depth_dir=(0, 1, 0))
 o = new('bar floor and roof beams', 'steel_placeholder', '2F', ''); o['assembly'] = 'FB'
 o['sections'] = dict(floor='H-350x175', roof='H-300x150', joist='H-200x100 @ 1.5')
 for px in posts + [7.05, 14.35, 20.10, 26.10]:
-    hbeam(o, NAVY, [px, T['y_front'], T['z_bot'] - 0.025], [px, T['y_back'], T['z_bot'] - 0.025], 0.35, 0.175)
-    hbeam(o, NAVY, [px, T['y_front'], T['z_top']], [px, T['y_back'], T['z_top']], 0.30, 0.15)
+    hbeam(o, NAVY, [px, T['y_front'] + RB_ / 2, L['f2'] - 0.175], [px, T['y_back'] - RB_ / 2, L['f2'] - 0.175], 0.35, 0.175)
+    hbeam(o, NAVY, [px, T['y_front'] + RB_ / 2, L['roof_bar'] - 0.15], [px, T['y_back'] - RB_ / 2, L['roof_bar'] - 0.15], 0.30, 0.15)
 for yj in np.arange(T['y_front'] + 1.5, T['y_back'] - 0.5, 1.5):     # floor joists along the bar
     hbeam(o, NAVY, [posts[0], yj, L['f2'] - 0.10], [posts[-1], yj, L['f2'] - 0.10], 0.20, 0.10)
 o = new('bar back columns', 'steel_placeholder', '1F', ''); o['assembly'] = 'C-bar'; o['sections'] = dict(column='H-300x300')
 for px, *_ in FP['piers']:
-    hbeam(o, NAVY, [px, B['y1'], L['ground']], [px, B['y1'], T['z_bot'] - 0.15], 0.30, 0.30, depth_dir=(1, 0, 0))
+    hbeam(o, NAVY, [px, T['y_back'], L['ground']], [px, T['y_back'], Z_RB], 0.30, 0.30, depth_dir=(1, 0, 0))
 # letters "S 2000"
 LT = P['letters']; h = LT['h']; w = 0.62 * h; th = 0.22
 STROKES = {'S': ['t', 'm', 'b', 'ul', 'lr'], '2': ['t', 'm', 'b', 'ur', 'll'], '0': ['t', 'b', 'ul', 'll', 'ur', 'lr']}
