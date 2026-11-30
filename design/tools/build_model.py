@@ -324,7 +324,7 @@ o = new('core slab 2F', 'slab', '2F', 'Restroom 2F')
 o = new('bar floor zone', 'slab', '2F', ''); box(o, RC, B['x0'] + 0.3, B['x1'] - 0.3, B['y0'] + 0.3, B['glass_y'], L['bar_soffit'], L['f2'] - 0.02)
 o['walkable'] = False
 o = new('bar soffit', 'ceiling', '1F', ''); box(o, SOFFIT, B['x0'] + 0.3, B['x1'] - 0.3, B['y0'] + 0.3, B['y1'] - 0.3, L['bar_soffit'] - 0.02, L['bar_soffit'])
-o = new('bar roof', 'roof', '2F', ''); box(o, SHEET, B['x0'] + 0.3, B['x1'] - 0.3, B['y0'] + 0.3, B['y1'] - 0.3, L['roof_bar'], L['roof_bar'] + 0.05)
+o = new('bar roof', 'roof', '2F', ''); box(o, SHEET, B['x0'] + 0.3, B['x1'] - 0.3, B['y0'] + 0.3, B['y1'] - 0.3, L['roof_bar'] - 0.05, L['roof_bar'])
 o = new('bar ceiling 2F', 'ceiling', '2F', ''); box(o, GYP, B['x0'] + 0.2, B['x1'] - 0.2, B['glass_y'], B['y1'] - 0.1, 6.00, 6.02)
 T = P['truss']; posts = T['posts']; RD_ = T['ring_d']; RB_ = T['ring_bf']
 Z_RB = T['z_bot'] - RD_ / 2      # underside of the bottom ring beam (+3.10)
@@ -355,7 +355,7 @@ insert_bak = insert; insert = _ins
 wall_run('bar back wall', '2F', 'y', B['y1'] + 0.06, B['x0'] + 0.2, B['x1'] - 0.2, L['f2'], Z_RT, 0.12, PANEL, '', bw_ops)
 insert = insert_bak
 # core (restroom + service) walls are from rooms_2f; core roof
-o = new('core roof', 'roof', '2F', ''); box(o, SHEET, cf['x0'], cf['x1'], cf['y0'], cf['y1'], L['roof_bar'], L['roof_bar'] + 0.2)
+o = new('core roof', 'roof', '2F', ''); box(o, SHEET, cf['x0'], cf['x1'], cf['y0'], cf['y1'], L['roof_bar'] - 0.2, L['roof_bar'])
 o = new('core soffit', 'ceiling', '1F', ''); box(o, SOFFIT, cf['x0'], cf['x1'], cf['y0'], cf['y1'], L['bar_soffit'] - 0.02, L['bar_soffit'])
 o = new('core floor zone', 'slab', '2F', ''); box(o, RC, cf['x0'], cf['x1'], cf['y0'], cf['y1'], L['bar_soffit'], L['f2'] - 0.42)
 # front ledge (blue) between facade truss and glass
@@ -387,9 +387,9 @@ for xx in (xr0, xr1):     # end frames: posts at the corners are shared; one ver
     hbeam(o, NAVY, [xx, ym, L['f2']], [xx, ym, Z_RT], 0.30, 0.30, depth_dir=(0, 1, 0))
 o = new('bar floor and roof beams', 'steel_placeholder', '2F', ''); o['assembly'] = 'FB'
 o['sections'] = dict(floor='H-350x175', roof='H-300x150', joist='H-200x100 @ 1.5')
-for px in posts + [7.05, 14.35, 20.10, 26.10]:
+for px in posts:
     hbeam(o, NAVY, [px, T['y_front'] + RB_ / 2, L['f2'] - 0.175], [px, T['y_back'] - RB_ / 2, L['f2'] - 0.175], 0.35, 0.175)
-    hbeam(o, NAVY, [px, T['y_front'] + RB_ / 2, L['roof_bar'] - 0.15], [px, T['y_back'] - RB_ / 2, L['roof_bar'] - 0.15], 0.30, 0.15)
+    hbeam(o, NAVY, [px, T['y_front'] + RB_ / 2, L['roof_bar'] - 0.05 - 0.15], [px, T['y_back'] - RB_ / 2, L['roof_bar'] - 0.05 - 0.15], 0.30, 0.15)
 for yj in np.arange(T['y_front'] + 1.5, T['y_back'] - 0.5, 1.5):     # floor joists along the bar
     hbeam(o, NAVY, [posts[0], yj, L['f2'] - 0.10], [posts[-1], yj, L['f2'] - 0.10], 0.20, 0.10)
 o = new('bar back columns', 'steel_placeholder', '1F', ''); o['assembly'] = 'C-bar'; o['sections'] = dict(column='H-300x300')

@@ -26,6 +26,10 @@ Drawings: Studio US Architects PRELIM 3 (30/11/2569), 37 pages. Brief: `S2000-HQ
 - Every steel frame member (bar ring beams, truss, floor/roof beams, columns, common-roof frames and purlins, carports, guards, stair stringers) uses the spiral-stair blue `stair_blue` sRGB 108/140/174. One material (`NAVY = SKY` in build_model.py).
 - Louver cladding stays navy (`louver_navy` 40/58/92). Existing factory columns stay navy.
 
+## Rev 5 (Surf, 30/11/2569): roof inside the ring, every truss post
+- Nothing crosses the curtain glass (+3.70 to +6.70): bar roof deck top moved to +7.15 with roof beams +6.80 to +7.10, all inside the top ring beam [A17]. Section p36 labels ROOF +6.30; flagged for the architect.
+- Truss posts read from p20 at 150 dpi: x -1.75, 1.19, 4.13, 7.06, 10.00 (4 bays of 2.94 over the meeting room), slot 10.00-11.50, 11.50, 14.425, 17.35, 20.275, 23.20, 26.125, 29.05 (6 bays of 2.925). One diagonal per bay, alternating / and \, pairs form peaks. Floor and roof cross beams on every post.
+
 ## Where the data is
 | Path | What |
 |---|---|
@@ -129,6 +133,6 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 ## Known gaps for later phases
 - Mesh screen around the main stair (p24) not modelled. Bar end wall sign plates are plain white panels, no logo.
 - Viewer lighting: NeutralToneMapping exposure 1.2, hemisphere 2.0, ambient 0.6, sun from the factory side. Phase 2 lightmap should match the PDF brightness.
-- Steel is placeholder only. Bar truss pattern from p20: Meeting bay `\ / V`, CEO bays `Λ Λ Λ`, posts at x -1.90, 1.10, 4.10, 10.00, 11.50, 17.20, 23.00, 29.20.
+- Steel is placeholder only. Bar truss: see rev 5 (12 posts, alternating diagonals).
 - Pantry (9 m²) placed behind the meeting room [A15]; EE/Security room = water system strip.
 - Walk mode (Phase 2): use `model/geo.glb` only, collisions from `objects.json` metadata.

@@ -10,7 +10,7 @@ levels:
   footpath: 0.15
   ground: 0.60          # common space / 1F finish
   f2: 3.70              # 2F finish
-  roof_bar: 6.30        # bar roof
+  roof_bar: 7.15        # bar roof deck top, inside the top ring beam above the glass head +6.70 [ASSUMED A17]; section p36 labels ROOF +6.30
   parapet: 7.30         # bar top / sign box
   covered: 7.30         # common-space roof ridge
   covered_eave: 6.80    # [ASSUMED] low-pitch gable
@@ -125,9 +125,10 @@ truss:        # bar facade truss (placeholder only, real design in Phase 3)
   y_back: 6.10
   z_bot: 3.40
   z_top: 7.00
-  posts: [-1.75, 1.10, 4.10, 10.00, 11.50, 17.20, 23.00, 29.05]   # end posts inside the end-wall cladding
-  # panel pattern per bay: '/' '\' 'V' (apex down) 'A' (apex up)
-  pattern: ['\', '/', 'V', '-', 'A', 'A', 'A']
+  # posts read from p20 at 150 dpi: 4 bays of 2.94 over the meeting room, open slot at the landing, 6 bays of 2.925 over the CEO rooms
+  posts: [-1.75, 1.19, 4.13, 7.06, 10.00, 11.50, 14.425, 17.35, 20.275, 23.20, 26.125, 29.05]
+  # one diagonal per bay, alternating / and \ so each pair makes a peak (p20)
+  pattern: ['/', '\', '/', '\', '-', '/', '\', '/', '\', '/', '\']
 letters:      # "S 2000" on the front truss
   text: [[S, 6.60], ['2', 14.60], ['0', 17.50], ['0', 20.30], ['0', 23.40]]
   h: 1.60
@@ -174,4 +175,5 @@ assumed:
   A13: {v: "Parking stall 2.75 x 6.00 scaled from p8/p9 (brief value 2.4-2.5 x 4.2-4.4 was wrong)", structural: false}
   A14: {v: "Room partitions inside the wings scaled from p9 at 24 px/m", structural: false}
   A15: {v: "Pantry placed at x 7.90-9.90 behind the meeting room (counter with sink on p9)", structural: false}
+  A17: {v: "Bar roof deck top +7.15 and roof beams +6.85 to +7.15, inside the top ring beam and above the glass head +6.70, so nothing crosses the glass. Section p36 says ROOF +6.30", structural: true}
   A16: {v: "Wing/roof finish heights, window sills 1.50 / heads 2.70 on outer walls", structural: false}
