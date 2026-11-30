@@ -310,7 +310,7 @@ for xx in (x0s - 0.03, x1s + 0.03):
     guard('guard main stair flight 2', '1F', 'Common Space', (xx, f2_y0), (xx, land_y0), L['f2'], z_land)
     guard('guard main stair landing', '1F', 'Common Space', (xx, land_y0), (xx, land_y1), z_land)
     guard('guard main stair flight 1', '1F', 'Common Space', (xx, land_y1), (xx, f1_y1), z_land, L['ground'])
-guard('guard main stair landing end', '1F', 'Common Space', (x0s, land_y1), (x1s, land_y1), z_land)
+# straight stair: both flights in line, no guard across the landing (bot test caught the old one)
 guard('guard 2F void edge', '2F', 'Corridor 2F', (x1s, P['bar']['y1'] + 0.03), (P['void']['x1'], P['bar']['y1'] + 0.03), L['f2'])
 guard('guard 2F stair opening west', '2F', 'Landing 2F', (x0s - 0.03, P['bar']['y1']), (x0s - 0.03, P['bar']['y1'] + 0.05), L['f2'])
 cf = P['core_2f']

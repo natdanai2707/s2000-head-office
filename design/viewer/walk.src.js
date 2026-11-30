@@ -1,0 +1,165 @@
+// S-2000 Head Office walk mode. Source of /walk.js (esbuild). Geometry only from model/ (geo.json + geo.bin + objects.json).
+// Collision is derived from object types: walkable = slab/stair/site/parking, blockers = wall/glass/window/guard/structure/steel/
+// furniture/sanitary/fence/factory/tree. Doors are never blockers (the wall builder already cuts the opening to the door height).
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
+THREE.Mesh.prototype.raycast = acceleratedRaycast;
+
+const V = window.S2K_VERSION || 'dev';
+const qs = new URLSearchParams(location.search);
+const BASE = 'model/';
+const EYE = 1.60, RADIUS = 0.28, STEP = 0.40, SPEED = 1.5, RUN = 3.2;
+const WALK = new Set(['slab', 'stair', 'site', 'parking']);
+const BLOCK = new Set(['wall', 'glass', 'window', 'guard', 'structure_rc', 'steel_placeholder', 'furniture', 'sanitary', 'fence', 'factory', 'tree']);
+const L2T = (x, y, z) => new THREE.Vector3(x, z, -y);          // local -> three
+const T2L = (v) => [v.x, -v.z, v.y];
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = !qs.has('noshadow'); renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById('app').appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xbcd3ea);
+scene.fog = new THREE.Fog(0xbcd3ea, 120, 400);
+const cam = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 1000);
+cam.rotation.order = 'YXZ';
+scene.add(new THREE.AmbientLight(0xffffff, 1.0));
+scene.add(new THREE.HemisphereLight(0xeef4ff, 0xa09a90, 1.4));
+const sun = new THREE.DirectionalLight(0xfff3e0, 2.4);
+sun.position.copy(L2T(-15, 60, 75)); sun.target.position.copy(L2T(13, 12, 0));
+sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 300 }); sun.shadow.bias = -0.0004;
+scene.add(sun, sun.target);
+
+let walkMesh, blockMesh, META;
+const P = new THREE.Vector3();      // feet position (three space)
+let yaw = 0, pitch = 0, vy = 0;
+const ray = new THREE.Raycaster();
+
+async function load() {
+  const [geo, bin, meta] = await Promise.all([
+    fetch(`${BASE}geo.json?v=${V}`).then(r => r.json()), fetch(`${BASE}geo.bin?v=${V}`).then(r => r.arrayBuffer()),
+    fetch(`${BASE}objects.json?v=${V}`).then(r => r.json())]);
+  META = meta;
+  const mats = {};
+  for (const [k, m] of Object.entries(geo.mats)) {
+    const glass = m.glass >= 1, mesh = m.glass > 0 && m.glass < 1;
+    mats[k] = new THREE.MeshStandardMaterial({ color: new THREE.Color(...m.color), roughness: m.rough, metalness: m.metal,
+      transparent: glass || mesh, opacity: glass ? 0.3 : mesh ? 0.55 : 1, depthWrite: !(glass || mesh), side: THREE.DoubleSide,
+      emissive: m.emit ? new THREE.Color(...m.color).multiplyScalar(m.emit) : new THREE.Color(0) });
+  }
+  const wg = [], bg = [];
+  geo.chunks.forEach(ch => {
+    const q = new Uint16Array(bin, ch.p, ch.n * 3); const pos = new Float32Array(ch.n * 3);
+    for (let i = 0; i < ch.n; i++) {
+      const x = ch.mn[0] + q[i * 3] / 65535 * ch.ex[0], y = ch.mn[1] + q[i * 3 + 1] / 65535 * ch.ex[1], z = ch.mn[2] + q[i * 3 + 2] / 65535 * ch.ex[2];
+      pos[i * 3] = x; pos[i * 3 + 1] = z; pos[i * 3 + 2] = -y;
+    }
+    const idx = ch.b ? new Uint32Array(bin, ch.i, ch.c) : new Uint16Array(bin, ch.i, ch.c);
+    let g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+    g = g.toNonIndexed(); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mats[ch.k]); m.castShadow = !mats[ch.k].transparent && ch.ty !== 'site'; m.receiveShadow = true; scene.add(m);
+    const gc = new THREE.BufferGeometry(); gc.setAttribute('position', g.getAttribute('position'));
+    if (WALK.has(ch.ty)) wg.push(gc); else if (BLOCK.has(ch.ty)) bg.push(gc);
+  });
+  const mk = (arr) => { const g = mergeGeometries(arr); g.computeBoundsTree(); const m = new THREE.Mesh(g); m.visible = false; return m; };
+  walkMesh = mk(wg); blockMesh = mk(bg);
+  document.getElementById('status').remove();
+}
+
+// ---------------------------------------------------------------- physics
+const DOWN = new THREE.Vector3(0, -1, 0);
+function floorAt(x, z, fromY) {          // highest walkable surface below fromY
+  ray.set(new THREE.Vector3(x, fromY, z), DOWN); ray.far = 50; ray.firstHitOnly = true;
+  const h = ray.intersectObject(walkMesh, false);
+  return h.length ? h[0].point.y : -100;
+}
+function blocked(from, dir, dist) {
+  for (const hgt of [STEP + 0.05, 1.0, 1.7]) {
+    ray.set(new THREE.Vector3(from.x, from.y + hgt, from.z), dir); ray.far = dist + RADIUS; ray.firstHitOnly = true;
+    if (ray.intersectObject(blockMesh, false).length) return true;
+  }
+  return false;
+}
+function tryMove(dx, dz) {
+  const d = Math.hypot(dx, dz); if (d < 1e-6) return false;
+  const dir = new THREE.Vector3(dx / d, 0, dz / d);
+  if (blocked(P, dir, d)) return false;
+  const f = floorAt(P.x + dx, P.z + dz, P.y + STEP + 0.05);
+  if (f < -50 || f > P.y + STEP) return false;          // no floor, or a step too high
+  P.x += dx; P.z += dz; return true;
+}
+function step(dt, fwd, side, run) {
+  const sp = (run ? RUN : SPEED) * dt;
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw), sx = Math.cos(yaw), sz = -Math.sin(yaw);
+  let dx = (fx * fwd + sx * side) * sp, dz = (fz * fwd + sz * side) * sp;
+  if (dx || dz) { if (!tryMove(dx, dz)) { tryMove(dx, 0) || tryMove(0, dz); } }
+  const f = floorAt(P.x, P.z, P.y + STEP + 0.05);       // gravity / stair following
+  if (f > P.y - 0.02) { P.y = f; vy = 0; } else { vy -= 9.8 * dt; P.y = Math.max(f, P.y + vy * dt); if (P.y === f) vy = 0; }
+}
+function teleport(x, y, yawDeg = 0, z) {
+  const t = L2T(x, y, 0); P.set(t.x, (z ?? 20) + 0.0, t.z);
+  P.y = floorAt(P.x, P.z, (z ?? 20) + STEP + 0.05); yaw = THREE.MathUtils.degToRad(yawDeg); pitch = 0; vy = 0;
+}
+
+// ---------------------------------------------------------------- input
+const keys = {};
+addEventListener('keydown', e => keys[e.code] = true); addEventListener('keyup', e => keys[e.code] = false);
+const cv = renderer.domElement;
+cv.addEventListener('click', () => { if (!matchMedia('(pointer:coarse)').matches) cv.requestPointerLock?.(); });
+addEventListener('mousemove', e => { if (document.pointerLockElement === cv) { yaw -= e.movementX * 0.0025; pitch = Math.max(-1.4, Math.min(1.4, pitch - e.movementY * 0.0025)); } });
+// touch: left half joystick, right half look
+let joy = null, look = null, jx = 0, jy = 0;
+const stick = document.getElementById('stick'), knob = document.getElementById('knob');
+cv.addEventListener('touchstart', e => { for (const t of e.changedTouches) {
+  if (t.clientX < innerWidth / 2 && !joy) { joy = { id: t.identifier, x: t.clientX, y: t.clientY }; stick.style.display = 'block'; stick.style.left = (t.clientX - 50) + 'px'; stick.style.top = (t.clientY - 50) + 'px'; }
+  else if (!look) look = { id: t.identifier, x: t.clientX, y: t.clientY }; } e.preventDefault(); }, { passive: false });
+cv.addEventListener('touchmove', e => { for (const t of e.changedTouches) {
+  if (joy && t.identifier === joy.id) { jx = Math.max(-1, Math.min(1, (t.clientX - joy.x) / 45)); jy = Math.max(-1, Math.min(1, (t.clientY - joy.y) / 45)); knob.style.transform = `translate(${jx * 30}px,${jy * 30}px)`; }
+  if (look && t.identifier === look.id) { yaw -= (t.clientX - look.x) * 0.005; pitch = Math.max(-1.4, Math.min(1.4, pitch - (t.clientY - look.y) * 0.005)); look.x = t.clientX; look.y = t.clientY; } }
+  e.preventDefault(); }, { passive: false });
+cv.addEventListener('touchend', e => { for (const t of e.changedTouches) {
+  if (joy && t.identifier === joy.id) { joy = null; jx = jy = 0; stick.style.display = 'none'; knob.style.transform = ''; }
+  if (look && t.identifier === look.id) look = null; } });
+
+export const SPOTS = {   // [x, y, yaw deg (0 = toward the factory / +y), label, floor level]
+  start: [13.0, -6.5, 0, 'หน้าบันไดวน', 0], entrance: [13.6, 2.2, 0, 'ทางเข้าหลัก', 0.15], common: [13.6, 15.0, 180, 'กลางโถง', 0.6],
+  f2: [10.75, 3.0, 0, 'ชานชั้น 2', 3.7], ceo: [26.0, 4.5, 180, 'CEO 30', 3.7], meeting: [4.0, 3.5, 90, 'ห้องประชุม 2F', 3.7],
+  eng: [4.0, 10.0, 0, 'Engineering', 0.6], factory: [13.6, 28.0, 180, 'ฝั่งโรงงาน', 0],
+};
+const clock = new THREE.Clock();
+load().then(() => {
+  const s = qs.get('spot') || 'start'; const sp = SPOTS[s] || SPOTS.start; teleport(sp[0], sp[1], sp[2], sp[4]);
+  const box = document.getElementById('spots');
+  for (const [k, v] of Object.entries(SPOTS)) { const b = document.createElement('button'); b.textContent = v[3]; b.onclick = () => teleport(v[0], v[1], v[2], v[4]); box.appendChild(b); }
+  if (qs.has('shot')) document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+  window.S2K_READY = true;
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - jy;
+    const side = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + jx;
+    if (keys.KeyQ) yaw += 1.6 * dt; if (keys.KeyE) yaw -= 1.6 * dt;
+    step(dt, fwd, side, keys.ShiftLeft || keys.ShiftRight);
+    cam.position.set(P.x, P.y + EYE, P.z); cam.rotation.set(pitch, yaw, 0);
+    const l = T2L(P); document.getElementById('pos').textContent = `x ${l[0].toFixed(1)}  y ${l[1].toFixed(1)}  ระดับ +${l[2].toFixed(2)}`;
+    renderer.render(scene, cam);
+  });
+});
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+// ---------------------------------------------------------------- bot API (design/walk-tools/bot_test.py)
+window.S2K_WALK = {
+  teleport, pos: () => T2L(P),
+  walkTo(x, y, maxSteps = 2000) {           // straight walk toward a local point, 1/30 s steps, returns final local pos
+    let last = 0, stuck = 0;
+    for (let i = 0; i < maxSteps; i++) {
+      const t = L2T(x, y, 0); const dx = t.x - P.x, dz = t.z - P.z; const d = Math.hypot(dx, dz);
+      if (d < 0.12) break;
+      yaw = Math.atan2(-dx, -dz); step(1 / 30, Math.min(1, d / 0.05), 0, false);
+      if (Math.abs(d - last) < 1e-4) { if (++stuck > 20) break; } else stuck = 0; last = d;
+    }
+    return T2L(P);
+  },
+};

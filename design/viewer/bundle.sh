@@ -6,3 +6,6 @@ VER=${VER:-$(date -u +%y%m%d%H%M)}
 npx esbuild app.src.js --bundle --minify --format=iife --outfile=../../model/app.js --log-level=warning
 sed "s/__VER__/$VER/g" index.html > ../../model/index.html
 echo "viewer built, version $VER"
+npx esbuild walk.src.js --bundle --minify --format=iife --outfile=../../walk.js --log-level=warning
+sed "s/__VER__/$VER/g" walk.html > ../../index.html
+echo "walk built, version $VER"

@@ -6,7 +6,8 @@ Drawings: Studio US Architects PRELIM 3 (30/11/2569), 37 pages. Brief: `S2000-HQ
 
 ## Status
 - Phase 1 (architectural model, viewer, checks): done. Waiting for Surf to confirm the structural [ASSUMED] table below.
-- Phase 2 (walk mode): next, new chat, Prompt 2. Phase 3 (steel BIM) can run in parallel after the confirmation.
+- Phase 2 (walk mode): first cut live at https://s2000-hq.vercel.app/ (collision from metadata, bot test 27/27). Lightmap + 360° still to do. See design/walk-tools/README.md.
+- Phase 3 (steel BIM) waits for the [ASSUMED] confirmation.
 - All steel in the model is a placeholder (type `steel_placeholder`). Phase 3 replaces it.
 
 ## Rev 2 changes (Surf review 30/11/2569)

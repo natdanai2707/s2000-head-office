@@ -1,1 +1,26 @@
-<!doctype html><meta charset="utf-8"><title>S-2000 Head Office</title><meta http-equiv="refresh" content="0; url=/model/"><a href="/model/">S-2000 Head Office 3D model</a>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>S-2000 Head Office · Walk</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#bcd3ea;font-family:system-ui,"Noto Sans Thai",sans-serif;color:#f2f0ea;-webkit-user-select:none;user-select:none}
+#app{position:fixed;inset:0;touch-action:none}
+.panel{position:fixed;z-index:2;display:flex;flex-wrap:wrap;gap:4px}
+#title{top:10px;left:10px;font-weight:600;font-size:14px;background:rgba(14,24,44,.85);padding:6px 10px}
+#title a{color:#9ec3ff;margin-left:8px;font-weight:400}
+#spots{top:44px;left:10px;right:10px}
+#help{bottom:10px;left:10px;font-size:12px;background:rgba(14,24,44,.75);padding:6px 9px}
+#pos{bottom:10px;right:10px;font-size:12px;background:rgba(14,24,44,.75);padding:6px 9px}
+button{font:inherit;font-size:12px;color:#f2f0ea;background:rgba(14,24,44,.82);border:1px solid #3a4a66;padding:6px 9px;cursor:pointer}
+#stick{position:fixed;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);display:none;z-index:3;pointer-events:none}
+#knob{position:absolute;left:30px;top:30px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.7)}
+#status{position:fixed;inset:0;display:grid;place-items:center;font-size:14px;color:#333;pointer-events:none}
+@media (pointer:coarse){#help .desk{display:none}} @media (pointer:fine){#help .touch{display:none}}
+</style></head><body>
+<div id="app"></div>
+<div id="title" class="panel">S-2000 HEAD OFFICE · เดินชม · 2611301447 <a href="/model/">โมเดล 3D</a></div>
+<div id="spots" class="panel"></div>
+<div id="help" class="panel"><span class="desk">คลิกเพื่อหมุนมอง · WASD เดิน · Shift วิ่ง · Esc ปล่อยเมาส์</span><span class="touch">ซ้าย: ลากเดิน · ขวา: ลากมอง</span></div>
+<div id="pos" class="panel"></div>
+<div id="stick"><div id="knob"></div></div>
+<div id="status">กำลังโหลด…</div>
+<script>window.S2K_VERSION='2611301447'</script>
+<script src="walk.js?v=2611301447"></script></body></html>
