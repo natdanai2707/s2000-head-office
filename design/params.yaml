@@ -1,0 +1,173 @@
+# S-2000 Head Office: single source of all dimensions (metres)
+# Source: Studio US Architects PRELIM 3 (30/11/2569), pages 8, 9, 10, 36 + perspectives 11-35.
+# Local frame: x along the road (0 = outer face of the Sadao-side wing, +x toward Hat Yai = true north),
+#              y away from the road (0 = front face of the 2F bar, +y toward the factory = true west), z up.
+# Orientation follows the PDF north arrow (confirmed by Surf 30/11/2569): road on the EAST.
+# Every value tagged [ASSUMED] is not dimensioned in the drawings; see `assumed:` at the bottom.
+
+levels:
+  road: 0.00
+  footpath: 0.15
+  ground: 0.60          # common space / 1F finish
+  f2: 3.70              # 2F finish
+  roof_bar: 6.30        # bar roof
+  parapet: 7.30         # bar top / sign box
+  covered: 7.30         # common-space roof ridge
+  covered_eave: 6.80    # [ASSUMED] low-pitch gable
+  wing_roof: 4.20       # [ASSUMED] wing roof top (parapet)
+  wing_ceiling: 3.60    # [ASSUMED]
+  bar_soffit: 3.30      # [ASSUMED] 0.40 floor structure zone under +3.70
+  carport_roof: 2.70    # [ASSUMED]
+
+walls: {ext: 0.20, int: 0.10, glass: 0.06}
+
+# ---------- 1F ----------
+footprint:
+  width: 27.30          # drawn geometry p9 and layout p8 (dimension text on p9 says 26.20, see assumed A01)
+  x: {A: 0.0, B: 3.95, C: 7.90, D: 10.00, E: 17.30, F: 19.30, G: 23.05, H: 27.30}
+  y: {r1: 0.0, r2: 3.60, r3: 6.25, r4: 14.90, r5: 19.40, r6: 23.60, factory: 32.45}
+  left_wing:  {x0: 0.0, x1: 7.90, y0: 3.60, y1: 23.60}
+  right_wing: {x0: 19.30, x1: 27.30, y0: 5.85, y1: 22.60}
+  service_block: {x0: 17.30, x1: 27.30, y0: 13.90, y1: 22.60}
+  water: {x0: 17.30, x1: 27.30, y0: 22.60, y1: 24.60, top: 3.20}
+  common: {x0: 7.90, x1: 19.30, y0: 5.85, y1: 23.60}
+  front_glass_y: 5.85
+  back_glass_y: 23.60
+  piers: [[4.05, 0.0, 2.0], [23.05, 0.0, 2.0]]   # RC piers under the bar front (x, y0, y1), 0.30 thick, from p9 + p20
+
+rooms_1f:   # name: [x0, x1, y0, y1, area_in_table, floor]
+  Manager R. 1:        [0.00, 3.95, 3.60, 6.25, 9, terrazzo]
+  Manager R. 2:        [3.95, 7.90, 3.60, 6.25, 9, terrazzo]
+  Engineering Office:  [0.00, 7.90, 6.25, 14.90, 70, terrazzo]
+  Storage R.:          [0.00, 3.40, 14.90, 19.40, 15, terrazzo]
+  Procurement Office:  [3.40, 7.90, 14.90, 17.50, 10, terrazzo]
+  Corridor L:          [3.40, 7.90, 17.50, 19.40, 0, terrazzo]
+  Meeting R. 1F:       [0.00, 7.90, 19.40, 23.60, 32, terrazzo]
+  Pantry:              [7.90, 9.90, 19.60, 23.60, 9, terrazzo]
+  Accounting Office:   [19.30, 27.30, 5.85, 13.90, 70, terrazzo]
+  Document R.:         [17.30, 18.50, 13.90, 17.60, 7, terrazzo]
+  Restroom 1F:         [18.50, 27.30, 13.90, 17.60, 0, tile]
+  Corridor R:          [17.30, 27.30, 17.60, 19.20, 0, tile]
+  Service R. 1F:       [17.30, 19.10, 19.20, 22.60, 0, tile]
+  Janitor R.:          [19.10, 20.90, 19.20, 22.60, 5, tile]
+  Restroom 1F back:    [20.90, 27.30, 19.20, 22.60, 0, tile]
+  Water System:        [17.30, 27.30, 22.60, 24.60, 22, concrete]
+  Common Space:        [7.90, 19.30, 5.85, 23.60, 0, wood]
+restroom_1f_total: 46      # table value, compared to the sum of the restroom rooms
+
+doors_1f:   # [wall axis, fixed coord, from, to, room, kind]  kind: single/double/glass2/sliding
+  - [x, 7.90, 11.60, 12.60, Engineering Office, glass1]
+  - [x, 7.90, 15.80, 16.70, Procurement Office, single]
+  - [y, 17.50, 2.40, 3.30, Storage R., single]
+  - [y, 19.40, 5.50, 6.50, Meeting R. 1F, single]
+  - [y, 6.25, 1.20, 2.10, Manager R. 1, single]
+  - [y, 6.25, 5.10, 6.00, Manager R. 2, single]
+  - [x, 19.30, 11.80, 12.80, Accounting Office, glass1]
+  - [x, 17.30, 15.20, 16.10, Document R., single]
+  - [y, 17.60, 21.80, 22.70, Restroom 1F, single]
+  - [y, 19.20, 21.80, 22.70, Restroom 1F back, single]
+  - [x, 17.30, 17.90, 18.90, Corridor R, single]
+  - [y, 19.20, 17.70, 18.60, Service R. 1F, single]
+  - [y, 19.20, 19.50, 20.40, Janitor R., single]
+  - [y, 24.60, 25.80, 26.70, Water System, single]
+  - [y, 5.85, 12.70, 14.50, Common Space, glass2]      # main entrance
+  - [y, 23.60, 12.70, 14.50, Common Space, glass2]     # factory entrance
+
+stair_main:   # straight stair in the common space, rises toward the bar
+  x0: 10.00
+  x1: 11.50
+  y_bottom: 12.00
+  y_top: 6.25
+  risers: 18
+  going: 0.28
+  landing: 1.20
+
+steps_front: {x0: 7.90, x1: 19.30, y0: 3.60, y1: 5.85, n: 3}
+planter: {x0: 16.20, x1: 17.60, y0: 6.40, y1: 11.60, h: 0.50}
+
+# ---------- 2F ----------
+bar: {x0: -1.90, x1: 29.20, y0: 0.0, y1: 6.25, glass_y: 0.90, corridor_y: 4.60}
+core_2f: {x0: 17.35, x1: 27.05, y0: 6.25, y1: 8.10}
+void: {x0: 11.75, x1: 17.35, y0: 6.25, y1: 23.35}
+rooms_2f:
+  Meeting R. 2F:   [-1.90, 10.00, 0.90, 6.25, 56, carpet]
+  Landing 2F:      [10.00, 11.50, 0.90, 6.25, 0, terrazzo]
+  CEO R. 20 A:     [11.50, 17.20, 0.90, 4.60, 20, carpet]
+  CEO R. 20 B:     [17.20, 23.00, 0.90, 4.60, 20, carpet]
+  CEO R. 30:       [23.00, 29.20, 0.90, 6.25, 30, carpet]
+  Corridor 2F:     [11.50, 23.00, 4.60, 6.25, 0, terrazzo]
+  Restroom 2F:     [17.35, 20.65, 6.25, 8.10, 7, tile]
+  Service R. 2F:   [20.65, 27.05, 6.25, 8.10, 0, tile]
+doors_2f:
+  - [x, 10.00, 4.80, 5.80, Meeting R. 2F, single]
+  - [y, 4.60, 15.70, 16.60, CEO R. 20 A, single]
+  - [y, 4.60, 21.50, 22.40, CEO R. 20 B, single]
+  - [x, 23.00, 4.90, 5.80, CEO R. 30, single]
+  - [y, 6.25, 18.20, 19.10, Restroom 2F, single]
+  - [y, 6.25, 24.00, 24.90, Service R. 2F, single]
+  - [y, 0.90, 10.25, 11.25, Landing 2F, glass1]       # door to the spiral stair
+
+spiral:       # front spiral stair, ground (+0.15) to the 2F landing
+  cx: 12.90
+  cy: -0.60
+  r_in: 1.40
+  r_out: 2.90
+  a_top: 180        # deg, radial arrival edge on the landing front y = cy
+  sweep: 270        # deg, descending counter-clockwise from a_top (stays in front of the bar, foot under the bar edge)
+  risers: 20
+
+truss:        # bar facade truss (placeholder only, real design in Phase 3)
+  y_front: 0.30
+  y_back: 6.05
+  z_bot: 3.45
+  z_top: 6.10
+  posts: [-1.90, 1.10, 4.10, 10.00, 11.50, 17.20, 23.00, 29.20]
+  # panel pattern per bay: '/' '\' 'V' (apex down) 'A' (apex up)
+  pattern: ['\', '/', 'V', '-', 'A', 'A', 'A']
+letters:      # "S 2000" on the front truss
+  text: [[S, 6.60], ['2', 14.60], ['0', 17.50], ['0', 20.30], ['0', 23.40]]
+  h: 1.60
+  zc: 5.20
+  y: -0.15
+
+# ---------- roofs and canopies ----------
+covered_roof: {x0: 7.90, x1: 19.30, y0: 6.25, y1: 32.45, skylight_y0: 6.25, skylight_y1: 9.25, frames_y: [6.25, 14.90, 23.60, 32.45]}
+carports:
+  left:  {x0: -7.60, x1: -1.20, y0: -1.50, y1: 22.90, cols_x: [-7.20, -1.60], bay: 5.80}
+  right: {x0: 28.30, x1: 34.80, y0: -1.50, y1: 10.40, cols_x: [28.70, 34.40], bay: 5.95}
+
+# ---------- site ----------
+site: {x0: -61.0, x1: 79.0, y0: -7.90, y1: 100.0}
+fence: {y: -7.90, post: 3.0, wall_h: 0.90, h: 2.00}
+road: {y0: -37.40, y1: -14.40}
+factory: {x0: -26.0, x1: 64.0, y0: 32.45, y1: 72.60, eave: 6.50, ridge: 9.00, bay: 6.0}
+parking:
+  stall_w: 2.75
+  stall_d: 6.00
+  aisle: 6.00
+  A_left:  {x0: -7.40, x1: -1.40, y0: 0.0, n: 8, ids: 1}       # A1-A8 (A1 at the back)
+  A_front: [[A9, -1.70, 2.70], [A10, 4.40, 9.50], [A11, 17.80, 20.60], [A12, 20.60, 23.40], [A13, 23.40, 26.20]]
+  A_front_y: [-2.90, 2.00]
+  A_right: {x0: 28.70, x1: 34.70, y0: 0.0, n: 4, ids: 14}      # A14-A17
+  B_left:  {x0: -19.30, x1: -13.40, y0: -1.50, n: 9, ids: 1}    # B1-B9
+  B_right: {x0: 40.50, x1: 46.40, y0: -1.50, n: 9, ids: 10}     # B10-B18
+
+guard_h: 1.05
+
+assumed:
+  A01: {v: "1F width 27.30 (p9 drawn geometry + layout p8 8.00+10.20+9.11); p9 dimension text says 26.20, right wing drawn 8.0 m but labelled 6.90", structural: true}
+  A02: {v: "Bar x -1.90 to 29.20: the 11.90 meeting bay ends on the common-space line x 10.00", structural: true}
+  A03: {v: "Bar supports: RC piers 0.30x2.0 at x 4.05 and 23.05 (front), back on y 6.25 at the same x. Cantilevers 5.95 (Sadao end) and 6.15 (Hat Yai end)", structural: true}
+  A04: {v: "Bar floor zone 0.40 (soffit +3.30); bar truss placeholder from +3.45 to +6.10 (under the roof)", structural: true}
+  A05: {v: "Common roof: gable, eave +6.80, ridge +7.30, x 7.90-19.30, runs from the bar to the factory (y 6.25-32.45); frames on y 6.25/14.90/23.60/32.45", structural: true}
+  A06: {v: "Wing roofs +4.20 top, wing ceilings +3.60; managers rooms under the bar use the bar soffit", structural: true}
+  A07: {v: "Right wing front y 5.85, rear y 22.60; water system 2.0 deep behind it, roof +3.20", structural: true}
+  A08: {v: "Right-side depth chain 7.70+9.00+4.40 does not close to 22.60; 22.60 kept", structural: true}
+  A09: {v: "Carports: flat roof +2.70, 2 column lines, bay 5.8-5.95, over A1-A8 and A14-A17", structural: true}
+  A10: {v: "Spiral stair centre (12.90,-0.60), landing x 10.00-11.50 y -0.60-0.90, R 1.40-2.90, 270 deg counter-clockwise descending, 20 risers, foot under the bar edge", structural: true}
+  A11: {v: "Main stair 1.50 wide, 18 risers 0.172 x 0.28, landing 1.20, x 10.00-11.50", structural: true}
+  A12: {v: "Factory: 90 x 40 m gable box, eave +6.50, ridge +9.00 (from layout p8, height guessed)", structural: false}
+  A13: {v: "Parking stall 2.75 x 6.00 scaled from p8/p9 (brief value 2.4-2.5 x 4.2-4.4 was wrong)", structural: false}
+  A14: {v: "Room partitions inside the wings scaled from p9 at 24 px/m", structural: false}
+  A15: {v: "Pantry placed at x 7.90-9.90 behind the meeting room (counter with sink on p9)", structural: false}
+  A16: {v: "Wing/roof finish heights, window sills 1.50 / heads 2.70 on outer walls", structural: false}

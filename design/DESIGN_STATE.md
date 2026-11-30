@@ -1,0 +1,116 @@
+# S-2000 Head Office: design state (Phase 1, 30 Nov 2026)
+
+Live 3D model: https://s2000-hq.vercel.app/model/
+Repo: github.com/natdanai2707/s2000-head-office, branch `main`
+Drawings: Studio US Architects PRELIM 3 (30/11/2569), 37 pages. Brief: `S2000-HQ_3D-Walk-BIM_Brief.md` (Project knowledge).
+
+## Status
+- Phase 1 (architectural model, viewer, checks): done. Waiting for Surf to confirm the structural [ASSUMED] table below.
+- Phase 2 (walk mode): next, new chat, Prompt 2. Phase 3 (steel BIM) can run in parallel after the confirmation.
+- All steel in the model is a placeholder (type `steel_placeholder`). Phase 3 replaces it.
+
+## Where the data is
+| Path | What |
+|---|---|
+| `design/params.yaml` | Every dimension, room, door, level and assumption. The only place to change geometry |
+| `design/tools/build_model.py` | Builds everything from params.yaml. Output byte-identical on rebuild |
+| `model/geo.json` + `geo.bin` | Geometry (gym format + `ty` per chunk) |
+| `model/objects.json` | One entry per object: name, type, floor, room, bbox, triangle ranges per chunk, extra fields (door clear_w/kind/axis/s/z, stair riser/going, guard h). Also `rooms` (rect, table area, finish) |
+| `model/geo.glb` | Same geometry for Blender / walk mode, three.js y-up, one node per (material, type), `extras.type` |
+| `design/tools/check_model.py` | Auto checks, writes `design/CHECK_REPORT.md` |
+| `design/tools/shots.py` | Headless screenshots of the viewer (Chrome SwiftShader) |
+| `design/viewer/` | Viewer source (`app.src.js`, `index.html`), `bundle.sh` bundles to `model/app.js` and stamps the cache-bust version |
+| `design/compare/` | 7 side-by-side images: architect perspective vs model render |
+
+### geo format
+- `geo.json`: `{mats:{key:{color,rough,metal,glass,emit,names}}, chunks:[{k,ty,p,n,i,c,b,mn,ex}], frame}`.
+- Vertices u16 quantized in `mn..mn+ex`; indices u16 (u32 when `b=1`). Same as the gym (`climbing-gym-projection/virtual-walk/design/tools/geo.py`).
+- Material key `name#(r, g, b)|rough|metal|glass|emit`. One material per substance for the whole building (lesson C4): `steel_navy` (all blue steel, louvers, rails), `panel_blue` (bar cladding), `stair_blue` (spiral), `plaster_grey`, `paint_white`, `concrete`, `wood_orange` (common floor), `terrazzo`, `tile`, `carpet`, `glass`, `steel_mesh` (guard infill), `alu_black` (frames), `roof_sheet`, `ceiling_board`, `gypsum`, site and furniture materials.
+- Chunk = (material, type). Types: site, tree, fence, parking, factory, slab, wall, glass, window, door, stair, guard, roof, ceiling, steel_placeholder, structure_rc, furniture, sanitary, sign.
+- Walk mode rules come from metadata, not lists: `walkable: true` on slabs/stairs, doors carry `open: true` + `z` (cut the collider only over the door height), guards carry `h`.
+
+## Coordinate system
+- Origin: outer face of the Sadao-side wing (x = 0) on the front face of the 2F bar (y = 0), z = 0 at road level.
+- x along the road, +x toward Hat Yai = **true north**. y away from the road, +y toward the factory = **true west**. z up. Metres.
+- Orientation follows the PDF north arrow. Road on the east, factory on the west. Confirmed by Surf 30/11/2569. Afternoon sun comes from the factory side (+y).
+- Viewer / glTF use three.js `(x, z, -y)`.
+
+## Grid (architectural, from the walls; Phase 3 sets the structural grid)
+| x line | A | B | C | D | E | F | G | H |
+|---|---|---|---|---|---|---|---|---|
+| x (m) | 0.00 | 3.95 | 7.90 | 10.00 | 17.30 | 19.30 | 23.05 | 27.30 |
+
+| y line | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| y (m) | 0.00 bar front | 3.60 wing front | 6.25 bar back | 14.90 | 19.40 | 23.60 building back | 32.45 factory columns |
+
+Bar: x -1.90 to 29.20, y 0 to 6.25. Glass line y 0.90. Supports: RC piers 0.30 x 2.0 at x 4.05 / 23.05 (y 0 to 2.0) + back columns at the same x on y 6.25.
+
+## Levels
+| Point | Level |
+|---|---|
+| Road / drop-off under the bar | ±0.00 |
+| Footpath / apron | +0.15 |
+| 1F (common space, wings) | +0.60 |
+| Bar soffit [ASSUMED] | +3.30 |
+| Wing ceiling [ASSUMED] | +3.60 |
+| 2F | +3.70 |
+| Wing roof [ASSUMED] | +4.20 |
+| Bar roof | +6.30 |
+| Common roof eave [ASSUMED] / ridge | +6.80 / +7.30 |
+| Bar parapet / sign box | +7.30 |
+| Carport roof [ASSUMED] | +2.70 |
+
+## Checks on the PDF (p8, p9, p10, p36 at 200 dpi) vs brief section B
+1. North arrow points right on the sheet: road on the **east**. Brief said south. Kept the PDF (Surf confirmed).
+2. **1F width is 27.30, not 26.20.** Drawn walls on p9 run 1.0 m past the 26.20 dimension line; the right wing is drawn 8.0 m but labelled 6.90; layout p8 gives 8.00 + 10.20 + 9.11 = 27.31; bar overhang becomes equal both ends (1.9 / 1.9). Model uses 27.30 [A01].
+3. Right side chain 3.20 + 4.40 = 7.60 but written 7.70; 7.70 + 9.00 + 1.50 + 1.40 + 1.50 = 21.10 does not reach 22.60. 22.60 kept [A08].
+4. Left wing depth 20.00 (17.35 + 2.65); the bar overhangs the wing front by 3.60. Right wing starts 1.0 m forward of the left wing back; water system 2.0 m behind it.
+5. Parking: A1-A8 left, A9-A13 front, A14-A17 right; B1-B9 left, B10-B18 right. Stall about 2.75 x 6.00, aisle 6.00 (brief 2.4 x 4.2 was wrong).
+6. Area table: main function items add up to 333 (managers x2), table says 324. EE / Security / System room 22 m² missing from the brief.
+7. Levels on p36 and 2F dimensions on p10 match the brief.
+
+## [ASSUMED] (full list in params.yaml `assumed:`)
+| ID | Value | Affects structure |
+|---|---|---|
+| A01 | 1F width 27.30 (drawn) instead of 26.20 (dimension text) | yes |
+| A02 | Bar x -1.90 to 29.20 (11.90 meeting bay ends on the common-space line x 10.00) | yes |
+| A03 | Bar supports: RC piers x 4.05 / 23.05 front + columns on y 6.25. Cantilevers 5.95 and 6.15 m, main span 19.0 m | yes |
+| A04 | Bar floor zone 0.40 (soffit +3.30); truss placeholder +3.45 to +6.10 | yes |
+| A05 | Common roof gable, eave +6.80, ridge +7.30, x 7.90-19.30, from the bar to the factory; frames y 6.25 / 14.90 / 23.60 / 32.45 | yes |
+| A06 | Wing roofs +4.20, ceilings +3.60; rooms under the bar use the bar soffit +3.30 | yes |
+| A07 | Right wing y 5.85-22.60, water system behind, roof +3.20 | yes |
+| A08 | Right depth chain does not close; 22.60 kept | yes |
+| A09 | Carports flat +2.70, 2 column lines, bay 5.8-5.95, over A1-A8 and A14-A17 | yes |
+| A10 | Spiral: centre (12.90, -0.60), R 1.40-2.90, 270°, 20 risers 0.178, landing x 10.00-11.50 | yes |
+| A11 | Main stair 1.50 wide, 18 risers 0.172 x 0.28, landing 1.20, x 10.00-11.50 | yes |
+| A12 | Factory 90 x 40 m, eave +6.50, ridge +9.00 | no |
+| A13 | Parking stall 2.75 x 6.00 | no |
+| A14-A16 | Room partitions scaled at 24 px/m, pantry location, window sills | no |
+
+## Objects (251)
+slab 31 · wall 62 · glass 11 · window 8 · door 22 · stair 4 · guard 13 · roof 9 · ceiling 7 · steel_placeholder 9 · structure_rc 2 · furniture 20 · sanitary 4 · sign 7 · parking 35 · site/fence/tree/factory 7. 24k triangles, geo.bin 0.24 MB.
+
+## How to rebuild
+```
+pip install pyyaml numpy            # build
+python3 design/tools/build_model.py # writes model/geo.json, geo.bin, objects.json, geo.glb
+python3 design/tools/check_model.py # writes design/CHECK_REPORT.md
+sh design/viewer/bundle.sh          # (npm i in design/viewer once) bundles model/app.js + index.html, new cache-bust version
+python3 design/tools/shots.py /tmp/shots p11,p12,p16,p18,p20,p22,p24
+```
+Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo.bin` before starting.
+
+## Check results (design/CHECK_REPORT.md)
+- Guards: every edge with a drop > 0.5 m has a guard or wall reaching +1.05. One guard height for the whole building (1.05).
+- Doors: all pass (≥ 0.80, exits and offices ≥ 0.90).
+- Stairs: main riser 0.172 / going 0.28; spiral riser 0.178 / going 0.44 at the walk line (0.33 at the inner edge); headroom ≥ 2.10 everywhere (spiral foot passes under the bar edge with 2.26).
+- Clashes: none (furniture/sanitary vs walls, glass, doors, stairs, guards). No floating furniture.
+- Room areas: 12 rooms differ > 5% from the architect's table (scaled plan vs table numbers, e.g. Accounting 62.8 vs 70, Document 4.0 vs 7). Model follows the drawn plan.
+- Comparison renders: `design/compare/compare_p11..p24.jpg`.
+
+## Known gaps for later phases
+- Mesh screen around the main stair (p24) not modelled. Bar end wall sign plates are plain white panels, no logo.
+- Steel is placeholder only. Bar truss pattern from p20: Meeting bay `\ / V`, CEO bays `Λ Λ Λ`, posts at x -1.90, 1.10, 4.10, 10.00, 11.50, 17.20, 23.00, 29.20.
+- Pantry (9 m²) placed behind the meeting room [A15]; EE/Security room = water system strip.
+- Walk mode (Phase 2): use `model/geo.glb` only, collisions from `objects.json` metadata.
