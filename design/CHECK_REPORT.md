@@ -50,20 +50,17 @@
 | door Restroom 1F back | 1F | single | 0.80 | 0.80 | ผ่าน |
 | door Meeting R. 1F | 1F | single | 0.90 | 0.90 | ผ่าน |
 | door Water System | 1F | single | 0.80 | 0.80 | ผ่าน |
-| door Common Space | 1F | glass2 | 1.70 | 0.90 | ผ่าน |
-| door Common Space | 1F | glass2 | 1.70 | 0.90 | ผ่าน |
 | door Meeting R. 2F | 2F | single | 0.90 | 0.90 | ผ่าน |
 | door CEO R. 30 | 2F | single | 0.80 | 0.80 | ผ่าน |
 | door CEO R. 20 A | 2F | single | 0.80 | 0.80 | ผ่าน |
 | door CEO R. 20 B | 2F | single | 0.80 | 0.80 | ผ่าน |
-| door Landing 2F | 2F | glass1 | 0.90 | 0.90 | ผ่าน |
 | door Restroom 2F | 2F | single | 0.80 | 0.80 | ผ่าน |
 | door Service R. 2F | 2F | single | 0.80 | 0.80 | ผ่าน |
 
 ## 4. บันได: ลูกตั้ง ≤ 0.19, ลูกนอน ≥ 0.25, headroom ≥ 2.10
 
 - บันไดโถง: ลูกตั้ง 0.172 ผ่าน, ลูกนอน 0.28 ผ่าน, กว้าง 1.50
-- บันไดวน: ลูกตั้ง 0.178 ผ่าน, ลูกนอนที่แนวเดิน (กลางขั้น) 0.51 ผ่าน, ขอบใน 0.33, กว้าง 1.50
+- บันไดวน: ลูกตั้ง 0.178 ผ่าน, ลูกนอนที่แนวเดิน (กลางขั้น) 0.34 ผ่าน, ขอบใน 0.20, กว้าง 1.70
 - headroom: ผ่านทุกขั้น
 
 ## 5. ชิ้นทับกัน (สถาปัตย์) และของลอย

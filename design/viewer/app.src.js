@@ -19,7 +19,10 @@ export const VIEWS = {
   p18: { pos: [-1, -6.5, 1.5], tgt: [14, 1.5, 5.0], fov: 55, th: 'ใต้ bar (หน้า 18)' },
   p20: { pos: [13.65, -42, 4.0], tgt: [13.65, 0, 4.0], fov: 22, hide: ['tree', 'fence'], th: 'รูปด้านหน้า (หน้า 20)' },
   p22: { pos: [13.6, 42, 1.6], tgt: [13.6, 15, 4.0], fov: 50, th: 'จากโรงงาน (หน้า 22)' },
+  end: { pos: [-9, 3, 5], tgt: [-1.9, 3, 5], fov: 50, th: 'ผนังปลาย bar' },
   p24: { pos: [16.5, 21, 1.75], tgt: [10.6, 9, 2.6], fov: 60, th: 'ในโถง (หน้า 24)' },
+  p19: { pos: [8.6, 2.2, 1.6], tgt: [16.5, -2.0, 2.4], fov: 62, th: 'ใต้ bar มองบันไดวน (หน้า 19)' },
+  p23: { pos: [13.6, 4.0, 1.6], tgt: [13.6, 20, 2.6], fov: 62, th: 'ทางเข้าหลัก มองโถง (หน้า 23)' },
 };
 
 const app = document.getElementById('app');
@@ -27,18 +30,18 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffe
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.toneMappingExposure = +(qs.get('exp') || 1.2);
 renderer.localClippingEnabled = true;
 renderer.shadowMap.enabled = !qs.has('noshadow');
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 app.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xcfdbe6);
+scene.background = new THREE.Color(0xbcd3ea);
 const cam = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 2000);
 const ctl = new OrbitControls(cam, renderer.domElement);
 ctl.enableDamping = true;
-scene.add(new THREE.HemisphereLight(0xe8f0ff, 0x8a8478, 1.3));
-scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+scene.add(new THREE.HemisphereLight(0xeef4ff, 0xa09a90, 2.0));
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
 // sun: afternoon, from the west (+y local = factory side), high (Hat Yai ~7 N)
 const sun = new THREE.DirectionalLight(0xfff3e0, 2.6);
 sun.position.copy(T(-15, 60, 75)); sun.target.position.copy(T(13, 12, 0));

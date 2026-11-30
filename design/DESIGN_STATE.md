@@ -1,4 +1,4 @@
-# S-2000 Head Office: design state (Phase 1, 30 Nov 2026)
+# S-2000 Head Office: design state (Phase 1 rev 2, 30 Nov 2026)
 
 Live 3D model: https://s2000-hq.vercel.app/model/
 Repo: github.com/natdanai2707/s2000-head-office, branch `main`
@@ -8,6 +8,13 @@ Drawings: Studio US Architects PRELIM 3 (30/11/2569), 37 pages. Brief: `S2000-HQ
 - Phase 1 (architectural model, viewer, checks): done. Waiting for Surf to confirm the structural [ASSUMED] table below.
 - Phase 2 (walk mode): next, new chat, Prompt 2. Phase 3 (steel BIM) can run in parallel after the confirmation.
 - All steel in the model is a placeholder (type `steel_placeholder`). Phase 3 replaces it.
+
+## Rev 2 changes (Surf review 30/11/2569)
+- No glass in openings: main entrance (y 5.85) and factory entrance (y 23.60) are open; Landing 2F (x 10.00-11.50) is an open slot through the bar curtain wall to the spiral (p19, p20, p22, p23, p26). Offices facing the common space keep glass (p23).
+- Spiral stair is the U shape of p9: centre (12.80, -0.10), R 1.30-3.00, 180°, starts on the west (building) side at x 14.15-15.80 and ends on the west side at the landing x 9.80-11.50.
+- Colours sampled from the PDF renders (`lin()` in build_model.py converts sRGB to linear): navy steel 40/58/92, bar end walls light blue 126/156/190, spiral 108/140/174, under-bar soffit 46/54/70, grey plaster 150/148/146, cork-orange floor 176/116/66, terrazzo 199/194/190, white roofs, white carport steel, pale turf.
+- 2F structure: every member is an H/I beam. Truss chords H-300x300 (bottom chord top = +3.70 floor beam, top chord top = +6.30 roof beam), posts H-300x300, diagonals H-250x250, cross beams H-350x175 (floor) / H-300x150 (roof), joists H-200x100 @ 1.5. End posts at x -1.75 / 29.05 inside the end-wall cladding. Still placeholders for Phase 3.
+- Carport roofs mono-slope toward the building: +2.90 outer edge to +2.50 with a gutter at the building side.
 
 ## Where the data is
 | Path | What |
@@ -76,13 +83,13 @@ Bar: x -1.90 to 29.20, y 0 to 6.25. Glass line y 0.90. Supports: RC piers 0.30 x
 | A01 | 1F width 27.30 (drawn) instead of 26.20 (dimension text) | yes |
 | A02 | Bar x -1.90 to 29.20 (11.90 meeting bay ends on the common-space line x 10.00) | yes |
 | A03 | Bar supports: RC piers x 4.05 / 23.05 front + columns on y 6.25. Cantilevers 5.95 and 6.15 m, main span 19.0 m | yes |
-| A04 | Bar floor zone 0.40 (soffit +3.30); truss placeholder +3.45 to +6.10 | yes |
+| A04 | Bar floor zone 0.40 (soffit +3.30); truss chords H300 at floor (+3.70 top) and roof (+6.30 top) | yes |
 | A05 | Common roof gable, eave +6.80, ridge +7.30, x 7.90-19.30, from the bar to the factory; frames y 6.25 / 14.90 / 23.60 / 32.45 | yes |
 | A06 | Wing roofs +4.20, ceilings +3.60; rooms under the bar use the bar soffit +3.30 | yes |
 | A07 | Right wing y 5.85-22.60, water system behind, roof +3.20 | yes |
 | A08 | Right depth chain does not close; 22.60 kept | yes |
-| A09 | Carports flat +2.70, 2 column lines, bay 5.8-5.95, over A1-A8 and A14-A17 | yes |
-| A10 | Spiral: centre (12.90, -0.60), R 1.40-2.90, 270°, 20 risers 0.178, landing x 10.00-11.50 | yes |
+| A09 | Carports mono-slope +2.90 to +2.50 toward the building, 2 column lines, bay 5.8-5.95 | yes |
+| A10 | Spiral U-shape: centre (12.80, -0.10), R 1.30-3.00, 180°, 20 risers 0.178, both ends on the building side | yes |
 | A11 | Main stair 1.50 wide, 18 risers 0.172 x 0.28, landing 1.20, x 10.00-11.50 | yes |
 | A12 | Factory 90 x 40 m, eave +6.50, ridge +9.00 | no |
 | A13 | Parking stall 2.75 x 6.00 | no |
@@ -104,13 +111,14 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 ## Check results (design/CHECK_REPORT.md)
 - Guards: every edge with a drop > 0.5 m has a guard or wall reaching +1.05. One guard height for the whole building (1.05).
 - Doors: all pass (≥ 0.80, exits and offices ≥ 0.90).
-- Stairs: main riser 0.172 / going 0.28; spiral riser 0.178 / going 0.44 at the walk line (0.33 at the inner edge); headroom ≥ 2.10 everywhere (spiral foot passes under the bar edge with 2.26).
+- Stairs: main riser 0.172 / going 0.28; spiral riser 0.178 / going 0.34 at the walk line; headroom ≥ 2.10 everywhere.
 - Clashes: none (furniture/sanitary vs walls, glass, doors, stairs, guards). No floating furniture.
 - Room areas: 12 rooms differ > 5% from the architect's table (scaled plan vs table numbers, e.g. Accounting 62.8 vs 70, Document 4.0 vs 7). Model follows the drawn plan.
 - Comparison renders: `design/compare/compare_p11..p24.jpg`.
 
 ## Known gaps for later phases
 - Mesh screen around the main stair (p24) not modelled. Bar end wall sign plates are plain white panels, no logo.
+- Viewer lighting: NeutralToneMapping exposure 1.2, hemisphere 2.0, ambient 0.6, sun from the factory side. Phase 2 lightmap should match the PDF brightness.
 - Steel is placeholder only. Bar truss pattern from p20: Meeting bay `\ / V`, CEO bays `Λ Λ Λ`, posts at x -1.90, 1.10, 4.10, 10.00, 11.50, 17.20, 23.00, 29.20.
 - Pantry (9 m²) placed behind the meeting room [A15]; EE/Security room = water system strip.
 - Walk mode (Phase 2): use `model/geo.glb` only, collisions from `objects.json` metadata.
