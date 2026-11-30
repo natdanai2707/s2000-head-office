@@ -22,9 +22,10 @@ def lin(r, g, b):
     f = lambda c: round(((c / 255 + 0.055) / 1.055) ** 2.4 if c / 255 > 0.04045 else c / 255 / 12.92, 4)
     return (f(r), f(g), f(b))
 # colours sampled from the PDF renders (p11, p17, p19, p20, p23, p26): see design/DESIGN_STATE.md
-NAVY = mat('steel_navy', lin(40, 58, 92), 0.5, 0.5)            # truss, louvers, frames, columns, soffit beams (p20, p26)
+LOUVER = mat('louver_navy', lin(40, 58, 92), 0.5, 0.5)         # louver cladding (p26)
 PANEL = mat('panel_blue', lin(126, 156, 190), 0.6, 0.2)        # bar end walls, back cladding (p17, p11)
 SKY = mat('stair_blue', lin(108, 140, 174), 0.5, 0.3)          # spiral stair (p20)
+NAVY = SKY        # Surf 30/11/2569: every steel frame member uses the spiral-stair blue (one material)
 SOFFIT = mat('soffit_navy', lin(46, 54, 70), 0.8, 0.2)         # under the bar (p19, p23)
 WALL = mat('plaster_grey', lin(150, 148, 146), 0.9)            # under-bar walls, piers, common-space walls (p20, p26)
 WHITE = mat('paint_white', lin(218, 218, 214), 0.8)            # interior partitions, wing exterior (p15, p16)
@@ -37,7 +38,6 @@ GLASS = mat('glass', (0.55, 0.66, 0.72), 0.05, 0.0, 1.0)
 MESH = mat('steel_mesh', lin(185, 185, 182), 0.5, 0.6, 0.6)    # expanded mesh guards (p24, p29)
 FRAME = mat('alu_black', lin(30, 32, 36), 0.4, 0.6)
 SHEET = mat('roof_sheet', lin(242, 240, 238), 0.4, 0.4)        # all roofs white (p11)
-STW = mat('steel_white', lin(236, 236, 232), 0.5, 0.4)         # carport steel (p15, p17)
 CEIL = mat('ceiling_board', lin(132, 112, 94), 0.9)            # wood-wool board under the common roof (p25, p26)
 GYP = mat('gypsum', lin(232, 232, 228), 0.9)
 ASPH = mat('asphalt', lin(150, 150, 152), 0.95)                # light concrete paving (p11)
@@ -473,9 +473,9 @@ for xa, xb in ((CR['x0'] - 0.4, xm), (xm, CR['x1'] + 0.4)):
 lv = new('louver walls', 'wall', 'ROOF', 'Common Space')
 for xx, y0_, y1_ in ((CR['x0'], B['y1'], FP['left_wing']['y1']), (CR['x1'], P['core_2f']['y1'], FP['right_wing']['y1'])):
     for z in np.arange(L['wing_roof'], ze - 0.05, 0.18):
-        box(lv, NAVY, xx - 0.06, xx + 0.06, y0_, y1_, z, z + 0.12)
+        box(lv, LOUVER, xx - 0.06, xx + 0.06, y0_, y1_, z, z + 0.12)
 for z in np.arange(4.40, ze - 0.05, 0.18):
-    box(lv, NAVY, CR['x0'], CR['x1'], FP['back_glass_y'] - 0.06, FP['back_glass_y'] + 0.06, z, z + 0.12)
+    box(lv, LOUVER, CR['x0'], CR['x1'], FP['back_glass_y'] - 0.06, FP['back_glass_y'] + 0.06, z, z + 0.12)
 # steel placeholder: frames, purlins, rod bracing
 o = new('covered roof frames', 'steel_placeholder', 'ROOF', 'Common Space'); o['assembly'] = 'RF'
 for yy in CR['frames_y']:
@@ -510,11 +510,11 @@ for side, c in P['carports'].items():
     box(r, SHEET, near_x - 0.1, near_x + 0.1, c['y0'], c['y1'], zr_(near_x) - 0.2, zr_(near_x) + 0.02)    # gutter on the building side
     yy = c['y0'] + 0.3
     while yy <= c['y1'] - 0.2:
-        for xx in c['cols_x']: hbeam(o, STW, [xx, yy, L['road']], [xx, yy, zr_(xx) - 0.30], 0.15, 0.15, depth_dir=(1, 0, 0))
-        hbeam(o, STW, [x0, yy, zr_(x0) - 0.15], [x1, yy, zr_(x1) - 0.15], 0.20, 0.10)
+        for xx in c['cols_x']: hbeam(o, NAVY, [xx, yy, L['road']], [xx, yy, zr_(xx) - 0.30], 0.15, 0.15, depth_dir=(1, 0, 0))
+        hbeam(o, NAVY, [x0, yy, zr_(x0) - 0.15], [x1, yy, zr_(x1) - 0.15], 0.20, 0.10)
         yy += c['bay']
     for xp in np.linspace(x0 + 0.3, x1 - 0.3, 5):
-        hbeam(o, STW, [xp, c['y0'], zr_(xp) - 0.10], [xp, c['y1'], zr_(xp) - 0.10], 0.10, 0.05)
+        hbeam(o, NAVY, [xp, c['y0'], zr_(xp) - 0.10], [xp, c['y1'], zr_(xp) - 0.10], 0.10, 0.05)
 
 # ================================================================= furniture + sanitary
 def desk_cluster(room, fl, x0, x1, y0, y1, along='y'):
@@ -609,7 +609,7 @@ for nm, x0, x1 in PK['A_front']:
 # factory (existing, simple)
 F = P['factory']; o = new('existing factory', 'factory', 'EXT', ''); ymid = (F['y0'] + F['y1']) / 2
 for xx in np.arange(F['x0'], F['x1'] + 0.01, F['bay']):
-    for yy in (F['y0'], F['y1']): box(o, NAVY, xx - 0.15, xx + 0.15, yy - 0.15, yy + 0.15, 0.0, F['eave'])
+    for yy in (F['y0'], F['y1']): box(o, LOUVER, xx - 0.15, xx + 0.15, yy - 0.15, yy + 0.15, 0.0, F['eave'])
 box(o, FACT, F['x0'], F['x1'], F['y1'] - 0.1, F['y1'], 0.0, F['eave'])
 for xx in (F['x0'], F['x1']):
     box(o, FACT, xx - 0.05, xx + 0.05, F['y0'], F['y1'], 0.0, F['eave'])

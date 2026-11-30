@@ -12,7 +12,7 @@ Drawings: Studio US Architects PRELIM 3 (30/11/2569), 37 pages. Brief: `S2000-HQ
 ## Rev 2 changes (Surf review 30/11/2569)
 - No glass in openings: main entrance (y 5.85) and factory entrance (y 23.60) are open; Landing 2F (x 10.00-11.50) is an open slot through the bar curtain wall to the spiral (p19, p20, p22, p23, p26). Offices facing the common space keep glass (p23).
 - Spiral stair is the U shape of p9: centre (12.80, -0.10), R 1.30-3.00, 180°, starts on the west (building) side at x 14.15-15.80 and ends on the west side at the landing x 9.80-11.50.
-- Colours sampled from the PDF renders (`lin()` in build_model.py converts sRGB to linear): navy steel 40/58/92, bar end walls light blue 126/156/190, spiral 108/140/174, under-bar soffit 46/54/70, grey plaster 150/148/146, cork-orange floor 176/116/66, terrazzo 199/194/190, white roofs, white carport steel, pale turf.
+- Colours sampled from the PDF renders (`lin()` in build_model.py converts sRGB to linear): all steel = spiral blue 108/140/174 (rev 4), louvers navy 40/58/92, bar end walls light blue 126/156/190, spiral 108/140/174, under-bar soffit 46/54/70, grey plaster 150/148/146, cork-orange floor 176/116/66, terrazzo 199/194/190, white roofs, white carport steel, pale turf.
 - 2F structure: every member is an H/I beam. Truss chords H-300x300 (bottom chord top = +3.70 floor beam, top chord top = +6.30 roof beam), posts H-300x300, diagonals H-250x250, cross beams H-350x175 (floor) / H-300x150 (roof), joists H-200x100 @ 1.5. End posts at x -1.75 / 29.05 inside the end-wall cladding. Still placeholders for Phase 3.
 - Carport roofs mono-slope toward the building: +2.90 outer edge to +2.50 with a gutter at the building side.
 
@@ -21,6 +21,10 @@ Drawings: Studio US Architects PRELIM 3 (30/11/2569), 37 pages. Brief: `S2000-HQ
 - Truss posts and diagonals H-300x300 between the rings (+3.70 to +6.70) on the front (y 0.15) and back (y 6.10) planes; one mid post on each end frame.
 - Curtain glass +3.70 to +6.70. End walls: light-blue cladding between the rings with the sign plate at the front top. Back cladding outside the back truss (y 6.31).
 - RC piers and back columns stop under the bottom ring (+3.10). Inner soffit stays +3.30, roof +6.30 inside the ring.
+
+## Rev 4 (Surf, 30/11/2569): steel colour
+- Every steel frame member (bar ring beams, truss, floor/roof beams, columns, common-roof frames and purlins, carports, guards, stair stringers) uses the spiral-stair blue `stair_blue` sRGB 108/140/174. One material (`NAVY = SKY` in build_model.py).
+- Louver cladding stays navy (`louver_navy` 40/58/92). Existing factory columns stay navy.
 
 ## Where the data is
 | Path | What |
