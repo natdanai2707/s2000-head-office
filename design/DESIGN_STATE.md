@@ -4,6 +4,14 @@ Live 3D model: https://s2000-hq.vercel.app/model/
 Repo: github.com/natdanai2707/s2000-head-office, branch `main`
 Drawings: Studio US Architects PRELIM 3 (30/11/2569), 37 pages. Brief: `S2000-HQ_3D-Walk-BIM_Brief.md` (Project knowledge).
 
+## GEOMETRY SOURCE (from 1 Dec 2026): the SketchUp model, exactly
+- Surf's SketchUp file `S-2000_HEAD-OFFICE_OPA_25691125.skp` (205 MB) was stripped in SketchUp (trees, plants, furniture, chairs, computers, lights, urinals, cars, fixtures < 25 cm removed; 34 M faces -> 0.4 M) and exported to `design/source/S2000_HQ_lite.dae` (9 MB, no textures, no edges).
+- `design/tools/import_dae.py` converts that DAE into `model/` (geo.json/bin, objects.json). Nothing is redrawn by hand. Same DAE -> byte-identical output.
+- Frame: x_local = y_dae - 117.886 - 1.90, y_local = 246.357 - x_dae, z_local = z_dae - 18.80 (bar front ring face = y 0, bar Sadao end = x -1.90, road = z 0). 1F +0.59, 2F +3.69 in this model.
+- Types come from the geometry: glass = material alpha < 0.5; slab (walkable) = faces facing up; ceiling = faces facing down; steel = material __Color_M07_4 / Color_I05; door = component 1.9-2.7 m high, < 0.45 thick, 0.6-2.0 wide, not a repeated unit (>= 8 copies = cabinets); factory = instance_944. Colours = the SketchUp material colours.
+- `design/params.yaml` + `build_model.py` are now the PRELIM 3 reconstruction only (kept for the [ASSUMED] structural list). Do not use them to build model/.
+- Walk bot test on this model (design/walk-tools/BOT_REPORT.md): stairs and spiral reach 2F +3.69, spiral guard holds, 16 doors pass; 8 exterior doors fail because the SketchUp model has no step between the 1F floor +0.59 and the outside (0.44-0.59 m drop): wing end doors, the 2 doors under the bar front, the factory-side door.
+
 ## Status
 - Phase 1 (architectural model, viewer, checks): done. Waiting for Surf to confirm the structural [ASSUMED] table below.
 - Phase 2 (walk mode): first cut live at https://s2000-hq.vercel.app/ (collision from metadata, bot test 27/27). Lightmap + 360° still to do. See design/walk-tools/README.md.

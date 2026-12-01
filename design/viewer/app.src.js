@@ -9,7 +9,7 @@ const T = (x, y, z) => new THREE.Vector3(x, z, -y);           // local (x along 
 
 const TYPE_TH = {
   site: 'พื้นที่', tree: 'ต้นไม้', fence: 'รั้ว', factory: 'โรงงานเดิม', parking: 'ที่จอด', slab: 'พื้น', wall: 'ผนัง', glass: 'กระจก', window: 'หน้าต่าง', door: 'ประตู',
-  stair: 'บันได', guard: 'ราวกันตก', roof: 'หลังคา', ceiling: 'ฝ้า', steel_placeholder: 'เหล็ก (ชั่วคราว)', structure_rc: 'เสา/ผนัง ค.ส.ล.',
+  stair: 'บันได', guard: 'ราวกันตก', roof: 'หลังคา', ceiling: 'ฝ้า', steel_placeholder: 'เหล็ก (ชั่วคราว)', steel: 'โครงเหล็ก', structure_rc: 'เสา/ผนัง ค.ส.ล.',
   furniture: 'เฟอร์นิเจอร์', sanitary: 'สุขภัณฑ์', sign: 'ป้าย S 2000'
 };
 export const VIEWS = {

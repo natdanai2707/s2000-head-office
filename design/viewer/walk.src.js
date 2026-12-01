@@ -12,7 +12,7 @@ const qs = new URLSearchParams(location.search);
 const BASE = 'model/';
 const EYE = 1.60, RADIUS = 0.28, STEP = 0.40, SPEED = 1.5, RUN = 3.2;
 const WALK = new Set(['slab', 'stair', 'site', 'parking']);
-const BLOCK = new Set(['wall', 'glass', 'window', 'guard', 'structure_rc', 'steel_placeholder', 'furniture', 'sanitary', 'fence', 'factory', 'tree']);
+const BLOCK = new Set(['wall', 'steel', 'glass', 'window', 'guard', 'structure_rc', 'steel_placeholder', 'furniture', 'sanitary', 'fence', 'factory', 'tree']);
 const L2T = (x, y, z) => new THREE.Vector3(x, z, -y);          // local -> three
 const T2L = (v) => [v.x, -v.z, v.y];
 
