@@ -67,7 +67,8 @@ extract_steel -> layout -> analysis (3D frame + AISC 360 checks + sizing: greedy
 
 ## Design changes vs the DAE (all [ASSUMED])
 - Back truss diagonals and mid posts inside the back wall panels; floor joists, roof joists, roof cross beams; bar roof X-bracing; annex brackets + tip posts.
-- Girder G1 in the plaster band on grids 5 and 8, columns C3 at 5/F and 8/F, two round columns at the factory end (y 33.00), main stair landing post.
+- Girder G1 in the plaster band on grids 5 and 8, columns C3 at 5/F and 8/F, two end columns EC H-100x100 at the factory end (y 33.00), main stair landing post.
+- Rev E2: the 6 round pipes on the wing roofs (DAE Component_437) are rainwater downpipes, not columns: removed from the structure; eave beams now sit on bracket CR12 at the portal post heads, posts RHS-200x100x4.5, girder G1 H-350x175; end columns at y 33.00 changed to H (EC). Viewer hides every face of the architect's steel objects (any material), the existing factory frame stays.
 - Rev E: truss nodes buildable: diagonals double cut (flat on the chord flange + square to the post flange, 10 mm gap), no overlap; post flange at least as wide as the diagonal (front posts H-175x175 = diagonals); no outer node stiffeners (J10-2 / J10-3 OK). Viewer shows only the designed steel: every DAE face in the steel colours is hidden while "เหล็ก BIM" is on (default on, `?steel=0` for the architect's original).
 - Rev D: standard connections only: joists along y on extended fin plates (no cross beams inside the bar), pinned ring end beams + end wall X-bracing, column cap plates, pier stool, cover-plate splices, gussets. Connection close-ups: `out/connections_closeup.png`.
 - Rev C: ring beams one section on all 4 sides (top + bottom); 6 hidden columns C4 in the existing walls on the back line (grids 2, 3, 4, 9, 10, 11).

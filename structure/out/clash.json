@@ -187,7 +187,7 @@
   "fix": "adjust architectural element or member position"
  },
  {
-  "steel": "G1-2 (G1-1/g1-1) H-300x150x6.5x9",
+  "steel": "G1-2 (G1-1/g1-1) H-350x175x7x11",
   "kind": "member",
   "mark": "G1",
   "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
@@ -571,7 +571,7 @@
    16.52,
    3.19
   ],
-  "pen_mm": 691,
+  "pen_mm": 641,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -588,7 +588,7 @@
    16.52,
    3.19
   ],
-  "pen_mm": 691,
+  "pen_mm": 641,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -605,7 +605,7 @@
    23.53,
    3.19
   ],
-  "pen_mm": 691,
+  "pen_mm": 641,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -622,7 +622,7 @@
    23.53,
    3.19
   ],
-  "pen_mm": 691,
+  "pen_mm": 641,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -639,7 +639,7 @@
    23.27,
    3.19
   ],
-  "pen_mm": 691,
+  "pen_mm": 641,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -656,7 +656,7 @@
    23.27,
    3.19
   ],
-  "pen_mm": 691,
+  "pen_mm": 641,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -673,7 +673,7 @@
    23.27,
    3.19
   ],
-  "pen_mm": 691,
+  "pen_mm": 641,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -690,7 +690,7 @@
    23.27,
    3.19
   ],
-  "pen_mm": 691,
+  "pen_mm": 641,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -6144,134 +6144,6 @@
   "note": "column hidden in the existing wall (G14)"
  },
  {
-  "steel": "RC1 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "slab: group_211/group_262 [material_27]",
-  "type": "slab",
-  "loc": [
-   9.63,
-   12.0,
-   4.39
-  ],
-  "pen_mm": 245,
-  "ntri": 1,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC1 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "ceiling: group_211/group_262 [material_27]",
-  "type": "ceiling",
-  "loc": [
-   9.63,
-   12.0,
-   4.39
-  ],
-  "pen_mm": 245,
-  "ntri": 1,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC2 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "slab: group_211/group_262 [material_27]",
-  "type": "slab",
-  "loc": [
-   9.63,
-   12.0,
-   4.39
-  ],
-  "pen_mm": 245,
-  "ntri": 1,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC2 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "ceiling: group_211/group_262 [material_27]",
-  "type": "ceiling",
-  "loc": [
-   9.63,
-   12.0,
-   4.39
-  ],
-  "pen_mm": 245,
-  "ntri": 1,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC3 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "slab: group_211/group_262 [material_27]",
-  "type": "slab",
-  "loc": [
-   9.65,
-   14.88,
-   4.39
-  ],
-  "pen_mm": 245,
-  "ntri": 2,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC3 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "ceiling: group_211/group_262 [material_27]",
-  "type": "ceiling",
-  "loc": [
-   9.65,
-   14.88,
-   4.39
-  ],
-  "pen_mm": 245,
-  "ntri": 2,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC6 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "slab: group_211/group_263 [material_27]",
-  "type": "slab",
-  "loc": [
-   17.64,
-   15.33,
-   4.39
-  ],
-  "pen_mm": 245,
-  "ntri": 2,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC6 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "ceiling: group_211/group_263 [material_27]",
-  "type": "ceiling",
-  "loc": [
-   17.64,
-   15.33,
-   4.39
-  ],
-  "pen_mm": 245,
-  "ntri": 2,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
   "steel": "AP2 (AN1/ap1) RHS-100x100x3.2",
   "kind": "member",
   "mark": "AP",
@@ -6496,22 +6368,6 @@
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
  {
-  "steel": "BP3-6 PL20x300x300",
-  "kind": "plate",
-  "mark": "BP3",
-  "arch": "wall: group_211/group_263 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   17.69,
-   12.97,
-   4.06
-  ],
-  "pen_mm": 138,
-  "ntri": 1,
-  "status": "expected",
-  "note": "base plate on / anchored into the slab or footing"
- },
- {
   "steel": "AB4 (AN1/ab1) H-150x75x5x7",
   "kind": "member",
   "mark": "AB",
@@ -6734,54 +6590,6 @@
   "ntri": 2,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
- },
- {
-  "steel": "BP3-1 PL20x300x300",
-  "kind": "plate",
-  "mark": "BP3",
-  "arch": "wall: group_211/group_262 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   9.6,
-   12.03,
-   4.06
-  ],
-  "pen_mm": 116,
-  "ntri": 1,
-  "status": "expected",
-  "note": "base plate on / anchored into the slab or footing"
- },
- {
-  "steel": "BP3-2 PL20x300x300",
-  "kind": "plate",
-  "mark": "BP3",
-  "arch": "wall: group_211/group_262 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   9.6,
-   12.03,
-   4.06
-  ],
-  "pen_mm": 116,
-  "ntri": 1,
-  "status": "expected",
-  "note": "base plate on / anchored into the slab or footing"
- },
- {
-  "steel": "BP3-3 PL20x300x300",
-  "kind": "plate",
-  "mark": "BP3",
-  "arch": "wall: group_211/group_262 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   9.6,
-   17.77,
-   3.73
-  ],
-  "pen_mm": 116,
-  "ntri": 1,
-  "status": "expected",
-  "note": "base plate on / anchored into the slab or footing"
  },
  {
   "steel": "C4-4 (C4-1/c4-1) H-125x125x6.5x9",
@@ -7088,38 +6896,6 @@
   "note": "column hidden in the existing wall (G14)"
  },
  {
-  "steel": "RC6 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "wall: group_211/group_263 [material_27]",
-  "type": "wall",
-  "loc": [
-   17.69,
-   12.97,
-   4.06
-  ],
-  "pen_mm": 69,
-  "ntri": 1,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC6 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "wall: group_211/group_263 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   17.69,
-   12.97,
-   4.06
-  ],
-  "pen_mm": 69,
-  "ntri": 1,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
   "steel": "AE1 (AN1/ae1) H-150x75x5x7",
   "kind": "member",
   "mark": "AE",
@@ -7214,118 +6990,6 @@
   "ntri": 2,
   "status": "expected",
   "note": "column hidden in the existing wall (G14)"
- },
- {
-  "steel": "BP3-6 PL20x300x300",
-  "kind": "plate",
-  "mark": "BP3",
-  "arch": "wall: group_211/group_263 [material_27]",
-  "type": "wall",
-  "loc": [
-   17.62,
-   16.17,
-   4.02
-  ],
-  "pen_mm": 56,
-  "ntri": 3,
-  "status": "expected",
-  "note": "base plate on / anchored into the slab or footing"
- },
- {
-  "steel": "RC1 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "wall: group_211/group_262 [material_27]",
-  "type": "wall",
-  "loc": [
-   9.6,
-   12.03,
-   4.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC1 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "wall: group_211/group_262 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   9.6,
-   12.03,
-   4.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC2 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "wall: group_211/group_262 [material_27]",
-  "type": "wall",
-  "loc": [
-   9.6,
-   12.03,
-   4.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC2 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "wall: group_211/group_262 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   9.6,
-   12.03,
-   4.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC3 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "wall: group_211/group_262 [material_27]",
-  "type": "wall",
-  "loc": [
-   9.6,
-   14.9,
-   3.89
-  ],
-  "pen_mm": 47,
-  "ntri": 2,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
- },
- {
-  "steel": "RC3 (RC1/rc1) PIPE-165.2x4.5",
-  "kind": "member",
-  "mark": "RC",
-  "arch": "wall: group_211/group_262 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   9.6,
-   14.9,
-   3.89
-  ],
-  "pen_mm": 47,
-  "ntri": 2,
-  "status": "expected",
-  "note": "round column on the wing roof slab (F3)"
  },
  {
   "steel": "FP3-3 PL10x200x200",
@@ -7966,54 +7630,6 @@
   "ntri": 4,
   "status": "expected",
   "note": "column inside wall / column cladding"
- },
- {
-  "steel": "BP3-1 PL20x300x300",
-  "kind": "plate",
-  "mark": "BP3",
-  "arch": "wall: group_211/group_262 [material_27]",
-  "type": "wall",
-  "loc": [
-   9.67,
-   12.01,
-   4.02
-  ],
-  "pen_mm": 16,
-  "ntri": 3,
-  "status": "expected",
-  "note": "base plate on / anchored into the slab or footing"
- },
- {
-  "steel": "BP3-2 PL20x300x300",
-  "kind": "plate",
-  "mark": "BP3",
-  "arch": "wall: group_211/group_262 [material_27]",
-  "type": "wall",
-  "loc": [
-   9.67,
-   12.01,
-   4.02
-  ],
-  "pen_mm": 16,
-  "ntri": 3,
-  "status": "expected",
-  "note": "base plate on / anchored into the slab or footing"
- },
- {
-  "steel": "BP3-3 PL20x300x300",
-  "kind": "plate",
-  "mark": "BP3",
-  "arch": "wall: group_211/group_262 [material_27]",
-  "type": "wall",
-  "loc": [
-   9.67,
-   17.79,
-   3.64
-  ],
-  "pen_mm": 16,
-  "ntri": 3,
-  "status": "expected",
-  "note": "base plate on / anchored into the slab or footing"
  },
  {
   "steel": "AD1-4 PL8x150x150",

@@ -143,7 +143,7 @@ y = note(bg, 20, 258, [
     '   hollow / cold-formed load-bearing members t >= 3.2 mm; front truss verticals one section, front diagonals one section; carports one column line + cantilever frames; portal knees.',
     '4. Paint: blast Sa 2.5, zinc-rich epoxy 75 um + epoxy MIO 100 um + PU 50 um. Colour: SketchUp steel 108/140/174 (bar, common roof, stairs); carports white.',
     '5. Members marked [ASSUMED] (dashed) are not in the architect\'s model but needed by the structure: back truss diagonals inside the back wall panels, joists, roof cross beams,',
-    '   roof bracing, girder G1 in the plaster band, columns C3 and the 2 round columns at the factory end, annex brackets and tip posts, main stair landing post.',
+    '   roof bracing, girder G1 in the plaster band, columns C3 and the 2 end columns EC at the factory end, annex brackets and tip posts, main stair landing post.',
     '6. Erection: 4 shop-welded truss panels TF1/TF2 (front) and TB1/TB2 (back), max 6.9 t, field splice at x 10.30 (slot bay, no diagonals). Fabrication in the S-2000 factory next door.',
     '   Members longer than 12 m stock get shop CJP butt splices (marked in the parts list). Bearing on pier 10/A slotted for +-20 C.',
     '7. RC piers, footings, pedestals and the wing structure are by others; base plate and bearing reactions on S-103.',
@@ -197,7 +197,7 @@ rows = []
 for k, v in RS['reactions'].items():
     U = [c for c in v if c.startswith('U')]; S_ = [c for c in v if c.startswith('S1')]
     rows.append([k, f"{max(v[c][2] for c in U):.0f}", f"{min(v[c][2] for c in U):.0f}", f"{max(math.hypot(v[c][0], v[c][1]) for c in U):.0f}", f"{max(v[c][2] for c in S_):.0f}"])
-rows += [['RC round col.', '~30', '-', '4', '22'], ['KC carport col.', '~40', '-', '2', '28'], ['spiral feet', '66', '-', '5', '45'], ['main stair', '40', '-', '3', '28']]
+rows += [['EC end col.', '~45', '-', '4', '22'], ['KC carport col.', '~40', '-', '2', '28'], ['spiral feet', '66', '-', '5', '45'], ['main stair', '40', '-', '3', '28']]
 y = table(bg, 300, 250, ['Support', 'Fz max ULS', 'Fz min ULS', 'H max ULS', 'Fz SLS'], rows, [26, 16, 16, 14, 14], fs=4.6)
 bg.text(300, y - 4, 'kN, +z = compression on the support. Fixed bases: RC 10 kNm, KC 6 kNm (ULS).', fontsize=4.5)
 note(bg, 300, y - 12, [f"BP1 {C['types']['BP1']['parts_txt']}", f"PB1 {C['types']['PB1']['parts_txt']}", f"BP2 {C['types']['BP2']['parts_txt']}", f"BP3 {C['types']['BP3']['parts_txt']}",
@@ -249,7 +249,7 @@ draw_members(ax3, 'xz', lambda m: m['group'] == 'CR' and (abs((m['a'][1] + m['b'
 for i in C['instances']:
     if i['type'] in ('CR1', 'CR2', 'CR3', 'CR4') and abs(i['at'][1] - 14.83) < 0.5: draw_parts(ax3, 'xz', i['parts'])
 dim(ax3, (9.79, 7.65), (17.51, 7.65), 0, fs=4.5); dim(ax3, (18.2, 6.79), (18.2, 7.48), 0, fs=4.5)
-rows = [[g, v['profile'], f"{v['u']:.2f}", f"{v['d']:.2f}"] for g, v in RS['groups'].items() if g in ('EB', 'RF-P', 'RF-S', 'KN', 'PU', 'RC', 'CP', 'CP-R', 'SB', 'XR', 'XW', 'G1', 'B4', 'C3', 'TR')]
+rows = [[g, v['profile'], f"{v['u']:.2f}", f"{v['d']:.2f}"] for g, v in RS['groups'].items() if g in ('EB', 'RF-P', 'RF-S', 'KN', 'PU', 'EC', 'CP', 'CP-R', 'SB', 'XR', 'XW', 'G1', 'B4', 'C3', 'TR')]
 table(bg, 300, 120, ['Mark', 'Section', 'u', 'defl ratio'], rows, [14, 32, 10, 14], fs=4.6)
 
 # ======================================================================= S-204 CARPORTS
@@ -405,7 +405,7 @@ def conn_detail(fig, bg, x, y, tp, wmm=125, hmm=78):
                                            fontsize=3.8, color='#92400e', arrowprops=dict(arrowstyle='-', lw=0.2, color='#92400e'), annotation_clip=False)
         ax.set_xlim(c[i] - R, c[i] + R); ax.set_ylim(c[j] - R, c[j] + R)
         bg.text(x + 2 + k * (wmm / 2), y + 2 + 2 * R * 1000 / sc + 1, f"{'ELEVATION' if k == 0 else 'PLAN / SIDE'} ({vw}) 1:{sc}", fontsize=4.2)
-types_order = [t for t in ['BP1', 'PB1', 'CC1', 'TN1', 'SP1', 'FP1', 'FP2', 'RE1', 'FP4', 'FP3', 'EV1', 'AD1', 'RB1', 'BP2', 'BP3', 'KP1', 'KP2', 'KP3', 'CR1', 'CR2', 'CR3', 'CR4', 'CR5', 'CR6', 'CR7', 'CR8', 'CR9', 'CR10', 'CR11', 'SS1', 'SS2', 'MS1'] if t in C['types']]
+types_order = [t for t in ['BP1', 'PB1', 'CC1', 'TN1', 'SP1', 'FP1', 'FP2', 'RE1', 'FP4', 'FP3', 'EV1', 'AD1', 'RB1', 'BP2', 'BP3', 'KP1', 'KP2', 'KP3', 'CR1', 'CR2', 'CR3', 'CR4', 'CR5', 'CR6', 'CR7', 'CR8', 'CR9', 'CR10', 'CR11', 'CR12', 'SS1', 'SS2', 'MS1'] if t in C['types']]
 for s_i in range(0, len(types_order), 6):
     fig, bg = sheet(f'S-6{s_i // 6 + 1:02d}', 'CONNECTION DETAILS', 'as noted')
     for k, tp in enumerate(types_order[s_i:s_i + 6]):

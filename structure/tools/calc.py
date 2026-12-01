@@ -49,7 +49,7 @@ E += [P('3. Analysis models', 'Heading2'),
       P('Bar: 3D frame (12-dof beam elements, own stiffness solver, verified against closed-form cantilever and simply supported cases). Chords H-390x300 continuous, posts and '
         'diagonals rigid, floor and roof cross beams rigid (moment end plates EP1/EP2), roof X-bracing tension-only, RC floor deck as a rigid horizontal diaphragm. Supports: front chord on RC piers '
         'x 4.05 (pinned) and 23.25 (slotted in x), back chord on steel columns C1 at 9.85/B and 17.45/B pinned at +0.59. Joist reactions applied as point loads on the cross beams. '
-        'Common roof: gable rafter frame (pin + roller, tributary 4.80 m), eave beam continuous on the round columns (y 6.62 / 14.62 / 23.22 / 33.00). Carports: rafter on two beams with '
+        'Common roof: gable rafter frame (pin + roller, tributary 4.80 m), eave beam continuous on the bar chord (y 6.06), brackets at the portal post heads (10.48 / 14.82 / 19.18 / 23.52) and end columns EC (33.00); the round pipes on the wing roofs are downpipes. Carports: rafter on two beams with '
         'overhangs, beams continuous over 4 x 5.80, cantilever columns. Stairs: main stair spine 2-span inclined beam with landing post; spiral stair as a helical folded-plate beam '
         '(amplification 1.3 for helix torsion coupling). Joists, purlins, girders, posts: simply supported checks.'),
       P('Sizing: every design group starts at the STOP 1 profile; visible members only go up, hidden members also go down, until utilisation <= 0.90 and every deflection passes. Log:'),

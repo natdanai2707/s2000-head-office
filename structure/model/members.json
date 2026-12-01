@@ -6976,11 +6976,11 @@
    "roll": 0,
    "assumed": false,
    "pos": "C2-1",
-   "kg": 101.3,
+   "kg": 99.7,
    "grid": "8/D",
-   "util": 0.021,
+   "util": 0.05,
    "gov": "H1-1b (C)",
-   "combo": "1.4D",
+   "combo": "1.2D+1.6Lr",
    "dgroup": "C12",
    "pieces": [
     {
@@ -6992,9 +6992,9 @@
      "b": [
       17.45,
       15.0,
-      3.89
+      3.84
      ],
-     "cutL": 3.3,
+     "cutL": 3.25,
      "shop_splices": 0,
      "ends": "milled base, cap plate under G1 (top of G1 at +4.19 in the plaster band)",
      "part": "c2-1",
@@ -7026,11 +7026,11 @@
    "roll": 0,
    "assumed": false,
    "pos": "C2-2",
-   "kg": 101.3,
+   "kg": 99.7,
    "grid": "5/D",
-   "util": 0.021,
+   "util": 0.05,
    "gov": "H1-1b (C)",
-   "combo": "1.4D",
+   "combo": "1.2D+1.6Lr",
    "dgroup": "C12",
    "pieces": [
     {
@@ -7042,9 +7042,9 @@
      "b": [
       9.85,
       15.0,
-      3.89
+      3.84
      ],
-     "cutL": 3.3,
+     "cutL": 3.25,
      "shop_splices": 0,
      "ends": "milled base, cap plate under G1 (top of G1 at +4.19 in the plaster band)",
      "part": "c2-1",
@@ -7476,11 +7476,11 @@
    "roll": 0,
    "assumed": true,
    "pos": "C3-1",
-   "kg": 101.3,
+   "kg": 99.7,
    "grid": "5/F",
-   "util": 0.021,
+   "util": 0.075,
    "gov": "H1-1b (C)",
-   "combo": "1.4D",
+   "combo": "1.2D+1.6Lr",
    "dgroup": "C3",
    "pieces": [
     {
@@ -7492,9 +7492,9 @@
      "b": [
       9.85,
       23.45,
-      3.89
+      3.84
      ],
-     "cutL": 3.3,
+     "cutL": 3.25,
      "shop_splices": 0,
      "ends": "milled base, cap plate under G1 (top of G1 at +4.19 in the plaster band)",
      "part": "c3-1",
@@ -7526,11 +7526,11 @@
    "roll": 0,
    "assumed": true,
    "pos": "C3-2",
-   "kg": 101.3,
+   "kg": 99.7,
    "grid": "8/F",
-   "util": 0.021,
+   "util": 0.075,
    "gov": "H1-1b (C)",
-   "combo": "1.4D",
+   "combo": "1.2D+1.6Lr",
    "dgroup": "C3",
    "pieces": [
     {
@@ -7542,9 +7542,9 @@
      "b": [
       17.45,
       23.45,
-      3.89
+      3.84
      ],
-     "cutL": 3.3,
+     "cutL": 3.25,
      "shop_splices": 0,
      "ends": "milled base, cap plate under G1 (top of G1 at +4.19 in the plaster band)",
      "part": "c3-1",
@@ -7569,16 +7569,16 @@
     3.94
    ],
    "L": 17.4,
-   "profile": "H-300x150x6.5x9",
+   "profile": "H-350x175x7x11",
    "measured": "300x1000 band (group_551/552/555)",
    "source": "ASSUMED",
    "note": "girder in the 300x1000 plaster band on grid 5, top +4.19; DAE band is plaster, steel inside ASSUMED",
    "roll": 0,
    "assumed": true,
    "pos": "G1-1",
-   "kg": 615.5,
+   "kg": 834.7,
    "grid": "5/B",
-   "util": 0.882,
+   "util": 0.856,
    "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr+L",
    "dgroup": "G1",
@@ -7587,12 +7587,12 @@
      "a": [
       9.85,
       6.15,
-      4.04
+      4.015
      ],
      "b": [
       9.85,
       23.45,
-      4.04
+      4.015
      ],
      "cutL": 17.3,
      "shop_splices": 1,
@@ -7619,16 +7619,16 @@
     3.94
    ],
    "L": 17.4,
-   "profile": "H-300x150x6.5x9",
+   "profile": "H-350x175x7x11",
    "measured": "300x1000 band (group_551/552/555)",
    "source": "ASSUMED",
    "note": "girder in the 300x1000 plaster band on grid 8, top +4.19; DAE band is plaster, steel inside ASSUMED",
    "roll": 0,
    "assumed": true,
    "pos": "G1-2",
-   "kg": 615.5,
+   "kg": 834.7,
    "grid": "8/B",
-   "util": 0.882,
+   "util": 0.856,
    "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr+L",
    "dgroup": "G1",
@@ -7637,12 +7637,12 @@
      "a": [
       17.45,
       6.15,
-      4.04
+      4.015
      ],
      "b": [
       17.45,
       23.45,
-      4.04
+      4.015
      ],
      "cutL": 17.3,
      "shop_splices": 1,
@@ -7869,18 +7869,18 @@
     7.106
    ],
    "L": 2.912,
-   "profile": "RHS-200x100x3.2",
+   "profile": "RHS-200x100x4.5",
    "measured": "100x150",
    "source": "DAE:instance_1828/Component_1586",
    "note": "clerestory post y 10.48",
    "roll": 0,
    "assumed": false,
    "pos": "CP1",
-   "kg": 43.0,
+   "kg": 59.9,
    "grid": "5/C",
-   "util": 0.68,
+   "util": 0.732,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
+   "combo": "1.2D+1.6Lr (+EB bracket)",
    "dgroup": "CP",
    "pieces": [
     {
@@ -7919,18 +7919,18 @@
     7.106
    ],
    "L": 2.912,
-   "profile": "RHS-200x100x3.2",
+   "profile": "RHS-200x100x4.5",
    "measured": "100x150",
    "source": "DAE:instance_1829/Component_1587",
    "note": "clerestory post y 14.83",
    "roll": 0,
    "assumed": false,
    "pos": "CP2",
-   "kg": 43.0,
+   "kg": 59.9,
    "grid": "5/D",
-   "util": 0.68,
+   "util": 0.732,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
+   "combo": "1.2D+1.6Lr (+EB bracket)",
    "dgroup": "CP",
    "pieces": [
     {
@@ -7969,18 +7969,18 @@
     7.106
    ],
    "L": 2.912,
-   "profile": "RHS-200x100x3.2",
+   "profile": "RHS-200x100x4.5",
    "measured": "100x150",
    "source": "DAE:instance_1830/Component_1588",
    "note": "clerestory post y 19.18",
    "roll": 0,
    "assumed": false,
    "pos": "CP3",
-   "kg": 43.0,
+   "kg": 59.9,
    "grid": "5/E",
-   "util": 0.68,
+   "util": 0.732,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
+   "combo": "1.2D+1.6Lr (+EB bracket)",
    "dgroup": "CP",
    "pieces": [
     {
@@ -8019,18 +8019,18 @@
     7.106
    ],
    "L": 2.912,
-   "profile": "RHS-200x100x3.2",
+   "profile": "RHS-200x100x4.5",
    "measured": "100x150",
    "source": "DAE:instance_1831/Component_1603",
    "note": "clerestory post y 10.48",
    "roll": 0,
    "assumed": false,
    "pos": "CP4",
-   "kg": 43.0,
+   "kg": 59.9,
    "grid": "8/C",
-   "util": 0.68,
+   "util": 0.732,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
+   "combo": "1.2D+1.6Lr (+EB bracket)",
    "dgroup": "CP",
    "pieces": [
     {
@@ -8069,18 +8069,18 @@
     7.106
    ],
    "L": 2.912,
-   "profile": "RHS-200x100x3.2",
+   "profile": "RHS-200x100x4.5",
    "measured": "100x150",
    "source": "DAE:instance_1832/Component_1604",
    "note": "clerestory post y 23.53",
    "roll": 0,
    "assumed": false,
    "pos": "CP5",
-   "kg": 43.0,
+   "kg": 59.9,
    "grid": "8/F",
-   "util": 0.68,
+   "util": 0.866,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
+   "combo": "1.2D+1.6Lr (+EB bracket)",
    "dgroup": "CP",
    "pieces": [
     {
@@ -8119,18 +8119,18 @@
     7.106
    ],
    "L": 2.912,
-   "profile": "RHS-200x100x3.2",
+   "profile": "RHS-200x100x4.5",
    "measured": "100x150",
    "source": "DAE:instance_1833/Component_1605",
    "note": "clerestory post y 14.83",
    "roll": 0,
    "assumed": false,
    "pos": "CP6",
-   "kg": 43.0,
+   "kg": 59.9,
    "grid": "8/D",
-   "util": 0.68,
+   "util": 0.732,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
+   "combo": "1.2D+1.6Lr (+EB bracket)",
    "dgroup": "CP",
    "pieces": [
     {
@@ -8169,18 +8169,18 @@
     7.106
    ],
    "L": 2.912,
-   "profile": "RHS-200x100x3.2",
+   "profile": "RHS-200x100x4.5",
    "measured": "100x150",
    "source": "DAE:instance_1834/Component_1606",
    "note": "clerestory post y 19.18",
    "roll": 0,
    "assumed": false,
    "pos": "CP7",
-   "kg": 43.0,
+   "kg": 59.9,
    "grid": "8/E",
-   "util": 0.68,
+   "util": 0.732,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
+   "combo": "1.2D+1.6Lr (+EB bracket)",
    "dgroup": "CP",
    "pieces": [
     {
@@ -8219,18 +8219,18 @@
     7.106
    ],
    "L": 2.912,
-   "profile": "RHS-200x100x3.2",
+   "profile": "RHS-200x100x4.5",
    "measured": "100x150",
    "source": "DAE:instance_1850/Component_369",
    "note": "clerestory post y 23.53",
    "roll": 0,
    "assumed": false,
    "pos": "CP8",
-   "kg": 43.0,
+   "kg": 59.9,
    "grid": "5/F",
-   "util": 0.68,
+   "util": 0.866,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
+   "combo": "1.2D+1.6Lr (+EB bracket)",
    "dgroup": "CP",
    "pieces": [
     {
@@ -8304,406 +8304,106 @@
   },
   {
    "id": 147,
-   "mark": "RC",
+   "mark": "EC",
    "assembly": "CR-COLUMNS",
    "group": "CR",
    "role": "column",
    "a": [
-    9.569,
-    6.618,
-    4.144
+    9.57,
+    33.0,
+    0.15
    ],
    "b": [
-    9.569,
-    6.618,
-    6.794
+    9.57,
+    33.0,
+    6.79
    ],
-   "L": 2.65,
-   "profile": "PIPE-165.2x4.5",
-   "measured": "\u00f8162",
-   "source": "DAE:Component_437/group_564",
-   "note": "round column on the wing roof edge +4.14; cap bracket to girder G1 (0.28 m offset)",
+   "L": 6.64,
+   "profile": "H-100x100x6x8",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "new end column at the factory end (H, not round: the round pipes are downpipes): the eave beam spans 9.5 m past the last portal at y 23.52",
    "roll": 0,
-   "assumed": false,
-   "pos": "RC1",
-   "kg": 47.2,
-   "grid": "5/6.62",
-   "util": 0.407,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W+0.5Lr",
-   "dgroup": "RC",
+   "assumed": true,
+   "pos": "EC1",
+   "kg": 109.7,
+   "grid": "5/H",
+   "util": 0.52,
+   "gov": "H1-1a (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "EC",
    "pieces": [
     {
      "a": [
-      9.569,
-      6.618,
-      4.144
+      9.57,
+      33.0,
+      0.15
      ],
      "b": [
-      9.569,
-      6.618,
-      6.794
+      9.57,
+      33.0,
+      6.79
      ],
-     "cutL": 2.65,
+     "cutL": 6.64,
      "shop_splices": 0,
      "ends": "square",
-     "part": "rc1",
-     "assembly_mark": "RC1"
+     "part": "ec1",
+     "assembly_mark": "EC1"
     }
    ]
   },
   {
    "id": 148,
-   "mark": "RC",
+   "mark": "EC",
    "assembly": "CR-COLUMNS",
    "group": "CR",
    "role": "column",
    "a": [
-    9.569,
-    14.618,
-    4.144
+    17.68,
+    33.0,
+    0.15
    ],
    "b": [
-    9.569,
-    14.618,
-    6.794
+    17.68,
+    33.0,
+    6.79
    ],
-   "L": 2.65,
-   "profile": "PIPE-165.2x4.5",
-   "measured": "\u00f8162",
-   "source": "DAE:Component_437/group_564",
-   "note": "round column on the wing roof edge +4.14; cap bracket to girder G1 (0.28 m offset)",
+   "L": 6.64,
+   "profile": "H-100x100x6x8",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "new end column at the factory end (H, not round: the round pipes are downpipes): the eave beam spans 9.5 m past the last portal at y 23.52",
    "roll": 0,
-   "assumed": false,
-   "pos": "RC2",
-   "kg": 47.2,
-   "grid": "5/14.62",
-   "util": 0.407,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W+0.5Lr",
-   "dgroup": "RC",
+   "assumed": true,
+   "pos": "EC2",
+   "kg": 109.7,
+   "grid": "8/H",
+   "util": 0.52,
+   "gov": "H1-1a (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "EC",
    "pieces": [
     {
      "a": [
-      9.569,
-      14.618,
-      4.144
+      17.68,
+      33.0,
+      0.15
      ],
      "b": [
-      9.569,
-      14.618,
-      6.794
+      17.68,
+      33.0,
+      6.79
      ],
-     "cutL": 2.65,
+     "cutL": 6.64,
      "shop_splices": 0,
      "ends": "square",
-     "part": "rc1",
-     "assembly_mark": "RC1"
+     "part": "ec1",
+     "assembly_mark": "EC1"
     }
    ]
   },
   {
    "id": 149,
-   "mark": "RC",
-   "assembly": "CR-COLUMNS",
-   "group": "CR",
-   "role": "column",
-   "a": [
-    9.569,
-    23.218,
-    4.144
-   ],
-   "b": [
-    9.569,
-    23.218,
-    6.794
-   ],
-   "L": 2.65,
-   "profile": "PIPE-165.2x4.5",
-   "measured": "\u00f8162",
-   "source": "DAE:Component_437/group_564",
-   "note": "round column on the wing roof edge +4.14; cap bracket to girder G1 (0.28 m offset)",
-   "roll": 0,
-   "assumed": false,
-   "pos": "RC3",
-   "kg": 47.2,
-   "grid": "5/F",
-   "util": 0.407,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W+0.5Lr",
-   "dgroup": "RC",
-   "pieces": [
-    {
-     "a": [
-      9.569,
-      23.218,
-      4.144
-     ],
-     "b": [
-      9.569,
-      23.218,
-      6.794
-     ],
-     "cutL": 2.65,
-     "shop_splices": 0,
-     "ends": "square",
-     "part": "rc1",
-     "assembly_mark": "RC1"
-    }
-   ]
-  },
-  {
-   "id": 150,
-   "mark": "RC",
-   "assembly": "CR-COLUMNS",
-   "group": "CR",
-   "role": "column",
-   "a": [
-    17.681,
-    23.218,
-    4.144
-   ],
-   "b": [
-    17.681,
-    23.218,
-    6.794
-   ],
-   "L": 2.65,
-   "profile": "PIPE-165.2x4.5",
-   "measured": "\u00f8162",
-   "source": "DAE:Component_437/group_564",
-   "note": "round column on the wing roof edge +4.14; cap bracket to girder G1 (0.28 m offset)",
-   "roll": 0,
-   "assumed": false,
-   "pos": "RC4",
-   "kg": 47.2,
-   "grid": "8/F",
-   "util": 0.407,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W+0.5Lr",
-   "dgroup": "RC",
-   "pieces": [
-    {
-     "a": [
-      17.681,
-      23.218,
-      4.144
-     ],
-     "b": [
-      17.681,
-      23.218,
-      6.794
-     ],
-     "cutL": 2.65,
-     "shop_splices": 0,
-     "ends": "square",
-     "part": "rc1",
-     "assembly_mark": "RC1"
-    }
-   ]
-  },
-  {
-   "id": 151,
-   "mark": "RC",
-   "assembly": "CR-COLUMNS",
-   "group": "CR",
-   "role": "column",
-   "a": [
-    17.681,
-    6.618,
-    4.144
-   ],
-   "b": [
-    17.681,
-    6.618,
-    6.794
-   ],
-   "L": 2.65,
-   "profile": "PIPE-165.2x4.5",
-   "measured": "\u00f8162",
-   "source": "DAE:Component_437/group_564",
-   "note": "round column on the wing roof edge +4.14; cap bracket to girder G1 (0.28 m offset)",
-   "roll": 0,
-   "assumed": false,
-   "pos": "RC5",
-   "kg": 47.2,
-   "grid": "8/6.62",
-   "util": 0.407,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W+0.5Lr",
-   "dgroup": "RC",
-   "pieces": [
-    {
-     "a": [
-      17.681,
-      6.618,
-      4.144
-     ],
-     "b": [
-      17.681,
-      6.618,
-      6.794
-     ],
-     "cutL": 2.65,
-     "shop_splices": 0,
-     "ends": "square",
-     "part": "rc1",
-     "assembly_mark": "RC1"
-    }
-   ]
-  },
-  {
-   "id": 152,
-   "mark": "RC",
-   "assembly": "CR-COLUMNS",
-   "group": "CR",
-   "role": "column",
-   "a": [
-    17.681,
-    14.618,
-    4.144
-   ],
-   "b": [
-    17.681,
-    14.618,
-    6.794
-   ],
-   "L": 2.65,
-   "profile": "PIPE-165.2x4.5",
-   "measured": "\u00f8162",
-   "source": "DAE:Component_437/group_564",
-   "note": "round column on the wing roof edge +4.14; cap bracket to girder G1 (0.28 m offset)",
-   "roll": 0,
-   "assumed": false,
-   "pos": "RC6",
-   "kg": 47.2,
-   "grid": "8/14.62",
-   "util": 0.407,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W+0.5Lr",
-   "dgroup": "RC",
-   "pieces": [
-    {
-     "a": [
-      17.681,
-      14.618,
-      4.144
-     ],
-     "b": [
-      17.681,
-      14.618,
-      6.794
-     ],
-     "cutL": 2.65,
-     "shop_splices": 0,
-     "ends": "square",
-     "part": "rc1",
-     "assembly_mark": "RC1"
-    }
-   ]
-  },
-  {
-   "id": 153,
-   "mark": "RC",
-   "assembly": "CR-COLUMNS",
-   "group": "CR",
-   "role": "column",
-   "a": [
-    9.57,
-    33.0,
-    0.15
-   ],
-   "b": [
-    9.57,
-    33.0,
-    6.79
-   ],
-   "L": 6.64,
-   "profile": "PIPE-165.2x4.5",
-   "measured": "",
-   "source": "ASSUMED",
-   "note": "new column at the factory end: the DAE eave beam cantilevers 9.96 m past y 23.22 with no support",
-   "roll": 0,
-   "assumed": true,
-   "pos": "RC7",
-   "kg": 118.4,
-   "grid": "5/H",
-   "util": 0.08,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "dgroup": "RC",
-   "pieces": [
-    {
-     "a": [
-      9.57,
-      33.0,
-      0.15
-     ],
-     "b": [
-      9.57,
-      33.0,
-      6.79
-     ],
-     "cutL": 6.64,
-     "shop_splices": 0,
-     "ends": "square",
-     "part": "rc2",
-     "assembly_mark": "RC2"
-    }
-   ]
-  },
-  {
-   "id": 154,
-   "mark": "RC",
-   "assembly": "CR-COLUMNS",
-   "group": "CR",
-   "role": "column",
-   "a": [
-    17.68,
-    33.0,
-    0.15
-   ],
-   "b": [
-    17.68,
-    33.0,
-    6.79
-   ],
-   "L": 6.64,
-   "profile": "PIPE-165.2x4.5",
-   "measured": "",
-   "source": "ASSUMED",
-   "note": "new column at the factory end: the DAE eave beam cantilevers 9.96 m past y 23.22 with no support",
-   "roll": 0,
-   "assumed": true,
-   "pos": "RC8",
-   "kg": 118.4,
-   "grid": "8/H",
-   "util": 0.08,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "dgroup": "RC",
-   "pieces": [
-    {
-     "a": [
-      17.68,
-      33.0,
-      0.15
-     ],
-     "b": [
-      17.68,
-      33.0,
-      6.79
-     ],
-     "cutL": 6.64,
-     "shop_splices": 0,
-     "ends": "square",
-     "part": "rc2",
-     "assembly_mark": "RC2"
-    }
-   ]
-  },
-  {
-   "id": 155,
    "mark": "EB",
    "assembly": "CR-EAVE",
    "group": "CR",
@@ -8722,13 +8422,13 @@
    "profile": "H-200x100x5.5x8",
    "measured": "400x390",
    "source": "DAE:instance_1807/Component_439",
-   "note": "eave beam on round columns, clad to the 400x390 box",
+   "note": "eave beam on brackets at the portal post heads + end columns EC, clad to the 400x390 box",
    "roll": 0,
    "assumed": false,
    "pos": "EB1",
    "kg": 553.9,
    "grid": "5/B",
-   "util": 0.72,
+   "util": 0.676,
    "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "EB",
@@ -8753,7 +8453,7 @@
    ]
   },
   {
-   "id": 156,
+   "id": 150,
    "mark": "EB",
    "assembly": "CR-EAVE",
    "group": "CR",
@@ -8772,13 +8472,13 @@
    "profile": "H-200x100x5.5x8",
    "measured": "400x390",
    "source": "DAE:instance_1808/Component_439",
-   "note": "eave beam on round columns, clad to the 400x390 box",
+   "note": "eave beam on brackets at the portal post heads + end columns EC, clad to the 400x390 box",
    "roll": 0,
    "assumed": false,
    "pos": "EB2",
    "kg": 553.9,
    "grid": "8/B",
-   "util": 0.72,
+   "util": 0.676,
    "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "EB",
@@ -8803,7 +8503,7 @@
    ]
   },
   {
-   "id": 157,
+   "id": 151,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8829,7 +8529,7 @@
    "pos": "RF1",
    "kg": 47.5,
    "grid": "13.64/D",
-   "util": 0.566,
+   "util": 0.589,
    "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "RF-P",
@@ -8880,7 +8580,7 @@
    ]
   },
   {
-   "id": 158,
+   "id": 152,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8906,7 +8606,7 @@
    "pos": "RF2",
    "kg": 47.5,
    "grid": "5/D",
-   "util": 0.566,
+   "util": 0.589,
    "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "RF-P",
@@ -8957,7 +8657,7 @@
    ]
   },
   {
-   "id": 159,
+   "id": 153,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8983,7 +8683,7 @@
    "pos": "RF3",
    "kg": 47.5,
    "grid": "13.64/F",
-   "util": 0.566,
+   "util": 0.589,
    "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "RF-P",
@@ -9034,7 +8734,7 @@
    ]
   },
   {
-   "id": 160,
+   "id": 154,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9060,7 +8760,7 @@
    "pos": "RF4",
    "kg": 47.5,
    "grid": "5/F",
-   "util": 0.566,
+   "util": 0.589,
    "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "RF-P",
@@ -9111,7 +8811,7 @@
    ]
   },
   {
-   "id": 161,
+   "id": 155,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9137,7 +8837,7 @@
    "pos": "RF5",
    "kg": 47.5,
    "grid": "13.64/E",
-   "util": 0.566,
+   "util": 0.589,
    "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "RF-P",
@@ -9188,7 +8888,7 @@
    ]
   },
   {
-   "id": 162,
+   "id": 156,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9214,7 +8914,7 @@
    "pos": "RF6",
    "kg": 47.5,
    "grid": "5/E",
-   "util": 0.566,
+   "util": 0.589,
    "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "RF-P",
@@ -9265,7 +8965,7 @@
    ]
   },
   {
-   "id": 163,
+   "id": 157,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9291,7 +8991,7 @@
    "pos": "RF7",
    "kg": 47.5,
    "grid": "13.64/C",
-   "util": 0.566,
+   "util": 0.589,
    "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "RF-P",
@@ -9342,7 +9042,7 @@
    ]
   },
   {
-   "id": 164,
+   "id": 158,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9368,7 +9068,7 @@
    "pos": "RF8",
    "kg": 47.5,
    "grid": "5/C",
-   "util": 0.566,
+   "util": 0.589,
    "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "RF-P",
@@ -9419,7 +9119,7 @@
    ]
   },
   {
-   "id": 165,
+   "id": 159,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9496,7 +9196,7 @@
    ]
   },
   {
-   "id": 166,
+   "id": 160,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9573,7 +9273,7 @@
    ]
   },
   {
-   "id": 167,
+   "id": 161,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9650,7 +9350,7 @@
    ]
   },
   {
-   "id": 168,
+   "id": 162,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9727,7 +9427,7 @@
    ]
   },
   {
-   "id": 169,
+   "id": 163,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9804,7 +9504,7 @@
    ]
   },
   {
-   "id": 170,
+   "id": 164,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9881,7 +9581,7 @@
    ]
   },
   {
-   "id": 171,
+   "id": 165,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9906,7 +9606,7 @@
    "pos": "KN1",
    "kg": 9.2,
    "grid": "8/D",
-   "util": 0.256,
+   "util": 0.257,
    "gov": "D2/E3 axial (pinned brace)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "KN",
@@ -9931,7 +9631,7 @@
    ]
   },
   {
-   "id": 172,
+   "id": 166,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9956,7 +9656,7 @@
    "pos": "KN2",
    "kg": 9.2,
    "grid": "5/D",
-   "util": 0.256,
+   "util": 0.257,
    "gov": "D2/E3 axial (pinned brace)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "KN",
@@ -9981,7 +9681,7 @@
    ]
   },
   {
-   "id": 173,
+   "id": 167,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -10006,7 +9706,7 @@
    "pos": "KN3",
    "kg": 9.2,
    "grid": "8/F",
-   "util": 0.256,
+   "util": 0.257,
    "gov": "D2/E3 axial (pinned brace)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "KN",
@@ -10031,7 +9731,7 @@
    ]
   },
   {
-   "id": 174,
+   "id": 168,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -10056,7 +9756,7 @@
    "pos": "KN4",
    "kg": 9.2,
    "grid": "5/F",
-   "util": 0.256,
+   "util": 0.257,
    "gov": "D2/E3 axial (pinned brace)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "KN",
@@ -10081,7 +9781,7 @@
    ]
   },
   {
-   "id": 175,
+   "id": 169,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -10106,7 +9806,7 @@
    "pos": "KN5",
    "kg": 9.2,
    "grid": "8/E",
-   "util": 0.256,
+   "util": 0.257,
    "gov": "D2/E3 axial (pinned brace)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "KN",
@@ -10131,7 +9831,7 @@
    ]
   },
   {
-   "id": 176,
+   "id": 170,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -10156,7 +9856,7 @@
    "pos": "KN6",
    "kg": 9.2,
    "grid": "5/E",
-   "util": 0.256,
+   "util": 0.257,
    "gov": "D2/E3 axial (pinned brace)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "KN",
@@ -10181,7 +9881,7 @@
    ]
   },
   {
-   "id": 177,
+   "id": 171,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -10206,7 +9906,7 @@
    "pos": "KN7",
    "kg": 9.2,
    "grid": "8/C",
-   "util": 0.256,
+   "util": 0.257,
    "gov": "D2/E3 axial (pinned brace)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "KN",
@@ -10231,7 +9931,7 @@
    ]
   },
   {
-   "id": 178,
+   "id": 172,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -10256,7 +9956,7 @@
    "pos": "KN8",
    "kg": 9.2,
    "grid": "5/C",
-   "util": 0.256,
+   "util": 0.257,
    "gov": "D2/E3 axial (pinned brace)",
    "combo": "1.2D+1.6Lr",
    "dgroup": "KN",
@@ -10281,7 +9981,7 @@
    ]
   },
   {
-   "id": 179,
+   "id": 173,
    "mark": "TR",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -10331,7 +10031,7 @@
    ]
   },
   {
-   "id": 180,
+   "id": 174,
    "mark": "TR",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -10381,7 +10081,7 @@
    ]
   },
   {
-   "id": 181,
+   "id": 175,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10431,7 +10131,7 @@
    ]
   },
   {
-   "id": 182,
+   "id": 176,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10479,7 +10179,7 @@
    ]
   },
   {
-   "id": 183,
+   "id": 177,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10529,7 +10229,7 @@
    ]
   },
   {
-   "id": 184,
+   "id": 178,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10577,7 +10277,7 @@
    ]
   },
   {
-   "id": 185,
+   "id": 179,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10627,7 +10327,7 @@
    ]
   },
   {
-   "id": 186,
+   "id": 180,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10675,7 +10375,7 @@
    ]
   },
   {
-   "id": 187,
+   "id": 181,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10725,7 +10425,7 @@
    ]
   },
   {
-   "id": 188,
+   "id": 182,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10773,7 +10473,7 @@
    ]
   },
   {
-   "id": 189,
+   "id": 183,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10823,7 +10523,7 @@
    ]
   },
   {
-   "id": 190,
+   "id": 184,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10871,7 +10571,7 @@
    ]
   },
   {
-   "id": 191,
+   "id": 185,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10921,7 +10621,7 @@
    ]
   },
   {
-   "id": 192,
+   "id": 186,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10969,7 +10669,7 @@
    ]
   },
   {
-   "id": 193,
+   "id": 187,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -11019,7 +10719,7 @@
    ]
   },
   {
-   "id": 194,
+   "id": 188,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -11067,7 +10767,7 @@
    ]
   },
   {
-   "id": 195,
+   "id": 189,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -11117,7 +10817,7 @@
    ]
   },
   {
-   "id": 196,
+   "id": 190,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11167,7 +10867,7 @@
    ]
   },
   {
-   "id": 197,
+   "id": 191,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11217,7 +10917,7 @@
    ]
   },
   {
-   "id": 198,
+   "id": 192,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11267,7 +10967,7 @@
    ]
   },
   {
-   "id": 199,
+   "id": 193,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11317,7 +11017,7 @@
    ]
   },
   {
-   "id": 200,
+   "id": 194,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11367,7 +11067,7 @@
    ]
   },
   {
-   "id": 201,
+   "id": 195,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11417,7 +11117,7 @@
    ]
   },
   {
-   "id": 202,
+   "id": 196,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11467,7 +11167,7 @@
    ]
   },
   {
-   "id": 203,
+   "id": 197,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11517,7 +11217,7 @@
    ]
   },
   {
-   "id": 204,
+   "id": 198,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11567,7 +11267,7 @@
    ]
   },
   {
-   "id": 205,
+   "id": 199,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11617,7 +11317,7 @@
    ]
   },
   {
-   "id": 206,
+   "id": 200,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11667,7 +11367,7 @@
    ]
   },
   {
-   "id": 207,
+   "id": 201,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11717,7 +11417,7 @@
    ]
   },
   {
-   "id": 208,
+   "id": 202,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11767,7 +11467,7 @@
    ]
   },
   {
-   "id": 209,
+   "id": 203,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11817,7 +11517,7 @@
    ]
   },
   {
-   "id": 210,
+   "id": 204,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11867,7 +11567,7 @@
    ]
   },
   {
-   "id": 211,
+   "id": 205,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11917,7 +11617,7 @@
    ]
   },
   {
-   "id": 212,
+   "id": 206,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11967,7 +11667,7 @@
    ]
   },
   {
-   "id": 213,
+   "id": 207,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12017,7 +11717,7 @@
    ]
   },
   {
-   "id": 214,
+   "id": 208,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12067,7 +11767,7 @@
    ]
   },
   {
-   "id": 215,
+   "id": 209,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12117,7 +11817,7 @@
    ]
   },
   {
-   "id": 216,
+   "id": 210,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12167,7 +11867,7 @@
    ]
   },
   {
-   "id": 217,
+   "id": 211,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12217,7 +11917,7 @@
    ]
   },
   {
-   "id": 218,
+   "id": 212,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12267,7 +11967,7 @@
    ]
   },
   {
-   "id": 219,
+   "id": 213,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12317,7 +12017,7 @@
    ]
   },
   {
-   "id": 220,
+   "id": 214,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12367,7 +12067,7 @@
    ]
   },
   {
-   "id": 221,
+   "id": 215,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12417,7 +12117,7 @@
    ]
   },
   {
-   "id": 222,
+   "id": 216,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12467,7 +12167,7 @@
    ]
   },
   {
-   "id": 223,
+   "id": 217,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12517,7 +12217,7 @@
    ]
   },
   {
-   "id": 224,
+   "id": 218,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12567,7 +12267,7 @@
    ]
   },
   {
-   "id": 225,
+   "id": 219,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12617,7 +12317,7 @@
    ]
   },
   {
-   "id": 226,
+   "id": 220,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12667,7 +12367,7 @@
    ]
   },
   {
-   "id": 227,
+   "id": 221,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12717,7 +12417,7 @@
    ]
   },
   {
-   "id": 228,
+   "id": 222,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12767,7 +12467,7 @@
    ]
   },
   {
-   "id": 229,
+   "id": 223,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12817,7 +12517,7 @@
    ]
   },
   {
-   "id": 230,
+   "id": 224,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12867,7 +12567,7 @@
    ]
   },
   {
-   "id": 231,
+   "id": 225,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12917,7 +12617,7 @@
    ]
   },
   {
-   "id": 232,
+   "id": 226,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12967,7 +12667,7 @@
    ]
   },
   {
-   "id": 233,
+   "id": 227,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13017,7 +12717,7 @@
    ]
   },
   {
-   "id": 234,
+   "id": 228,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13067,7 +12767,7 @@
    ]
   },
   {
-   "id": 235,
+   "id": 229,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13117,7 +12817,7 @@
    ]
   },
   {
-   "id": 236,
+   "id": 230,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13167,7 +12867,7 @@
    ]
   },
   {
-   "id": 237,
+   "id": 231,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13217,7 +12917,7 @@
    ]
   },
   {
-   "id": 238,
+   "id": 232,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13267,7 +12967,7 @@
    ]
   },
   {
-   "id": 239,
+   "id": 233,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13317,7 +13017,7 @@
    ]
   },
   {
-   "id": 240,
+   "id": 234,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13370,7 +13070,7 @@
    ]
   },
   {
-   "id": 241,
+   "id": 235,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13423,7 +13123,7 @@
    ]
   },
   {
-   "id": 242,
+   "id": 236,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13476,7 +13176,7 @@
    ]
   },
   {
-   "id": 243,
+   "id": 237,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13529,7 +13229,7 @@
    ]
   },
   {
-   "id": 244,
+   "id": 238,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13582,7 +13282,7 @@
    ]
   },
   {
-   "id": 245,
+   "id": 239,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13635,7 +13335,7 @@
    ]
   },
   {
-   "id": 246,
+   "id": 240,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13688,7 +13388,7 @@
    ]
   },
   {
-   "id": 247,
+   "id": 241,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13741,7 +13441,7 @@
    ]
   },
   {
-   "id": 248,
+   "id": 242,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13794,7 +13494,7 @@
    ]
   },
   {
-   "id": 249,
+   "id": 243,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13847,7 +13547,7 @@
    ]
   },
   {
-   "id": 250,
+   "id": 244,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13900,7 +13600,7 @@
    ]
   },
   {
-   "id": 251,
+   "id": 245,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13953,7 +13653,7 @@
    ]
   },
   {
-   "id": 252,
+   "id": 246,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14006,7 +13706,7 @@
    ]
   },
   {
-   "id": 253,
+   "id": 247,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14059,7 +13759,7 @@
    ]
   },
   {
-   "id": 254,
+   "id": 248,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14112,7 +13812,7 @@
    ]
   },
   {
-   "id": 255,
+   "id": 249,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14165,7 +13865,7 @@
    ]
   },
   {
-   "id": 256,
+   "id": 250,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14218,7 +13918,7 @@
    ]
   },
   {
-   "id": 257,
+   "id": 251,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14271,7 +13971,7 @@
    ]
   },
   {
-   "id": 258,
+   "id": 252,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14324,7 +14024,7 @@
    ]
   },
   {
-   "id": 259,
+   "id": 253,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14377,7 +14077,7 @@
    ]
   },
   {
-   "id": 260,
+   "id": 254,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14430,7 +14130,7 @@
    ]
   },
   {
-   "id": 261,
+   "id": 255,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14483,7 +14183,7 @@
    ]
   },
   {
-   "id": 262,
+   "id": 256,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14536,7 +14236,7 @@
    ]
   },
   {
-   "id": 263,
+   "id": 257,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14589,7 +14289,7 @@
    ]
   },
   {
-   "id": 264,
+   "id": 258,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14642,7 +14342,7 @@
    ]
   },
   {
-   "id": 265,
+   "id": 259,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14695,7 +14395,7 @@
    ]
   },
   {
-   "id": 266,
+   "id": 260,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14748,7 +14448,7 @@
    ]
   },
   {
-   "id": 267,
+   "id": 261,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14801,7 +14501,7 @@
    ]
   },
   {
-   "id": 268,
+   "id": 262,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14854,7 +14554,7 @@
    ]
   },
   {
-   "id": 269,
+   "id": 263,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14907,7 +14607,7 @@
    ]
   },
   {
-   "id": 270,
+   "id": 264,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14960,7 +14660,7 @@
    ]
   },
   {
-   "id": 271,
+   "id": 265,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15013,7 +14713,7 @@
    ]
   },
   {
-   "id": 272,
+   "id": 266,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15066,7 +14766,7 @@
    ]
   },
   {
-   "id": 273,
+   "id": 267,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15119,7 +14819,7 @@
    ]
   },
   {
-   "id": 274,
+   "id": 268,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15172,7 +14872,7 @@
    ]
   },
   {
-   "id": 275,
+   "id": 269,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15225,7 +14925,7 @@
    ]
   },
   {
-   "id": 276,
+   "id": 270,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15278,7 +14978,7 @@
    ]
   },
   {
-   "id": 277,
+   "id": 271,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15331,7 +15031,7 @@
    ]
   },
   {
-   "id": 278,
+   "id": 272,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15384,7 +15084,7 @@
    ]
   },
   {
-   "id": 279,
+   "id": 273,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15437,7 +15137,7 @@
    ]
   },
   {
-   "id": 280,
+   "id": 274,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15490,7 +15190,7 @@
    ]
   },
   {
-   "id": 281,
+   "id": 275,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15543,7 +15243,7 @@
    ]
   },
   {
-   "id": 282,
+   "id": 276,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15596,7 +15296,7 @@
    ]
   },
   {
-   "id": 283,
+   "id": 277,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15649,7 +15349,7 @@
    ]
   },
   {
-   "id": 284,
+   "id": 278,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15702,7 +15402,7 @@
    ]
   },
   {
-   "id": 285,
+   "id": 279,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15755,7 +15455,7 @@
    ]
   },
   {
-   "id": 286,
+   "id": 280,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15808,7 +15508,7 @@
    ]
   },
   {
-   "id": 287,
+   "id": 281,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15861,7 +15561,7 @@
    ]
   },
   {
-   "id": 288,
+   "id": 282,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15914,7 +15614,7 @@
    ]
   },
   {
-   "id": 289,
+   "id": 283,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15967,7 +15667,7 @@
    ]
   },
   {
-   "id": 290,
+   "id": 284,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -16020,7 +15720,7 @@
    ]
   },
   {
-   "id": 291,
+   "id": 285,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -16073,7 +15773,7 @@
    ]
   },
   {
-   "id": 292,
+   "id": 286,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -16126,7 +15826,7 @@
    ]
   },
   {
-   "id": 293,
+   "id": 287,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -16179,7 +15879,7 @@
    ]
   },
   {
-   "id": 294,
+   "id": 288,
    "mark": "KG",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16232,7 +15932,7 @@
    ]
   },
   {
-   "id": 295,
+   "id": 289,
    "mark": "KG",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16285,7 +15985,7 @@
    ]
   },
   {
-   "id": 296,
+   "id": 290,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16335,7 +16035,7 @@
    ]
   },
   {
-   "id": 297,
+   "id": 291,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16385,7 +16085,7 @@
    ]
   },
   {
-   "id": 298,
+   "id": 292,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16435,7 +16135,7 @@
    ]
   },
   {
-   "id": 299,
+   "id": 293,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16485,7 +16185,7 @@
    ]
   },
   {
-   "id": 300,
+   "id": 294,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16535,7 +16235,7 @@
    ]
   },
   {
-   "id": 301,
+   "id": 295,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16585,7 +16285,7 @@
    ]
   },
   {
-   "id": 302,
+   "id": 296,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16635,7 +16335,7 @@
    ]
   },
   {
-   "id": 303,
+   "id": 297,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16685,7 +16385,7 @@
    ]
   },
   {
-   "id": 304,
+   "id": 298,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16735,7 +16435,7 @@
    ]
   },
   {
-   "id": 305,
+   "id": 299,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16785,7 +16485,7 @@
    ]
   },
   {
-   "id": 306,
+   "id": 300,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16835,7 +16535,7 @@
    ]
   },
   {
-   "id": 307,
+   "id": 301,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16885,7 +16585,7 @@
    ]
   },
   {
-   "id": 308,
+   "id": 302,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16935,7 +16635,7 @@
    ]
   },
   {
-   "id": 309,
+   "id": 303,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16985,7 +16685,7 @@
    ]
   },
   {
-   "id": 310,
+   "id": 304,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -17035,7 +16735,7 @@
    ]
   },
   {
-   "id": 311,
+   "id": 305,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -17085,7 +16785,7 @@
    ]
   },
   {
-   "id": 312,
+   "id": 306,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -17135,7 +16835,7 @@
    ]
   },
   {
-   "id": 313,
+   "id": 307,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -17185,7 +16885,7 @@
    ]
   },
   {
-   "id": 314,
+   "id": 308,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -17235,7 +16935,7 @@
    ]
   },
   {
-   "id": 315,
+   "id": 309,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -17285,7 +16985,7 @@
    ]
   },
   {
-   "id": 316,
+   "id": 310,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -17335,7 +17035,7 @@
    ]
   },
   {
-   "id": 317,
+   "id": 311,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17385,7 +17085,7 @@
    ]
   },
   {
-   "id": 318,
+   "id": 312,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17435,7 +17135,7 @@
    ]
   },
   {
-   "id": 319,
+   "id": 313,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17485,7 +17185,7 @@
    ]
   },
   {
-   "id": 320,
+   "id": 314,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17535,7 +17235,7 @@
    ]
   },
   {
-   "id": 321,
+   "id": 315,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17585,7 +17285,7 @@
    ]
   },
   {
-   "id": 322,
+   "id": 316,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17635,7 +17335,7 @@
    ]
   },
   {
-   "id": 323,
+   "id": 317,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17685,7 +17385,7 @@
    ]
   },
   {
-   "id": 324,
+   "id": 318,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17735,7 +17435,7 @@
    ]
   },
   {
-   "id": 325,
+   "id": 319,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17785,7 +17485,7 @@
    ]
   },
   {
-   "id": 326,
+   "id": 320,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17835,7 +17535,7 @@
    ]
   },
   {
-   "id": 327,
+   "id": 321,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17885,7 +17585,7 @@
    ]
   },
   {
-   "id": 328,
+   "id": 322,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17935,7 +17635,7 @@
    ]
   },
   {
-   "id": 329,
+   "id": 323,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17985,7 +17685,7 @@
    ]
   },
   {
-   "id": 330,
+   "id": 324,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -18035,7 +17735,7 @@
    ]
   },
   {
-   "id": 331,
+   "id": 325,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -18085,7 +17785,7 @@
    ]
   },
   {
-   "id": 332,
+   "id": 326,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -18135,7 +17835,7 @@
    ]
   },
   {
-   "id": 333,
+   "id": 327,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -18185,7 +17885,7 @@
    ]
   },
   {
-   "id": 334,
+   "id": 328,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -18235,7 +17935,7 @@
    ]
   },
   {
-   "id": 335,
+   "id": 329,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -18285,7 +17985,7 @@
    ]
   },
   {
-   "id": 336,
+   "id": 330,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -18335,7 +18035,7 @@
    ]
   },
   {
-   "id": 337,
+   "id": 331,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -18385,7 +18085,7 @@
    ]
   },
   {
-   "id": 338,
+   "id": 332,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18442,7 +18142,7 @@
    ]
   },
   {
-   "id": 339,
+   "id": 333,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18499,7 +18199,7 @@
    ]
   },
   {
-   "id": 340,
+   "id": 334,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18556,7 +18256,7 @@
    ]
   },
   {
-   "id": 341,
+   "id": 335,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18613,7 +18313,7 @@
    ]
   },
   {
-   "id": 342,
+   "id": 336,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18670,7 +18370,7 @@
    ]
   },
   {
-   "id": 343,
+   "id": 337,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18727,7 +18427,7 @@
    ]
   },
   {
-   "id": 344,
+   "id": 338,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18784,7 +18484,7 @@
    ]
   },
   {
-   "id": 345,
+   "id": 339,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18841,7 +18541,7 @@
    ]
   },
   {
-   "id": 346,
+   "id": 340,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18898,7 +18598,7 @@
    ]
   },
   {
-   "id": 347,
+   "id": 341,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18955,7 +18655,7 @@
    ]
   },
   {
-   "id": 348,
+   "id": 342,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19012,7 +18712,7 @@
    ]
   },
   {
-   "id": 349,
+   "id": 343,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19069,7 +18769,7 @@
    ]
   },
   {
-   "id": 350,
+   "id": 344,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19126,7 +18826,7 @@
    ]
   },
   {
-   "id": 351,
+   "id": 345,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19183,7 +18883,7 @@
    ]
   },
   {
-   "id": 352,
+   "id": 346,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19240,7 +18940,7 @@
    ]
   },
   {
-   "id": 353,
+   "id": 347,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19297,7 +18997,7 @@
    ]
   },
   {
-   "id": 354,
+   "id": 348,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19354,7 +19054,7 @@
    ]
   },
   {
-   "id": 355,
+   "id": 349,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19411,7 +19111,7 @@
    ]
   },
   {
-   "id": 356,
+   "id": 350,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19468,7 +19168,7 @@
    ]
   },
   {
-   "id": 357,
+   "id": 351,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19525,7 +19225,7 @@
    ]
   },
   {
-   "id": 358,
+   "id": 352,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19582,7 +19282,7 @@
    ]
   },
   {
-   "id": 359,
+   "id": 353,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19639,7 +19339,7 @@
    ]
   },
   {
-   "id": 360,
+   "id": 354,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19696,7 +19396,7 @@
    ]
   },
   {
-   "id": 361,
+   "id": 355,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19753,7 +19453,7 @@
    ]
   },
   {
-   "id": 362,
+   "id": 356,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19810,7 +19510,7 @@
    ]
   },
   {
-   "id": 363,
+   "id": 357,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19867,7 +19567,7 @@
    ]
   },
   {
-   "id": 364,
+   "id": 358,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19924,7 +19624,7 @@
    ]
   },
   {
-   "id": 365,
+   "id": 359,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19981,7 +19681,7 @@
    ]
   },
   {
-   "id": 366,
+   "id": 360,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20038,7 +19738,7 @@
    ]
   },
   {
-   "id": 367,
+   "id": 361,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20095,7 +19795,7 @@
    ]
   },
   {
-   "id": 368,
+   "id": 362,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20152,7 +19852,7 @@
    ]
   },
   {
-   "id": 369,
+   "id": 363,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20209,7 +19909,7 @@
    ]
   },
   {
-   "id": 370,
+   "id": 364,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20266,7 +19966,7 @@
    ]
   },
   {
-   "id": 371,
+   "id": 365,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20323,7 +20023,7 @@
    ]
   },
   {
-   "id": 372,
+   "id": 366,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20380,7 +20080,7 @@
    ]
   },
   {
-   "id": 373,
+   "id": 367,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20437,7 +20137,7 @@
    ]
   },
   {
-   "id": 374,
+   "id": 368,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20494,7 +20194,7 @@
    ]
   },
   {
-   "id": 375,
+   "id": 369,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20551,7 +20251,7 @@
    ]
   },
   {
-   "id": 376,
+   "id": 370,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20608,7 +20308,7 @@
    ]
   },
   {
-   "id": 377,
+   "id": 371,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20665,7 +20365,7 @@
    ]
   },
   {
-   "id": 378,
+   "id": 372,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20722,7 +20422,7 @@
    ]
   },
   {
-   "id": 379,
+   "id": 373,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20779,7 +20479,7 @@
    ]
   },
   {
-   "id": 380,
+   "id": 374,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20836,7 +20536,7 @@
    ]
   },
   {
-   "id": 381,
+   "id": 375,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20893,7 +20593,7 @@
    ]
   },
   {
-   "id": 382,
+   "id": 376,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20950,7 +20650,7 @@
    ]
   },
   {
-   "id": 383,
+   "id": 377,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21007,7 +20707,7 @@
    ]
   },
   {
-   "id": 384,
+   "id": 378,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21064,7 +20764,7 @@
    ]
   },
   {
-   "id": 385,
+   "id": 379,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21121,7 +20821,7 @@
    ]
   },
   {
-   "id": 386,
+   "id": 380,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21178,7 +20878,7 @@
    ]
   },
   {
-   "id": 387,
+   "id": 381,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21235,7 +20935,7 @@
    ]
   },
   {
-   "id": 388,
+   "id": 382,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21292,7 +20992,7 @@
    ]
   },
   {
-   "id": 389,
+   "id": 383,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21349,7 +21049,7 @@
    ]
   },
   {
-   "id": 390,
+   "id": 384,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21406,7 +21106,7 @@
    ]
   },
   {
-   "id": 391,
+   "id": 385,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21463,7 +21163,7 @@
    ]
   },
   {
-   "id": 392,
+   "id": 386,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21520,7 +21220,7 @@
    ]
   },
   {
-   "id": 393,
+   "id": 387,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21577,7 +21277,7 @@
    ]
   },
   {
-   "id": 394,
+   "id": 388,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21634,7 +21334,7 @@
    ]
   },
   {
-   "id": 395,
+   "id": 389,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21691,7 +21391,7 @@
    ]
   },
   {
-   "id": 396,
+   "id": 390,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21748,7 +21448,7 @@
    ]
   },
   {
-   "id": 397,
+   "id": 391,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21805,7 +21505,7 @@
    ]
   },
   {
-   "id": 398,
+   "id": 392,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21862,7 +21562,7 @@
    ]
   },
   {
-   "id": 399,
+   "id": 393,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21919,7 +21619,7 @@
    ]
   },
   {
-   "id": 400,
+   "id": 394,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21976,7 +21676,7 @@
    ]
   },
   {
-   "id": 401,
+   "id": 395,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22033,7 +21733,7 @@
    ]
   },
   {
-   "id": 402,
+   "id": 396,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22090,7 +21790,7 @@
    ]
   },
   {
-   "id": 403,
+   "id": 397,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22147,7 +21847,7 @@
    ]
   },
   {
-   "id": 404,
+   "id": 398,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22204,7 +21904,7 @@
    ]
   },
   {
-   "id": 405,
+   "id": 399,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22261,7 +21961,7 @@
    ]
   },
   {
-   "id": 406,
+   "id": 400,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22318,7 +22018,7 @@
    ]
   },
   {
-   "id": 407,
+   "id": 401,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22375,7 +22075,7 @@
    ]
   },
   {
-   "id": 408,
+   "id": 402,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22432,7 +22132,7 @@
    ]
   },
   {
-   "id": 409,
+   "id": 403,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22489,7 +22189,7 @@
    ]
   },
   {
-   "id": 410,
+   "id": 404,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22546,7 +22246,7 @@
    ]
   },
   {
-   "id": 411,
+   "id": 405,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22603,7 +22303,7 @@
    ]
   },
   {
-   "id": 412,
+   "id": 406,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22660,7 +22360,7 @@
    ]
   },
   {
-   "id": 413,
+   "id": 407,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22717,7 +22417,7 @@
    ]
   },
   {
-   "id": 414,
+   "id": 408,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22774,7 +22474,7 @@
    ]
   },
   {
-   "id": 415,
+   "id": 409,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22831,7 +22531,7 @@
    ]
   },
   {
-   "id": 416,
+   "id": 410,
    "mark": "MS",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -22881,7 +22581,7 @@
    ]
   },
   {
-   "id": 417,
+   "id": 411,
    "mark": "MS",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -22931,7 +22631,7 @@
    ]
   },
   {
-   "id": 418,
+   "id": 412,
    "mark": "MS",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -22981,7 +22681,7 @@
    ]
   },
   {
-   "id": 419,
+   "id": 413,
    "mark": "MP",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -23031,7 +22731,7 @@
    ]
   },
   {
-   "id": 420,
+   "id": 414,
    "mark": "ML",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -23094,7 +22794,8 @@
   "skylight sheets": 7,
   "other: group_551/group_561": 1,
   "existing factory (portal frames, out of scope)": 94,
-  "end-wall sign plates": 64
+  "end-wall sign plates": 64,
+  "other: Component_437/group_564": 6
  },
  "source": "design/source/S2000_HQ_lite3.dae"
 }

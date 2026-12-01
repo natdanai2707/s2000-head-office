@@ -100,14 +100,26 @@ T('KP1', title='Carport purlin on frame beam: cleat L75x75x6, 2-M12', demand={},
 for pu in [m for m in M if m['mark'] == 'KP']:
     for f_ in [m for m in kf if (m['a'][0] < 10) == (pu['a'][0] < 10)]:
         q = [pu['a'][0], f_['a'][1], pu['a'][2]]; inst('KP1', [pu['id'], f_['id']], q, [plate(q, Y, Z, 100, 75, 6, 'CLT')] + bolts(q, Y, Z, X, 2, 1, 50, 0, 12, 35, '4.6'))
-# BP3: round column fixed base on wing roof edge beam (chemical anchors), and new end columns on footing
-T('BP3', title='Round column base PIPE-165, fixed, 4-M16 chemical anchors', demand=dict(Mu=9.7, Vu=3.7, Nu=30),
-  calc=['Mu = 3.7 kN x 2.65 m = 9.7 kNm; lever 200 -> T = 24 kN/2 bolts = 12 kN < phiNa (M16 chem, hef 125) 25 kN [ASSUMED product value]',
-        'PL20x300x300 + 4 stiffeners PL10x100x150; fillet 6 all round'], util=0.49, parts_txt='PL20x300x300, 4 x PL10 stiffeners, 4-M16 chemical anchors hef 125')
+# BP3: end column EC base (pinned) on a new pad footing at y 33.00
+T('BP3', title='End column EC base, pinned: PL16x250x250, 4-M16 cast-in anchors', demand=dict(Nu=45, Vu=2),
+  calc=['pinned base, axial only: bearing on grout 45 kN << 0.65 x 0.85 x 24 x 250 x 250 / 1e3 = 829 kN; uplift 0.9D+W taken by 4-M16 (phiTn 4 x 59 kN)',
+        'fillet 6 all round the H section'], util=0.10, parts_txt='PL16x250x250, 4-M16 cast-in anchors L 300')
 for m in M:
-    if m['mark'] == 'RC':
+    if m['mark'] == 'EC':
         x, y, z = m['a']
-        inst('BP3', [m['id']], [x, y, z], [plate([x, y, z - 0.01], X, Y, 300, 300, 20, 'BP-300')] + bolts([x, y, z - 0.10], X, Y, Z, 2, 2, 220, 220, 16, 200, '8.8', 'CA') + [weld(6, 520)])
+        inst('BP3', [m['id']], [x, y, z], [plate([x, y, z - 0.008], X, Y, 250, 250, 16, 'BP-250')] + bolts([x, y, z - 0.10], X, Y, Z, 2, 2, 170, 170, 16, 200, '8.8', 'AB') + [weld(6, 600)])
+# CR12: eave beam seated on a bracket at the portal post head (the round pipes on the wing roof are downpipes, not columns)
+T('CR12', title='Eave beam bracket at the portal post head: RHS stub + seat PL12, 2-M16', demand=dict(Ru=8, e=0.35),
+  calc=['bracket RHS-100x100x3.2 x 350 welded to the post face (fillet 5 all round), seat PL12x150x200, EB bottom flange 2-M16 8.8',
+        'M = Ru x e = 8 x 0.35 = 2.8 kNm into the post: included in the post check (portal forces + bracket)'], util=0.25,
+  parts_txt='RHS-100x100x3.2 x 350 stub, PL12x150x200 seat, 2-M16 8.8')
+for m in M:
+    if m['mark'] == 'CP' and abs(m['a'][0] - 13.65) > 1:
+        x, y = m['a'][0], m['a'][1]; sx = -1 if x < 13 else 1; eb = next(e for e in M if e['mark'] == 'EB' and (e['a'][0] < 13) == (x < 13))
+        zs = eb['a'][2] - sec(eb['profile'])['H'] / 2000; xs = eb['a'][0]
+        q = [xs, y, zs - 0.006]
+        inst('CR12', [m['id'], eb['id']], q, [dict(plate([(x + xs) / 2, y, zs - 0.05], X, Z, round(abs(xs - x) * 1000), 100, 100, 'STUB RHS-100x100x3.2'), kg=round(abs(xs - x) * 9.4, 2)), plate(q, X, Y, 150, 200, 12, 'SEAT')] +
+             bolts([xs, y, zs], X, Y, Z, 1, 2, 0, 100, 16, 40) + [weld(5, 400)])
 
 # ====================================================================== ring / chord geometry used by every bar detail
 RING = sec(next(m for m in M if m['mark'] == 'BC1')['profile']); HC, BC, TWC, TFC = RING['H'] / 1000, RING['B'] / 1000, RING['tw'] / 1000, RING['tf'] / 1000
@@ -253,7 +265,7 @@ simple = [
     ('CR1', 'RF', 'Rafter to eave beam: seat plate + 2-M16', 'PL10x150x200 seat welded to EB, 2-M16 8.8', 0.35),
     ('CR2', 'RF', 'Rafter ridge splice: end plates PL16, 4-M16 8.8', '2 x PL16x200x330, 4-M16 8.8', 0.42),
     ('CR3', 'PU', 'Purlin cleat on rafter: L75x75x6 x 120, 2-M12', 'L75x75x6x120 cleat, 2-M12 4.6', 0.30),
-    ('CR4', 'EB', 'Eave beam on round column: cap plate PL16x250x250, 4-M16', 'PL16x250x250 cap, 4-M16 8.8', 0.28),
+    ('CR4', 'EB', 'Eave beam on end column EC: cap plate PL16x250x250, 4-M16', 'PL16x250x250 cap, 4-M16 8.8', 0.28),
     ('CR5', 'XR', 'X-brace angle to gusset PL150x150x8: 1-M16 (U 0.6 net section in member check)', '1-M16 8.8 each end', 0.30),
     ('CR6', 'G1', 'Girder G1 on column C2/C3: cap plate PL20x300x300, 4-M20 (column extended to the G1 underside inside the band)', 'PL20x300x300 cap, 4-M20 8.8', 0.22),
     ('CR7', 'CP', 'Portal post base on G1 (pinned): PL12x200x250, 4-M16 (thrust to the wing RC roof, F4)', 'PL12x200x250, 4-M16 8.8', 0.30),
@@ -288,7 +300,7 @@ for tag, mk, ttl, ptxt, u in simple:
                'CR4': [], 'CR5': bolts(p, Y, Z, X, 1, 1, 0, 0, 16, 40), 'CR6': [], 'CR7': [plate(p, X, Y, 200, 250, 10, 'BP')] + bolts(p, X, Y, Z, 1, 2, 0, 150, 16, 50),
                'KP1': [plate(p, Y, Z, 100, 75, 6, 'CLT')] + bolts(p, Y, Z, X, 2, 1, 50, 0, 12, 35, '4.6'), 'KP2': []}[tag]
         if tag in ('CR4', 'CR6', 'KP2'):
-            cols = [c for c in M if c['mark'] in {'CR4': ('RC',), 'CR6': ('C2', 'C3'), 'KP2': ('KC',)}[tag]]
+            cols = [c for c in M if c['mark'] in {'CR4': ('EC',), 'CR6': ('C2', 'C3'), 'KP2': ('KC',)}[tag]]
             for c in cols:
                 if tag == 'CR6' and abs(c['a'][0] - m['a'][0]) > 0.3: continue
                 if tag == 'CR4' and abs(c['a'][0] - m['a'][0]) > 0.3: continue

@@ -74,7 +74,7 @@ CAND = {
     'CP-R': (['RHS-100x100x3.2', 'RHS-125x75x3.2', 'RHS-150x100x3.2', 'RHS-150x100x4.5'], True),
     'SB': (['RHS-100x100x3.2', 'RHS-100x100x4.5'], True), 'TR': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2'], True),
     'PU': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2', 'C-150x65x20x3.2'], True),
-    'RC': (['PIPE-101.6x3.2', 'PIPE-114.3x3.2', 'PIPE-139.8x3.5', 'PIPE-165.2x4.5', 'PIPE-165.2x5', 'PIPE-216.3x6'], True),
+    'EC': (H('100x100x6x8', '125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12'), True),
     'XR': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5'], True), 'XW': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5'], True),
     'KC': (['RHS-150x150x3.2', 'H-200x100x5.5x8', 'RHS-150x150x4.5', 'H-250x125x6x9', 'H-300x150x6.5x9', 'H-350x175x7x11', 'H-294x200x8x12', 'RHS-200x200x6', 'H-400x200x8x13', 'RHS-250x250x9'], True),
     'KF': (['RHS-125x75x3.2', 'H-150x75x5x7', 'RHS-150x100x3.2', 'H-200x100x5.5x8', 'RHS-200x100x3.2', 'H-250x125x6x9', 'RHS-200x100x4.5', 'H-300x150x6.5x9', 'RHS-250x150x4.5', 'H-350x175x7x11'], True),
@@ -389,13 +389,13 @@ def run_secondary():
                     limL=180, limT=180, name='purlin PU', groups=['PU'])
     for m in M:
         if m['mark'] == 'TR': ss_beam(m['id'], sec(P('TR')), m['L'], 0.3, 0, 0.5 * 1.0, name='trimmer TR', groups=['TR'], limL=180, limT=180)
-    # ---------------- eave beams: continuous on columns y 6.62 / 14.62 / 23.22 / 33.00, rafter reactions as UDL
+    # ---------------- eave beams: continuous on the bar chord (y 6.06), brackets at the portal post heads (10.48 / 14.82 / 19.18 / 23.52) and end columns EC (33.00)
     s = sec(P('EB')); sw = s['kgm'] * G
     wD = rf_react['1.4D'] / 1.4 / trib; wLr = (rf_react['1.2D+1.6Lr'] - 1.2 * wD * trib) / 1.6 / trib; wW = (rf_react['0.9D+W'] - 0.9 * wD * trib) / trib
     wD += 0.2  # gutter + fascia
-    F = Frame(); ys = [6.06, 6.62, 14.62, 23.22, 33.00, 33.18]; ids = []
+    F = Frame(); ys = [6.06, 10.48, 14.82, 19.18, 23.52, 33.00, 33.18]; ids = []
     for a, b in zip(ys[:-1], ys[1:]): ids += F.add([0, a, 0], [0, b, 0], s, [0, 0, 1], 'eb', nseg=6)
-    for y in ys[1:-1]: F.support([0, y, 0], 'xyzY' if y == 6.62 else 'xz')
+    for y in ys[:-1]: F.support([0, y, 0], 'xyzY' if y == 6.06 else 'xz')
     for n in range(len(F.X)): F.fix[n] = ''.join(sorted(set(F.fix.get(n, '') + 'xXZ')))
     cs = {}
     for c, w in (('D', wD + sw), ('Lr', wLr), ('W', wW)):
@@ -410,21 +410,26 @@ def run_secondary():
             fa = f[i]
             for m in M:
                 if m['mark'] == 'EB': check_beam(m['id'], s, cn, 0, max(abs(fa[5]), abs(fa[11])), 0, max(abs(fa[1]), abs(fa[7])), 8.6, 4.35, 4.35 if cn != '0.9D+W' else 8.6)
-        eb_react[cn] = max(abs(float(sum(cs[c][2][F.node([0, y, 0])][2] * k for c, k in fac.items()))) for y in ys[1:-1])
+        eb_react[cn] = max(abs(float(sum(cs[c][2][F.node([0, y, 0])][2] * k for c, k in fac.items()))) for y in ys[-2:-1])
+        eb_react[cn + ' post'] = max(abs(float(sum(cs[c][2][F.node([0, y, 0])][2] * k for c, k in fac.items()))) for y in ys[1:-3])      # posts on G1 span
+        eb_react[cn + ' post F'] = abs(float(sum(cs[c][2][F.node([0, 23.52, 0])][2] * k for c, k in fac.items())))                         # last post, over column C3
     us = cs['D'][0] + cs['Lr'][0]
-    span_def = max(abs(us[F.node([0, (a + b) / 2, 0])][2]) if F.idx.get(tuple(np.round(np.array([0, (a + b) / 2, 0]) / F.tol).astype(int))) is not None else 0 for a, b in zip(ys[1:-2], ys[2:-1]))
-    dcheck('eave beam span (L 9.78)', ['EB'], span_def, 9.78 / 240, 'S D+Lr')
-    # ---------------- round columns: axial + cantilever wind on clerestory (fixed base)
-    s = sec(P('RC')); Pw = 0.655 * 1.3 * 8.6 * 0.5
+    span_def = max(abs(us[F.node([0, (a + b) / 2, 0])][2]) if F.idx.get(tuple(np.round(np.array([0, (a + b) / 2, 0]) / F.tol).astype(int))) is not None else 0 for a, b in zip(ys[-3:-2], ys[-2:-1]))
+    dcheck('eave beam end span (L 9.48)', ['EB'], span_def, 9.48 / 240, 'S D+Lr')
+    out['eave_beam_reactions'] = {k: round(v, 1) for k, v in eb_react.items()}
+    # ---------------- end columns EC (y 33.00): pinned base, braced at the top by the roof bracing XR, K = 1.0; wind on the column width
+    s = sec(P('EC'))
     for m in M:
-        if m['mark'] == 'RC' and m['L'] > 5:     # new end columns: braced at the top by roof bracing XR, K = 1.0
-            L = m['L']; ww = 0.655 * 0.17 * 1.0
-            check_beam(m['id'], s, '1.2D+1.6Lr', -eb_react['1.2D+1.6Lr'] * 0.6, ww * L * L / 8, 0, ww * L / 2, L, L, L)
-        elif m['mark'] == 'RC':
-            L = m['L']
-            for cn, N, Mx in (('1.2D+1.6Lr', -eb_react['1.2D+1.6Lr'], 0), ('1.2D+W+0.5Lr', -eb_react['1.4D'] / 1.4 * 1.2, Pw * L), ('0.9D+W', eb_react['0.9D+W'] * 0.0, Pw * L)):
-                check_beam(m['id'], s, cn, N, Mx, 0, Pw, 2.1 * L, 2.1 * L, L)
-            dcheck(f'round column sway (H {L:.2f})', ['RC'], Pw / 1.0 * L ** 3 / (3 * E * s['Ix'] * 1e-12) * 0.7, L / 150, 'S 0.7W')
+        if m['mark'] == 'EC':
+            L = m['L']; ww = 0.655 * 1.3 * 0.30
+            for cn, N, Mx in (('1.2D+1.6Lr', -eb_react['1.2D+1.6Lr'], 0), ('1.2D+1.0W+0.5Lr', -eb_react['1.4D'] / 1.4 * 1.2, ww * L * L / 8), ('0.9D+1.0W', eb_react['0.9D+W'], ww * L * L / 8)):
+                check_beam(m['id'], s, cn, N, Mx, 0, ww * L / 2, L, L, L)
+    # ---------------- portal posts CP: eave beam reaction on a bracket 0.35 m outside the post face (added to the portal forces, conservative sum)
+    sP = sec(P('CP'))
+    for m in M:
+        if m['mark'] == 'CP' and abs(m['a'][0] - 13.65) > 1:
+            Rb = eb_react['1.2D+1.6Lr post F' if m['a'][1] > 23 else '1.2D+1.6Lr post']; Nf = max(abs(f[i][6]) for f in facp.values() for t in ('postL',) for i in idp[t]); Mf = max(abs(f[i][s_]) for f in facp.values() for t in ('postL',) for i in idp[t] for s_ in (5, 11))
+            check_beam(m['id'], sP, '1.2D+1.6Lr (+EB bracket)', -(Nf + Rb), Mf + Rb * 0.35, 0, Rb, m['L'], m['L'], m['L'])
     # ---------------- clerestory posts, sill, braces, back beam B4, girders G1, C2/C3 columns
     for m in M:
         if m['mark'] == 'CP' and abs(m['a'][0] - 13.65) < 1:
@@ -439,11 +444,14 @@ def run_secondary():
             ss_beam(m['id'], sec(P('B4')), 7.6, 0.3 * 2.6 + 0.2, 0, 0, name='back beam B4', groups=['B4'], extra_M=ridge * 7.6 / 4)
         if m['mark'] == 'G1':
             for sp in (8.95, 8.45):
-                pv = out['portal']['Rv']; wDp = pv['1.4D'] / 1.4 / 4.35; wLp = max(0, (pv['1.2D+1.6Lr'] - 1.2 * wDp * 4.35) / 1.6 / 4.35)
+                pv = dict(out['portal']['Rv']); er = out['eave_beam_reactions']            # + eave beam bracket reaction down the posts (smeared, conservative)
+                pv['1.4D'] += er['1.4D post']; pv['1.2D+1.6Lr'] += er['1.2D+1.6Lr post']
+                wDp = pv['1.4D'] / 1.4 / 4.35; wLp = max(0, (pv['1.2D+1.6Lr'] - 1.2 * wDp * 4.35) / 1.6 / 4.35)
                 ss_beam(m['id'], sec(P('G1')), sp, Q['cr_louver'] * 2.6 + 0.4 + 0.3 + wDp, 0, wLp, Lb_top=sp / 2, name='girder G1 (portal post reactions)', groups=['G1'])
         if m['mark'] in ('C2', 'C3'):
-            s = sec(P('C12') if m['mark'] == 'C2' else P('C3')); N = -(sec(P('G1'))['kgm'] * G + 2.0) * 8.7 * 1.4
-            check_beam(m['id'], s, '1.4D', N, 0, 0, 0, 2.6, 2.6, 2.6)
+            s = sec(P('C12') if m['mark'] == 'C2' else P('C3')); pv = out['portal']['Rv']; er = out['eave_beam_reactions']
+            N = -((sec(P('G1'))['kgm'] * G + 2.0) * 1.2 * 8.7 + pv['1.2D+1.6Lr'] * 2 + (er['1.2D+1.6Lr post F'] if m['mark'] == 'C3' else 0))   # G1 + 2 portal posts + last eave bracket
+            check_beam(m['id'], s, '1.2D+1.6Lr', N, 0, 0, 0, 2.6, 2.6, 2.6)
     # ---------------- carports (redesign): one column line, cantilever frame beam + knee brace, purlins 4 x 5.80 continuous
     sC, sF, sKk, sPu = sec(P('KC')), sec(P('KF')), sec(P('KK')), sec(P('KP'))
     xb, xc, xf = -0.44, -2.00, -6.48; xk = xc - 1.60; trib = 5.80

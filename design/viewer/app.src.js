@@ -76,7 +76,8 @@ async function load() {
     for (let i = a; i < a + c; i++) arr[i] = o.id;
   }));
   const groups = {};
-  const STEEL_OBJ = new Set(meta.objects.filter(o => o.type === 'steel').map(o => o.id));
+  // the architect's steel of the new building (the existing factory frame, y > 31.5, stays)
+  const STEEL_OBJ = new Set(meta.objects.filter(o => o.type === 'steel' && o.bbox[4] < 34 && o.bbox[1] > -3).map(o => o.id));
   geo.chunks.forEach((ch, ci) => {
     const q = new Uint16Array(bin, ch.p, ch.n * 3);
     const pos = new Float32Array(ch.n * 3);
@@ -91,9 +92,9 @@ async function load() {
     const m = new THREE.Mesh(g, mats[ch.k]);
     const opaque = !mats[ch.k].transparent;
     m.castShadow = opaque && ch.ty !== 'site' && ch.ty !== 'parking'; m.receiveShadow = true;
-    m.userData = { ci, ty: ch.ty, daeSteel: /^(__Color_M07_4|Color_I05)#/.test(ch.k) };
+    m.userData = { ci, ty: ch.ty };
     // faces of DAE steel objects in other materials (e.g. aluminium faces of an old diagonal): a copy of the positions with those triangles collapsed
-    if (!m.userData.daeSteel && faceObj[ci]) {
+    if (faceObj[ci]) {
       const pa = g.attributes.position.array; let cut = null;
       for (let t = 0; t < ch.c / 3; t++) { const oid = faceObj[ci][t]; if (oid != null && STEEL_OBJ.has(oid)) { if (!cut) cut = pa.slice(); for (let k = t * 9; k < t * 9 + 9; k++) cut[k] = 0; } }
       if (cut) m.userData.posCut = { full: g.attributes.position, cut: new THREE.BufferAttribute(cut, 3) };
@@ -181,7 +182,7 @@ load().then(({ meta, faceObj, groups }) => {
   for (const ty of Object.keys(TYPE_TH)) {
     if (!groups[ty]) continue;
     const b = document.createElement('button'); b.textContent = TYPE_TH[ty]; b.className = hidden.has(ty) ? '' : 'on';
-    const apply = () => groups[ty].forEach(m => m.visible = !hidden.has(ty) && !m.userData.steelOff);
+    const apply = () => groups[ty].forEach(m => m.visible = !hidden.has(ty));
     const set = (show) => { show ? hidden.delete(ty) : hidden.add(ty); b.className = show ? 'on' : ''; apply(); };
     b.onclick = () => set(hidden.has(ty));
     LB[ty] = set; apply(); lbox.appendChild(b);
@@ -191,10 +192,8 @@ load().then(({ meta, faceObj, groups }) => {
   const ub = document.createElement('button'); ub.textContent = 'สี utilization'; ub.style.display = 'none'; lbox.appendChild(ub);
   const showSteel = async (on) => {
     const st = await loadSteel(); st.root.visible = on; sb.className = on ? 'on' : ''; ub.style.display = on ? '' : 'none';
-    if (LB.steel) LB.steel(!on);            // the architect's DAE steel off while the BIM layer is on
-    // every DAE face in the steel materials goes, whatever group it was sorted into (top / bottom faces land in slab / ceiling)
+    // every face of the architect's steel objects goes, whatever material or group it was sorted into; the existing factory stays
     for (const ty of Object.keys(groups)) groups[ty].forEach(m => {
-      if (m.userData.daeSteel) { m.userData.steelOff = on; m.visible = !on && !hidden.has(ty); }
       if (m.userData.posCut) { m.geometry.setAttribute('position', on ? m.userData.posCut.cut : m.userData.posCut.full); m.geometry.computeBoundingSphere(); }
     });
     if (on) info.innerHTML = `<b>เหล็ก BIM (Phase 3)</b><br>${st.d.members.length} ชิ้น + ${st.d.plates.length} เพลท · ${(st.d.total_kg / 1000).toFixed(1)} ตัน<br>คลิกชิ้นเหล็กดูหน้าตัด ความยาว น้ำหนัก utilization`;

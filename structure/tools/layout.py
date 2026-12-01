@@ -140,17 +140,14 @@ for o in pick(lambda o: any(s in o['key'] for s in ('group_554', 'group_563', 'g
 for o in pick(lambda o: any(f'Component_{c}' in o['key'] for c in (1586, 1587, 1588, 1603, 1604, 1605, 1606, 369, 383)) and o['L'] > 2):
     a, b = sorted([o['a'], o['b']], key=lambda v: v[2])
     member('CP', 'CR-CLERESTORY', 'CR', 'post', a, b, 'RHS-150x100x4.5', mm(o), key2(o), f'clerestory post y {a[1]:.2f}')
-for o in pick(lambda o: 'Component_437' in o['key'] and o['L'] > 2):
-    if any(m['mark'] == 'RC' and abs(m['a'][0] - o['a'][0]) < 0.05 and abs(m['a'][1] - o['a'][1]) < 0.05 for m in M): continue
-    a, b = sorted([o['a'], o['b']], key=lambda v: v[2])
-    member('RC', 'CR-COLUMNS', 'CR', 'column', a, b, 'PIPE-165.2x5', f"ø{round(max(o['sw'], o['sh'])*1000)}", key2(o),
-           'round column on the wing roof edge +4.14; cap bracket to girder G1 (0.28 m offset)')
+# Component_437 (6 x pipe 165 from the eave gutter down to the wing roof +4.14) are rainwater downpipes (Surf 1 Dec 2026): not structure.
+# The eave beams sit on brackets at the portal post heads (y 10.48 / 14.82 / 19.18 / 23.52) and on the bar top chord at y 6.06.
 for x in (9.57, 17.68):
-    member('RC', 'CR-COLUMNS', 'CR', 'column', [x, 33.00, 0.15], [x, 33.00, 6.79], 'PIPE-165.2x5', '', 'ASSUMED',
-           'new column at the factory end: the DAE eave beam cantilevers 9.96 m past y 23.22 with no support')
+    member('EC', 'CR-COLUMNS', 'CR', 'column', [x, 33.00, 0.15], [x, 33.00, 6.79], 'H-150x150x7x10', '', 'ASSUMED',
+           'new end column at the factory end (H, not round: the round pipes are downpipes): the eave beam spans 9.5 m past the last portal at y 23.52')
 for o in pick(lambda o: 'Component_439' in o['key']):
     x = (o['a'][0] + o['b'][0]) / 2
-    member('EB', 'CR-EAVE', 'CR', 'eave beam', [x, 6.06, 6.985], [x, 33.18, 6.985], 'H-400x200x8x13', mm(o), key2(o), 'eave beam on round columns, clad to the 400x390 box')
+    member('EB', 'CR-EAVE', 'CR', 'eave beam', [x, 6.06, 6.985], [x, 33.18, 6.985], 'H-400x200x8x13', mm(o), key2(o), 'eave beam on brackets at the portal post heads + end columns EC, clad to the 400x390 box')
 for o in pick(lambda o: 'Component_380' in o['key']):
     a, b = sorted([o['a'], o['b']], key=lambda v: v[0])
     member('RF', 'CR-FRAME', 'CR', 'rafter', a, b, 'RHS-150x100x4.5', mm(o), key2(o), f'gable rafter y {a[1]:.2f}')
