@@ -166,6 +166,42 @@ for oi, (key, parts) in enumerate(objs.items()):
     for mid, V in parts:
         ITEMS.append((oi, mid, V, tri_type(V, mid, otype, key)))
 roof_pass(ITEMS)
+
+# ---------------- coplanar overlaps between different objects (or materials of one object) flicker (z-fighting): the smaller object's faces move 6 mm along their normal (> 2 mm quantisation of geo.bin)
+def coplanar_pass(items, step=0.2, tol=0.004, shift=0.006):
+    cells = collections.defaultdict(list); area = collections.Counter()
+    for k, (oi, mid, V, tt) in enumerate(items):
+        if not len(V) or MINFO.get(mid, {}).get('alpha', 1) < 0.5: continue
+        n = np.cross(V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]); L = np.linalg.norm(n, axis=1) + 1e-12; nz = n[:, 2] / L
+        for t in np.where(np.abs(nz) > 0.99)[0]:
+            tri = V[t]; mn = tri[:, :2].min(0); mx = tri[:, :2].max(0)
+            xs = np.arange(np.floor(mn[0] / step) * step + step / 2, mx[0], step); ys = np.arange(np.floor(mn[1] / step) * step + step / 2, mx[1], step)
+            if not len(xs) or not len(ys) or len(xs) * len(ys) > 200000: continue
+            X, Y = np.meshgrid(xs, ys); P = np.c_[X.ravel(), Y.ravel()]
+            a0 = tri[0, :2]; v0 = tri[2, :2] - a0; v1 = tri[1, :2] - a0; v2 = P - a0
+            d00 = v0 @ v0; d01 = v0 @ v1; d11 = v1 @ v1; den = d00 * d11 - d01 * d01
+            if abs(den) < 1e-12: continue
+            u = (d11 * (v2 @ v0) - d01 * (v2 @ v1)) / den; w = (d00 * (v2 @ v1) - d01 * (v2 @ v0)) / den
+            ins = (u >= 0) & (w >= 0) & (u + w <= 1)
+            zk = int(round(tri[:, 2].mean() / tol)); sg = 1 if nz[t] > 0 else -1
+            for px, py in P[ins]: cells[(int(round(px / step)), int(round(py / step)), zk, sg)].append(((oi, mid), k, t))
+            area[(oi, mid)] += 0.5 * L[t]
+    move = collections.defaultdict(set); pairs = collections.Counter()
+    for key, lst in cells.items():
+        objs = {x[0] for x in lst}
+        if len(objs) < 2: continue
+        small = min(objs, key=lambda q: (area[q], q))
+        for oi, k, t in lst:
+            if oi == small: move[k].add(t)
+        pairs[tuple(sorted(objs))] += 1
+    for k, ts in move.items():
+        oi, mid, V, tt = items[k]; V = V.copy()
+        for t in ts:
+            n = np.cross(V[t, 1] - V[t, 0], V[t, 2] - V[t, 0]); n /= np.linalg.norm(n) + 1e-12; V[t] = V[t] + n * shift
+        items[k] = (oi, mid, V, tt)
+    return pairs
+_cp = coplanar_pass(ITEMS)
+print('coplanar overlaps fixed:', len(_cp), 'object pairs,', round(sum(_cp.values()) * 0.04, 1), 'm2')
 for oi, mid, V, tt in ITEMS:
     mk_ = mkey.get(mid, DEF)
     for ty in sorted(set(tt)):
