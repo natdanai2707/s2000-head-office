@@ -55,6 +55,11 @@ if os.path.exists(_mp):
         base = re.sub(r'_\d+$', '', mi['name'])
         e = SUMAT.get(norm(mi['name'])) or SUMAT.get(norm(base))
         if e: mi['color'] = [c / 255 for c in e['rgb']]; mi['alpha'] = float(e['alpha']); mi['su'] = e['name']
+# texture average colours of the SketchUp textured export (file stem = DAE material name); they win over the name-matched list
+_tp = os.path.join(ROOT, 'design', 'source', 'texture_avg.json')
+TEXAVG = json.load(open(_tp)) if os.path.exists(_tp) else {}
+for mid, mi in MINFO.items():
+    if mi['name'] in TEXAVG and mi['name'] != 'material': mi['color'] = [c / 255 for c in TEXAVG[mi['name']]]; mi['tex_avg'] = True
 def srgb2lin(c): return round(((c + 0.055) / 1.055) ** 2.4 if c > 0.04045 else c / 12.92, 4)
 MATS = {}; mkey = {}
 for mid, mi in sorted(MINFO.items()):

@@ -1,0 +1,122 @@
+{
+ "Aluminum_Brushed_5cm_3": [
+  128,
+  128,
+  128
+ ],
+ "Asphalt_A02_100cm": [
+  81,
+  81,
+  83
+ ],
+ "Asphalt_C01_100cm": [
+  96,
+  96,
+  98
+ ],
+ "Concrete_Flooring_H01_2m": [
+  140,
+  142,
+  143
+ ],
+ "Concrete_Reflective_A01_2m": [
+  121,
+  121,
+  120
+ ],
+ "Concrete_Reflective_A01_2m_1": [
+  145,
+  104,
+  71
+ ],
+ "Concrete_Simple_C01_2m": [
+  134,
+  134,
+  134
+ ],
+ "Leaf": [
+  161,
+  166,
+  105
+ ],
+ "Material__0": [
+  126,
+  130,
+  80
+ ],
+ "Metal_Galvanized_A_10cm": [
+  158,
+  158,
+  158
+ ],
+ "Metal_Pattern_B_bmp_5cm": [
+  32,
+  32,
+  32
+ ],
+ "Metal_Pattern_F_bmp_5cm_2": [
+  66,
+  66,
+  66
+ ],
+ "Plastic_Leather_A01_Black_10cm": [
+  151,
+  151,
+  151
+ ],
+ "Steel_Brushed_5cm": [
+  174,
+  174,
+  174
+ ],
+ "Trunk1": [
+  131,
+  128,
+  80
+ ],
+ "Vegetation_Grass": [
+  70,
+  80,
+  50
+ ],
+ "_3D_knit_blue_jay": [
+  55,
+  148,
+  165
+ ],
+ "__": [
+  142,
+  134,
+  97
+ ],
+ "___0": [
+  142,
+  134,
+  97
+ ],
+ "material_1": [
+  90,
+  101,
+  76
+ ],
+ "material_2": [
+  75,
+  82,
+  57
+ ],
+ "material_28": [
+  102,
+  102,
+  102
+ ],
+ "material_32": [
+  217,
+  217,
+  217
+ ],
+ "material_6": [
+  89,
+  89,
+  91
+ ]
+}
