@@ -143,6 +143,12 @@ def roof_pass(items):
     for i in np.where((tt_all == 'slab') & (cen[:, 2] > 2.0))[0]:
         h, _ = hits_above(cen[i], i)
         if len(h) == 0: roof[i] = True
+    # small exposed tops (stair treads, landings, sills) are not roof: an object needs >= 4 m2 of exposed top
+    area = np.linalg.norm(n, axis=1) / 2; oid = np.array([items[k][0] for k in owner])
+    ex = collections.defaultdict(float)
+    for i in np.where(roof)[0]: ex[oid[i]] += area[i]
+    small = {k for k, v in ex.items() if v < 4.0}
+    if small: roof[np.isin(oid, list(small))] = False
     # faces inside the roof build-up: the first face above (same plane included) is roof and less than 1 m up; two passes (layers)
     for _ in range(2):
         for i in np.where(np.isin(tt_all, ('ceiling', 'slab')) & (cen[:, 2] > 2.0) & ~roof)[0]:
