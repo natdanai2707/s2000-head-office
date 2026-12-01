@@ -110,100 +110,100 @@
  },
  "groups": {
   "RING": {
-   "profile": "H-250x250x9x14",
+   "profile": "H-294x200x8x12",
    "start": "H-390x300x10x16",
-   "u": 0.64,
-   "d": 0.217
-  },
-  "XB": {
-   "profile": "H-400x200x8x13",
-   "start": "H-400x200x8x13",
-   "u": 0.891,
-   "d": 0.512
+   "u": 0.774,
+   "d": 0.301
   },
   "V-F": {
-   "profile": "H-250x250x9x14",
+   "profile": "H-125x125x6.5x9",
    "start": "H-300x300x10x15",
-   "u": 0.64,
-   "d": 0.104
+   "u": 0.467,
+   "d": 0.172
   },
   "PM-B": {
-   "profile": "H-250x250x9x14",
+   "profile": "H-150x150x7x10",
    "start": "H-300x300x10x15",
-   "u": 0.841,
-   "d": 0.104
+   "u": 0.395,
+   "d": 0.172
   },
   "DG-F": {
    "profile": "H-175x175x7.5x11",
    "start": "H-200x200x8x12",
-   "u": 0.853,
-   "d": 0.083
+   "u": 0.725,
+   "d": 0.121
   },
   "PS-B": {
    "profile": "H-125x125x6.5x9",
    "start": "H-200x200x8x12",
-   "u": 0.846,
-   "d": 0.032
+   "u": 0.519,
+   "d": 0.041
   },
   "DG-B": {
    "profile": "H-125x125x6.5x9",
    "start": "H-200x200x8x12",
-   "u": 0.369,
-   "d": 0.032
-  },
-  "XT": {
-   "profile": "H-300x150x6.5x9",
-   "start": "H-300x150x6.5x9",
-   "u": 0.593,
-   "d": 0
+   "u": 0.419,
+   "d": 0.041
   },
   "FJ": {
-   "profile": "H-300x150x6.5x9",
-   "start": "H-200x100x5.5x8",
-   "u": 0.683,
-   "d": 0.599
+   "profile": "H-244x175x7x11",
+   "start": "H-250x125x6x9",
+   "u": 0.688,
+   "d": 0.7
   },
   "RJ": {
-   "profile": "H-150x75x5x7",
+   "profile": "H-100x100x6x8",
    "start": "H-150x75x5x7",
-   "u": 0.466,
-   "d": 0.834
+   "u": 0.638,
+   "d": 0.853
+  },
+  "EV": {
+   "profile": "L-40x40x4",
+   "start": "L-65x65x6",
+   "u": 0.798,
+   "d": 0
   },
   "AB": {
-   "profile": "H-350x175x7x11",
+   "profile": "H-150x75x5x7",
    "start": "H-200x100x5.5x8",
-   "u": 0.671,
-   "d": 0.839
+   "u": 0.55,
+   "d": 0
+  },
+  "AD": {
+   "profile": "L-40x40x4",
+   "start": "L-65x65x6",
+   "u": 0.662,
+   "d": 0.935
   },
   "AP": {
-   "profile": "RHS-100x100x4.5",
+   "profile": "RHS-100x100x3.2",
    "start": "RHS-100x100x4.5",
-   "u": 0.888,
-   "d": 0.839
+   "u": 0.028,
+   "d": 0
   },
   "RB": {
    "profile": "L-40x40x4",
    "start": "L-65x65x6",
-   "u": 0.074,
+   "u": 0.865,
    "d": 0
   },
   "AE": {
    "profile": "H-150x75x5x7",
    "start": "H-150x75x5x7",
-   "u": 0.768,
+   "u": 0.17,
    "d": 0
   },
   "C12": {
    "profile": "H-150x150x7x10",
    "start": "H-300x300x10x15",
-   "u": 0.799,
-   "d": 0.104
+   "u": 0.387,
+   "d": 0.172
   },
   "C4": {
    "profile": "H-125x125x6.5x9",
    "start": "H-150x150x7x10",
-   "u": 0.894,
-   "d": 0.104
+   "u": 0.689,
+   "d": 0.172
   },
   "C3": {
    "profile": "H-150x150x7x10",
@@ -352,9 +352,9 @@
     "DG-F",
     "V-F"
    ],
-   "value_mm": 1.7,
+   "value_mm": 1.5,
    "limit_mm": 48.3,
-   "ratio": 0.036,
+   "ratio": 0.031,
    "combo": "S1 D+L (all)"
   },
   {
@@ -364,9 +364,9 @@
     "DG-F",
     "V-F"
    ],
-   "value_mm": 0.1,
+   "value_mm": 3.4,
    "limit_mm": 48.3,
-   "ratio": 0.002,
+   "ratio": 0.07,
    "combo": "S1 D+L (all)"
   },
   {
@@ -376,9 +376,9 @@
     "DG-B",
     "PS-B"
    ],
-   "value_mm": 3.0,
+   "value_mm": 2.3,
    "limit_mm": 96.7,
-   "ratio": 0.031,
+   "ratio": 0.024,
    "combo": "S1 D+L (all)"
   },
   {
@@ -388,9 +388,9 @@
     "DG-B",
     "PS-B"
    ],
-   "value_mm": 3.0,
+   "value_mm": 4.0,
    "limit_mm": 96.7,
-   "ratio": 0.031,
+   "ratio": 0.041,
    "combo": "S1 D+L (all)"
   },
   {
@@ -399,9 +399,9 @@
     "RING",
     "DG-F"
    ],
-   "value_mm": 6.6,
+   "value_mm": 9.7,
    "limit_mm": 80.0,
-   "ratio": 0.083,
+   "ratio": 0.121,
    "combo": "S1 D+L (all)"
   },
   {
@@ -409,30 +409,39 @@
    "groups": [
     "RING"
    ],
-   "value_mm": 6.8,
+   "value_mm": 9.3,
    "limit_mm": 31.7,
-   "ratio": 0.215,
+   "ratio": 0.293,
    "combo": "S1 D+L (all)"
   },
   {
-   "name": "floor cross beam 5.90 mid S1 D+L (all)",
+   "name": "floor joist 5.90 mid S1 D+L (all)",
    "groups": [
-    "XB"
+    "FJ"
    ],
-   "value_mm": 12.6,
+   "value_mm": 17.2,
    "limit_mm": 24.6,
-   "ratio": 0.512,
+   "ratio": 0.7,
+   "combo": "S1 D+L (all)"
+  },
+  {
+   "name": "roof joist 5.90 mid S1 D+L (all)",
+   "groups": [
+    "RJ"
+   ],
+   "value_mm": 21.0,
+   "limit_mm": 24.6,
+   "ratio": 0.853,
    "combo": "S1 D+L (all)"
   },
   {
    "name": "annex bracket tip (L 2.0) S1 D+L (all)",
    "groups": [
-    "AB",
-    "AP"
+    "AD"
    ],
-   "value_mm": 14.0,
+   "value_mm": 15.6,
    "limit_mm": 16.7,
-   "ratio": 0.839,
+   "ratio": 0.935,
    "combo": "S1 D+L (all)"
   },
   {
@@ -454,9 +463,9 @@
     "DG-F",
     "V-F"
    ],
-   "value_mm": 0.7,
+   "value_mm": 2.1,
    "limit_mm": 48.3,
-   "ratio": 0.014,
+   "ratio": 0.043,
    "combo": "S1 D+L (ends)"
   },
   {
@@ -466,9 +475,9 @@
     "DG-B",
     "PS-B"
    ],
-   "value_mm": 3.1,
+   "value_mm": 2.3,
    "limit_mm": 96.7,
-   "ratio": 0.032,
+   "ratio": 0.024,
    "combo": "S1 D+L (ends)"
   },
   {
@@ -478,9 +487,9 @@
     "DG-B",
     "PS-B"
    ],
-   "value_mm": 3.0,
+   "value_mm": 4.0,
    "limit_mm": 96.7,
-   "ratio": 0.031,
+   "ratio": 0.041,
    "combo": "S1 D+L (ends)"
   },
   {
@@ -489,9 +498,9 @@
     "RING",
     "DG-F"
    ],
-   "value_mm": 5.0,
+   "value_mm": 7.2,
    "limit_mm": 80.0,
-   "ratio": 0.063,
+   "ratio": 0.09,
    "combo": "S1 D+L (ends)"
   },
   {
@@ -499,30 +508,39 @@
    "groups": [
     "RING"
    ],
-   "value_mm": 4.6,
+   "value_mm": 6.2,
    "limit_mm": 31.7,
-   "ratio": 0.145,
+   "ratio": 0.197,
    "combo": "S1 D+L (ends)"
   },
   {
-   "name": "floor cross beam 5.90 mid S1 D+L (ends)",
+   "name": "floor joist 5.90 mid S1 D+L (ends)",
    "groups": [
-    "XB"
+    "FJ"
    ],
-   "value_mm": 12.6,
+   "value_mm": 17.2,
    "limit_mm": 24.6,
-   "ratio": 0.512,
+   "ratio": 0.7,
+   "combo": "S1 D+L (ends)"
+  },
+  {
+   "name": "roof joist 5.90 mid S1 D+L (ends)",
+   "groups": [
+    "RJ"
+   ],
+   "value_mm": 21.0,
+   "limit_mm": 24.6,
+   "ratio": 0.853,
    "combo": "S1 D+L (ends)"
   },
   {
    "name": "annex bracket tip (L 2.0) S1 D+L (ends)",
    "groups": [
-    "AB",
-    "AP"
+    "AD"
    ],
-   "value_mm": 13.9,
+   "value_mm": 14.5,
    "limit_mm": 16.7,
-   "ratio": 0.833,
+   "ratio": 0.867,
    "combo": "S1 D+L (ends)"
   },
   {
@@ -532,9 +550,9 @@
     "DG-F",
     "V-F"
    ],
-   "value_mm": 0.7,
+   "value_mm": 0.4,
    "limit_mm": 48.3,
-   "ratio": 0.015,
+   "ratio": 0.007,
    "combo": "S1 D+L (mid)"
   },
   {
@@ -544,9 +562,9 @@
     "DG-F",
     "V-F"
    ],
-   "value_mm": 0.6,
+   "value_mm": 3.2,
    "limit_mm": 48.3,
-   "ratio": 0.013,
+   "ratio": 0.067,
    "combo": "S1 D+L (mid)"
   },
   {
@@ -556,9 +574,9 @@
     "DG-B",
     "PS-B"
    ],
-   "value_mm": 2.0,
+   "value_mm": 1.6,
    "limit_mm": 96.7,
-   "ratio": 0.021,
+   "ratio": 0.017,
    "combo": "S1 D+L (mid)"
   },
   {
@@ -568,9 +586,9 @@
     "DG-B",
     "PS-B"
    ],
-   "value_mm": 2.3,
+   "value_mm": 2.6,
    "limit_mm": 96.7,
-   "ratio": 0.023,
+   "ratio": 0.027,
    "combo": "S1 D+L (mid)"
   },
   {
@@ -579,9 +597,9 @@
     "RING",
     "DG-F"
    ],
-   "value_mm": 6.3,
+   "value_mm": 9.2,
    "limit_mm": 80.0,
-   "ratio": 0.079,
+   "ratio": 0.115,
    "combo": "S1 D+L (mid)"
   },
   {
@@ -589,30 +607,39 @@
    "groups": [
     "RING"
    ],
-   "value_mm": 6.9,
+   "value_mm": 9.5,
    "limit_mm": 31.7,
-   "ratio": 0.217,
+   "ratio": 0.301,
    "combo": "S1 D+L (mid)"
   },
   {
-   "name": "floor cross beam 5.90 mid S1 D+L (mid)",
+   "name": "floor joist 5.90 mid S1 D+L (mid)",
    "groups": [
-    "XB"
+    "FJ"
    ],
-   "value_mm": 8.8,
+   "value_mm": 14.4,
    "limit_mm": 24.6,
-   "ratio": 0.359,
+   "ratio": 0.587,
+   "combo": "S1 D+L (mid)"
+  },
+  {
+   "name": "roof joist 5.90 mid S1 D+L (mid)",
+   "groups": [
+    "RJ"
+   ],
+   "value_mm": 21.0,
+   "limit_mm": 24.6,
+   "ratio": 0.853,
    "combo": "S1 D+L (mid)"
   },
   {
    "name": "annex bracket tip (L 2.0) S1 D+L (mid)",
    "groups": [
-    "AB",
-    "AP"
+    "AD"
    ],
-   "value_mm": 8.1,
+   "value_mm": 10.3,
    "limit_mm": 16.7,
-   "ratio": 0.487,
+   "ratio": 0.617,
    "combo": "S1 D+L (mid)"
   },
   {
@@ -622,9 +649,9 @@
     "DG-F",
     "V-F"
    ],
-   "value_mm": 0.5,
+   "value_mm": 0.4,
    "limit_mm": 32.2,
-   "ratio": 0.017,
+   "ratio": 0.014,
    "combo": "S2 L (all)"
   },
   {
@@ -634,9 +661,9 @@
     "DG-F",
     "V-F"
    ],
-   "value_mm": 0.3,
+   "value_mm": 1.4,
    "limit_mm": 32.2,
-   "ratio": 0.009,
+   "ratio": 0.045,
    "combo": "S2 L (all)"
   },
   {
@@ -646,9 +673,9 @@
     "DG-B",
     "PS-B"
    ],
-   "value_mm": 1.0,
+   "value_mm": 0.6,
    "limit_mm": 64.4,
-   "ratio": 0.015,
+   "ratio": 0.01,
    "combo": "S2 L (all)"
   },
   {
@@ -658,9 +685,9 @@
     "DG-B",
     "PS-B"
    ],
-   "value_mm": 0.7,
+   "value_mm": 1.3,
    "limit_mm": 64.4,
-   "ratio": 0.011,
+   "ratio": 0.021,
    "combo": "S2 L (all)"
   },
   {
@@ -669,9 +696,9 @@
     "RING",
     "DG-F"
    ],
-   "value_mm": 1.9,
+   "value_mm": 2.9,
    "limit_mm": 53.3,
-   "ratio": 0.035,
+   "ratio": 0.054,
    "combo": "S2 L (all)"
   },
   {
@@ -679,30 +706,39 @@
    "groups": [
     "RING"
    ],
-   "value_mm": 2.2,
+   "value_mm": 2.8,
    "limit_mm": 21.1,
-   "ratio": 0.102,
+   "ratio": 0.132,
    "combo": "S2 L (all)"
   },
   {
-   "name": "floor cross beam 5.90 mid S2 L (all)",
+   "name": "floor joist 5.90 mid S2 L (all)",
    "groups": [
-    "XB"
+    "FJ"
    ],
-   "value_mm": 5.5,
+   "value_mm": 7.4,
    "limit_mm": 16.4,
-   "ratio": 0.335,
+   "ratio": 0.452,
+   "combo": "S2 L (all)"
+  },
+  {
+   "name": "roof joist 5.90 mid S2 L (all)",
+   "groups": [
+    "RJ"
+   ],
+   "value_mm": 0.0,
+   "limit_mm": 24.6,
+   "ratio": 0.0,
    "combo": "S2 L (all)"
   },
   {
    "name": "annex bracket tip (L 2.0) S2 L (all)",
    "groups": [
-    "AB",
-    "AP"
+    "AD"
    ],
-   "value_mm": 6.0,
+   "value_mm": 6.4,
    "limit_mm": 11.1,
-   "ratio": 0.538,
+   "ratio": 0.577,
    "combo": "S2 L (all)"
   },
   {
@@ -712,9 +748,9 @@
     "DG-F",
     "V-F"
    ],
-   "value_mm": 1.0,
+   "value_mm": 1.1,
    "limit_mm": 32.2,
-   "ratio": 0.032,
+   "ratio": 0.036,
    "combo": "S2 L (ends)"
   },
   {
@@ -724,9 +760,9 @@
     "DG-F",
     "V-F"
    ],
-   "value_mm": 0.5,
+   "value_mm": 0.1,
    "limit_mm": 32.2,
-   "ratio": 0.016,
+   "ratio": 0.004,
    "combo": "S2 L (ends)"
   },
   {
@@ -736,9 +772,9 @@
     "DG-B",
     "PS-B"
    ],
-   "value_mm": 1.0,
+   "value_mm": 0.7,
    "limit_mm": 64.4,
-   "ratio": 0.016,
+   "ratio": 0.01,
    "combo": "S2 L (ends)"
   },
   {
@@ -748,9 +784,9 @@
     "DG-B",
     "PS-B"
    ],
-   "value_mm": 0.7,
+   "value_mm": 1.3,
    "limit_mm": 64.4,
-   "ratio": 0.012,
+   "ratio": 0.021,
    "combo": "S2 L (ends)"
   },
   {
@@ -759,9 +795,9 @@
     "RING",
     "DG-F"
    ],
-   "value_mm": 0.3,
+   "value_mm": 0.5,
    "limit_mm": 53.3,
-   "ratio": 0.006,
+   "ratio": 0.009,
    "combo": "S2 L (ends)"
   },
   {
@@ -769,30 +805,39 @@
    "groups": [
     "RING"
    ],
-   "value_mm": 0.1,
+   "value_mm": 0.2,
    "limit_mm": 21.1,
-   "ratio": 0.003,
+   "ratio": 0.012,
    "combo": "S2 L (ends)"
   },
   {
-   "name": "floor cross beam 5.90 mid S2 L (ends)",
+   "name": "floor joist 5.90 mid S2 L (ends)",
    "groups": [
-    "XB"
+    "FJ"
    ],
-   "value_mm": 5.5,
+   "value_mm": 7.4,
    "limit_mm": 16.4,
-   "ratio": 0.335,
+   "ratio": 0.452,
+   "combo": "S2 L (ends)"
+  },
+  {
+   "name": "roof joist 5.90 mid S2 L (ends)",
+   "groups": [
+    "RJ"
+   ],
+   "value_mm": 0.0,
+   "limit_mm": 24.6,
+   "ratio": 0.0,
    "combo": "S2 L (ends)"
   },
   {
    "name": "annex bracket tip (L 2.0) S2 L (ends)",
    "groups": [
-    "AB",
-    "AP"
+    "AD"
    ],
-   "value_mm": 5.9,
+   "value_mm": 5.3,
    "limit_mm": 11.1,
-   "ratio": 0.528,
+   "ratio": 0.476,
    "combo": "S2 L (ends)"
   },
   {
@@ -802,9 +847,9 @@
     "DG-F",
     "V-F"
    ],
-   "value_mm": 0.5,
+   "value_mm": 0.7,
    "limit_mm": 32.2,
-   "ratio": 0.015,
+   "ratio": 0.022,
    "combo": "S2 L (mid)"
   },
   {
@@ -814,9 +859,9 @@
     "DG-F",
     "V-F"
    ],
-   "value_mm": 0.8,
+   "value_mm": 1.3,
    "limit_mm": 32.2,
-   "ratio": 0.025,
+   "ratio": 0.04,
    "combo": "S2 L (mid)"
   },
   {
@@ -826,9 +871,9 @@
     "DG-B",
     "PS-B"
    ],
-   "value_mm": 0.1,
+   "value_mm": 0.0,
    "limit_mm": 64.4,
-   "ratio": 0.001,
+   "ratio": 0.0,
    "combo": "S2 L (mid)"
   },
   {
@@ -840,7 +885,7 @@
    ],
    "value_mm": 0.0,
    "limit_mm": 64.4,
-   "ratio": 0.001,
+   "ratio": 0.0,
    "combo": "S2 L (mid)"
   },
   {
@@ -849,9 +894,9 @@
     "RING",
     "DG-F"
    ],
-   "value_mm": 1.6,
+   "value_mm": 2.4,
    "limit_mm": 53.3,
-   "ratio": 0.029,
+   "ratio": 0.045,
    "combo": "S2 L (mid)"
   },
   {
@@ -859,30 +904,39 @@
    "groups": [
     "RING"
    ],
-   "value_mm": 2.2,
+   "value_mm": 3.0,
    "limit_mm": 21.1,
-   "ratio": 0.105,
+   "ratio": 0.144,
    "combo": "S2 L (mid)"
   },
   {
-   "name": "floor cross beam 5.90 mid S2 L (mid)",
+   "name": "floor joist 5.90 mid S2 L (mid)",
    "groups": [
-    "XB"
+    "FJ"
    ],
-   "value_mm": 3.1,
+   "value_mm": 6.0,
    "limit_mm": 16.4,
-   "ratio": 0.187,
+   "ratio": 0.366,
+   "combo": "S2 L (mid)"
+  },
+  {
+   "name": "roof joist 5.90 mid S2 L (mid)",
+   "groups": [
+    "RJ"
+   ],
+   "value_mm": 0.0,
+   "limit_mm": 24.6,
+   "ratio": 0.0,
    "combo": "S2 L (mid)"
   },
   {
    "name": "annex bracket tip (L 2.0) S2 L (mid)",
    "groups": [
-    "AB",
-    "AP"
+    "AD"
    ],
-   "value_mm": 1.0,
+   "value_mm": 1.2,
    "limit_mm": 11.1,
-   "ratio": 0.093,
+   "ratio": 0.11,
    "combo": "S2 L (mid)"
   },
   {
@@ -893,9 +947,9 @@
     "V-F",
     "PM-B"
    ],
-   "value_mm": 2.4,
+   "value_mm": 4.0,
    "limit_mm": 23.3,
-   "ratio": 0.104,
+   "ratio": 0.172,
    "combo": "S3 W (+y)"
   },
   {
@@ -910,606 +964,6 @@
    "limit_mm": 23.3,
    "ratio": 0.004,
    "combo": "S3 W (x)"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 6.3,
-   "limit_mm": 16.1,
-   "ratio": 0.389,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 14.5,
-   "limit_mm": 24.2,
-   "ratio": 0.599,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 6.3,
-   "limit_mm": 16.1,
-   "ratio": 0.389,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 14.5,
-   "limit_mm": 24.2,
-   "ratio": 0.599,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 6.3,
-   "limit_mm": 16.1,
-   "ratio": 0.389,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 14.5,
-   "limit_mm": 24.2,
-   "ratio": 0.599,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 6.3,
-   "limit_mm": 16.1,
-   "ratio": 0.389,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 14.5,
-   "limit_mm": 24.2,
-   "ratio": 0.599,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 6.3,
-   "limit_mm": 16.1,
-   "ratio": 0.389,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 14.5,
-   "limit_mm": 24.2,
-   "ratio": 0.599,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 6.3,
-   "limit_mm": 16.1,
-   "ratio": 0.389,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 14.5,
-   "limit_mm": 24.2,
-   "ratio": 0.599,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 3.9,
-   "limit_mm": 16.1,
-   "ratio": 0.243,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 12.1,
-   "limit_mm": 24.2,
-   "ratio": 0.502,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 3.9,
-   "limit_mm": 16.1,
-   "ratio": 0.243,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 12.1,
-   "limit_mm": 24.2,
-   "ratio": 0.502,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 3.9,
-   "limit_mm": 16.1,
-   "ratio": 0.243,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 12.1,
-   "limit_mm": 24.2,
-   "ratio": 0.502,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 3.9,
-   "limit_mm": 16.1,
-   "ratio": 0.243,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 12.1,
-   "limit_mm": 24.2,
-   "ratio": 0.502,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 3.9,
-   "limit_mm": 16.1,
-   "ratio": 0.243,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 12.1,
-   "limit_mm": 24.2,
-   "ratio": 0.502,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 3.9,
-   "limit_mm": 16.1,
-   "ratio": 0.243,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 12.1,
-   "limit_mm": 24.2,
-   "ratio": 0.502,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 3.9,
-   "limit_mm": 16.1,
-   "ratio": 0.243,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 12.1,
-   "limit_mm": 24.2,
-   "ratio": 0.502,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 3.9,
-   "limit_mm": 16.1,
-   "ratio": 0.243,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 12.1,
-   "limit_mm": 24.2,
-   "ratio": 0.502,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "floor joist FJ live (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 3.9,
-   "limit_mm": 16.1,
-   "ratio": 0.243,
-   "combo": "S2 L"
-  },
-  {
-   "name": "floor joist FJ total (L 5.80)",
-   "groups": [
-    "FJ"
-   ],
-   "value_mm": 12.1,
-   "limit_mm": 24.2,
-   "ratio": 0.502,
-   "combo": "S1 D+L"
-  },
-  {
-   "name": "roof joist RJ live (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 8.5,
-   "limit_mm": 24.2,
-   "ratio": 0.35,
-   "combo": "S2 L"
-  },
-  {
-   "name": "roof joist RJ total (L 5.80)",
-   "groups": [
-    "RJ"
-   ],
-   "value_mm": 20.1,
-   "limit_mm": 24.2,
-   "ratio": 0.834,
-   "combo": "S1 D+L"
   },
   {
    "name": "portal rafter ridge (span 7.42)",
@@ -2086,1563 +1540,1857 @@
  "reactions": {
   "pier 3/A": {
    "U1 1.4D": [
-    0.1,
-    2.8,
-    514.0
+    0.0,
+    0.0,
+    491.7
    ],
    "U2 1.2D+1.6L+0.5Lr (all)": [
-    0.2,
-    4.6,
-    735.6
+    0.0,
+    0.0,
+    717.1
    ],
    "U2 1.2D+1.6L+0.5Lr (ends)": [
     0.0,
-    4.2,
-    680.5
+    0.0,
+    653.9
    ],
    "U2 1.2D+1.6L+0.5Lr (mid)": [
-    0.4,
-    2.8,
-    507.6
+    0.0,
+    0.0,
+    496.7
    ],
    "U3 1.2D+1.6Lr+L": [
-    0.3,
-    3.7,
-    655.7
+    0.0,
+    0.0,
+    637.4
    ],
    "U4 1.2D+W+L+0.5Lr (+y)": [
-    0.1,
-    -41.4,
-    575.0
+    0.0,
+    -44.8,
+    567.6
    ],
    "U4 1.2D+W+L+0.5Lr (-y)": [
-    0.2,
-    48.6,
-    602.2
+    0.0,
+    44.8,
+    579.8
    ],
    "U4 1.2D+W+L+0.5Lr (x)": [
-    -16.7,
-    1.1,
-    587.8
+    -17.0,
+    -2.6,
+    572.9
    ],
    "U5 0.9D+W (+y)": [
-    -0.0,
-    -43.4,
-    276.0
+    0.0,
+    -44.8,
+    272.9
    ],
    "U5 0.9D+W (-y)": [
-    0.1,
-    46.6,
-    303.2
+    0.0,
+    44.8,
+    285.1
    ],
    "U5 0.9D+W (x)": [
-    -16.8,
-    -0.9,
-    288.8
+    -17.0,
+    -2.6,
+    278.2
    ],
    "S1 D+L (all)": [
-    0.2,
-    3.4,
-    544.1
+    0.0,
+    0.0,
+    528.4
    ],
    "S1 D+L (ends)": [
     0.0,
-    3.1,
-    509.6
+    0.0,
+    488.9
    ],
    "S1 D+L (mid)": [
-    0.2,
-    2.2,
-    401.6
+    0.0,
+    0.0,
+    390.7
    ],
    "S2 L (all)": [
-    0.1,
-    1.4,
-    177.0
+    0.0,
+    0.0,
+    177.3
    ],
    "S2 L (ends)": [
-    -0.1,
-    1.1,
-    142.5
+    -0.0,
+    0.0,
+    137.8
    ],
    "S2 L (mid)": [
-    0.1,
-    0.3,
-    34.5
+    0.0,
+    -0.0,
+    39.5
    ],
    "S3 W (+y)": [
-    -0.1,
-    -45.2,
-    -54.5
+    0.0,
+    -44.8,
+    -43.1
    ],
    "S3 W (x)": [
-    -16.9,
-    -2.7,
-    -41.6
+    -17.0,
+    -2.6,
+    -37.9
    ]
   },
   "pier 10/A": {
    "U1 1.4D": [
     0.0,
-    0.0,
-    497.8
+    -0.0,
+    446.5
    ],
    "U2 1.2D+1.6L+0.5Lr (all)": [
-    0.0,
-    -0.9,
-    616.7
+    -0.0,
+    -0.0,
+    556.0
    ],
    "U2 1.2D+1.6L+0.5Lr (ends)": [
     0.0,
-    -1.3,
-    564.6
+    -0.0,
+    497.8
    ],
    "U2 1.2D+1.6L+0.5Lr (mid)": [
     0.0,
-    0.3,
-    489.9
+    -0.0,
+    450.9
    ],
    "U3 1.2D+1.6Lr+L": [
     0.0,
-    -0.8,
-    574.0
+    -0.0,
+    516.4
    ],
    "U4 1.2D+W+L+0.5Lr (+y)": [
     0.0,
-    -45.9,
-    495.1
+    -44.8,
+    436.3
    ],
    "U4 1.2D+W+L+0.5Lr (-y)": [
-    0.0,
-    44.2,
-    522.1
+    -0.0,
+    44.8,
+    478.9
    ],
    "U4 1.2D+W+L+0.5Lr (x)": [
     0.0,
-    1.8,
-    509.3
+    2.6,
+    458.4
    ],
    "U5 0.9D+W (+y)": [
     0.0,
-    -45.3,
-    265.5
+    -44.8,
+    228.6
    ],
    "U5 0.9D+W (-y)": [
-    0.0,
+    -0.0,
     44.8,
-    292.5
+    271.2
    ],
    "U5 0.9D+W (x)": [
     0.0,
-    2.4,
-    279.8
+    2.6,
+    250.7
    ],
    "S1 D+L (all)": [
-    0.0,
-    -0.5,
-    467.4
+    -0.0,
+    -0.0,
+    421.1
    ],
    "S1 D+L (ends)": [
     0.0,
-    -0.7,
-    434.8
+    -0.0,
+    384.7
    ],
    "S1 D+L (mid)": [
     0.0,
-    0.2,
-    388.1
+    -0.0,
+    355.4
    ],
    "S2 L (all)": [
     -0.0,
-    -0.5,
-    111.8
+    -0.0,
+    102.2
    ],
    "S2 L (ends)": [
     0.0,
-    -0.7,
-    79.2
+    -0.0,
+    65.7
    ],
    "S2 L (mid)": [
-    -0.0,
-    0.2,
-    32.6
+    0.0,
+    0.0,
+    36.4
    ],
    "S3 W (+y)": [
-    -0.0,
-    -45.3,
-    -54.5
+    0.0,
+    -44.8,
+    -58.4
    ],
    "S3 W (x)": [
     0.0,
-    2.4,
-    -40.3
+    2.6,
+    -36.3
    ]
   },
   "C1 5/B": {
    "U1 1.4D": [
-    1.9,
-    -1.4,
-    196.8
+    -0.0,
+    0.0,
+    181.7
    ],
    "U2 1.2D+1.6L+0.5Lr (all)": [
-    2.7,
-    -2.5,
-    275.0
+    -0.0,
+    0.0,
+    251.7
    ],
    "U2 1.2D+1.6L+0.5Lr (ends)": [
-    1.6,
-    -2.2,
-    213.2
+    -0.0,
+    0.0,
+    179.3
    ],
    "U2 1.2D+1.6L+0.5Lr (mid)": [
-    2.7,
-    -1.5,
-    235.2
+    -0.0,
+    0.0,
+    232.7
    ],
    "U3 1.2D+1.6Lr+L": [
-    2.2,
-    -2.0,
-    247.3
+    -0.0,
+    0.0,
+    227.6
    ],
    "U4 1.2D+W+L+0.5Lr (+y)": [
-    2.3,
-    -1.9,
-    226.5
+    -0.0,
+    0.0,
+    200.7
    ],
    "U4 1.2D+W+L+0.5Lr (-y)": [
-    2.2,
-    -2.0,
-    215.5
+    -0.0,
+    0.0,
+    204.4
    ],
    "U4 1.2D+W+L+0.5Lr (x)": [
-    2.2,
-    -1.9,
-    222.0
+    -0.0,
+    0.0,
+    203.6
    ],
    "U5 0.9D+W (+y)": [
-    1.2,
-    -0.8,
-    116.1
+    -0.0,
+    0.0,
+    100.0
    ],
    "U5 0.9D+W (-y)": [
-    1.1,
-    -0.9,
-    105.1
+    -0.0,
+    0.0,
+    103.7
    ],
    "U5 0.9D+W (x)": [
-    1.1,
-    -0.9,
-    111.6
+    -0.0,
+    0.0,
+    102.9
    ],
    "S1 D+L (all)": [
-    2.0,
-    -1.8,
-    204.1
+    -0.0,
+    0.0,
+    186.9
    ],
    "S1 D+L (ends)": [
-    1.3,
-    -1.6,
-    165.4
+    -0.0,
+    0.0,
+    141.7
    ],
    "S1 D+L (mid)": [
-    2.0,
-    -1.2,
-    179.2
+    -0.0,
+    0.0,
+    175.0
    ],
    "S2 L (all)": [
-    0.7,
-    -0.8,
-    63.5
+    -0.0,
+    0.0,
+    57.1
    ],
    "S2 L (ends)": [
     -0.0,
-    -0.6,
-    24.8
+    0.0,
+    11.9
    ],
    "S2 L (mid)": [
-    0.7,
-    -0.2,
-    38.6
+    -0.0,
+    0.0,
+    45.2
    ],
    "S3 W (+y)": [
     -0.0,
-    0.1,
-    -10.4
+    0.0,
+    -16.8
    ],
    "S3 W (x)": [
-    -0.1,
-    0.1,
-    -14.9
+    0.0,
+    -0.0,
+    -13.9
    ]
   },
   "C1 8/B": {
    "U1 1.4D": [
-    -1.4,
-    -1.4,
-    209.6
+    -0.0,
+    0.0,
+    177.4
    ],
    "U2 1.2D+1.6L+0.5Lr (all)": [
-    -2.0,
-    -1.8,
-    293.6
+    -0.0,
+    0.0,
+    237.0
    ],
    "U2 1.2D+1.6L+0.5Lr (ends)": [
-    -1.1,
-    -1.4,
-    249.2
+    -0.0,
+    0.0,
+    178.3
    ],
    "U2 1.2D+1.6L+0.5Lr (mid)": [
-    -2.1,
-    -1.7,
-    230.2
+    -0.0,
+    0.0,
+    215.8
    ],
    "U3 1.2D+1.6Lr+L": [
-    -1.7,
-    -1.6,
-    266.7
+    -0.0,
+    0.0,
+    218.1
    ],
    "U4 1.2D+W+L+0.5Lr (+y)": [
-    -1.6,
-    -1.4,
-    243.5
+    -0.0,
+    0.0,
+    179.6
    ],
    "U4 1.2D+W+L+0.5Lr (-y)": [
-    -1.6,
-    -1.6,
-    233.5
+    -0.0,
+    0.0,
+    204.7
    ],
    "U4 1.2D+W+L+0.5Lr (x)": [
-    -1.6,
-    -1.5,
-    237.6
+    -0.0,
+    0.0,
+    191.2
    ],
    "U5 0.9D+W (+y)": [
-    -0.9,
-    -0.7,
-    125.0
+    -0.0,
+    0.0,
+    86.6
    ],
    "U5 0.9D+W (-y)": [
-    -0.8,
-    -0.9,
-    115.1
+    -0.0,
+    0.0,
+    111.7
    ],
    "U5 0.9D+W (x)": [
-    -0.9,
-    -0.8,
-    119.1
+    -0.0,
+    0.0,
+    98.2
    ],
    "S1 D+L (all)": [
-    -1.5,
-    -1.4,
-    217.1
+    -0.0,
+    0.0,
+    176.7
    ],
    "S1 D+L (ends)": [
-    -1.0,
-    -1.1,
-    189.3
+    -0.0,
+    0.0,
+    140.0
    ],
    "S1 D+L (mid)": [
-    -1.5,
-    -1.3,
-    177.5
+    -0.0,
+    0.0,
+    163.4
    ],
    "S2 L (all)": [
-    -0.5,
-    -0.4,
-    67.4
+    -0.0,
+    0.0,
+    50.0
    ],
    "S2 L (ends)": [
-    0.1,
-    -0.1,
-    39.6
+    0.0,
+    0.0,
+    13.3
    ],
    "S2 L (mid)": [
-    -0.5,
-    -0.3,
-    27.8
+    -0.0,
+    0.0,
+    36.7
    ],
    "S3 W (+y)": [
-    0.1,
-    0.2,
-    -9.7
+    -0.0,
+    0.0,
+    -27.4
    ],
    "S3 W (x)": [
     0.0,
-    0.1,
-    -15.6
+    -0.0,
+    -15.8
    ]
   },
   "C4 2/B": {
    "U1 1.4D": [
-    -0.4,
-    -0.1,
-    141.1
+    -0.0,
+    -0.0,
+    148.2
    ],
    "U2 1.2D+1.6L+0.5Lr (all)": [
-    -0.6,
-    -0.1,
-    197.7
+    -0.0,
+    -0.0,
+    210.6
    ],
    "U2 1.2D+1.6L+0.5Lr (ends)": [
-    -0.6,
-    -0.1,
-    200.2
+    -0.0,
+    -0.0,
+    212.0
    ],
    "U2 1.2D+1.6L+0.5Lr (mid)": [
-    -0.5,
-    -0.1,
-    121.2
+    -0.0,
+    -0.0,
+    128.4
    ],
    "U3 1.2D+1.6Lr+L": [
-    -0.5,
-    -0.1,
-    175.9
+    -0.0,
+    -0.0,
+    186.4
    ],
    "U4 1.2D+W+L+0.5Lr (+y)": [
-    -0.5,
     -0.0,
-    164.0
+    -0.0,
+    185.3
    ],
    "U4 1.2D+W+L+0.5Lr (-y)": [
-    -0.5,
-    -0.1,
-    156.5
+    -0.0,
+    0.0,
+    158.3
    ],
    "U4 1.2D+W+L+0.5Lr (x)": [
-    -0.5,
-    -0.1,
-    159.5
+    -0.0,
+    -0.0,
+    171.1
    ],
    "U5 0.9D+W (+y)": [
-    -0.3,
-    0.0,
-    84.8
+    -0.0,
+    -0.0,
+    100.2
    ],
    "U5 0.9D+W (-y)": [
-    -0.2,
-    -0.1,
-    77.3
+    -0.0,
+    0.0,
+    73.2
    ],
    "U5 0.9D+W (x)": [
-    -0.3,
-    -0.1,
-    80.3
+    -0.0,
+    -0.0,
+    86.0
    ],
    "S1 D+L (all)": [
-    -0.5,
-    -0.1,
-    147.1
+    -0.0,
+    -0.0,
+    156.4
    ],
    "S1 D+L (ends)": [
-    -0.4,
-    -0.1,
-    148.6
+    -0.0,
+    -0.0,
+    157.2
    ],
    "S1 D+L (mid)": [
-    -0.4,
-    -0.1,
-    99.2
+    -0.0,
+    -0.0,
+    105.0
    ],
    "S2 L (all)": [
-    -0.1,
     -0.0,
-    46.3
+    -0.0,
+    50.5
    ],
    "S2 L (ends)": [
-    -0.1,
     -0.0,
-    47.8
+    -0.0,
+    51.4
    ],
    "S2 L (mid)": [
     -0.0,
-    0.0,
-    -1.6
+    -0.0,
+    -0.8
    ],
    "S3 W (+y)": [
-    0.0,
-    0.1,
-    -5.9
+    -0.0,
+    -0.0,
+    5.0
    ],
    "S3 W (x)": [
-    0.0,
     -0.0,
-    -10.5
+    -0.0,
+    -9.2
    ]
   },
   "C4 3/B": {
    "U1 1.4D": [
-    -0.1,
-    -1.0,
-    152.7
+    -0.0,
+    -0.0,
+    114.7
    ],
    "U2 1.2D+1.6L+0.5Lr (all)": [
-    -0.2,
-    -1.8,
-    224.2
+    -0.0,
+    -0.0,
+    162.9
    ],
    "U2 1.2D+1.6L+0.5Lr (ends)": [
-    -0.1,
-    -1.8,
-    221.1
+    -0.0,
+    -0.0,
+    158.7
    ],
    "U2 1.2D+1.6L+0.5Lr (mid)": [
-    -0.2,
-    -0.9,
-    137.5
+    -0.0,
+    -0.0,
+    105.4
    ],
    "U3 1.2D+1.6Lr+L": [
-    -0.2,
-    -1.4,
-    198.3
+    -0.0,
+    -0.0,
+    146.0
    ],
    "U4 1.2D+W+L+0.5Lr (+y)": [
-    -0.1,
-    -1.4,
-    182.1
+    -0.0,
+    -0.0,
+    132.4
    ],
    "U4 1.2D+W+L+0.5Lr (-y)": [
-    -0.2,
-    -1.5,
-    174.6
+    -0.0,
+    0.0,
+    129.3
    ],
    "U4 1.2D+W+L+0.5Lr (x)": [
-    -0.2,
-    -1.4,
-    178.3
+    -0.0,
+    -0.0,
+    130.8
    ],
    "U5 0.9D+W (+y)": [
-    -0.1,
-    -0.6,
-    89.7
+    -0.0,
+    -0.0,
+    66.4
    ],
    "U5 0.9D+W (-y)": [
-    -0.1,
-    -0.7,
-    82.2
+    -0.0,
+    0.0,
+    63.3
    ],
    "U5 0.9D+W (x)": [
-    -0.1,
-    -0.6,
-    85.9
+    -0.0,
+    -0.0,
+    64.8
    ],
    "S1 D+L (all)": [
-    -0.1,
-    -1.3,
-    165.2
+    -0.0,
+    -0.0,
+    120.5
    ],
    "S1 D+L (ends)": [
-    -0.1,
-    -1.3,
-    163.2
+    -0.0,
+    -0.0,
+    117.9
    ],
    "S1 D+L (mid)": [
-    -0.1,
-    -0.7,
-    111.0
+    -0.0,
+    -0.0,
+    84.6
    ],
    "S2 L (all)": [
     -0.0,
-    -0.6,
-    56.1
+    -0.0,
+    38.6
    ],
    "S2 L (ends)": [
     -0.0,
-    -0.6,
-    54.2
+    -0.0,
+    35.9
    ],
    "S2 L (mid)": [
     -0.0,
     0.0,
-    2.0
+    2.7
    ],
    "S3 W (+y)": [
-    0.0,
-    0.1,
-    -8.4
+    -0.0,
+    -0.0,
+    -7.4
    ],
    "S3 W (x)": [
     -0.0,
-    0.0,
-    -12.2
+    -0.0,
+    -8.9
    ]
   },
   "C4 4/B": {
    "U1 1.4D": [
-    -0.4,
     -0.0,
-    50.9
+    0.0,
+    60.8
    ],
    "U2 1.2D+1.6L+0.5Lr (all)": [
-    -0.6,
-    -0.1,
-    72.5
+    -0.0,
+    0.0,
+    95.7
    ],
    "U2 1.2D+1.6L+0.5Lr (ends)": [
-    -0.4,
-    -0.1,
-    73.3
+    -0.0,
+    0.0,
+    103.2
    ],
    "U2 1.2D+1.6L+0.5Lr (mid)": [
-    -0.5,
     -0.0,
-    44.0
+    0.0,
+    45.9
    ],
    "U3 1.2D+1.6Lr+L": [
-    -0.5,
-    -0.1,
-    64.6
+    -0.0,
+    0.0,
+    82.6
    ],
    "U4 1.2D+W+L+0.5Lr (+y)": [
-    -0.4,
     -0.0,
-    59.2
+    -0.0,
+    73.1
    ],
    "U4 1.2D+W+L+0.5Lr (-y)": [
-    -0.5,
-    -0.1,
-    57.6
+    -0.0,
+    0.0,
+    77.1
    ],
    "U4 1.2D+W+L+0.5Lr (x)": [
-    -0.5,
-    -0.1,
-    58.2
+    -0.0,
+    0.0,
+    74.8
    ],
    "U5 0.9D+W (+y)": [
-    -0.2,
-    0.0,
-    29.8
+    -0.0,
+    -0.0,
+    32.4
    ],
    "U5 0.9D+W (-y)": [
-    -0.2,
-    -0.1,
-    28.2
+    -0.0,
+    0.0,
+    36.3
    ],
    "U5 0.9D+W (x)": [
-    -0.2,
     -0.0,
-    28.8
+    0.0,
+    34.0
    ],
    "S1 D+L (all)": [
-    -0.4,
-    -0.1,
-    53.7
+    -0.0,
+    0.0,
+    69.9
    ],
    "S1 D+L (ends)": [
-    -0.3,
-    -0.1,
-    54.2
+    -0.0,
+    0.0,
+    74.6
    ],
    "S1 D+L (mid)": [
-    -0.4,
     -0.0,
-    35.9
+    0.0,
+    38.7
    ],
    "S2 L (all)": [
-    -0.1,
     -0.0,
-    17.3
+    0.0,
+    26.4
    ],
    "S2 L (ends)": [
     -0.0,
-    -0.0,
-    17.8
+    0.0,
+    31.1
    ],
    "S2 L (mid)": [
-    -0.1,
+    -0.0,
     0.0,
-    -0.5
+    -4.7
    ],
    "S3 W (+y)": [
-    0.0,
-    0.1,
-    -3.0
+    -0.0,
+    -0.0,
+    -6.7
    ],
    "S3 W (x)": [
     0.0,
-    0.0,
-    -4.0
+    -0.0,
+    -5.1
    ]
   },
   "C4 9/B": {
    "U1 1.4D": [
-    0.1,
-    0.6,
-    72.7
+    -0.0,
+    0.0,
+    75.1
    ],
    "U2 1.2D+1.6L+0.5Lr (all)": [
-    0.2,
-    1.1,
-    106.0
+    -0.0,
+    0.0,
+    109.8
    ],
    "U2 1.2D+1.6L+0.5Lr (ends)": [
-    0.2,
-    1.1,
-    105.2
+    -0.0,
+    0.0,
+    117.7
    ],
    "U2 1.2D+1.6L+0.5Lr (mid)": [
-    0.1,
-    0.5,
-    65.3
+    -0.0,
+    0.0,
+    58.6
    ],
    "U3 1.2D+1.6Lr+L": [
-    0.2,
-    0.9,
-    95.2
+    -0.0,
+    0.0,
+    98.3
    ],
    "U4 1.2D+W+L+0.5Lr (+y)": [
-    0.2,
-    1.0,
-    87.2
+    -0.0,
+    0.0,
+    86.3
    ],
    "U4 1.2D+W+L+0.5Lr (-y)": [
-    0.2,
-    0.9,
-    85.9
+    -0.0,
+    0.0,
+    91.2
    ],
    "U4 1.2D+W+L+0.5Lr (x)": [
-    0.1,
-    0.9,
-    86.5
+    -0.0,
+    0.0,
+    88.7
    ],
    "U5 0.9D+W (+y)": [
-    0.1,
-    0.5,
-    43.5
+    -0.0,
+    0.0,
+    41.0
    ],
    "U5 0.9D+W (-y)": [
-    0.1,
-    0.3,
-    42.2
+    -0.0,
+    0.0,
+    46.0
    ],
    "U5 0.9D+W (x)": [
-    0.1,
-    0.4,
-    42.8
+    -0.0,
+    0.0,
+    43.4
    ],
    "S1 D+L (all)": [
-    0.1,
-    0.8,
-    77.9
+    -0.0,
+    0.0,
+    80.7
    ],
    "S1 D+L (ends)": [
-    0.1,
-    0.8,
-    77.4
+    -0.0,
+    0.0,
+    85.6
    ],
    "S1 D+L (mid)": [
-    0.1,
-    0.4,
-    52.4
+    -0.0,
+    0.0,
+    48.7
    ],
    "S2 L (all)": [
+    -0.0,
     0.0,
-    0.4,
-    26.0
+    27.0
    ],
    "S2 L (ends)": [
     0.0,
-    0.4,
-    25.5
+    0.0,
+    32.0
    ],
    "S2 L (mid)": [
     -0.0,
-    -0.0,
-    0.5
+    0.0,
+    -5.0
    ],
    "S3 W (+y)": [
-    0.0,
-    0.1,
-    -3.2
+    -0.0,
+    -0.0,
+    -7.3
    ],
    "S3 W (x)": [
-    -0.0,
     0.0,
-    -4.0
+    -0.0,
+    -4.9
    ]
   },
   "C4 10/B": {
    "U1 1.4D": [
     -0.0,
-    -0.5,
-    195.3
+    -0.0,
+    153.0
    ],
    "U2 1.2D+1.6L+0.5Lr (all)": [
     -0.0,
-    -0.6,
-    270.3
+    -0.0,
+    218.1
    ],
    "U2 1.2D+1.6L+0.5Lr (ends)": [
-    0.0,
-    -0.6,
-    267.7
+    -0.0,
+    -0.0,
+    214.2
    ],
    "U2 1.2D+1.6L+0.5Lr (mid)": [
-    -0.1,
-    -0.4,
-    176.0
+    -0.0,
+    -0.0,
+    140.2
    ],
    "U3 1.2D+1.6Lr+L": [
     -0.0,
-    -0.6,
-    247.0
+    -0.0,
+    198.9
    ],
    "U4 1.2D+W+L+0.5Lr (+y)": [
     -0.0,
-    -0.5,
-    225.6
+    -0.0,
+    183.9
    ],
    "U4 1.2D+W+L+0.5Lr (-y)": [
     -0.0,
-    -0.6,
-    217.5
+    0.0,
+    173.1
    ],
    "U4 1.2D+W+L+0.5Lr (x)": [
     -0.0,
-    -0.5,
-    221.9
+    -0.0,
+    178.9
    ],
    "U5 0.9D+W (+y)": [
     -0.0,
-    -0.2,
-    117.2
+    -0.0,
+    94.9
    ],
    "U5 0.9D+W (-y)": [
     -0.0,
-    -0.3,
-    109.1
+    0.0,
+    84.0
    ],
    "U5 0.9D+W (x)": [
     -0.0,
-    -0.3,
-    113.5
+    -0.0,
+    89.8
    ],
    "S1 D+L (all)": [
     -0.0,
-    -0.5,
-    200.1
+    -0.0,
+    160.3
    ],
    "S1 D+L (ends)": [
-    0.0,
-    -0.5,
-    198.5
+    -0.0,
+    -0.0,
+    157.9
    ],
    "S1 D+L (mid)": [
-    -0.1,
-    -0.4,
-    141.2
+    -0.0,
+    -0.0,
+    111.7
    ],
    "S2 L (all)": [
     -0.0,
-    -0.1,
-    60.6
+    0.0,
+    51.1
    ],
    "S2 L (ends)": [
     0.0,
-    -0.1,
-    58.9
+    -0.0,
+    48.7
    ],
    "S2 L (mid)": [
-    -0.1,
-    0.0,
-    1.7
-   ],
-   "S3 W (+y)": [
-    0.0,
-    0.1,
-    -8.4
-   ],
-   "S3 W (x)": [
     -0.0,
     0.0,
-    -12.1
+    2.4
+   ],
+   "S3 W (+y)": [
+    -0.0,
+    -0.0,
+    -3.5
+   ],
+   "S3 W (x)": [
+    0.0,
+    0.0,
+    -8.6
    ]
   },
   "C4 11/B": {
    "U1 1.4D": [
-    0.3,
-    1.2,
-    167.3
+    -0.0,
+    0.0,
+    204.9
    ],
    "U2 1.2D+1.6L+0.5Lr (all)": [
-    0.3,
-    2.2,
-    220.8
+    -0.0,
+    0.0,
+    296.5
    ],
    "U2 1.2D+1.6L+0.5Lr (ends)": [
-    0.4,
-    2.2,
-    222.3
+    0.0,
+    0.0,
+    297.4
    ],
    "U2 1.2D+1.6L+0.5Lr (mid)": [
-    0.2,
-    1.1,
-    146.1
+    -0.0,
+    0.0,
+    180.6
    ],
    "U3 1.2D+1.6Lr+L": [
-    0.3,
-    1.9,
-    202.8
+    -0.0,
+    0.0,
+    266.2
    ],
    "U4 1.2D+W+L+0.5Lr (+y)": [
-    0.3,
-    1.9,
-    187.3
+    -0.0,
+    0.0,
+    270.6
    ],
    "U4 1.2D+W+L+0.5Lr (-y)": [
-    0.2,
-    1.8,
-    180.0
+    -0.0,
+    0.0,
+    219.1
    ],
    "U4 1.2D+W+L+0.5Lr (x)": [
-    0.2,
-    1.8,
-    184.4
+    -0.0,
+    0.0,
+    245.6
    ],
    "U5 0.9D+W (+y)": [
-    0.2,
-    0.9,
-    101.5
+    -0.0,
+    -0.0,
+    149.0
    ],
    "U5 0.9D+W (-y)": [
-    0.1,
-    0.8,
-    94.2
+    -0.0,
+    0.0,
+    97.5
    ],
    "U5 0.9D+W (x)": [
-    0.1,
-    0.8,
-    98.6
+    -0.0,
+    0.0,
+    123.9
    ],
    "S1 D+L (all)": [
-    0.2,
-    1.6,
-    165.2
+    -0.0,
+    0.0,
+    218.2
    ],
    "S1 D+L (ends)": [
-    0.3,
-    1.6,
-    166.1
+    -0.0,
+    0.0,
+    218.8
    ],
    "S1 D+L (mid)": [
-    0.1,
-    0.9,
-    118.5
+    -0.0,
+    0.0,
+    145.8
    ],
    "S2 L (all)": [
+    -0.0,
     0.0,
-    0.7,
-    45.7
+    71.9
    ],
    "S2 L (ends)": [
-    0.1,
-    0.7,
-    46.7
+    0.0,
+    0.0,
+    72.4
    ],
    "S2 L (mid)": [
     -0.0,
-    0.0,
-    -1.0
+    -0.0,
+    -0.6
    ],
    "S3 W (+y)": [
-    0.0,
-    0.1,
-    -6.0
+    -0.0,
+    -0.0,
+    17.3
    ],
    "S3 W (x)": [
-    -0.0,
     0.0,
-    -8.9
+    0.0,
+    -7.8
    ]
   }
  },
  "member_env": {
   "1": {
-   "Nt": 260.3063498342222,
-   "Nc": -99.58613308159549,
-   "V": 71.50211430439043,
-   "M": 59.92874268910583,
-   "My": 4.953381235672756
+   "Nt": 332.3281714200115,
+   "Nc": -65.8807576676667,
+   "V": 96.58635029720946,
+   "M": 82.81917332496656,
+   "My": 8.079592961309089
   },
   "2": {
-   "Nt": 2.4603650672361253e-09,
-   "Nc": -89.36216945655084,
-   "V": 113.61612591652904,
-   "M": 128.6880793648386,
-   "My": 8.148988222972624
+   "Nt": 3.973150342062581e-09,
+   "Nc": -111.22705092029925,
+   "V": 117.24785793286478,
+   "M": 137.19497235022192,
+   "My": 7.6148668932919374
   },
   "3": {
-   "Nt": 96.37782257415905,
-   "Nc": -2.373180754634177,
-   "V": 23.870397843442504,
-   "M": 30.507273457083933,
-   "My": 7.809583598889014
+   "Nt": 151.34911140174194,
+   "Nc": -8.547841414605488,
+   "V": 24.63246631745688,
+   "M": 29.39330202430096,
+   "My": 8.955403996756674
   },
   "4": {
-   "Nt": 239.38130385529112,
-   "Nc": -278.1698570808839,
-   "V": 59.596312049041956,
-   "M": 56.467622708318615,
-   "My": 8.71359201343271
+   "Nt": 220.65706881571467,
+   "Nc": -294.97311092657884,
+   "V": 56.48618814034449,
+   "M": 52.56109813434854,
+   "My": 8.817973620928257
   },
   "5": {
-   "Nt": 31.62523966476374,
+   "Nt": 10.451432905473531,
    "Nc": 0,
-   "V": 87.6935179316197,
-   "M": 114.26535908329303,
-   "My": 4.363323025605345
+   "V": 29.251953837382455,
+   "M": 57.52884254177564,
+   "My": 6.272065779076517
   },
   "6": {
-   "Nt": 44.21022955633705,
-   "Nc": -9.411409521041222,
-   "V": 164.6235607654047,
-   "M": 249.31412455642905,
-   "My": 0.20834160758135883
+   "Nt": 10.803254718236024,
+   "Nc": 0,
+   "V": 29.25195384262327,
+   "M": 57.528842549059696,
+   "My": 4.6920494489732786e-09
   },
   "7": {
-   "Nt": 15.183917074319496,
-   "Nc": 0,
-   "V": 113.0722432846881,
-   "M": 165.45320430264997,
-   "My": 0.4905019772329914
+   "Nt": 0,
+   "Nc": -1.3506211022800627,
+   "V": 8.188953845572142,
+   "M": 16.10494256130483,
+   "My": 6.272065779660034
   },
   "8": {
    "Nt": 0,
-   "Nc": -15.599929840485443,
-   "V": 99.63885304922579,
-   "M": 163.22907079013987,
-   "My": 0.7643112215261475
+   "Nc": -1.5278995854135244,
+   "V": 8.188953850223465,
+   "M": 16.104942567726305,
+   "My": 2.5477997378509086e-09
   },
   "9": {
-   "Nt": 8.903870132692632,
-   "Nc": -2.8741689188314474,
-   "V": 151.31282197521404,
-   "M": 169.88390803158615,
-   "My": 0.2404356337927081
+   "Nt": 0,
+   "Nc": -82.49980240949029,
+   "V": 3.5902068456525407,
+   "M": 6.547216320136869,
+   "My": 0.8261422309929165
   },
   "10": {
-   "Nt": 37.77647857633494,
-   "Nc": -10.68290489430879,
-   "V": 153.25205630675055,
-   "M": 165.0979510190164,
-   "My": 0.3742535525467416
+   "Nt": 60.18149585904042,
+   "Nc": 0,
+   "V": 3.8477475831466923,
+   "M": 7.174274531048759,
+   "My": 0.6826769449317105
   },
   "11": {
-   "Nt": 26.459808770324358,
-   "Nc": 0,
-   "V": 72.48171126919131,
-   "M": 93.83478950091053,
-   "My": 3.3275169605552555
+   "Nt": 0,
+   "Nc": -13.293679273693169,
+   "V": 0.5030693324683058,
+   "M": 0.9426753364486266,
+   "My": 0.2505592071720558
   },
   "12": {
    "Nt": 0,
-   "Nc": -22.065445944111527,
-   "V": 16.215400288195468,
-   "M": 22.065606245690837,
-   "My": 3.612967017897558
+   "Nc": -33.49560708829997,
+   "V": 0.2930002499787613,
+   "M": 0.5355545780059369,
+   "My": 0.28321766870576165
   },
   "13": {
-   "Nt": 0,
-   "Nc": -17.06814350059212,
-   "V": 16.766400318062615,
-   "M": 22.993870180893065,
-   "My": 3.9401412567744423
+   "Nt": 7.772157401293265,
+   "Nc": -11.491398473675668,
+   "V": 0.6486698292658645,
+   "M": 1.5005361468447758,
+   "My": 1.342793460880386
   },
   "14": {
    "Nt": 0,
-   "Nc": -75.56308536276164,
-   "V": 22.67078340850039,
-   "M": 41.09110721254666,
-   "My": 29.45507043145961
+   "Nc": -18.552133419885696,
+   "V": 0.4645480140365935,
+   "M": 1.1327684947617185,
+   "My": 0.1082860953519549
   },
   "15": {
-   "Nt": 49.63383447066225,
-   "Nc": 0,
-   "V": 18.694211650477126,
-   "M": 34.17985522561346,
-   "My": 35.12022413623436
+   "Nt": 0,
+   "Nc": -21.956446271138088,
+   "V": 0.5349350917954833,
+   "M": 1.2470950162459686,
+   "My": 0.2730657252322893
   },
   "16": {
    "Nt": 0,
-   "Nc": -23.583305566409535,
-   "V": 5.170553472809917,
-   "M": 9.51165030263009,
-   "My": 33.704426874628
+   "Nc": -52.50389434756353,
+   "V": 1.2708350051782702,
+   "M": 2.6180032686868957,
+   "My": 0.22008215541353066
   },
   "17": {
    "Nt": 0,
-   "Nc": -49.54564333468538,
-   "V": 2.4175921035754935,
-   "M": 4.415539266102868,
-   "My": 32.4379371199656
+   "Nc": -33.57631845428093,
+   "V": 1.3572916066382956,
+   "M": 2.4955608221064955,
+   "My": 0.9076199740321662
   },
   "18": {
    "Nt": 0,
-   "Nc": -22.030885666533983,
-   "V": 1.34187374298425,
-   "M": 3.3273233234596096,
-   "My": 41.61445353545152
+   "Nc": -40.91552377962813,
+   "V": 0.42704594878323315,
+   "M": 0.780198029588353,
+   "My": 0.2981239834733565
   },
   "19": {
    "Nt": 0,
-   "Nc": -19.38251635809422,
-   "V": 5.983876775237857,
-   "M": 11.680509827639547,
-   "My": 53.9911025727835
+   "Nc": -20.54069292025577,
+   "V": 0.649611465672168,
+   "M": 1.6118594049619257,
+   "My": 0.1537175830593666
   },
   "20": {
    "Nt": 0,
-   "Nc": -30.956375110158007,
-   "V": 2.3216256593529643,
-   "M": 5.5404187540058025,
-   "My": 64.37698002525823
+   "Nc": -45.62868007913067,
+   "V": 7.146804639524542,
+   "M": 16.02173492852013,
+   "My": 0.5513846002864331
   },
   "21": {
    "Nt": 0,
-   "Nc": -37.79228062349827,
-   "V": 1.9832446742123322,
-   "M": 4.572767272432922,
-   "My": 39.69409622308711
+   "Nc": -71.23296784370645,
+   "V": 7.184960450247996,
+   "M": 15.946422185803794,
+   "My": 0.3579103047682805
   },
   "22": {
-   "Nt": 0,
-   "Nc": -20.408026662136923,
-   "V": 5.533297606587732,
-   "M": 11.053670416536976,
-   "My": 48.33025237760527
+   "Nt": 77.74400061291601,
+   "Nc": 0,
+   "V": 0.8975009297220217,
+   "M": 1.6544110923230881,
+   "My": 0.19305052493371508
   },
   "23": {
-   "Nt": 0,
-   "Nc": -54.31011155036873,
-   "V": 2.814221234835145,
-   "M": 5.137828887233857,
-   "My": 59.196963832811036
+   "Nt": 112.14239516237625,
+   "Nc": 0,
+   "V": 0.7735933777696377,
+   "M": 1.4913276966460345,
+   "My": 0.2436011495546772
   },
   "24": {
-   "Nt": 0,
-   "Nc": -22.517931866428782,
-   "V": 1.6224295776170168,
-   "M": 4.030962464359402,
-   "My": 52.76456414401181
+   "Nt": 84.86976078596142,
+   "Nc": 0,
+   "V": 0.7309828293259385,
+   "M": 1.4175120676984947,
+   "My": 0.4429466521035945
   },
   "25": {
-   "Nt": 0,
-   "Nc": -49.93715076904866,
-   "V": 24.398645768623737,
-   "M": 58.18607053064886,
-   "My": 52.99135727322071
+   "Nt": 78.20299056791798,
+   "Nc": 0,
+   "V": 1.1680652829728002,
+   "M": 2.1548930142792004,
+   "My": 0.13958274789343456
   },
   "26": {
-   "Nt": 0,
-   "Nc": -45.33959764126672,
-   "V": 15.682322055766683,
-   "M": 36.64071820568157,
-   "My": 47.20541490427535
+   "Nt": 102.4994286306794,
+   "Nc": 0,
+   "V": 1.06496492687101,
+   "M": 2.041318753587158,
+   "My": 0.06462651159078867
   },
   "27": {
-   "Nt": 25.931548237102035,
-   "Nc": 0,
-   "V": 10.190065391008185,
-   "M": 18.613727552273154,
-   "My": 4.639836941557434
+   "Nt": 0,
+   "Nc": -431.15545282129125,
+   "V": 0.46082900021277134,
+   "M": 1.1101508493948788,
+   "My": 4.208275093709995
   },
   "28": {
-   "Nt": 44.722725119218694,
+   "Nt": 361.9140814004402,
    "Nc": 0,
-   "V": 3.8742290060289037,
-   "M": 7.234832770700309,
-   "My": 3.312939369317777
+   "V": 3.636691794507449,
+   "M": 10.013498309332078,
+   "My": 4.457090943265595
   },
   "29": {
-   "Nt": 28.130508153537143,
-   "Nc": 0,
-   "V": 6.167153004309133,
-   "M": 11.384212803214378,
-   "My": 3.458657225874763
+   "Nt": 0,
+   "Nc": -102.56141911882426,
+   "V": 3.8170173848579356,
+   "M": 11.985423850615291,
+   "My": 4.110316111671747
   },
   "30": {
-   "Nt": 27.717592804624122,
-   "Nc": 0,
-   "V": 11.02048564634208,
-   "M": 20.125000588284898,
-   "My": 3.2147057194420685
+   "Nt": 0,
+   "Nc": -112.17934550686475,
+   "V": 1.2331757039332967,
+   "M": 2.0878496886101368,
+   "My": 3.785443468761459
   },
   "31": {
-   "Nt": 33.532695197603545,
-   "Nc": 0,
-   "V": 7.237195949657928,
-   "M": 13.367429450376456,
-   "My": 5.385113221228046
+   "Nt": 0,
+   "Nc": -176.49548264420474,
+   "V": 0.5774869649427621,
+   "M": 1.684489796917141,
+   "My": 1.0910245083840415
   },
   "32": {
-   "Nt": 0,
-   "Nc": -378.82496330698905,
-   "V": 0.5008976602584346,
-   "M": 1.2637889775235773,
-   "My": 9.9331709624767
+   "Nt": 70.6534480807123,
+   "Nc": 0,
+   "V": 1.1814485416608491,
+   "M": 2.975736363812461,
+   "My": 1.7117917154417006
   },
   "33": {
-   "Nt": 357.08720118966113,
+   "Nt": 239.5156124171425,
    "Nc": 0,
-   "V": 1.8466943147887538,
-   "M": 4.63831637684597,
-   "My": 5.197686921637429
+   "V": 1.1983587657555228,
+   "M": 2.221958937276351,
+   "My": 2.3433366027689866
   },
   "34": {
-   "Nt": 5.576536283170826,
-   "Nc": -3.279148715053179,
-   "V": 1.6619986561087345,
-   "M": 4.403014958529774,
-   "My": 5.745483324593357
+   "Nt": 0,
+   "Nc": -346.7865979700058,
+   "V": 0.6746014449734318,
+   "M": 1.7155882434718652,
+   "My": 1.5376800951778034
   },
   "35": {
-   "Nt": 0,
-   "Nc": -92.65770920039772,
-   "V": 0.7561893285920563,
-   "M": 1.013359108363146,
-   "My": 5.081583836787009
+   "Nt": 108.0941103766887,
+   "Nc": 0,
+   "V": 1.2329277414677893,
+   "M": 3.4102058066799024,
+   "My": 0.2628971623323407
   },
   "36": {
    "Nt": 0,
-   "Nc": -177.88327882704846,
-   "V": 0.5954090520992512,
-   "M": 1.6408384356385257,
-   "My": 5.094359319347401
+   "Nc": -247.8503607724961,
+   "V": 0.6417871760080349,
+   "M": 2.3005631488183216,
+   "My": 1.6689916918784768
   },
   "37": {
-   "Nt": 136.459659562311,
-   "Nc": 0,
-   "V": 0.4389574530265665,
-   "M": 0.715423753505284,
-   "My": 6.103679881906531
+   "Nt": 0,
+   "Nc": -78.77476103163357,
+   "V": 0.5015180219312105,
+   "M": 0.9910418512134526,
+   "My": 0.044543170543495506
   },
   "38": {
-   "Nt": 297.5224414676329,
+   "Nt": 94.96237064291994,
    "Nc": 0,
-   "V": 0.6888054049505238,
-   "M": 0.9123701510900408,
-   "My": 5.075823263545041
+   "V": 0.2940623938267393,
+   "M": 0.3551353178333442,
+   "My": 0.1376811180875021
   },
   "39": {
    "Nt": 0,
-   "Nc": -340.56312406578286,
-   "V": 0.3950101350319068,
-   "M": 1.035017727263301,
-   "My": 5.507505270702236
+   "Nc": -23.45634592104652,
+   "V": 0.29134915096715525,
+   "M": 0.6567289330608548,
+   "My": 0.4302356667697704
   },
   "40": {
-   "Nt": 160.97108278763366,
-   "Nc": 0,
-   "V": 0.44152911201638145,
-   "M": 0.7654109487534759,
-   "My": 7.686604593566413
+   "Nt": 0,
+   "Nc": -36.06684715797914,
+   "V": 0.791718984822452,
+   "M": 1.8438896819244173,
+   "My": 0.13063905700950088
   },
   "41": {
-   "Nt": 0,
-   "Nc": -208.66125832873863,
-   "V": 0.6404034471785714,
-   "M": 1.8596741342894711,
-   "My": 9.633142635827797
+   "Nt": 0.38339478885117995,
+   "Nc": -11.422295085026045,
+   "V": 0.31464509763250387,
+   "M": 0.4051878804454955,
+   "My": 1.187816898587418
   },
   "42": {
-   "Nt": 0,
-   "Nc": -136.01682491239544,
-   "V": 0.46782633053078154,
-   "M": 0.8439090409149841,
-   "My": 1.0884508114089446
+   "Nt": 35.60347214980752,
+   "Nc": 0,
+   "V": 2.0558100560236308,
+   "M": 6.054755292174343,
+   "My": 1.2911173516277914
   },
   "43": {
-   "Nt": 143.65796837934738,
-   "Nc": 0,
-   "V": 0.32435879584865646,
-   "M": 0.5481487125045101,
-   "My": 2.3188018415947593
+   "Nt": 0,
+   "Nc": -42.46124888966975,
+   "V": 0.6226133723963443,
+   "M": 1.5228561992927292,
+   "My": 0.05459689983664908
   },
   "44": {
-   "Nt": 0.22762143047408578,
-   "Nc": -7.621671001071157,
-   "V": 0.25275274504384293,
-   "M": 0.5365801885752051,
-   "My": 2.9215715377953133
+   "Nt": 77.42375718580904,
+   "Nc": 0,
+   "V": 2.0355854973052576,
+   "M": 5.951865422116536,
+   "My": 0.48356402823488326
   },
   "45": {
    "Nt": 0,
-   "Nc": -53.828609346738844,
-   "V": 0.3140628002806687,
-   "M": 0.8397659582964904,
-   "My": 0.9978539649188335
+   "Nc": -81.01918226894104,
+   "V": 0.44342991747133553,
+   "M": 0.6892543999610478,
+   "My": 0.4534615505106131
   },
   "46": {
    "Nt": 0,
-   "Nc": -4.295324799722977,
-   "V": 0.35262618813838376,
-   "M": 0.5726872205628869,
-   "My": 2.9300672905880347
+   "Nc": -161.25838547062705,
+   "V": 0.47376621934403124,
+   "M": 0.9235441570747973,
+   "My": 0.21173990760420852
   },
   "47": {
-   "Nt": 50.68490923924108,
-   "Nc": 0,
-   "V": 1.3277825763116984,
-   "M": 3.702870842196624,
-   "My": 2.0731953317281366
+   "Nt": 13.942404815223828,
+   "Nc": -10.384081827557576,
+   "V": 0.37008728907786564,
+   "M": 0.9729139654998198,
+   "My": 0.27731480734355285
   },
   "48": {
-   "Nt": 0,
-   "Nc": -56.98498781657271,
-   "V": 0.15919651757465653,
-   "M": 0.45318841581813357,
-   "My": 3.685054133871592
+   "Nt": 129.34348835843159,
+   "Nc": 0,
+   "V": 0.3172188019600921,
+   "M": 0.6075809261843697,
+   "My": 1.1335412092020176
   },
   "49": {
-   "Nt": 44.658204673556455,
-   "Nc": 0,
-   "V": 0.8820006620763939,
-   "M": 2.3353767792623716,
-   "My": 1.365056491842761
+   "Nt": 0.12092131301132411,
+   "Nc": -1.033622672309417,
+   "V": 40.8856021983833,
+   "M": 80.40835097782494,
+   "My": 3.126176739698394e-09
   },
   "50": {
-   "Nt": 0.393973805970516,
-   "Nc": -6.852632577985498,
-   "V": 0.3179982062932413,
-   "M": 0.492513420913535,
-   "My": 0.9312027247819485
+   "Nt": 0.007067976666234799,
+   "Nc": -1.0829273468934393,
+   "V": 5.30662242421772,
+   "M": 10.436357408945737,
+   "My": 2.8626174944368367e-09
   },
   "51": {
    "Nt": 0,
-   "Nc": -136.84647422210207,
-   "V": 0.37784590283467756,
-   "M": 0.6849395741490553,
-   "My": 7.292880316934215
+   "Nc": -1.489215072571009,
+   "V": 40.88560220042675,
+   "M": 80.40835098164929,
+   "My": 2.9797523781738276e-09
   },
   "52": {
-   "Nt": 6.104470376090822,
-   "Nc": 0,
-   "V": 0.26130290869582407,
-   "M": 0.5056366381520354,
-   "My": 1.913790864855261
+   "Nt": 0.003576917359751519,
+   "Nc": -1.1640174252623336,
+   "V": 5.3066224252023,
+   "M": 10.436357410958784,
+   "My": 2.8605249946522805e-09
   },
   "53": {
-   "Nt": 124.91964289209926,
-   "Nc": 0,
-   "V": 0.33130866347224086,
-   "M": 0.5595346369374071,
-   "My": 1.6511549416220503
+   "Nt": 0.48946971951341267,
+   "Nc": -1.6499597640230363,
+   "V": 40.88560220112249,
+   "M": 80.40835098329876,
+   "My": 2.8314184052913305e-09
   },
   "54": {
    "Nt": 0,
-   "Nc": -27.193017376613298,
-   "V": 22.468279244450688,
-   "M": 28.42465721311168,
-   "My": 0.25453363374401394
+   "Nc": -1.2104353424259542,
+   "V": 5.306622426081539,
+   "M": 10.43635741255773,
+   "My": 3.1368308131551894e-09
   },
   "55": {
-   "Nt": 0,
-   "Nc": -16.629515452574427,
-   "V": 17.851667916930154,
-   "M": 27.30746073068441,
-   "My": 0.6802160055862257
+   "Nt": 25.009373353966005,
+   "Nc": -11.633580914938406,
+   "V": 40.88560220202186,
+   "M": 80.40835098484526,
+   "My": 2.683082173104978e-09
   },
   "56": {
    "Nt": 0,
-   "Nc": -9.5423251856484,
-   "V": 16.99624179337215,
-   "M": 21.636164139046578,
-   "My": 0.7641886998419305
+   "Nc": -1.9854092019523542,
+   "V": 5.30662242637331,
+   "M": 10.436357413147368,
+   "My": 3.413136202834455e-09
   },
   "57": {
-   "Nt": 0,
-   "Nc": -18.884918595352367,
-   "V": 23.2704890415631,
-   "M": 25.151065400853962,
-   "My": 0.5411033551956165
+   "Nt": 0.3277088122774744,
+   "Nc": -1.026600129578067,
+   "V": 40.88560220038732,
+   "M": 80.40835098175592,
+   "My": 2.651519132035318e-09
   },
   "58": {
    "Nt": 0,
-   "Nc": -15.474461445851276,
-   "V": 24.16094696051392,
-   "M": 29.616947519830873,
-   "My": 0.9362325920169491
+   "Nc": -2.0847586528636874,
+   "V": 5.306622425431425,
+   "M": 10.436357411194885,
+   "My": 3.6902168674968204e-09
+  },
+  "59": {
+   "Nt": 0.008210476573300346,
+   "Nc": -1.2191212929148594,
+   "V": 40.885602200388135,
+   "M": 80.40835098107965,
+   "My": 2.6199559327588773e-09
+  },
+  "60": {
+   "Nt": 0.032666816362457496,
+   "Nc": -1.1131895664300941,
+   "V": 5.3066224248383005,
+   "M": 10.436357409473425,
+   "My": 3.96729670851248e-09
+  },
+  "61": {
+   "Nt": 0.17974508553480037,
+   "Nc": -1.030720119049903,
+   "V": 40.885602200558736,
+   "M": 80.40835098097101,
+   "My": 2.5884182880409055e-09
+  },
+  "62": {
+   "Nt": 0.2848687920301273,
+   "Nc": -1.7092235706081964,
+   "V": 5.306622424372942,
+   "M": 10.436357408196772,
+   "My": 3.5954729096787654e-09
+  },
+  "63": {
+   "Nt": 4.286393013087709,
+   "Nc": -1.7343152759039504,
+   "V": 33.340977203758634,
+   "M": 65.57058848911045,
+   "My": 2.5568756889526864e-09
+  },
+  "64": {
+   "Nt": 0,
+   "Nc": -1.0058826928775289,
+   "V": 4.381797433018813,
+   "M": 8.617534929093528,
+   "My": 3.2370979979878808e-09
+  },
+  "65": {
+   "Nt": 0,
+   "Nc": -2.241816462960388,
+   "V": 25.796352201964933,
+   "M": 50.732825988706495,
+   "My": 2.7399978674846892e-09
+  },
+  "66": {
+   "Nt": 0,
+   "Nc": -0.757088439591314,
+   "V": 3.4569724407570828,
+   "M": 6.798712448249273,
+   "My": 3.0562143447931957e-09
+  },
+  "67": {
+   "Nt": 0,
+   "Nc": -22.484170480524735,
+   "V": 27.10172719346191,
+   "M": 53.300063471833944,
+   "My": 2.9465164808062384e-09
+  },
+  "68": {
+   "Nt": 0.03282172109974226,
+   "Nc": -0.9750365812594964,
+   "V": 4.381797427742753,
+   "M": 8.617534917964617,
+   "My": 2.8753309178064512e-09
+  },
+  "69": {
+   "Nt": 0,
+   "Nc": -1.820407119875928,
+   "V": 33.1861021834114,
+   "M": 65.26600094831478,
+   "My": 3.340870857737599e-09
+  },
+  "70": {
+   "Nt": 0,
+   "Nc": -2.308649761709802,
+   "V": 5.306622415260491,
+   "M": 10.436357389206853,
+   "My": 2.5791216023973714e-09
+  },
+  "71": {
+   "Nt": 0.6100681884536734,
+   "Nc": -1.0465141250166028,
+   "V": 33.186102185356724,
+   "M": 65.26600095211988,
+   "My": 3.7614886927439535e-09
+  },
+  "72": {
+   "Nt": 0,
+   "Nc": -1.3433760005590727,
+   "V": 5.306622416035269,
+   "M": 10.43635739098302,
+   "My": 2.282911498729945e-09
+  },
+  "73": {
+   "Nt": 0,
+   "Nc": -1.9682036557644822,
+   "V": 33.186102191757364,
+   "M": 65.26600096705357,
+   "My": 4.218526655774823e-09
+  },
+  "74": {
+   "Nt": 0.8553700551234613,
+   "Nc": -1.7053817343171886,
+   "V": 5.306622418470282,
+   "M": 10.436357395444048,
+   "My": 2.061301103417623e-09
+  },
+  "75": {
+   "Nt": 0,
+   "Nc": -30.684305373396207,
+   "V": 33.18610220216368,
+   "M": 65.26600098491875,
+   "My": 4.6755582350233025e-09
+  },
+  "76": {
+   "Nt": 6.145441008696395,
+   "Nc": 0,
+   "V": 5.3066224211208795,
+   "M": 10.436357400382569,
+   "My": 1.9117170360627433e-09
+  },
+  "77": {
+   "Nt": 0,
+   "Nc": -2.485475555486853,
+   "V": 33.186102204547595,
+   "M": 65.26600099021972,
+   "My": 4.778550233286438e-09
+  },
+  "78": {
+   "Nt": 1.2403641178177225,
+   "Nc": -0.7048817917225734,
+   "V": 5.306622422537711,
+   "M": 10.43635740357261,
+   "My": 1.7616798669156663e-09
+  },
+  "79": {
+   "Nt": 0,
+   "Nc": -6.476314776951087,
+   "V": 33.18610220486467,
+   "M": 65.26600099169215,
+   "My": 4.881534987344338e-09
+  },
+  "80": {
+   "Nt": 6.018094781610097,
+   "Nc": 0,
+   "V": 5.306622423663764,
+   "M": 10.436357406589924,
+   "My": 1.6116426405227147e-09
+  },
+  "81": {
+   "Nt": 0,
+   "Nc": -1.7057969601289322,
+   "V": 33.18610220527158,
+   "M": 65.26600099346948,
+   "My": 4.983721918483397e-09
+  },
+  "82": {
+   "Nt": 0.6155397186082212,
+   "Nc": -0.9195880523026517,
+   "V": 5.306622424716184,
+   "M": 10.43635740958868,
+   "My": 1.8502504854633894e-09
+  },
+  "83": {
+   "Nt": 17.43477568526477,
+   "Nc": -14.323400608200796,
+   "V": 33.186102207260404,
+   "M": 65.2660009973609,
+   "My": 5.085898324708182e-09
+  },
+  "84": {
+   "Nt": 6.687976105390794,
+   "Nc": 0,
+   "V": 5.306622426205729,
+   "M": 10.436357412673205,
+   "My": 2.0888583977113352e-09
+  },
+  "85": {
+   "Nt": 0.03367018611222647,
+   "Nc": -1.5785169939693617,
+   "V": 33.186102207975814,
+   "M": 65.26600099848247,
+   "My": 4.9867454554597405e-09
+  },
+  "86": {
+   "Nt": 1.182099543384942,
+   "Nc": -0.7375708773636689,
+   "V": 5.306622427106038,
+   "M": 10.436357413943313,
+   "My": 2.2974466089981103e-09
+  },
+  "87": {
+   "Nt": 0,
+   "Nc": -7.262706315558198,
+   "V": 33.18610220851055,
+   "M": 65.26600099918774,
+   "My": 4.887581239731986e-09
+  },
+  "88": {
+   "Nt": 6.701444179007268,
+   "Nc": 0,
+   "V": 5.306622427568031,
+   "M": 10.436357414366805,
+   "My": 2.50603487232659e-09
+  },
+  "89": {
+   "Nt": 0,
+   "Nc": -1.2762222548260937,
+   "V": 33.18610220809946,
+   "M": 65.26600099734249,
+   "My": 4.789822355411032e-09
+  },
+  "90": {
+   "Nt": 0.24589407804867847,
+   "Nc": -1.0311762193799041,
+   "V": 5.306622427766208,
+   "M": 10.43635741396021,
+   "My": 2.5269171231162567e-09
+  },
+  "91": {
+   "Nt": 11.00386451918235,
+   "Nc": -10.864960116841976,
+   "V": 1.48999581118731e-13,
+   "M": 0,
+   "My": 0
+  },
+  "92": {
+   "Nt": 10.530857344577354,
+   "Nc": -11.489715856765198,
+   "V": 1.4349729220243287e-13,
+   "M": 0,
+   "My": 0
+  },
+  "93": {
+   "Nt": 43.68574674550614,
+   "Nc": -3.2833456127214546,
+   "V": 6.569128366904003e-13,
+   "M": 0,
+   "My": 0
+  },
+  "94": {
+   "Nt": 2.986555710554377,
+   "Nc": -44.00328915395903,
+   "V": 6.525833973273039e-13,
+   "M": 0,
+   "My": 0
   },
   "96": {
-   "Nt": 1.0689185235736312,
-   "Nc": 0,
-   "V": 53.928892143744626,
-   "M": 91.6312249046092,
-   "My": 2.1904484831438165
+   "Nt": 0,
+   "Nc": -14.520876198011432,
+   "V": 8.779931878551212,
+   "M": 8.779931878538678,
+   "My": 5.525891099734947e-10
   },
   "97": {
-   "Nt": 0,
-   "Nc": -1.0375874585222276,
-   "V": 13.395045214589844,
-   "M": 21.192963442067146,
-   "My": 1.906148891311894
+   "Nt": 0.11929472180045195,
+   "Nc": -0.012350192513713408,
+   "V": 2.2839318791596406,
+   "M": 2.2839318791499554,
+   "My": 9.232582356619167e-10
   },
   "98": {
-   "Nt": 0,
-   "Nc": -1.721155321043633,
-   "V": 14.11928014716203,
-   "M": 7.088827914763673,
-   "My": 1.9018357895039644
+   "Nt": 29.756629012030455,
+   "Nc": 0,
+   "V": 5.009910250116848e-12,
+   "M": 0,
+   "My": 0
   },
   "99": {
-   "Nt": 1.7276000862760668,
-   "Nc": 0,
-   "V": 5.654386505355522,
-   "M": 4.766592199079043,
-   "My": 3.46060666218371
+   "Nt": 0,
+   "Nc": -13.603738125181849,
+   "V": 8.779931878611327,
+   "M": 8.779931878597019,
+   "My": 4.90341379739273e-10
   },
   "100": {
-   "Nt": 0.4786397944776777,
-   "Nc": -0.11517599733782191,
-   "V": 65.0945896268158,
-   "M": 112.84440196790045,
-   "My": 2.3523096464283775
+   "Nt": 0,
+   "Nc": -0.2858459303316977,
+   "V": 2.283931879352865,
+   "M": 2.2839318793424566,
+   "My": 9.765725355118104e-10
   },
   "101": {
-   "Nt": 0,
-   "Nc": -0.5621682679353966,
-   "V": 6.430235217355718,
-   "M": 8.384322384148593,
-   "My": 2.8787907113003746
+   "Nt": 28.444890050712203,
+   "Nc": 0,
+   "V": 4.947416631506904e-12,
+   "M": 0,
+   "My": 0
   },
   "102": {
    "Nt": 0,
-   "Nc": -3.4279182041504637,
-   "V": 19.1712378332026,
-   "M": 13.871852513702265,
-   "My": 1.595050617730653
+   "Nc": -17.80495310959584,
+   "V": 8.77993187835983,
+   "M": 8.779931878348775,
+   "My": 4.28742200683091e-10
   },
   "103": {
-   "Nt": 3.4593792536202956,
+   "Nt": 0.24331305318581825,
    "Nc": 0,
-   "V": 9.953977876357285,
-   "M": 10.12637072036215,
-   "My": 0.41580554697916555
+   "V": 2.283931879118942,
+   "M": 2.2839318791107646,
+   "My": 1.1342279348375282e-09
   },
   "104": {
-   "Nt": 0,
-   "Nc": -20.86806126627493,
-   "V": 1.1549717343732495,
-   "M": 2.213293094516732,
-   "My": 3.6534359136661787
+   "Nt": 36.22233299119423,
+   "Nc": 0,
+   "V": 3.873211533583648e-12,
+   "M": 0,
+   "My": 0
   },
   "105": {
-   "Nt": 6.746615213861721,
-   "Nc": -0.26646452972394175,
-   "V": 1.758571826221029,
-   "M": 3.1763315491340194,
-   "My": 0.8677265440630876
+   "Nt": 0,
+   "Nc": -14.911504637247322,
+   "V": 8.7799318781659,
+   "M": 8.779931878153349,
+   "My": 3.682598619710736e-10
   },
   "106": {
    "Nt": 0,
-   "Nc": -22.736314716612917,
-   "V": 0.5122050810776059,
-   "M": 1.0880145411704498,
-   "My": 0.28168108370574046
+   "Nc": -0.07589174399544163,
+   "V": 2.2839318786184797,
+   "M": 2.283931878609952,
+   "My": 1.2435984589331817e-09
   },
   "107": {
-   "Nt": 6.437899209505662,
-   "Nc": -0.38218803786610633,
-   "V": 3.581207055524736,
-   "M": 6.497470824773489,
-   "My": 5.462877380023817
+   "Nt": 30.844113229041948,
+   "Nc": 0,
+   "V": 3.939951403715391e-12,
+   "M": 0,
+   "My": 0
   },
   "108": {
-   "Nt": 0.9451610584816331,
-   "Nc": -1.3424979854848842,
-   "V": 5.934289343595822e-14,
-   "M": 0,
-   "My": 0
+   "Nt": 0,
+   "Nc": -7.292693328329937,
+   "V": 1.1149934753262869e-08,
+   "M": 2.0059780103665045e-08,
+   "My": 3.689739738583727e-13
   },
   "109": {
-   "Nt": 2.4865477639369686,
-   "Nc": -0.40505954127576527,
-   "V": 1.202821743391948e-13,
-   "M": 0,
-   "My": 0
+   "Nt": 0,
+   "Nc": -7.069222061259392,
+   "V": 1.037087276611892e-08,
+   "M": 1.8657604172744866e-08,
+   "My": 3.6897396826795526e-13
   },
   "110": {
-   "Nt": 4.05290242445885,
-   "Nc": 0,
-   "V": 1.1608491300369956e-13,
-   "M": 0,
-   "My": 0
+   "Nt": 0,
+   "Nc": -9.938513661209662,
+   "V": 9.094013264654421e-09,
+   "M": 1.6361512616969165e-08,
+   "My": 3.689739758912518e-13
   },
   "111": {
-   "Nt": 0.24646205384229025,
-   "Nc": -2.877042178729606,
-   "V": 5.5862698254853053e-14,
+   "Nt": 0,
+   "Nc": -7.94673948516613,
+   "V": 8.916890817389778e-09,
+   "M": 1.6042523393045016e-08,
+   "My": 3.6897396394808726e-13
+  },
+  "112": {
+   "Nt": 13.614384321135574,
+   "Nc": -10.7499375262115,
+   "V": 6.967220097357356e-14,
    "M": 0,
    "My": 0
   },
-  "112": {
-   "Nt": 0.7558066581192217,
-   "Nc": -2.135485779769602,
-   "V": 6.402513560102427,
-   "M": 10.084017781002885,
-   "My": 0.25394041223630687
-  },
   "113": {
-   "Nt": 2.9626156727685578,
-   "Nc": -1.04833284252856,
-   "V": 6.261318413855849,
-   "M": 9.89046222825861,
-   "My": 0.28096836397989405
+   "Nt": 12.273248895288804,
+   "Nc": -11.485104094900647,
+   "V": 8.667922161440361e-14,
+   "M": 0,
+   "My": 0
+  },
+  "114": {
+   "Nt": 7.369743404161321,
+   "Nc": -20.5751620199689,
+   "V": 2.506356337958963e-13,
+   "M": 0,
+   "My": 0
+  },
+  "115": {
+   "Nt": 20.640673773325748,
+   "Nc": -6.43475491455802,
+   "V": 2.7696360225518448e-14,
+   "M": 0,
+   "My": 0
   },
   "116": {
-   "Nt": 0,
-   "Nc": -274.72861169337705,
-   "V": 2.705009778551674,
-   "M": 7.574027377973369,
-   "My": 6.923947515468781
+   "Nt": 2.938174676363845,
+   "Nc": -45.25136727692881,
+   "V": 1.5867650339328875e-13,
+   "M": 0,
+   "My": 0
   },
   "117": {
-   "Nt": 0,
-   "Nc": -293.36900075399154,
-   "V": 2.0648053295737885,
-   "M": 5.781454919657789,
-   "My": 5.101430445203499
+   "Nt": 47.358826174421615,
+   "Nc": -1.495711635404927,
+   "V": 1.8507870655060424e-13,
+   "M": 0,
+   "My": 0
   },
   "118": {
    "Nt": 0,
-   "Nc": -199.99264477552572,
-   "V": 0.6127914445081621,
-   "M": 1.7158160417505706,
-   "My": 0.4106692261590447
+   "Nc": -3.138222971418858e-13,
+   "V": 1.233097962209825,
+   "M": 1.9162300641625591,
+   "My": 0.2207150821551853
   },
   "119": {
-   "Nt": 0,
-   "Nc": -223.99309237500566,
-   "V": 0.1880688428246266,
-   "M": 0.5265927581458203,
-   "My": 5.09328036784236
-  },
-  "120": {
-   "Nt": 0,
-   "Nc": -73.13899861224866,
-   "V": 0.5603721770905692,
-   "M": 1.569042093491955,
-   "My": 0.29376672163512596
-  },
-  "121": {
-   "Nt": 0,
-   "Nc": -105.84720894575504,
-   "V": 0.18882117756589567,
-   "M": 0.5286992967769799,
-   "My": 3.1864190031121464
+   "Nt": 4.922390620110129e-14,
+   "Nc": -4.937702156870838e-13,
+   "V": 1.2181159819037963,
+   "M": 1.8960889069713227,
+   "My": 0.2788935057016572
   },
   "122": {
    "Nt": 0,
-   "Nc": -270.13114440455365,
-   "V": 0.10651985632199071,
-   "M": 0.29825559685344843,
-   "My": 1.807654696323039
+   "Nc": -251.4487278368847,
+   "V": 6.977118299777984e-10,
+   "M": 9.76298902832795e-10,
+   "My": 9.622235466744123e-10
   },
   "123": {
    "Nt": 0,
-   "Nc": -222.15787434278275,
-   "V": 0.37634286867918504,
-   "M": 1.053760031139921,
-   "My": 6.208958488470206
+   "Nc": -236.780506780886,
+   "V": 5.58370663594765e-10,
+   "M": 7.813200142425814e-10,
+   "My": 1.1591131832133783e-09
+  },
+  "124": {
+   "Nt": 0,
+   "Nc": -211.77042954816594,
+   "V": 9.368007619636742e-10,
+   "M": 1.3108580165788197e-09,
+   "My": 1.3890581004871728e-09
+  },
+  "125": {
+   "Nt": 0,
+   "Nc": -162.74926878725907,
+   "V": 8.690976799341498e-10,
+   "M": 1.2161218393424988e-09,
+   "My": 9.651767714593564e-11
+  },
+  "126": {
+   "Nt": 0,
+   "Nc": -103.00693506578155,
+   "V": 7.837251597697658e-10,
+   "M": 1.0966602792539247e-09,
+   "My": 9.994356399770088e-10
+  },
+  "127": {
+   "Nt": 0,
+   "Nc": -117.52720357434492,
+   "V": 4.954703342052725e-10,
+   "M": 6.933075821780043e-10,
+   "My": 2.295018616815803e-09
+  },
+  "128": {
+   "Nt": 0,
+   "Nc": -217.88332525334692,
+   "V": 4.3322668369372153e-10,
+   "M": 6.06210857900802e-10,
+   "My": 6.728533138641857e-11
+  },
+  "129": {
+   "Nt": 0,
+   "Nc": -297.1717708260643,
+   "V": 3.7211176362461627e-10,
+   "M": 5.20692886030183e-10,
+   "My": 3.277475367491345e-09
   }
  },
  "extra": {
@@ -3704,19 +3452,11 @@
   "spiral_fn_Hz": 21.4
  },
  "sizing_log": [
-  "it0: RING up -> H-194x150x6x9 (u 1.72, defl 0.75)",
-  "it0: XB up -> H-250x125x6x9 (u 4.89, defl 5.06)",
-  "it0: V-F up -> H-150x150x7x10 (u 3.31, defl 0.88)",
-  "it0: PM-B up -> H-175x175x7.5x11 (u 2.79, defl 0.88)",
-  "it0: DG-F up -> H-150x150x7x10 (u 3.28, defl 0.18)",
-  "it0: PS-B up -> H-150x150x7x10 (u 1.08, defl 0.05)",
-  "it0: DG-B up -> H-150x150x7x10 (u 1.42, defl 0.05)",
-  "it0: XT up -> H-200x100x5.5x8 (u 5.46, defl 0.00)",
-  "it0: FJ up -> H-175x90x5x8 (u 3.58, defl 6.37)",
-  "it0: AB up -> H-200x100x5.5x8 (u 4.15, defl 1.75)",
-  "it0: AP up -> RHS-100x100x4.5 (u 1.07, defl 1.75)",
-  "it0: C12 up -> H-175x175x7.5x11 (u 2.47, defl 0.88)",
-  "it0: C4 up -> H-100x100x6x8 (u 3.42, defl 0.88)",
+  "it0: RING up -> H-194x150x6x9 (u 9.99, defl 0.97)",
+  "it0: DG-F up -> H-150x150x7x10 (u 2.09, defl 0.21)",
+  "it0: FJ up -> H-175x90x5x8 (u 3.75, defl 6.26)",
+  "it0: AD up -> L-50x50x5 (u 0.70, defl 1.24)",
+  "it0: C4 up -> H-100x100x6x8 (u 1.38, defl 0.20)",
   "it0: G1 up -> H-250x125x6x9 (u 3.02, defl 3.11)",
   "it0: CP up -> RHS-125x75x3.2 (u 1.72, defl 2.20)",
   "it0: RC up -> PIPE-114.3x3.2 (u 1.52, defl 3.75)",
@@ -3729,17 +3469,12 @@
   "it0: KK up -> RHS-100x100x3.2 (u 0.87, defl 7.12)",
   "it0: MS up -> RHS-200x100x4.5 (u 2.88, defl 1.10)",
   "it0: MP up -> PIPE-101.6x3.2 (u 0.49, defl 1.10)",
-  "it1: RING up -> H-200x200x8x12 (u 2.17, defl 0.74)",
-  "it1: XB up -> H-300x150x6.5x9 (u 2.87, defl 2.52)",
-  "it1: V-F up -> H-175x175x7.5x11 (u 2.09, defl 0.49)",
-  "it1: PM-B up -> H-200x200x8x12 (u 1.88, defl 0.49)",
-  "it1: DG-F up -> H-175x175x7.5x11 (u 1.88, defl 0.17)",
-  "it1: XT up -> H-250x125x6x9 (u 2.12, defl 0.00)",
-  "it1: FJ up -> H-200x100x5.5x8 (u 2.32, defl 3.50)",
-  "it1: AB up -> H-250x125x6x9 (u 2.35, defl 1.15)",
-  "it1: AP up -> RHS-150x150x4.5 (u 0.80, defl 1.15)",
-  "it1: C12 up -> H-200x200x8x12 (u 1.66, defl 0.49)",
-  "it1: C4 up -> RHS-125x125x3.2 (u 1.88, defl 0.49)",
+  "it1: RING up -> H-200x200x8x12 (u 9.99, defl 1.04)",
+  "it1: PM-B up -> H-175x175x7.5x11 (u 0.90, defl 0.21)",
+  "it1: DG-F up -> H-175x175x7.5x11 (u 1.17, defl 0.21)",
+  "it1: FJ up -> H-200x100x5.5x8 (u 2.38, defl 3.44)",
+  "it1: AD up -> L-65x65x6 (u 0.50, defl 1.33)",
+  "it1: C4 up -> RHS-125x125x3.2 (u 1.23, defl 0.21)",
   "it1: G1 up -> H-300x150x6.5x9 (u 1.40, defl 1.43)",
   "it1: CP up -> RHS-150x100x3.2 (u 1.51, defl 1.60)",
   "it1: RC up -> PIPE-139.8x3.5 (u 1.21, defl 2.61)",
@@ -3750,1268 +3485,1267 @@
   "it1: KF up -> RHS-150x100x3.2 (u 1.77, defl 2.94)",
   "it1: KK up -> RHS-100x100x4.5 (u 0.57, defl 2.94)",
   "it1: MS up -> RHS-250x150x4.5 (u 1.70, defl 0.80)",
-  "it2: RING up -> H-244x175x7x11 (u 1.23, defl 0.43)",
-  "it2: XB up -> H-350x175x7x11 (u 1.95, defl 1.45)",
-  "it2: V-F up -> H-200x200x8x12 (u 1.35, defl 0.28)",
-  "it2: PM-B up -> H-250x250x9x14 (u 1.33, defl 0.28)",
-  "it2: DG-F up -> H-200x200x8x12 (u 1.24, defl 0.11)",
-  "it2: XT up -> H-300x150x6.5x9 (u 1.00, defl 0.00)",
-  "it2: FJ up -> H-250x125x6x9 (u 1.77, defl 2.33)",
-  "it2: AB up -> H-300x150x6.5x9 (u 1.44, defl 0.64)",
-  "it2: C12 up -> H-250x250x9x14 (u 1.18, defl 0.28)",
-  "it2: C4 up -> RHS-150x150x3.2 (u 1.67, defl 0.28)",
+  "it2: RING up -> H-244x175x7x11 (u 9.99, defl 0.60)",
+  "it2: FJ up -> H-250x125x6x9 (u 1.81, defl 2.29)",
+  "it2: C4 up -> RHS-150x150x3.2 (u 0.99, defl 0.18)",
   "it2: CP up -> RHS-150x100x4.5 (u 0.99, defl 0.85)",
   "it2: RC up -> PIPE-165.2x4.5 (u 0.73, defl 1.29)",
   "it2: RF-S up -> RHS-200x100x4.5 (u 1.50, defl 2.67)",
   "it2: KC up -> H-250x125x6x9 (u 1.72, defl 4.80)",
   "it2: KF up -> H-200x100x5.5x8 (u 1.67, defl 4.80)",
   "it2: KK up -> RHS-125x125x4.5 (u 0.43, defl 4.80)",
-  "it3: RING up -> H-250x250x9x14 (u 1.20, defl 0.32)",
-  "it3: XB up -> H-400x200x8x13 (u 1.25, defl 0.79)",
-  "it3: V-F up -> H-250x250x9x14 (u 0.93, defl 0.17)",
-  "it3: FJ up -> H-300x150x6.5x9 (u 1.01, defl 1.06)",
-  "it3: AB up -> H-350x175x7x11 (u 0.95, defl 0.54)",
-  "it3: C4 up -> H-125x125x6.5x9 (u 1.32, defl 0.17)",
+  "it3: RING up -> H-250x250x9x14 (u 9.99, defl 0.49)",
+  "it3: FJ up -> H-200x200x8x12 (u 1.04, defl 1.04)",
+  "it3: AD up -> L-75x75x6 (u 0.29, defl 1.04)",
+  "it3: C4 up -> H-125x125x6.5x9 (u 0.94, defl 0.19)",
   "it3: RF-S up -> RHS-200x100x6 (u 1.10, defl 1.97)",
   "it3: KC up -> H-300x150x6.5x9 (u 0.90, defl 1.31)",
   "it3: KF up -> RHS-200x100x3.2 (u 0.77, defl 1.31)",
   "it4: RF-S up -> RHS-250x150x4.5 (u 0.85, defl 1.55)",
   "it4: KC up -> H-350x175x7x11 (u 0.56, defl 1.18)",
   "it4: KF up -> H-250x125x6x9 (u 1.14, defl 1.18)",
-  "down: PS-B -> H-125x125x6.5x9",
-  "down: DG-F -> H-175x175x7.5x11",
-  "down: DG-B -> H-125x125x6.5x9",
-  "down: C12 -> H-200x200x8x12",
+  "down: PM-B -> H-150x150x7x10",
+  "down: AD -> L-65x65x6",
   "down: KN -> RHS-100x100x3.2",
   "down: KC -> H-300x150x6.5x9",
   "down: KK -> RHS-100x100x4.5",
   "down: MP -> PIPE-89.1x3.2",
-  "down: AP -> RHS-100x100x4.5",
-  "down: C12 -> H-175x175x7.5x11",
+  "down: AD -> L-50x50x5",
   "down: KN -> RHS-75x75x3.2",
   "down: KK -> RHS-100x100x3.2",
-  "down: C12 -> H-150x150x7x10",
+  "down: AD -> L-40x40x4",
   "down: KK -> RHS-75x75x3.2",
+  "search ['RING', 'FJ']: H-294x200x8x12, H-244x175x7x11 (13343 kg)",
   "search ['KC', 'KF', 'KK']: H-300x150x6.5x9, H-200x100x5.5x8, RHS-100x100x3.2 (2287 kg)",
   "search ['RF-P', 'CP', 'KN']: RHS-150x100x3.2, RHS-200x100x3.2, RHS-75x75x3.2 (804 kg)",
   "search ['G1', 'C3']: H-300x150x6.5x9, H-150x150x7x10 (1398 kg)"
  ],
  "members": {
   "1": {
-   "util": 0.371,
+   "util": 0.564,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
-   "N": 260.31,
-   "Mx": 59.93,
-   "My": 1.51,
-   "V": 59.99,
-   "KLr": 28.27
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 285.09,
+   "Mx": 82.82,
+   "My": 0.78,
+   "V": 96.59,
+   "KLr": 18.76
   },
   "2": {
-   "util": 0.64,
+   "util": 0.774,
    "gov": "H1-1b (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -40.53,
-   "Mx": 128.69,
-   "My": 0.62,
-   "V": 113.62,
-   "KLr": 28.27
+   "N": -46.92,
+   "Mx": 137.19,
+   "My": 0.09,
+   "V": 117.25,
+   "KLr": 18.76
   },
   "3": {
-   "util": 0.188,
+   "util": 0.25,
    "gov": "H1-1b (T)",
-   "combo": "U3 1.2D+1.6Lr+L",
-   "N": 32.29,
-   "Mx": 30.51,
-   "My": 3.12,
-   "V": 23.87,
-   "KLr": 28.27
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": 105.0,
+   "Mx": 11.3,
+   "My": 8.26,
+   "V": 6.29,
+   "KLr": 30.23
   },
   "4": {
-   "util": 0.393,
+   "util": 0.444,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
-   "N": -259.33,
-   "Mx": 56.47,
-   "My": 5.02,
-   "V": 57.21,
-   "KLr": 28.27
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": -268.22,
+   "Mx": 45.49,
+   "My": 5.59,
+   "V": 44.98,
+   "KLr": 18.76
   },
   "5": {
-   "util": 0.574,
+   "util": 0.386,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 31.63,
-   "Mx": 114.26,
-   "My": 1.23,
-   "V": 29.66,
-   "KLr": 54.41
+   "combo": "U4 1.2D+W+L+0.5Lr (x)",
+   "N": 9.48,
+   "Mx": 48.39,
+   "My": 6.27,
+   "V": 8.2,
+   "KLr": 47.23
   },
   "6": {
-   "util": 0.891,
+   "util": 0.321,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": 39.54,
-   "Mx": 249.28,
-   "My": 0.05,
-   "V": 55.0,
-   "KLr": 35.24
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 10.8,
+   "Mx": 57.53,
+   "My": 0.0,
+   "V": 9.75,
+   "KLr": 47.23
   },
   "7": {
-   "util": 0.591,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 13.16,
-   "Mx": 165.45,
-   "My": 0.23,
-   "V": 31.35,
-   "KLr": 35.24
+   "util": 0.197,
+   "gov": "H1-1b (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (x)",
+   "N": -0.66,
+   "Mx": 14.01,
+   "My": 6.27,
+   "V": 2.37,
+   "KLr": 123.01
   },
   "8": {
-   "util": 0.585,
+   "util": 0.093,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -15.55,
-   "Mx": 163.23,
-   "My": 0.26,
-   "V": 37.58,
-   "KLr": 35.24
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -0.88,
+   "Mx": 16.1,
+   "My": 0.0,
+   "V": 2.73,
+   "KLr": 123.01
   },
   "9": {
-   "util": 0.602,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 2.51,
-   "Mx": 169.88,
-   "My": 0.12,
-   "V": 62.22,
-   "KLr": 35.24
-  },
-  "10": {
-   "util": 0.593,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": 29.06,
-   "Mx": 165.1,
-   "My": 0.17,
-   "V": 63.84,
-   "KLr": 35.24
-  },
-  "11": {
-   "util": 0.471,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 26.46,
-   "Mx": 93.82,
-   "My": 0.96,
-   "V": 23.66,
-   "KLr": 54.41
-  },
-  "12": {
-   "util": 0.139,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -22.06,
-   "Mx": 21.48,
-   "My": 1.4,
-   "V": 12.63,
-   "KLr": 92.67
-  },
-  "13": {
-   "util": 0.171,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": -17.07,
-   "Mx": 22.99,
-   "My": 3.83,
-   "V": 13.94,
-   "KLr": 92.67
-  },
-  "14": {
-   "util": 0.523,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -72.92,
-   "Mx": 40.52,
-   "My": 29.44,
-   "V": 22.67,
-   "KLr": 56.55
-  },
-  "15": {
-   "util": 0.541,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
-   "N": 48.14,
-   "Mx": 34.18,
-   "My": 35.12,
-   "V": 18.69,
-   "KLr": 56.55
-  },
-  "16": {
-   "util": 0.387,
-   "gov": "H1-1b (C)",
-   "combo": "U4 1.2D+W+L+0.5Lr (-y)",
-   "N": -12.81,
-   "Mx": 7.62,
-   "My": 33.7,
-   "V": 13.58,
-   "KLr": 56.55
-  },
-  "17": {
-   "util": 0.359,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -43.61,
-   "Mx": 4.18,
-   "My": 31.7,
-   "V": 12.15,
-   "KLr": 56.55
-  },
-  "18": {
-   "util": 0.44,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -17.64,
-   "Mx": 1.5,
-   "My": 41.61,
-   "V": 16.22,
-   "KLr": 56.55
-  },
-  "19": {
-   "util": 0.616,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": -14.71,
-   "Mx": 11.68,
-   "My": 53.99,
-   "V": 21.12,
-   "KLr": 56.55
-  },
-  "20": {
-   "util": 0.694,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -21.63,
-   "Mx": 5.54,
-   "My": 64.38,
-   "V": 25.05,
-   "KLr": 56.55
-  },
-  "21": {
-   "util": 0.436,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -22.09,
-   "Mx": 4.57,
-   "My": 39.69,
-   "V": 18.68,
-   "KLr": 56.55
-  },
-  "22": {
-   "util": 0.555,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": -16.47,
-   "Mx": 11.05,
-   "My": 48.33,
-   "V": 19.78,
-   "KLr": 56.55
-  },
-  "23": {
-   "util": 0.64,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -48.51,
-   "Mx": 4.95,
-   "My": 58.61,
-   "V": 22.18,
-   "KLr": 56.55
-  },
-  "24": {
-   "util": 0.556,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -18.03,
-   "Mx": 1.79,
-   "My": 52.76,
-   "V": 20.62,
-   "KLr": 56.55
-  },
-  "25": {
-   "util": 0.841,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -37.31,
-   "Mx": 58.19,
-   "My": 52.99,
-   "V": 24.4,
-   "KLr": 56.55
-  },
-  "26": {
-   "util": 0.672,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -26.1,
-   "Mx": 36.59,
-   "My": 47.21,
-   "V": 23.09,
-   "KLr": 56.55
-  },
-  "27": {
-   "util": 0.142,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 21.96,
-   "Mx": 18.07,
-   "My": 4.64,
-   "V": 10.19,
-   "KLr": 56.55
-  },
-  "28": {
-   "util": 0.078,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 44.59,
-   "Mx": 6.71,
-   "My": 3.31,
-   "V": 3.87,
-   "KLr": 56.55
-  },
-  "29": {
-   "util": 0.096,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 27.59,
-   "Mx": 10.82,
-   "My": 3.45,
-   "V": 6.17,
-   "KLr": 56.55
-  },
-  "30": {
-   "util": 0.136,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 27.2,
-   "Mx": 19.55,
-   "My": 3.21,
-   "V": 11.02,
-   "KLr": 56.55
-  },
-  "31": {
-   "util": 0.126,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 32.91,
-   "Mx": 12.69,
-   "My": 5.39,
-   "V": 7.24,
-   "KLr": 56.55
-  },
-  "32": {
-   "util": 0.853,
+   "util": 0.467,
    "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -378.82,
-   "Mx": 1.26,
-   "My": 9.84,
-   "V": 3.01,
+   "N": -82.5,
+   "Mx": 6.38,
+   "My": 0.39,
+   "V": 3.59,
+   "KLr": 114.1
+  },
+  "10": {
+   "util": 0.32,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 59.69,
+   "Mx": 7.17,
+   "My": 0.42,
+   "V": 3.85,
+   "KLr": 114.1
+  },
+  "11": {
+   "util": 0.046,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "N": -8.61,
+   "Mx": 0.94,
+   "My": 0.01,
+   "V": 0.5,
+   "KLr": 114.1
+  },
+  "12": {
+   "util": 0.08,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -33.5,
+   "Mx": 0.44,
+   "My": 0.22,
+   "V": 0.25,
+   "KLr": 114.1
+  },
+  "13": {
+   "util": 0.138,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 1.86,
+   "Mx": 1.5,
+   "My": 1.34,
+   "V": 0.65,
+   "KLr": 114.1
+  },
+  "14": {
+   "util": 0.042,
+   "gov": "H1-1b (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": -17.9,
+   "Mx": 1.13,
+   "My": 0.05,
+   "V": 0.46,
+   "KLr": 94.88
+  },
+  "15": {
+   "util": 0.048,
+   "gov": "H1-1b (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": -12.73,
+   "Mx": 1.22,
+   "My": 0.27,
+   "V": 0.53,
+   "KLr": 94.88
+  },
+  "16": {
+   "util": 0.107,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -49.77,
+   "Mx": 2.58,
+   "My": 0.19,
+   "V": 1.23,
+   "KLr": 94.88
+  },
+  "17": {
+   "util": 0.113,
+   "gov": "H1-1b (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": -33.58,
+   "Mx": 2.39,
+   "My": 0.82,
+   "V": 1.36,
+   "KLr": 94.88
+  },
+  "18": {
+   "util": 0.088,
+   "gov": "H1-1b (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": -30.85,
+   "Mx": 0.66,
+   "My": 0.3,
+   "V": 0.37,
+   "KLr": 114.1
+  },
+  "19": {
+   "util": 0.082,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -16.21,
+   "Mx": 1.61,
+   "My": 0.02,
+   "V": 0.65,
+   "KLr": 114.1
+  },
+  "20": {
+   "util": 0.372,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "N": -34.12,
+   "Mx": 16.02,
+   "My": 0.16,
+   "V": 7.15,
+   "KLr": 94.88
+  },
+  "21": {
+   "util": 0.395,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -62.43,
+   "Mx": 15.61,
+   "My": 0.3,
+   "V": 7.1,
+   "KLr": 94.88
+  },
+  "22": {
+   "util": 0.111,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": 77.25,
+   "Mx": 1.48,
+   "My": 0.0,
+   "V": 0.8,
+   "KLr": 114.1
+  },
+  "23": {
+   "util": 0.139,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 111.65,
+   "Mx": 1.49,
+   "My": 0.03,
+   "V": 0.77,
+   "KLr": 114.1
+  },
+  "24": {
+   "util": 0.128,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 84.09,
+   "Mx": 1.21,
+   "My": 0.34,
+   "V": 0.73,
+   "KLr": 114.1
+  },
+  "25": {
+   "util": 0.134,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 76.14,
+   "Mx": 2.05,
+   "My": 0.08,
+   "V": 1.17,
+   "KLr": 114.1
+  },
+  "26": {
+   "util": 0.15,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 100.99,
+   "Mx": 2.04,
+   "My": 0.02,
+   "V": 1.06,
+   "KLr": 114.1
+  },
+  "27": {
+   "util": 0.725,
+   "gov": "H1-1a (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -430.32,
+   "Mx": 0.7,
+   "My": 1.23,
+   "V": 0.27,
+   "KLr": 104.23
+  },
+  "28": {
+   "util": 0.474,
+   "gov": "H1-1a (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 361.08,
+   "Mx": 9.87,
+   "My": 0.88,
+   "V": 3.64,
+   "KLr": 104.23
+  },
+  "29": {
+   "util": 0.277,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -102.56,
+   "Mx": 11.99,
+   "My": 0.91,
+   "V": 3.15,
+   "KLr": 104.23
+  },
+  "30": {
+   "util": 0.187,
+   "gov": "H1-1b (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (-y)",
+   "N": -82.1,
+   "Mx": 1.49,
+   "My": 3.79,
+   "V": 0.85,
+   "KLr": 104.23
+  },
+  "31": {
+   "util": 0.311,
+   "gov": "H1-1a (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -174.65,
+   "Mx": 1.68,
+   "My": 0.45,
+   "V": 0.58,
+   "KLr": 104.23
+  },
+  "32": {
+   "util": 0.113,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 54.98,
+   "Mx": 2.96,
+   "My": 1.71,
+   "V": 0.49,
    "KLr": 104.23
   },
   "33": {
-   "util": 0.504,
+   "util": 0.276,
    "gov": "H1-1a (T)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 356.26,
-   "Mx": 4.52,
-   "My": 5.2,
-   "V": 1.85,
+   "N": 236.03,
+   "Mx": 2.1,
+   "My": 1.48,
+   "V": 0.65,
    "KLr": 104.23
   },
   "34": {
-   "util": 0.217,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
-   "N": 3.44,
-   "Mx": 4.4,
-   "My": 5.75,
-   "V": 1.6,
+   "util": 0.61,
+   "gov": "H1-1a (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -345.96,
+   "Mx": 1.71,
+   "My": 1.54,
+   "V": 0.64,
    "KLr": 104.23
   },
   "35": {
-   "util": 0.219,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -92.66,
-   "Mx": 0.88,
-   "My": 4.99,
-   "V": 1.63,
+   "util": 0.099,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": 106.92,
+   "Mx": 3.41,
+   "My": 0.05,
+   "V": 0.56,
    "KLr": 104.23
   },
   "36": {
-   "util": 0.422,
+   "util": 0.43,
    "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": -177.75,
-   "Mx": 1.45,
-   "My": 5.09,
-   "V": 1.48,
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -245.3,
+   "Mx": 2.3,
+   "My": 0.4,
+   "V": 0.64,
    "KLr": 104.23
   },
   "37": {
-   "util": 0.234,
-   "gov": "H1-1b (T)",
+   "util": 0.269,
+   "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 135.63,
-   "Mx": 0.71,
-   "My": 6.1,
-   "V": 1.93,
-   "KLr": 104.23
+   "N": -78.46,
+   "Mx": 0.99,
+   "My": 0.02,
+   "V": 0.5,
+   "KLr": 114.1
   },
   "38": {
-   "util": 0.4,
-   "gov": "H1-1a (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 296.69,
-   "Mx": 0.87,
-   "My": 5.08,
-   "V": 1.69,
-   "KLr": 104.23
-  },
-  "39": {
-   "util": 0.685,
-   "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -340.56,
-   "Mx": 0.98,
-   "My": 5.47,
-   "V": 1.49,
-   "KLr": 104.23
-  },
-  "40": {
-   "util": 0.288,
+   "util": 0.092,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 160.14,
-   "Mx": 0.77,
-   "My": 7.69,
-   "V": 2.33,
-   "KLr": 104.23
-  },
-  "41": {
-   "util": 0.582,
-   "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -207.83,
-   "Mx": 1.86,
-   "My": 9.58,
-   "V": 2.9,
-   "KLr": 104.23
-  },
-  "42": {
-   "util": 0.497,
-   "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": -135.53,
-   "Mx": 0.83,
-   "My": 1.09,
-   "V": 0.46,
-   "KLr": 114.1
-  },
-  "43": {
-   "util": 0.369,
-   "gov": "H1-1a (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": 143.17,
-   "Mx": 0.55,
-   "My": 2.32,
-   "V": 0.62,
-   "KLr": 146.52
-  },
-  "44": {
-   "util": 0.205,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -2.1,
-   "Mx": 0.39,
-   "My": 2.92,
-   "V": 0.83,
-   "KLr": 146.52
-  },
-  "45": {
-   "util": 0.154,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -53.34,
-   "Mx": 0.28,
-   "My": 1.0,
-   "V": 0.3,
-   "KLr": 114.1
-  },
-  "46": {
-   "util": 0.206,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": -4.3,
-   "Mx": 0.26,
-   "My": 2.93,
-   "V": 0.84,
-   "KLr": 146.52
-  },
-  "47": {
-   "util": 0.307,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 50.2,
-   "Mx": 3.68,
-   "My": 2.07,
-   "V": 1.32,
-   "KLr": 146.52
-  },
-  "48": {
-   "util": 0.329,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -56.98,
-   "Mx": 0.45,
-   "My": 3.57,
-   "V": 1.96,
-   "KLr": 114.1
-  },
-  "49": {
-   "util": 0.204,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
-   "N": 40.21,
-   "Mx": 2.34,
-   "My": 1.37,
-   "V": 0.88,
-   "KLr": 146.52
-  },
-  "50": {
-   "util": 0.075,
-   "gov": "H1-1b (C)",
-   "combo": "U1 1.4D",
-   "N": -6.22,
-   "Mx": 0.28,
-   "My": 0.79,
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": 93.85,
+   "Mx": 0.3,
+   "My": 0.14,
    "V": 0.16,
    "KLr": 146.52
   },
-  "51": {
-   "util": 0.846,
-   "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": -136.85,
-   "Mx": 0.67,
-   "My": 7.29,
-   "V": 4.0,
+  "39": {
+   "util": 0.092,
+   "gov": "H1-1b (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": -17.98,
+   "Mx": 0.62,
+   "My": 0.43,
+   "V": 0.27,
+   "KLr": 146.52
+  },
+  "40": {
+   "util": 0.119,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "N": -36.07,
+   "Mx": 1.84,
+   "My": 0.01,
+   "V": 0.79,
    "KLr": 114.1
   },
-  "52": {
-   "util": 0.145,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": 6.1,
-   "Mx": 0.51,
-   "My": 1.91,
-   "V": 0.32,
+  "41": {
+   "util": 0.116,
+   "gov": "H1-1b (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": -10.93,
+   "Mx": 0.41,
+   "My": 1.19,
+   "V": 0.31,
    "KLr": 146.52
+  },
+  "42": {
+   "util": 0.264,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "N": 35.11,
+   "Mx": 6.05,
+   "My": 0.2,
+   "V": 2.06,
+   "KLr": 146.52
+  },
+  "43": {
+   "util": 0.118,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "N": -42.46,
+   "Mx": 1.52,
+   "My": 0.01,
+   "V": 0.62,
+   "KLr": 114.1
+  },
+  "44": {
+   "util": 0.297,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 74.32,
+   "Mx": 5.78,
+   "My": 0.4,
+   "V": 1.99,
+   "KLr": 146.52
+  },
+  "45": {
+   "util": 0.419,
+   "gov": "H1-1a (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": -80.53,
+   "Mx": 0.69,
+   "My": 0.34,
+   "V": 0.44,
+   "KLr": 146.52
+  },
+  "46": {
+   "util": 0.519,
+   "gov": "H1-1a (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -161.26,
+   "Mx": 0.92,
+   "My": 0.04,
+   "V": 0.47,
+   "KLr": 114.1
+  },
+  "47": {
+   "util": 0.054,
+   "gov": "H1-1b (T)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": 13.45,
+   "Mx": 0.95,
+   "My": 0.14,
+   "V": 0.36,
+   "KLr": 146.52
+  },
+  "48": {
+   "util": 0.189,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 128.85,
+   "Mx": 0.48,
+   "My": 1.13,
+   "V": 0.28,
+   "KLr": 146.52
+  },
+  "49": {
+   "util": 0.682,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 0.11,
+   "Mx": 80.41,
+   "My": 0.0,
+   "V": 13.63,
+   "KLr": 56.62
+  },
+  "50": {
+   "util": 0.631,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -0.0,
+   "Mx": 10.44,
+   "My": 0.0,
+   "V": 1.77,
+   "KLr": 234.24
+  },
+  "51": {
+   "util": 0.682,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": -0.23,
+   "Mx": 80.41,
+   "My": 0.0,
+   "V": 13.63,
+   "KLr": 56.62
+  },
+  "52": {
+   "util": 0.631,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -0.0,
+   "Mx": 10.44,
+   "My": 0.0,
+   "V": 1.77,
+   "KLr": 234.24
   },
   "53": {
-   "util": 0.208,
+   "util": 0.682,
    "gov": "H1-1b (T)",
    "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": 124.43,
-   "Mx": 0.56,
-   "My": 1.45,
-   "V": 0.32,
-   "KLr": 146.52
+   "N": 0.49,
+   "Mx": 80.41,
+   "My": 0.0,
+   "V": 13.63,
+   "KLr": 56.62
   },
   "54": {
-   "util": 0.567,
+   "util": 0.631,
    "gov": "H1-1b (C)",
    "combo": "U3 1.2D+1.6Lr+L",
-   "N": -24.89,
-   "Mx": 28.42,
-   "My": 0.19,
-   "V": 22.47,
-   "KLr": 176.44
+   "N": -0.07,
+   "Mx": 10.44,
+   "My": 0.0,
+   "V": 1.77,
+   "KLr": 234.24
   },
   "55": {
-   "util": 0.546,
-   "gov": "H1-1b (C)",
-   "combo": "U3 1.2D+1.6Lr+L",
-   "N": -15.35,
-   "Mx": 27.31,
-   "My": 0.66,
-   "V": 17.85,
-   "KLr": 176.44
+   "util": 0.688,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": 13.76,
+   "Mx": 80.41,
+   "My": 0.0,
+   "V": 13.63,
+   "KLr": 56.62
   },
   "56": {
-   "util": 0.409,
+   "util": 0.638,
    "gov": "H1-1b (C)",
    "combo": "U3 1.2D+1.6Lr+L",
-   "N": -6.52,
-   "Mx": 21.64,
-   "My": 0.27,
-   "V": 7.25,
-   "KLr": 176.44
+   "N": -0.84,
+   "Mx": 10.44,
+   "My": 0.0,
+   "V": 1.77,
+   "KLr": 234.24
   },
   "57": {
-   "util": 0.499,
-   "gov": "H1-1b (C)",
-   "combo": "U3 1.2D+1.6Lr+L",
-   "N": -18.07,
-   "Mx": 25.15,
-   "My": 0.31,
-   "V": 23.27,
-   "KLr": 176.44
+   "util": 0.682,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": 0.33,
+   "Mx": 80.41,
+   "My": 0.0,
+   "V": 13.63,
+   "KLr": 56.62
   },
   "58": {
-   "util": 0.593,
+   "util": 0.633,
    "gov": "H1-1b (C)",
    "combo": "U3 1.2D+1.6Lr+L",
-   "N": -14.35,
-   "Mx": 29.62,
-   "My": 0.84,
-   "V": 24.16,
-   "KLr": 176.44
+   "N": -0.31,
+   "Mx": 10.44,
+   "My": 0.0,
+   "V": 1.77,
+   "KLr": 234.24
   },
   "59": {
-   "util": 0.683,
+   "util": 0.682,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 78.67,
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -0.1,
+   "Mx": 80.41,
    "My": 0.0,
-   "V": 54.26,
-   "KLr": 173.44
+   "V": 13.63,
+   "KLr": 56.62
   },
   "60": {
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "util": 0.631,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 0.03,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.77,
+   "KLr": 234.24
   },
   "61": {
-   "util": 0.683,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 78.67,
+   "util": 0.682,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 0.04,
+   "Mx": 80.41,
    "My": 0.0,
-   "V": 54.26,
-   "KLr": 173.44
+   "V": 13.63,
+   "KLr": 56.62
   },
   "62": {
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "util": 0.631,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 0.25,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.77,
+   "KLr": 234.24
   },
   "63": {
-   "util": 0.683,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 78.67,
+   "util": 0.557,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 1.73,
+   "Mx": 65.57,
    "My": 0.0,
-   "V": 54.26,
-   "KLr": 173.44
+   "V": 11.11,
+   "KLr": 56.62
   },
   "64": {
-   "util": 0.466,
+   "util": 0.521,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -0.04,
+   "Mx": 8.62,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.46,
+   "KLr": 234.24
   },
   "65": {
-   "util": 0.683,
+   "util": 0.431,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 78.67,
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "N": -1.84,
+   "Mx": 50.73,
    "My": 0.0,
-   "V": 54.26,
-   "KLr": 173.44
+   "V": 8.6,
+   "KLr": 56.62
   },
   "66": {
-   "util": 0.466,
+   "util": 0.411,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -0.01,
+   "Mx": 6.8,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.15,
+   "KLr": 234.24
   },
   "67": {
-   "util": 0.683,
+   "util": 0.463,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 78.67,
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "N": -22.48,
+   "Mx": 53.3,
    "My": 0.0,
-   "V": 54.26,
-   "KLr": 173.44
+   "V": 9.03,
+   "KLr": 56.62
   },
   "68": {
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "util": 0.521,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 0.03,
+   "Mx": 8.62,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.46,
+   "KLr": 234.24
   },
   "69": {
-   "util": 0.683,
+   "util": 0.554,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 78.67,
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -0.96,
+   "Mx": 65.27,
    "My": 0.0,
-   "V": 54.26,
-   "KLr": 173.44
+   "V": 11.06,
+   "KLr": 56.62
   },
   "70": {
-   "util": 0.466,
+   "util": 0.633,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -0.33,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.77,
+   "KLr": 234.24
   },
   "71": {
-   "util": 0.066,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 7.58,
+   "util": 0.554,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 0.55,
+   "Mx": 65.27,
    "My": 0.0,
-   "V": 16.84,
-   "KLr": 53.83
+   "V": 11.06,
+   "KLr": 56.62
   },
   "72": {
-   "util": 0.045,
+   "util": 0.632,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 0.97,
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -0.22,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 2.16,
-   "KLr": 106.56
+   "V": 1.77,
+   "KLr": 234.24
   },
   "73": {
-   "util": 0.066,
+   "util": 0.554,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 7.58,
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -0.53,
+   "Mx": 65.27,
    "My": 0.0,
-   "V": 16.84,
-   "KLr": 53.83
+   "V": 11.06,
+   "KLr": 56.62
   },
   "74": {
-   "util": 0.045,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 0.97,
+   "util": 0.631,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 0.74,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 2.16,
-   "KLr": 106.56
+   "V": 1.77,
+   "KLr": 234.24
   },
   "75": {
-   "util": 0.066,
+   "util": 0.569,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 7.58,
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -30.68,
+   "Mx": 65.27,
    "My": 0.0,
-   "V": 16.84,
-   "KLr": 53.83
+   "V": 11.06,
+   "KLr": 56.62
   },
   "76": {
-   "util": 0.045,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 0.97,
+   "util": 0.636,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 5.23,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 2.16,
-   "KLr": 106.56
+   "V": 1.77,
+   "KLr": 234.24
   },
   "77": {
    "util": 0.554,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 63.79,
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": -1.16,
+   "Mx": 65.27,
    "My": 0.0,
-   "V": 43.99,
-   "KLr": 173.44
+   "V": 11.06,
+   "KLr": 56.62
   },
   "78": {
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "util": 0.632,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 1.08,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.77,
+   "KLr": 234.24
   },
   "79": {
-   "util": 0.554,
+   "util": 0.557,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 63.79,
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -6.09,
+   "Mx": 65.27,
    "My": 0.0,
-   "V": 43.99,
-   "KLr": 173.44
+   "V": 11.06,
+   "KLr": 56.62
   },
   "80": {
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "util": 0.636,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 5.26,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.77,
+   "KLr": 234.24
   },
   "81": {
    "util": 0.554,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 63.79,
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -0.36,
+   "Mx": 65.27,
    "My": 0.0,
-   "V": 43.99,
-   "KLr": 173.44
+   "V": 11.06,
+   "KLr": 56.62
   },
   "82": {
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "util": 0.631,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 0.53,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.77,
+   "KLr": 234.24
   },
   "83": {
-   "util": 0.554,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 63.79,
+   "util": 0.555,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": 3.53,
+   "Mx": 65.27,
    "My": 0.0,
-   "V": 43.99,
-   "KLr": 173.44
+   "V": 11.06,
+   "KLr": 56.62
   },
   "84": {
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "util": 0.637,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 5.75,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.77,
+   "KLr": 234.24
   },
   "85": {
    "util": 0.554,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 63.79,
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -0.11,
+   "Mx": 65.27,
    "My": 0.0,
-   "V": 43.99,
-   "KLr": 173.44
+   "V": 11.06,
+   "KLr": 56.62
   },
   "86": {
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "util": 0.632,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 1.03,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.77,
+   "KLr": 234.24
   },
   "87": {
-   "util": 0.554,
+   "util": 0.557,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 63.79,
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": -7.26,
+   "Mx": 65.27,
    "My": 0.0,
-   "V": 43.99,
-   "KLr": 173.44
+   "V": 11.06,
+   "KLr": 56.62
   },
   "88": {
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "util": 0.637,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 5.83,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.77,
+   "KLr": 234.24
   },
   "89": {
    "util": 0.554,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 63.79,
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -0.29,
+   "Mx": 65.27,
    "My": 0.0,
-   "V": 43.99,
-   "KLr": 173.44
+   "V": 11.06,
+   "KLr": 56.62
   },
   "90": {
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
+   "util": 0.631,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 0.19,
+   "Mx": 10.44,
    "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "V": 1.77,
+   "KLr": 234.24
   },
   "91": {
-   "util": 0.554,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 63.79,
-   "My": 0.0,
-   "V": 43.99,
-   "KLr": 173.44
+   "util": 0.201,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": 11.0
   },
   "92": {
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
-   "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "util": 0.192,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U5 0.9D+W (-y)",
+   "N": 10.53
   },
   "93": {
-   "util": 0.554,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "N": 0.0,
-   "Mx": 63.79,
-   "My": 0.0,
-   "V": 43.99,
-   "KLr": 173.44
+   "util": 0.798,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": 43.69
   },
   "94": {
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 10.1,
-   "My": 0.0,
-   "V": 6.97,
-   "KLr": 343.37
+   "util": 0.055,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U5 0.9D+W (-y)",
+   "N": 2.99
   },
   "96": {
-   "util": 0.552,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 0.92,
-   "Mx": 91.63,
-   "My": 2.19,
-   "V": 53.93,
-   "KLr": 25.0
+   "util": 0.541,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": -14.52,
+   "Mx": 8.78,
+   "My": 0.0,
+   "V": 8.78,
+   "KLr": 118.4
   },
   "97": {
-   "util": 0.15,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -0.87,
-   "Mx": 20.26,
-   "My": 1.55,
-   "V": 9.49,
-   "KLr": 25.0
+   "util": 0.131,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 0.08,
+   "Mx": 2.28,
+   "My": 0.0,
+   "V": 2.28,
+   "KLr": 118.4
   },
   "98": {
-   "util": 0.089,
-   "gov": "H1-1b (C)",
+   "util": 0.544,
+   "gov": "D3 tension (U 0.6)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -1.66,
-   "Mx": 7.07,
-   "My": 1.9,
-   "V": 13.97,
-   "KLr": 25.0
+   "N": 29.75
   },
   "99": {
-   "util": 0.115,
-   "gov": "H1-1b (T)",
+   "util": 0.539,
+   "gov": "H1-1b (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 1.69,
-   "Mx": 4.42,
-   "My": 3.46,
-   "V": 5.42,
-   "KLr": 25.0
+   "N": -13.6,
+   "Mx": 8.78,
+   "My": 0.0,
+   "V": 8.78,
+   "KLr": 118.4
   },
   "100": {
-   "util": 0.671,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 0.4,
-   "Mx": 112.84,
-   "My": 2.35,
-   "V": 65.09,
-   "KLr": 25.0
+   "util": 0.131,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -0.23,
+   "Mx": 2.28,
+   "My": 0.0,
+   "V": 2.28,
+   "KLr": 118.4
   },
   "101": {
-   "util": 0.112,
-   "gov": "H1-1b (C)",
+   "util": 0.52,
+   "gov": "D3 tension (U 0.6)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -0.51,
-   "Mx": 6.78,
-   "My": 2.88,
-   "V": 2.2,
-   "KLr": 25.0
+   "N": 28.44
   },
   "102": {
-   "util": 0.118,
+   "util": 0.55,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -3.43,
-   "Mx": 13.87,
-   "My": 1.6,
-   "V": 19.17,
-   "KLr": 25.0
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": -17.8,
+   "Mx": 8.78,
+   "My": 0.0,
+   "V": 8.78,
+   "KLr": 118.4
   },
   "103": {
-   "util": 0.061,
+   "util": 0.131,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": 3.46,
-   "Mx": 10.13,
-   "My": 0.18,
-   "V": 9.95,
-   "KLr": 25.0
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": 0.21,
+   "Mx": 2.28,
+   "My": 0.0,
+   "V": 2.28,
+   "KLr": 118.4
   },
   "104": {
-   "util": 0.462,
-   "gov": "H1-1b (C)",
+   "util": 0.662,
+   "gov": "D3 tension (U 0.6)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -20.58,
-   "Mx": 2.08,
-   "My": 3.61,
-   "V": 2.02,
-   "KLr": 92.23
+   "N": 36.21
   },
   "105": {
-   "util": 0.306,
-   "gov": "H1-1b (T)",
+   "util": 0.542,
+   "gov": "H1-1b (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": 6.46,
-   "Mx": 3.18,
-   "My": 0.87,
-   "V": 1.76,
-   "KLr": 92.23
+   "N": -14.91,
+   "Mx": 8.78,
+   "My": 0.0,
+   "V": 8.78,
+   "KLr": 118.4
   },
   "106": {
-   "util": 0.139,
+   "util": 0.131,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -22.45,
-   "Mx": 0.99,
-   "My": 0.28,
-   "V": 0.45,
-   "KLr": 92.23
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -0.06,
+   "Mx": 2.28,
+   "My": 0.0,
+   "V": 2.28,
+   "KLr": 118.4
   },
   "107": {
-   "util": 0.888,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": 6.15,
-   "Mx": 6.49,
-   "My": 5.46,
-   "V": 3.58,
-   "KLr": 92.23
+   "util": 0.564,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": 30.84
   },
   "108": {
-   "util": 0.017,
-   "gov": "D3 tension (U 0.6)",
-   "combo": "U5 0.9D+W (+y)",
-   "N": 0.95
+   "util": 0.021,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -7.29,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 91.05
   },
   "109": {
-   "util": 0.045,
-   "gov": "D3 tension (U 0.6)",
-   "combo": "U4 1.2D+W+L+0.5Lr (-y)",
-   "N": 2.49
+   "util": 0.02,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -7.07,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 91.05
   },
   "110": {
-   "util": 0.074,
-   "gov": "D3 tension (U 0.6)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
-   "N": 4.05
+   "util": 0.028,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -9.94,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 91.05
   },
   "111": {
-   "util": 0.005,
-   "gov": "D3 tension (U 0.6)",
-   "combo": "U5 0.9D+W (+y)",
-   "N": 0.25
+   "util": 0.022,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "N": -7.95,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 91.05
   },
   "112": {
-   "util": 0.768,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": -2.14,
-   "Mx": 10.08,
-   "My": 0.22,
-   "V": 5.11,
-   "KLr": 171.68
+   "util": 0.249,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": 13.61
   },
   "113": {
-   "util": 0.739,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": 2.87,
-   "Mx": 9.89,
-   "My": 0.19,
-   "V": 5.02,
-   "KLr": 171.68
+   "util": 0.224,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U4 1.2D+W+L+0.5Lr (-y)",
+   "N": 12.27
   },
   "114": {
-   "util": 0.021,
-   "gov": "H1-1b (C)",
-   "combo": "1.4D",
-   "N": -28.61,
-   "Mx": 0.0,
-   "My": 0.0,
-   "V": 0.0,
-   "KLr": 68.53
+   "util": 0.135,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U5 0.9D+W (-y)",
+   "N": 7.37
   },
   "115": {
-   "util": 0.021,
-   "gov": "H1-1b (C)",
-   "combo": "1.4D",
-   "N": -28.61,
-   "Mx": 0.0,
-   "My": 0.0,
-   "V": 0.0,
-   "KLr": 68.53
+   "util": 0.377,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": 20.64
   },
   "116": {
-   "util": 0.799,
-   "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -274.22,
-   "Mx": 7.47,
-   "My": 6.92,
-   "V": 2.67,
-   "KLr": 73.8
+   "util": 0.054,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U5 0.9D+W (-y)",
+   "N": 2.94
   },
   "117": {
-   "util": 0.729,
-   "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -292.86,
-   "Mx": 5.52,
-   "My": 5.1,
-   "V": 1.97,
-   "KLr": 73.8
+   "util": 0.865,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "N": 47.36
   },
   "118": {
-   "util": 0.531,
-   "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": -199.61,
-   "Mx": 1.54,
-   "My": 0.41,
-   "V": 0.55,
-   "KLr": 88.75
+   "util": 0.157,
+   "gov": "H1-1b (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (-y)",
+   "N": -0.0,
+   "Mx": 1.92,
+   "My": 0.22,
+   "V": 1.23,
+   "KLr": 118.4
   },
   "119": {
-   "util": 0.82,
-   "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -223.61,
-   "Mx": 0.53,
-   "My": 5.08,
-   "V": 1.81,
-   "KLr": 88.75
+   "util": 0.17,
+   "gov": "H1-1b (T)",
+   "combo": "U4 1.2D+W+L+0.5Lr (-y)",
+   "N": 0.0,
+   "Mx": 1.9,
+   "My": 0.28,
+   "V": 1.21,
+   "KLr": 118.4
   },
   "120": {
-   "util": 0.151,
+   "util": 0.021,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -71.94,
-   "Mx": 1.57,
-   "My": 0.26,
-   "V": 0.56,
-   "KLr": 88.75
+   "combo": "1.4D",
+   "N": -28.61,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 68.53
   },
   "121": {
-   "util": 0.438,
-   "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": -104.64,
-   "Mx": 0.53,
-   "My": 3.19,
-   "V": 1.14,
-   "KLr": 88.75
+   "util": 0.021,
+   "gov": "H1-1b (C)",
+   "combo": "1.4D",
+   "N": -28.61,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 68.53
   },
   "122": {
-   "util": 0.73,
+   "util": 0.387,
    "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "N": -269.75,
-   "Mx": 0.13,
-   "My": 1.79,
-   "V": 0.64,
-   "KLr": 88.75
+   "N": -251.45,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 73.8
   },
   "123": {
-   "util": 0.894,
+   "util": 0.364,
    "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "N": -221.78,
-   "Mx": 1.05,
-   "My": 6.18,
-   "V": 2.21,
-   "KLr": 88.75
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -236.78,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 73.8
   },
   "124": {
-   "util": 0.021,
-   "gov": "H1-1b (C)",
-   "combo": "1.4D",
-   "N": -28.61,
+   "util": 0.491,
+   "gov": "H1-1a (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": -211.77,
    "Mx": 0.0,
    "My": 0.0,
    "V": 0.0,
-   "KLr": 68.53
+   "KLr": 88.75
   },
   "125": {
+   "util": 0.377,
+   "gov": "H1-1a (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -162.75,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 88.75
+  },
+  "126": {
+   "util": 0.239,
+   "gov": "H1-1a (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": -103.01,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 88.75
+  },
+  "127": {
+   "util": 0.272,
+   "gov": "H1-1a (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": -117.53,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 88.75
+  },
+  "128": {
+   "util": 0.505,
+   "gov": "H1-1a (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "N": -217.88,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 88.75
+  },
+  "129": {
+   "util": 0.689,
+   "gov": "H1-1a (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "N": -297.17,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 88.75
+  },
+  "130": {
    "util": 0.021,
    "gov": "H1-1b (C)",
    "combo": "1.4D",
@@ -5021,7 +4755,17 @@
    "V": 0.0,
    "KLr": 68.53
   },
-  "126": {
+  "131": {
+   "util": 0.021,
+   "gov": "H1-1b (C)",
+   "combo": "1.4D",
+   "N": -28.61,
+   "Mx": 0.0,
+   "My": 0.0,
+   "V": 0.0,
+   "KLr": 68.53
+  },
+  "132": {
    "util": 0.882,
    "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr+L",
@@ -5031,7 +4775,7 @@
    "V": 31.03,
    "KLr": 267.64
   },
-  "127": {
+  "133": {
    "util": 0.882,
    "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr+L",
@@ -5041,7 +4785,7 @@
    "V": 31.03,
    "KLr": 267.64
   },
-  "128": {
+  "134": {
    "util": 0.703,
    "gov": "H1-1b (C)",
    "combo": "1.4D",
@@ -5051,95 +4795,35 @@
    "V": 6.82,
    "KLr": 200.31
   },
-  "129": {
-   "util": 0.183,
-   "gov": "H1-1b (C)",
-   "combo": "0.9D+W",
-   "N": 0.0,
-   "Mx": 1.81,
-   "My": 0.0,
-   "V": 1.67,
-   "KLr": 110.02
-  },
-  "130": {
-   "util": 0.183,
-   "gov": "H1-1b (C)",
-   "combo": "0.9D+W",
-   "N": 0.0,
-   "Mx": 1.81,
-   "My": 0.0,
-   "V": 1.67,
-   "KLr": 110.02
-  },
-  "131": {
-   "util": 0.183,
-   "gov": "H1-1b (C)",
-   "combo": "0.9D+W",
-   "N": 0.0,
-   "Mx": 1.81,
-   "My": 0.0,
-   "V": 1.67,
-   "KLr": 110.02
-  },
-  "132": {
-   "util": 0.68,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": -20.33,
-   "Mx": 17.45,
-   "My": 0.0,
-   "V": 9.14,
-   "KLr": 66.41
-  },
-  "133": {
-   "util": 0.68,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": -20.33,
-   "Mx": 17.45,
-   "My": 0.0,
-   "V": 9.14,
-   "KLr": 66.41
-  },
-  "134": {
-   "util": 0.68,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": -20.33,
-   "Mx": 17.45,
-   "My": 0.0,
-   "V": 9.14,
-   "KLr": 66.41
-  },
   "135": {
-   "util": 0.68,
+   "util": 0.183,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": -20.33,
-   "Mx": 17.45,
+   "combo": "0.9D+W",
+   "N": 0.0,
+   "Mx": 1.81,
    "My": 0.0,
-   "V": 9.14,
-   "KLr": 66.41
+   "V": 1.67,
+   "KLr": 110.02
   },
   "136": {
-   "util": 0.68,
+   "util": 0.183,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": -20.33,
-   "Mx": 17.45,
+   "combo": "0.9D+W",
+   "N": 0.0,
+   "Mx": 1.81,
    "My": 0.0,
-   "V": 9.14,
-   "KLr": 66.41
+   "V": 1.67,
+   "KLr": 110.02
   },
   "137": {
-   "util": 0.68,
+   "util": 0.183,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": -20.33,
-   "Mx": 17.45,
+   "combo": "0.9D+W",
+   "N": 0.0,
+   "Mx": 1.81,
    "My": 0.0,
-   "V": 9.14,
-   "KLr": 66.41
+   "V": 1.67,
+   "KLr": 110.02
   },
   "138": {
    "util": 0.68,
@@ -5162,6 +4846,66 @@
    "KLr": 66.41
   },
   "140": {
+   "util": 0.68,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": -20.33,
+   "Mx": 17.45,
+   "My": 0.0,
+   "V": 9.14,
+   "KLr": 66.41
+  },
+  "141": {
+   "util": 0.68,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": -20.33,
+   "Mx": 17.45,
+   "My": 0.0,
+   "V": 9.14,
+   "KLr": 66.41
+  },
+  "142": {
+   "util": 0.68,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": -20.33,
+   "Mx": 17.45,
+   "My": 0.0,
+   "V": 9.14,
+   "KLr": 66.41
+  },
+  "143": {
+   "util": 0.68,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": -20.33,
+   "Mx": 17.45,
+   "My": 0.0,
+   "V": 9.14,
+   "KLr": 66.41
+  },
+  "144": {
+   "util": 0.68,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": -20.33,
+   "Mx": 17.45,
+   "My": 0.0,
+   "V": 9.14,
+   "KLr": 66.41
+  },
+  "145": {
+   "util": 0.68,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": -20.33,
+   "Mx": 17.45,
+   "My": 0.0,
+   "V": 9.14,
+   "KLr": 66.41
+  },
+  "146": {
    "util": 0.365,
    "gov": "H1-1b (C)",
    "combo": "0.9D+W",
@@ -5171,77 +4915,67 @@
    "V": 4.48,
    "KLr": 81.94
   },
-  "141": {
-   "util": 0.407,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W+0.5Lr",
-   "N": -17.48,
-   "Mx": 9.7,
-   "My": 0.0,
-   "V": 3.66,
-   "KLr": 97.91
-  },
-  "142": {
-   "util": 0.407,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W+0.5Lr",
-   "N": -17.48,
-   "Mx": 9.7,
-   "My": 0.0,
-   "V": 3.66,
-   "KLr": 97.91
-  },
-  "143": {
-   "util": 0.407,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W+0.5Lr",
-   "N": -17.48,
-   "Mx": 9.7,
-   "My": 0.0,
-   "V": 3.66,
-   "KLr": 97.91
-  },
-  "144": {
-   "util": 0.407,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W+0.5Lr",
-   "N": -17.48,
-   "Mx": 9.7,
-   "My": 0.0,
-   "V": 3.66,
-   "KLr": 97.91
-  },
-  "145": {
-   "util": 0.407,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W+0.5Lr",
-   "N": -17.48,
-   "Mx": 9.7,
-   "My": 0.0,
-   "V": 3.66,
-   "KLr": 97.91
-  },
-  "146": {
-   "util": 0.407,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W+0.5Lr",
-   "N": -17.48,
-   "Mx": 9.7,
-   "My": 0.0,
-   "V": 3.66,
-   "KLr": 97.91
-  },
   "147": {
-   "util": 0.08,
+   "util": 0.407,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": -27.51,
-   "Mx": 0.61,
+   "combo": "1.2D+W+0.5Lr",
+   "N": -17.48,
+   "Mx": 9.7,
    "My": 0.0,
-   "V": 0.37,
-   "KLr": 116.82
+   "V": 3.66,
+   "KLr": 97.91
   },
   "148": {
+   "util": 0.407,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+W+0.5Lr",
+   "N": -17.48,
+   "Mx": 9.7,
+   "My": 0.0,
+   "V": 3.66,
+   "KLr": 97.91
+  },
+  "149": {
+   "util": 0.407,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+W+0.5Lr",
+   "N": -17.48,
+   "Mx": 9.7,
+   "My": 0.0,
+   "V": 3.66,
+   "KLr": 97.91
+  },
+  "150": {
+   "util": 0.407,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+W+0.5Lr",
+   "N": -17.48,
+   "Mx": 9.7,
+   "My": 0.0,
+   "V": 3.66,
+   "KLr": 97.91
+  },
+  "151": {
+   "util": 0.407,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+W+0.5Lr",
+   "N": -17.48,
+   "Mx": 9.7,
+   "My": 0.0,
+   "V": 3.66,
+   "KLr": 97.91
+  },
+  "152": {
+   "util": 0.407,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+W+0.5Lr",
+   "N": -17.48,
+   "Mx": 9.7,
+   "My": 0.0,
+   "V": 3.66,
+   "KLr": 97.91
+  },
+  "153": {
    "util": 0.08,
    "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
@@ -5251,85 +4985,35 @@
    "V": 0.37,
    "KLr": 116.82
   },
-  "149": {
-   "util": 0.72,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": 0.0,
-   "Mx": 16.57,
-   "My": 0.0,
-   "V": 20.33,
-   "KLr": 192.35
-  },
-  "150": {
-   "util": 0.72,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": 0.0,
-   "Mx": 16.57,
-   "My": 0.0,
-   "V": 20.33,
-   "KLr": 192.35
-  },
-  "151": {
-   "util": 0.566,
-   "gov": "H1-1b (T)",
-   "combo": "1.2D+1.6Lr",
-   "N": 24.71,
-   "Mx": 9.35,
-   "My": 0.0,
-   "V": 14.86,
-   "KLr": 65.51
-  },
-  "152": {
-   "util": 0.566,
-   "gov": "H1-1b (T)",
-   "combo": "1.2D+1.6Lr",
-   "N": 24.71,
-   "Mx": 9.35,
-   "My": 0.0,
-   "V": 14.86,
-   "KLr": 65.51
-  },
-  "153": {
-   "util": 0.566,
-   "gov": "H1-1b (T)",
-   "combo": "1.2D+1.6Lr",
-   "N": 24.71,
-   "Mx": 9.35,
-   "My": 0.0,
-   "V": 14.86,
-   "KLr": 65.51
-  },
   "154": {
-   "util": 0.566,
-   "gov": "H1-1b (T)",
+   "util": 0.08,
+   "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
-   "N": 24.71,
-   "Mx": 9.35,
+   "N": -27.51,
+   "Mx": 0.61,
    "My": 0.0,
-   "V": 14.86,
-   "KLr": 65.51
+   "V": 0.37,
+   "KLr": 116.82
   },
   "155": {
-   "util": 0.566,
-   "gov": "H1-1b (T)",
+   "util": 0.72,
+   "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
-   "N": 24.71,
-   "Mx": 9.35,
+   "N": 0.0,
+   "Mx": 16.57,
    "My": 0.0,
-   "V": 14.86,
-   "KLr": 65.51
+   "V": 20.33,
+   "KLr": 192.35
   },
   "156": {
-   "util": 0.566,
-   "gov": "H1-1b (T)",
+   "util": 0.72,
+   "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
-   "N": 24.71,
-   "Mx": 9.35,
+   "N": 0.0,
+   "Mx": 16.57,
    "My": 0.0,
-   "V": 14.86,
-   "KLr": 65.51
+   "V": 20.33,
+   "KLr": 192.35
   },
   "157": {
    "util": 0.566,
@@ -5352,56 +5036,66 @@
    "KLr": 65.51
   },
   "159": {
-   "util": 0.639,
-   "gov": "H1-1b (C)",
+   "util": 0.566,
+   "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
-   "N": -0.16,
-   "Mx": 41.77,
+   "N": 24.71,
+   "Mx": 9.35,
    "My": 0.0,
-   "V": 1.8,
-   "KLr": 41.45
+   "V": 14.86,
+   "KLr": 65.51
   },
   "160": {
-   "util": 0.639,
-   "gov": "H1-1b (C)",
+   "util": 0.566,
+   "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
-   "N": -0.16,
-   "Mx": 41.77,
+   "N": 24.71,
+   "Mx": 9.35,
    "My": 0.0,
-   "V": 1.8,
-   "KLr": 41.45
+   "V": 14.86,
+   "KLr": 65.51
   },
   "161": {
-   "util": 0.639,
-   "gov": "H1-1b (C)",
+   "util": 0.566,
+   "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
-   "N": -0.16,
-   "Mx": 41.77,
+   "N": 24.71,
+   "Mx": 9.35,
    "My": 0.0,
-   "V": 1.8,
-   "KLr": 41.45
+   "V": 14.86,
+   "KLr": 65.51
   },
   "162": {
-   "util": 0.639,
-   "gov": "H1-1b (C)",
+   "util": 0.566,
+   "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
-   "N": -0.16,
-   "Mx": 41.77,
+   "N": 24.71,
+   "Mx": 9.35,
    "My": 0.0,
-   "V": 1.8,
-   "KLr": 41.45
+   "V": 14.86,
+   "KLr": 65.51
   },
   "163": {
-   "util": 0.639,
-   "gov": "H1-1b (C)",
+   "util": 0.566,
+   "gov": "H1-1b (T)",
    "combo": "1.2D+1.6Lr",
-   "N": -0.16,
-   "Mx": 41.77,
+   "N": 24.71,
+   "Mx": 9.35,
    "My": 0.0,
-   "V": 1.8,
-   "KLr": 41.45
+   "V": 14.86,
+   "KLr": 65.51
   },
   "164": {
+   "util": 0.566,
+   "gov": "H1-1b (T)",
+   "combo": "1.2D+1.6Lr",
+   "N": 24.71,
+   "Mx": 9.35,
+   "My": 0.0,
+   "V": 14.86,
+   "KLr": 65.51
+  },
+  "165": {
    "util": 0.639,
    "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
@@ -5411,41 +5105,55 @@
    "V": 1.8,
    "KLr": 41.45
   },
-  "165": {
-   "util": 0.256,
-   "gov": "D2/E3 axial (pinned brace)",
-   "combo": "1.2D+1.6Lr",
-   "N": -46.3
-  },
   "166": {
-   "util": 0.256,
-   "gov": "D2/E3 axial (pinned brace)",
+   "util": 0.639,
+   "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
-   "N": -46.3
+   "N": -0.16,
+   "Mx": 41.77,
+   "My": 0.0,
+   "V": 1.8,
+   "KLr": 41.45
   },
   "167": {
-   "util": 0.256,
-   "gov": "D2/E3 axial (pinned brace)",
+   "util": 0.639,
+   "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
-   "N": -46.3
+   "N": -0.16,
+   "Mx": 41.77,
+   "My": 0.0,
+   "V": 1.8,
+   "KLr": 41.45
   },
   "168": {
-   "util": 0.256,
-   "gov": "D2/E3 axial (pinned brace)",
+   "util": 0.639,
+   "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
-   "N": -46.3
+   "N": -0.16,
+   "Mx": 41.77,
+   "My": 0.0,
+   "V": 1.8,
+   "KLr": 41.45
   },
   "169": {
-   "util": 0.256,
-   "gov": "D2/E3 axial (pinned brace)",
+   "util": 0.639,
+   "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
-   "N": -46.3
+   "N": -0.16,
+   "Mx": 41.77,
+   "My": 0.0,
+   "V": 1.8,
+   "KLr": 41.45
   },
   "170": {
-   "util": 0.256,
-   "gov": "D2/E3 axial (pinned brace)",
+   "util": 0.639,
+   "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
-   "N": -46.3
+   "N": -0.16,
+   "Mx": 41.77,
+   "My": 0.0,
+   "V": 1.8,
+   "KLr": 41.45
   },
   "171": {
    "util": 0.256,
@@ -5460,16 +5168,42 @@
    "N": -46.3
   },
   "173": {
-   "util": 0.107,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 0.51,
-   "My": 0.0,
-   "V": 1.12,
-   "KLr": 89.83
+   "util": 0.256,
+   "gov": "D2/E3 axial (pinned brace)",
+   "combo": "1.2D+1.6Lr",
+   "N": -46.3
   },
   "174": {
+   "util": 0.256,
+   "gov": "D2/E3 axial (pinned brace)",
+   "combo": "1.2D+1.6Lr",
+   "N": -46.3
+  },
+  "175": {
+   "util": 0.256,
+   "gov": "D2/E3 axial (pinned brace)",
+   "combo": "1.2D+1.6Lr",
+   "N": -46.3
+  },
+  "176": {
+   "util": 0.256,
+   "gov": "D2/E3 axial (pinned brace)",
+   "combo": "1.2D+1.6Lr",
+   "N": -46.3
+  },
+  "177": {
+   "util": 0.256,
+   "gov": "D2/E3 axial (pinned brace)",
+   "combo": "1.2D+1.6Lr",
+   "N": -46.3
+  },
+  "178": {
+   "util": 0.256,
+   "gov": "D2/E3 axial (pinned brace)",
+   "combo": "1.2D+1.6Lr",
+   "N": -46.3
+  },
+  "179": {
    "util": 0.107,
    "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr+L",
@@ -5479,35 +5213,15 @@
    "V": 1.12,
    "KLr": 89.83
   },
-  "175": {
-   "util": 0.704,
+  "180": {
+   "util": 0.107,
    "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr+L",
    "N": 0.0,
-   "Mx": 3.37,
+   "Mx": 0.51,
    "My": 0.0,
-   "V": 2.8,
-   "KLr": 236.39
-  },
-  "177": {
-   "util": 0.704,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 3.37,
-   "My": 0.0,
-   "V": 2.8,
-   "KLr": 236.39
-  },
-  "179": {
-   "util": 0.704,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "N": 0.0,
-   "Mx": 3.37,
-   "My": 0.0,
-   "V": 2.8,
-   "KLr": 236.39
+   "V": 1.12,
+   "KLr": 89.83
   },
   "181": {
    "util": 0.704,
@@ -5559,41 +5273,35 @@
    "V": 2.8,
    "KLr": 236.39
   },
-  "190": {
-   "util": 0.175,
-   "gov": "D3 tension (U 0.6)",
-   "combo": "W",
-   "N": 9.6
-  },
   "191": {
-   "util": 0.175,
-   "gov": "D3 tension (U 0.6)",
-   "combo": "W",
-   "N": 9.6
-  },
-  "192": {
-   "util": 0.175,
-   "gov": "D3 tension (U 0.6)",
-   "combo": "W",
-   "N": 9.6
+   "util": 0.704,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr+L",
+   "N": 0.0,
+   "Mx": 3.37,
+   "My": 0.0,
+   "V": 2.8,
+   "KLr": 236.39
   },
   "193": {
-   "util": 0.175,
-   "gov": "D3 tension (U 0.6)",
-   "combo": "W",
-   "N": 9.6
-  },
-  "194": {
-   "util": 0.175,
-   "gov": "D3 tension (U 0.6)",
-   "combo": "W",
-   "N": 9.6
+   "util": 0.704,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr+L",
+   "N": 0.0,
+   "Mx": 3.37,
+   "My": 0.0,
+   "V": 2.8,
+   "KLr": 236.39
   },
   "195": {
-   "util": 0.175,
-   "gov": "D3 tension (U 0.6)",
-   "combo": "W",
-   "N": 9.6
+   "util": 0.704,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr+L",
+   "N": 0.0,
+   "Mx": 3.37,
+   "My": 0.0,
+   "V": 2.8,
+   "KLr": 236.39
   },
   "196": {
    "util": 0.175,
@@ -5680,40 +5388,40 @@
    "N": 9.6
   },
   "210": {
-   "util": 0.323,
+   "util": 0.175,
    "gov": "D3 tension (U 0.6)",
    "combo": "W",
-   "N": 17.7
+   "N": 9.6
   },
   "211": {
-   "util": 0.323,
+   "util": 0.175,
    "gov": "D3 tension (U 0.6)",
    "combo": "W",
-   "N": 17.7
+   "N": 9.6
   },
   "212": {
-   "util": 0.323,
+   "util": 0.175,
    "gov": "D3 tension (U 0.6)",
    "combo": "W",
-   "N": 17.7
+   "N": 9.6
   },
   "213": {
-   "util": 0.323,
+   "util": 0.175,
    "gov": "D3 tension (U 0.6)",
    "combo": "W",
-   "N": 17.7
+   "N": 9.6
   },
   "214": {
-   "util": 0.323,
+   "util": 0.175,
    "gov": "D3 tension (U 0.6)",
    "combo": "W",
-   "N": 17.7
+   "N": 9.6
   },
   "215": {
-   "util": 0.323,
+   "util": 0.175,
    "gov": "D3 tension (U 0.6)",
    "combo": "W",
-   "N": 17.7
+   "N": 9.6
   },
   "216": {
    "util": 0.323,
@@ -5823,57 +5531,41 @@
    "combo": "W",
    "N": 17.7
   },
-  "290": {
-   "util": 0.568,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W(down)+0.5Lr",
-   "N": -38.43,
-   "Mx": 53.55,
-   "My": 0.0,
-   "V": 2.28,
-   "KLr": 146.5
+  "234": {
+   "util": 0.323,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "W",
+   "N": 17.7
   },
-  "291": {
-   "util": 0.774,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W(down)+0.5Lr",
-   "N": -3.75,
-   "Mx": 25.56,
-   "My": 0.0,
-   "V": 16.38,
-   "KLr": 53.5
+  "235": {
+   "util": 0.323,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "W",
+   "N": 17.7
   },
-  "292": {
-   "util": 0.504,
-   "gov": "D2/E3 axial (pinned brace)",
-   "combo": "1.2D+W(down)+0.5Lr",
-   "N": -125.13
+  "236": {
+   "util": 0.323,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "W",
+   "N": 17.7
   },
-  "293": {
-   "util": 0.568,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W(down)+0.5Lr",
-   "N": -38.43,
-   "Mx": 53.55,
-   "My": 0.0,
-   "V": 2.28,
-   "KLr": 146.5
+  "237": {
+   "util": 0.323,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "W",
+   "N": 17.7
   },
-  "294": {
-   "util": 0.774,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W(down)+0.5Lr",
-   "N": -3.75,
-   "Mx": 25.56,
-   "My": 0.0,
-   "V": 16.38,
-   "KLr": 53.5
+  "238": {
+   "util": 0.323,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "W",
+   "N": 17.7
   },
-  "295": {
-   "util": 0.504,
-   "gov": "D2/E3 axial (pinned brace)",
-   "combo": "1.2D+W(down)+0.5Lr",
-   "N": -125.13
+  "239": {
+   "util": 0.323,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "W",
+   "N": 17.7
   },
   "296": {
    "util": 0.568,
@@ -5954,56 +5646,58 @@
    "N": -125.13
   },
   "305": {
-   "util": 0.891,
+   "util": 0.568,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": 0.0,
-   "Mx": 4.26,
+   "combo": "1.2D+W(down)+0.5Lr",
+   "N": -38.43,
+   "Mx": 53.55,
    "My": 0.0,
-   "V": 4.12,
-   "KLr": 285.63
+   "V": 2.28,
+   "KLr": 146.5
   },
   "306": {
-   "util": 0.891,
+   "util": 0.774,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": 0.0,
-   "Mx": 4.26,
+   "combo": "1.2D+W(down)+0.5Lr",
+   "N": -3.75,
+   "Mx": 25.56,
    "My": 0.0,
-   "V": 4.12,
-   "KLr": 285.63
+   "V": 16.38,
+   "KLr": 53.5
   },
   "307": {
-   "util": 0.891,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": 0.0,
-   "Mx": 4.26,
-   "My": 0.0,
-   "V": 4.12,
-   "KLr": 285.63
+   "util": 0.504,
+   "gov": "D2/E3 axial (pinned brace)",
+   "combo": "1.2D+W(down)+0.5Lr",
+   "N": -125.13
   },
   "308": {
-   "util": 0.891,
+   "util": 0.568,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": 0.0,
-   "Mx": 4.26,
+   "combo": "1.2D+W(down)+0.5Lr",
+   "N": -38.43,
+   "Mx": 53.55,
    "My": 0.0,
-   "V": 4.12,
-   "KLr": 285.63
+   "V": 2.28,
+   "KLr": 146.5
   },
   "309": {
-   "util": 0.891,
+   "util": 0.774,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": 0.0,
-   "Mx": 4.26,
+   "combo": "1.2D+W(down)+0.5Lr",
+   "N": -3.75,
+   "Mx": 25.56,
    "My": 0.0,
-   "V": 4.12,
-   "KLr": 285.63
+   "V": 16.38,
+   "KLr": 53.5
   },
   "310": {
+   "util": 0.504,
+   "gov": "D2/E3 axial (pinned brace)",
+   "combo": "1.2D+W(down)+0.5Lr",
+   "N": -125.13
+  },
+  "311": {
    "util": 0.891,
    "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
@@ -6013,57 +5707,55 @@
    "V": 4.12,
    "KLr": 285.63
   },
-  "311": {
-   "util": 0.568,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+W(down)+0.5Lr",
-   "N": -38.43,
-   "Mx": 53.55,
-   "My": 0.0,
-   "V": 2.28,
-   "KLr": 146.5
-  },
   "312": {
-   "util": 0.774,
+   "util": 0.891,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+W(down)+0.5Lr",
-   "N": -3.75,
-   "Mx": 25.56,
+   "combo": "1.2D+1.6Lr",
+   "N": 0.0,
+   "Mx": 4.26,
    "My": 0.0,
-   "V": 16.38,
-   "KLr": 53.5
+   "V": 4.12,
+   "KLr": 285.63
   },
   "313": {
-   "util": 0.504,
-   "gov": "D2/E3 axial (pinned brace)",
-   "combo": "1.2D+W(down)+0.5Lr",
-   "N": -125.13
+   "util": 0.891,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": 0.0,
+   "Mx": 4.26,
+   "My": 0.0,
+   "V": 4.12,
+   "KLr": 285.63
   },
   "314": {
-   "util": 0.568,
+   "util": 0.891,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+W(down)+0.5Lr",
-   "N": -38.43,
-   "Mx": 53.55,
+   "combo": "1.2D+1.6Lr",
+   "N": 0.0,
+   "Mx": 4.26,
    "My": 0.0,
-   "V": 2.28,
-   "KLr": 146.5
+   "V": 4.12,
+   "KLr": 285.63
   },
   "315": {
-   "util": 0.774,
+   "util": 0.891,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+W(down)+0.5Lr",
-   "N": -3.75,
-   "Mx": 25.56,
+   "combo": "1.2D+1.6Lr",
+   "N": 0.0,
+   "Mx": 4.26,
    "My": 0.0,
-   "V": 16.38,
-   "KLr": 53.5
+   "V": 4.12,
+   "KLr": 285.63
   },
   "316": {
-   "util": 0.504,
-   "gov": "D2/E3 axial (pinned brace)",
-   "combo": "1.2D+W(down)+0.5Lr",
-   "N": -125.13
+   "util": 0.891,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": 0.0,
+   "Mx": 4.26,
+   "My": 0.0,
+   "V": 4.12,
+   "KLr": 285.63
   },
   "317": {
    "util": 0.568,
@@ -6144,56 +5836,58 @@
    "N": -125.13
   },
   "326": {
-   "util": 0.891,
+   "util": 0.568,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": 0.0,
-   "Mx": 4.26,
+   "combo": "1.2D+W(down)+0.5Lr",
+   "N": -38.43,
+   "Mx": 53.55,
    "My": 0.0,
-   "V": 4.12,
-   "KLr": 285.63
+   "V": 2.28,
+   "KLr": 146.5
   },
   "327": {
-   "util": 0.891,
+   "util": 0.774,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": 0.0,
-   "Mx": 4.26,
+   "combo": "1.2D+W(down)+0.5Lr",
+   "N": -3.75,
+   "Mx": 25.56,
    "My": 0.0,
-   "V": 4.12,
-   "KLr": 285.63
+   "V": 16.38,
+   "KLr": 53.5
   },
   "328": {
-   "util": 0.891,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": 0.0,
-   "Mx": 4.26,
-   "My": 0.0,
-   "V": 4.12,
-   "KLr": 285.63
+   "util": 0.504,
+   "gov": "D2/E3 axial (pinned brace)",
+   "combo": "1.2D+W(down)+0.5Lr",
+   "N": -125.13
   },
   "329": {
-   "util": 0.891,
+   "util": 0.568,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": 0.0,
-   "Mx": 4.26,
+   "combo": "1.2D+W(down)+0.5Lr",
+   "N": -38.43,
+   "Mx": 53.55,
    "My": 0.0,
-   "V": 4.12,
-   "KLr": 285.63
+   "V": 2.28,
+   "KLr": 146.5
   },
   "330": {
-   "util": 0.891,
+   "util": 0.774,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr",
-   "N": 0.0,
-   "Mx": 4.26,
+   "combo": "1.2D+W(down)+0.5Lr",
+   "N": -3.75,
+   "Mx": 25.56,
    "My": 0.0,
-   "V": 4.12,
-   "KLr": 285.63
+   "V": 16.38,
+   "KLr": 53.5
   },
   "331": {
+   "util": 0.504,
+   "gov": "D2/E3 axial (pinned brace)",
+   "combo": "1.2D+W(down)+0.5Lr",
+   "N": -125.13
+  },
+  "332": {
    "util": 0.891,
    "gov": "H1-1b (C)",
    "combo": "1.2D+1.6Lr",
@@ -6203,46 +5897,60 @@
    "V": 4.12,
    "KLr": 285.63
   },
-  "332": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
-  },
   "333": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.891,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": 0.0,
+   "Mx": 4.26,
+   "My": 0.0,
+   "V": 4.12,
+   "KLr": 285.63
   },
   "334": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
-   "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "util": 0.891,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": 0.0,
+   "Mx": 4.26,
+   "My": 0.0,
+   "V": 4.12,
+   "KLr": 285.63
   },
   "335": {
+   "util": 0.891,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": 0.0,
+   "Mx": 4.26,
+   "My": 0.0,
+   "V": 4.12,
+   "KLr": 285.63
+  },
+  "336": {
+   "util": 0.891,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": 0.0,
+   "Mx": 4.26,
+   "My": 0.0,
+   "V": 4.12,
+   "KLr": 285.63
+  },
+  "337": {
+   "util": 0.891,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "N": 0.0,
+   "Mx": 4.26,
+   "My": 0.0,
+   "V": 4.12,
+   "KLr": 285.63
+  },
+  "338": {
    "util": 0.25,
    "gov": "nominal (bearing block / landing PL)",
    "combo": "-"
-  },
-  "336": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
-  },
-  "337": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
-  },
-  "338": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
-   "combo": "1.2D+1.6L",
-   "Mx": 0.69
   },
   "339": {
    "util": 0.25,
@@ -6250,366 +5958,365 @@
    "combo": "-"
   },
   "340": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "341": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "342": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "343": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "344": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "345": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "346": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "347": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "348": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "349": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "350": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "351": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "352": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "353": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "354": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "355": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "356": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "357": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "358": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "359": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "360": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "361": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "362": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "363": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "364": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "365": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "366": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "367": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "368": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "369": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "370": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "371": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "372": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "373": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "374": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "375": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "376": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "377": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "378": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "379": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "380": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "381": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "382": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "383": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "384": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "385": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "386": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "387": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "388": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "389": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "390": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "391": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "392": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
-  },
-  "393": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
-  },
-  "394": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
-  },
-  "395": {
    "util": 0.029,
    "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
    "Mx": 0.69
   },
-  "396": {
+  "393": {
    "util": 0.25,
    "gov": "nominal (bearing block / landing PL)",
    "combo": "-"
   },
-  "397": {
+  "394": {
    "util": 0.13,
    "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
    "Mx": 162.87,
    "V": 70.09
+  },
+  "395": {
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
+  },
+  "396": {
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
+   "combo": "1.2D+1.6L",
+   "Mx": 0.69
+  },
+  "397": {
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
   },
   "398": {
    "util": 0.13,
@@ -6619,10 +6326,11 @@
    "V": 70.09
   },
   "399": {
-   "util": 0.029,
-   "gov": "F11 tread box 2x(200x8)",
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
-   "Mx": 0.69
+   "Mx": 162.87,
+   "V": 70.09
   },
   "400": {
    "util": 0.25,
@@ -6630,75 +6338,111 @@
    "combo": "-"
   },
   "401": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
-  },
-  "402": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
-   "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
-  },
-  "403": {
    "util": 0.029,
    "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
    "Mx": 0.69
   },
-  "404": {
+  "402": {
    "util": 0.25,
    "gov": "nominal (bearing block / landing PL)",
    "combo": "-"
+  },
+  "403": {
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
+  },
+  "404": {
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "405": {
-   "util": 0.13,
-   "gov": "F11 plate flexure (helical beam x1.3)",
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
    "combo": "1.2D+1.6L",
-   "Mx": 162.87,
-   "V": 70.09
+   "Mx": 0.69
   },
   "406": {
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
+  },
+  "407": {
    "util": 0.13,
    "gov": "F11 plate flexure (helical beam x1.3)",
    "combo": "1.2D+1.6L",
    "Mx": 162.87,
    "V": 70.09
   },
-  "407": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
-  },
   "408": {
-   "util": 0.25,
-   "gov": "nominal (bearing block / landing PL)",
-   "combo": "-"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "409": {
+   "util": 0.029,
+   "gov": "F11 tread box 2x(200x8)",
+   "combo": "1.2D+1.6L",
+   "Mx": 0.69
+  },
+  "410": {
    "util": 0.25,
    "gov": "nominal (bearing block / landing PL)",
    "combo": "-"
   },
-  "410": {
-   "util": 0.752,
-   "gov": "H3 flexure + torsion",
-   "combo": "1.2D+1.6L"
-  },
   "411": {
-   "util": 0.752,
-   "gov": "H3 flexure + torsion",
-   "combo": "1.2D+1.6L"
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
   },
   "412": {
+   "util": 0.13,
+   "gov": "F11 plate flexure (helical beam x1.3)",
+   "combo": "1.2D+1.6L",
+   "Mx": 162.87,
+   "V": 70.09
+  },
+  "413": {
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
+  },
+  "414": {
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
+  },
+  "415": {
+   "util": 0.25,
+   "gov": "nominal (bearing block / landing PL)",
+   "combo": "-"
+  },
+  "416": {
    "util": 0.752,
    "gov": "H3 flexure + torsion",
    "combo": "1.2D+1.6L"
   },
-  "413": {
+  "417": {
+   "util": 0.752,
+   "gov": "H3 flexure + torsion",
+   "combo": "1.2D+1.6L"
+  },
+  "418": {
+   "util": 0.752,
+   "gov": "H3 flexure + torsion",
+   "combo": "1.2D+1.6L"
+  },
+  "419": {
    "util": 0.496,
    "gov": "H1-1a (C)",
    "combo": "1.2D+1.6L",

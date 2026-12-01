@@ -36,7 +36,7 @@ def sheet(no, title, scale_txt):
     import textwrap
     bg.text(W - 188, 19.5, '\n'.join(textwrap.wrap(title, 36)), fontsize=6.0 if len(title) > 36 else 7.0, weight='bold', va='center'); bg.text(W - 188, 13, f'scale {scale_txt} on A3 · units mm, levels m', fontsize=5)
     bg.text(W - 128, 34, 'S-2000 Steel Fabricated Co.', fontsize=5.5); bg.text(W - 128, 30, 'steel contractor / shop drawings', fontsize=4.5)
-    bg.text(W - 128, 19, f'date {DATE}  rev C', fontsize=5.5); bg.text(W - 128, 14, 'generated: structure/tools/drawings.py', fontsize=4.2)
+    bg.text(W - 128, 19, f'date {DATE}  rev D', fontsize=5.5); bg.text(W - 128, 14, 'generated: structure/tools/drawings.py', fontsize=4.2)
     bg.text(W - 31, 31, no, fontsize=13, weight='bold', ha='center', va='center'); bg.text(W - 31, 17, 'FOR APPROVAL\nnot for construction until\nsigned by licensed engineer', fontsize=4.5, ha='center', va='center', color='#b91c1c')
     SHEETS.append((no, title, fig)); return fig, bg
 def vp(fig, x, y, scale, xlim, ylim, title=None, frame=False):
@@ -228,7 +228,7 @@ for k, (xg, ttl) in enumerate(((-1.75, 'END FRAME GRID 1  1:75'), (29.05, 'END F
     for g in ('A', 'B'): gridline(ax, GY[g], 'x', 2.9, 7.6, g, 0.2)
     dim(ax, (0.15, 7.45), (6.05, 7.45), 0, fs=4.5); dim(ax, (-0.4, 3.39), (-0.4, 6.99), 0, fs=4.5)
     for i in C['instances']:
-        if i['type'] in ('EP1', 'EP2', 'EP3', 'TN1', 'FP3') and abs(i['at'][0] - xg) < 0.3: draw_parts(ax, 'yz', i['parts'])
+        if i['type'] in ('RE1', 'FP1', 'FP2', 'FP4', 'FP3', 'TN1', 'EV1', 'AD1', 'CC1') and abs(i['at'][0] - xg) < 0.3: draw_parts(ax, 'yz', i['parts'])
 note(bg, 25, 260, ['End frames 1 and 12: cross beams XB/XT H-390x300 moment-connected (EP1/EP2) = portal frame for transverse stability.',
                    'Interior cross beams XB H-400x200, XT H-350x175 with flush end plates on face plates welded across the chord flange tips.',
                    'Annex brackets AB at grids 8, 9, 10, 11 (bottom and roof), tip posts AP RHS-100x100x3.2 in the annex wall, edge beams AE.'], title='NOTES', fs=5.3)
@@ -289,7 +289,7 @@ for no, am in (('S-301', 'TF1'), ('S-302', 'TF2'), ('S-303', 'TB1'), ('S-304', '
         else: ax.text(c[0], c[2] + (0.32 if c[2] > 5 else 0.0), f"{p['part']}  {m['profile']}  L {p['cutL'] * 1000:.0f}", fontsize=4.6, ha='center', va='center',
                       bbox=dict(fc='white', ec='none', pad=0.2) if c[2] < 5 else None)
     for i in C['instances']:
-        if i['type'] in ('TN1', 'SP1', 'PB1') and i['members'][0] in sel_ids and x0 <= i['at'][0] <= x1: draw_parts(ax, 'xz', i['parts'])
+        if i['type'] in ('TN1', 'SP1', 'PB1', 'CC1') and x0 <= i['at'][0] <= x1 and abs(i['at'][1] - (0.15 if am.startswith('TF') else 6.05)) < 0.3: draw_parts(ax, 'xz', i['parts'])
     nodes = sorted({round(v, 3) for m, p in items if m['role'] == 'post' for v in (m['a'][0],)})
     pts = [x0 + 0.4] + nodes + [x1 - 0.4]; [dim(ax, (a, 2.95), (b, 2.95), 0, fs=4.3) for a, b in zip(pts[:-1], pts[1:])]
     dim(ax, (x0 + 0.4, 2.75), (x1 - 0.4, 2.75), 0, fs=4.5); dim(ax, (x1 - 0.1, 3.195), (x1 - 0.1, 7.185), 0, '3990 o/a', fs=4.5)
@@ -300,8 +300,8 @@ for no, am in (('S-301', 'TF1'), ('S-302', 'TF2'), ('S-303', 'TB1'), ('S-304', '
     rows = [[k, first[k][0]['profile'], f"{first[k][1]['cutL'] * 1000:.0f}", v, f"{sec(first[k][0]['profile'])['kgm'] * first[k][1]['cutL']:.0f}", first[k][1]['ends'][:46]] for k, v in sorted(cnt.items())]
     y = table(bg, 20, 105, ['Part', 'Section', 'Cut L (mm)', 'Qty', 'kg ea', 'Ends / notes'], rows, [14, 34, 18, 8, 12, 80], fs=4.6)
     note(bg, 210, 105, ['Shop: assemble flat on jig, chords camber 0 (dead load deflection < 6 mm, see calc).', 'Posts milled to bear on chord flanges; welds TN1: fillet 8 all round.',
-                        'Chord web stiffeners PL12 pairs at every post / diagonal node (TN1), PL16 pairs over the pier bearings (PB1).',
-                        'Face plates PL20 across chord flange tips at cross beam lines (for EP1/EP2/EP3).', f'Field splice SP1 at x 10.30: {C["types"]["SP1"]["parts_txt"]}.',
+                        'Chord web stiffener PL10 on the outer side at every node (TN1); joist extended fin plates PL10 on the inner side (FP1/FP2).',
+                        'Pier bearing PB1: stool + cap bolted to the chord bottom flange. Columns C1/C4: cap plates CC1.', f'Field splice SP1 at x 10.30: {C["types"]["SP1"]["parts_txt"]}.',
                         'Lifting: 4 points at main posts, spreader beam; panel weight incl. shop plates as titled.'], fs=4.8, title='ASSEMBLY NOTES')
 
 # ======================================================================= S-401 TYPICAL ASSEMBLIES (beams, columns)
@@ -329,7 +329,7 @@ def assembly_box(fig, bg, x, y, am, sc=25, w_mm=125):
         for r in ((-Bs / 2, Hs / 2 - s['tf'] * k, Bs, s['tf'] * k), (-Bs / 2, -Hs / 2, Bs, s['tf'] * k), (-s['tw'] * k / 2, -Hs / 2, s['tw'] * k, Hs)):
             axs.add_patch(Rectangle(r[:2], r[2], r[3], fc='#1f3f75', lw=0))
     else: axs.add_patch(Rectangle((-Bs / 2, -Hs / 2), Bs, Hs, fc='none', ec='#1f3f75', lw=1.0))
-for no, marks, ttl in (('S-401', ('XB2', 'XB1', 'XT1', 'XT2', 'FJ1', 'RJ1', 'C1-1', 'C3-1'), 'TYPICAL BEAM AND COLUMN ASSEMBLIES (BAR)'),
+for no, marks, ttl in (('S-401', ('FJ1', 'FJ2', 'RJ1', 'XB1', 'XT1', 'AB1', 'C1-1', 'C4-1'), 'TYPICAL BEAM AND COLUMN ASSEMBLIES (BAR)'),
                        ('S-402', ('G1-1', 'B4-1', 'EB1', 'RF1', 'PU1', 'RC1', 'KC1', 'KF1'), 'TYPICAL ASSEMBLIES (COMMON ROOF, CARPORTS)')):
     fig, bg = sheet(no, ttl, 'as noted')
     marks = [mk for mk in marks if any(a['mark'] == mk for a in A['assemblies'])]
@@ -405,7 +405,7 @@ def conn_detail(fig, bg, x, y, tp, wmm=125, hmm=78):
                                            fontsize=3.8, color='#92400e', arrowprops=dict(arrowstyle='-', lw=0.2, color='#92400e'), annotation_clip=False)
         ax.set_xlim(c[i] - R, c[i] + R); ax.set_ylim(c[j] - R, c[j] + R)
         bg.text(x + 2 + k * (wmm / 2), y + 2 + 2 * R * 1000 / sc + 1, f"{'ELEVATION' if k == 0 else 'PLAN / SIDE'} ({vw}) 1:{sc}", fontsize=4.2)
-types_order = ['BP1', 'PB1', 'SP1', 'EP1', 'EP2', 'EP3', 'TN1', 'FP1', 'FP2', 'FP3', 'BP2', 'BP3', 'KP1', 'KP2', 'KP3', 'CR1', 'CR2', 'CR3', 'CR4', 'CR5', 'CR6', 'CR7', 'CR8', 'CR9', 'SS1', 'SS2', 'MS1']
+types_order = [t for t in ['BP1', 'PB1', 'CC1', 'TN1', 'SP1', 'FP1', 'FP2', 'RE1', 'FP4', 'FP3', 'EV1', 'AD1', 'RB1', 'BP2', 'BP3', 'KP1', 'KP2', 'KP3', 'CR1', 'CR2', 'CR3', 'CR4', 'CR5', 'CR6', 'CR7', 'CR8', 'CR9', 'CR10', 'CR11', 'SS1', 'SS2', 'MS1'] if t in C['types']]
 for s_i in range(0, len(types_order), 6):
     fig, bg = sheet(f'S-6{s_i // 6 + 1:02d}', 'CONNECTION DETAILS', 'as noted')
     for k, tp in enumerate(types_order[s_i:s_i + 6]):

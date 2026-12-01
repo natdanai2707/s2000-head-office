@@ -13,7 +13,8 @@ STOCK = 12.0; XSPLICE = 10.30; GAP = 0.010
 CH = {mk: sec(next(m for m in M if m['mark'] == mk)['profile'])['H'] / 1000 for mk in ('BC1', 'BC2', 'TC1', 'TC2')}
 def faces(y):                   # (top of bottom chord, underside of top chord) for the plane at y; chord tops fixed at +3.59 / +7.19
     f = 'BC1' if y < 3 else 'BC2'; t = 'TC1' if y < 3 else 'TC2'; return 3.59, 7.19 - CH[t]
-hc = CH['BC1']
+hc = CH['BC1']; BCW = sec(next(m for m in M if m['mark'] == 'BC1')['profile'])['B'] / 1000
+G1H = sec(next(m for m in M if m['mark'] == 'G1')['profile'])['H'] / 1000
 ep = {t: 0.02 for t in C['types']}
 def cut(m):
     a, b = np.array(m['a']), np.array(m['b']); L = m['L']; d = (b - a) / max(L, 1e-9)
@@ -29,18 +30,24 @@ def cut(m):
         if r in ('cross beam', 'bracket'):
             Hb = sec(m['profile'])['H'] / 1000; zc = (7.19 if a[2] > 5 else 3.59) - Hb / 2      # top flush with the chord top
             a = np.array([a[0], a[1], zc]); b = np.array([b[0], b[1], zc])
-            off = 0.15 + 0.02 + 0.02          # half chord flange + face plate + end plate
-            if r == 'bracket': return a + d * off, b, 'end plate one end'
-            return a + d * off, b - d * off, 'end plates both ends'
-        if mk in ('FJ', 'RJ'): return a + d * 0.015, b - d * 0.015, 'square, notched top flange'
+            off = BCW / 2 + 0.010                 # beam stops 10 mm from the chord flange tips (extended fin plate)
+            if r == 'bracket': return a + d * off, b, 'square, fin plate at the chord, gusset at the tip'
+            return a + d * off, b - d * off, 'square both ends, bolted to extended fin plates (no cope)'
+        if mk in ('FJ', 'RJ'):
+            Hb = sec(m['profile'])['H'] / 1000; zc = (7.19 if a[2] > 5 else 3.59) - Hb / 2; a = np.array([a[0], a[1], zc]); b = np.array([b[0], b[1], zc])
+            off = BCW / 2 + 0.010; return a + d * off, b - d * off, 'square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)'
         if mk == 'AP': return a + d * 0.075, b - d * 0.075, 'square'
         if mk == 'AE': return a, b, 'square'
         if mk == 'RB': return a + d * 0.25, b - d * 0.25, 'to gusset'
     if mk in ('C1', 'C4'): return a, np.array([b[0], b[1], 3.59 - CH['BC2']]), 'milled base, cap plate under BC2'
-    if mk in ('C2', 'C3'): return a, b - d * 0.02, 'milled base, cap plate'
+    if mk in ('C2', 'C3'): return a, np.array([b[0], b[1], 4.19 - G1H]), 'milled base, cap plate under G1 (top of G1 at +4.19 in the plaster band)'
+    if mk == 'G1':
+        zc = 4.19 - G1H / 2; pm = sec(next(x for x in M if x['mark'] == 'PM' and x['a'][1] > 3)['profile'])['H'] / 1000
+        return np.array([a[0], 6.05 + pm / 2 + 0.025, zc]), np.array([b[0], b[1], zc]), 'end plate to the back truss post flange at y 6.05, square on the columns'
+    if mk == 'EB': return np.array([a[0], 6.05 + BCW / 2 + 0.010, a[2]]), b, 'fin plate to the bar top chord (outer side) at y 6.05, square end at y 33.18'
     if mk == 'KC': return a + d * 0.02, b, 'base plate + cap plate (KP2)'
     if mk in ('KK', 'KN'): return a + d * 0.06, b - d * 0.06, 'to gussets, 1 row of bolts each end'
-    if mk in ('PU', 'BT', 'KB', 'EB', 'SB', 'G1'): return a, b, 'square'
+    if mk in ('PU', 'BT', 'KB', 'SB'): return a, b, 'square'
     if mk in ('XR', 'XW'): return a + d * 0.05, b - d * 0.05, '1 hole each end'
     return a, b, 'square'
 

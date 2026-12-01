@@ -53,30 +53,30 @@
     3.39
    ],
    "L": 31.1,
-   "profile": "H-250x250x9x14",
+   "profile": "H-294x200x8x12",
    "measured": "300x400",
    "source": "DAE:instance_1702/Component_1544",
    "note": "bottom ring beam = truss chord; spliced on site (see assembly)",
    "roll": 0,
    "assumed": false,
    "pos": "BC1-1",
-   "kg": 2195.9,
+   "kg": 1698.8,
    "grid": "1/A",
-   "util": 0.371,
+   "util": 0.564,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "RING",
    "pieces": [
     {
      "a": [
       -1.9,
       0.15,
-      3.465
+      3.443
      ],
      "b": [
       10.295,
       0.15,
-      3.465
+      3.443
      ],
      "cutL": 12.195,
      "shop_splices": 1,
@@ -88,12 +88,12 @@
      "a": [
       10.305,
       0.15,
-      3.465
+      3.443
      ],
      "b": [
       29.2,
       0.15,
-      3.465
+      3.443
      ],
      "cutL": 18.895,
      "shop_splices": 1,
@@ -120,16 +120,16 @@
     3.39
    ],
    "L": 31.1,
-   "profile": "H-250x250x9x14",
+   "profile": "H-294x200x8x12",
    "measured": "300x400",
    "source": "DAE:instance_1703/Component_1545",
    "note": "bottom ring beam = truss chord; spliced on site (see assembly)",
    "roll": 0,
    "assumed": false,
    "pos": "BC2-1",
-   "kg": 2195.9,
+   "kg": 1698.8,
    "grid": "1/B",
-   "util": 0.64,
+   "util": 0.774,
    "gov": "H1-1b (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "RING",
@@ -138,12 +138,12 @@
      "a": [
       -1.9,
       6.05,
-      3.465
+      3.443
      ],
      "b": [
       10.295,
       6.05,
-      3.465
+      3.443
      ],
      "cutL": 12.195,
      "shop_splices": 1,
@@ -155,12 +155,12 @@
      "a": [
       10.305,
       6.05,
-      3.465
+      3.443
      ],
      "b": [
       29.2,
       6.05,
-      3.465
+      3.443
      ],
      "cutL": 18.895,
      "shop_splices": 1,
@@ -187,30 +187,30 @@
     6.99
    ],
    "L": 31.1,
-   "profile": "H-250x250x9x14",
+   "profile": "H-294x200x8x12",
    "measured": "300x400",
    "source": "DAE:instance_1720/Component_1562",
    "note": "top ring beam = truss chord; spliced on site (see assembly)",
    "roll": 0,
    "assumed": false,
    "pos": "TC2-1",
-   "kg": 2195.9,
+   "kg": 1698.8,
    "grid": "1/B",
-   "util": 0.188,
+   "util": 0.25,
    "gov": "H1-1b (T)",
-   "combo": "U3 1.2D+1.6Lr+L",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
    "dgroup": "RING",
    "pieces": [
     {
      "a": [
       -1.9,
       6.05,
-      7.065
+      7.043
      ],
      "b": [
       10.295,
       6.05,
-      7.065
+      7.043
      ],
      "cutL": 12.195,
      "shop_splices": 1,
@@ -222,12 +222,12 @@
      "a": [
       10.305,
       6.05,
-      7.065
+      7.043
      ],
      "b": [
       29.2,
       6.05,
-      7.065
+      7.043
      ],
      "cutL": 18.895,
      "shop_splices": 1,
@@ -254,30 +254,30 @@
     6.99
    ],
    "L": 31.1,
-   "profile": "H-250x250x9x14",
+   "profile": "H-294x200x8x12",
    "measured": "300x400",
    "source": "DAE:instance_1723/Component_144",
    "note": "top ring beam = truss chord; spliced on site (see assembly)",
    "roll": 0,
    "assumed": false,
    "pos": "TC1-1",
-   "kg": 2195.9,
+   "kg": 1698.8,
    "grid": "1/A",
-   "util": 0.393,
+   "util": 0.444,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
    "dgroup": "RING",
    "pieces": [
     {
      "a": [
       -1.9,
       0.15,
-      7.065
+      7.043
      ],
      "b": [
       10.295,
       0.15,
-      7.065
+      7.043
      ],
      "cutL": 12.195,
      "shop_splices": 1,
@@ -289,12 +289,12 @@
      "a": [
       10.305,
       0.15,
-      7.065
+      7.043
      ],
      "b": [
       29.2,
       0.15,
-      7.065
+      7.043
      ],
      "cutL": 18.895,
      "shop_splices": 1,
@@ -321,34 +321,34 @@
     3.39
    ],
    "L": 5.9,
-   "profile": "H-250x250x9x14",
+   "profile": "H-294x200x8x12",
    "measured": "300x400",
    "source": "DAE:instance_1704/Component_1546",
    "note": "grid 1, floor cross beam (end frame)",
    "roll": 0,
    "assumed": false,
    "pos": "XB1",
-   "kg": 389.9,
+   "kg": 310.4,
    "grid": "1/A",
-   "util": 0.574,
+   "util": 0.386,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U4 1.2D+W+L+0.5Lr (x)",
    "dgroup": "RING",
    "pieces": [
     {
      "a": [
       -1.75,
-      0.34,
-      3.465
+      0.26,
+      3.443
      ],
      "b": [
       -1.75,
-      5.86,
-      3.465
+      5.94,
+      3.443
      ],
-     "cutL": 5.52,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "end plates both ends",
+     "ends": "square both ends, bolted to extended fin plates (no cope)",
      "part": "xb1",
      "assembly_mark": "XB1"
     }
@@ -361,256 +361,6 @@
    "group": "BAR",
    "role": "cross beam",
    "a": [
-    4.05,
-    0.15,
-    3.39
-   ],
-   "b": [
-    4.05,
-    6.05,
-    3.39
-   ],
-   "L": 5.9,
-   "profile": "H-400x200x8x13",
-   "measured": "300x400",
-   "source": "DAE:instance_1705/Component_1547",
-   "note": "grid 3, floor cross beam",
-   "roll": 0,
-   "assumed": false,
-   "pos": "XB2",
-   "kg": 355.0,
-   "grid": "3/A",
-   "util": 0.891,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "dgroup": "XB",
-   "pieces": [
-    {
-     "a": [
-      4.05,
-      0.34,
-      3.39
-     ],
-     "b": [
-      4.05,
-      5.86,
-      3.39
-     ],
-     "cutL": 5.52,
-     "shop_splices": 0,
-     "ends": "end plates both ends",
-     "part": "xb2",
-     "assembly_mark": "XB2"
-    }
-   ]
-  },
-  {
-   "id": 7,
-   "mark": "XB",
-   "assembly": "BAR-CROSS",
-   "group": "BAR",
-   "role": "cross beam",
-   "a": [
-    9.85,
-    0.15,
-    3.39
-   ],
-   "b": [
-    9.85,
-    6.05,
-    3.39
-   ],
-   "L": 5.9,
-   "profile": "H-400x200x8x13",
-   "measured": "300x400",
-   "source": "DAE:instance_1706/Component_1548",
-   "note": "grid 5, floor cross beam",
-   "roll": 0,
-   "assumed": false,
-   "pos": "XB3",
-   "kg": 355.0,
-   "grid": "5/A",
-   "util": 0.591,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "dgroup": "XB",
-   "pieces": [
-    {
-     "a": [
-      9.85,
-      0.34,
-      3.39
-     ],
-     "b": [
-      9.85,
-      5.86,
-      3.39
-     ],
-     "cutL": 5.52,
-     "shop_splices": 0,
-     "ends": "end plates both ends",
-     "part": "xb2",
-     "assembly_mark": "XB2"
-    }
-   ]
-  },
-  {
-   "id": 8,
-   "mark": "XB",
-   "assembly": "BAR-CROSS",
-   "group": "BAR",
-   "role": "cross beam",
-   "a": [
-    11.65,
-    0.15,
-    3.39
-   ],
-   "b": [
-    11.65,
-    6.05,
-    3.39
-   ],
-   "L": 5.9,
-   "profile": "H-400x200x8x13",
-   "measured": "300x400",
-   "source": "DAE:instance_1707/Component_1549",
-   "note": "grid 6, floor cross beam",
-   "roll": 0,
-   "assumed": false,
-   "pos": "XB4",
-   "kg": 355.0,
-   "grid": "6/A",
-   "util": 0.585,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "dgroup": "XB",
-   "pieces": [
-    {
-     "a": [
-      11.65,
-      0.34,
-      3.39
-     ],
-     "b": [
-      11.65,
-      5.86,
-      3.39
-     ],
-     "cutL": 5.52,
-     "shop_splices": 0,
-     "ends": "end plates both ends",
-     "part": "xb2",
-     "assembly_mark": "XB2"
-    }
-   ]
-  },
-  {
-   "id": 9,
-   "mark": "XB",
-   "assembly": "BAR-CROSS",
-   "group": "BAR",
-   "role": "cross beam",
-   "a": [
-    17.45,
-    0.15,
-    3.39
-   ],
-   "b": [
-    17.45,
-    6.05,
-    3.39
-   ],
-   "L": 5.9,
-   "profile": "H-400x200x8x13",
-   "measured": "300x400",
-   "source": "DAE:instance_1708/Component_1550",
-   "note": "grid 8, floor cross beam",
-   "roll": 0,
-   "assumed": false,
-   "pos": "XB5",
-   "kg": 355.0,
-   "grid": "8/A",
-   "util": 0.602,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "dgroup": "XB",
-   "pieces": [
-    {
-     "a": [
-      17.45,
-      0.34,
-      3.39
-     ],
-     "b": [
-      17.45,
-      5.86,
-      3.39
-     ],
-     "cutL": 5.52,
-     "shop_splices": 0,
-     "ends": "end plates both ends",
-     "part": "xb2",
-     "assembly_mark": "XB2"
-    }
-   ]
-  },
-  {
-   "id": 10,
-   "mark": "XB",
-   "assembly": "BAR-CROSS",
-   "group": "BAR",
-   "role": "cross beam",
-   "a": [
-    23.25,
-    0.15,
-    3.39
-   ],
-   "b": [
-    23.25,
-    6.05,
-    3.39
-   ],
-   "L": 5.9,
-   "profile": "H-400x200x8x13",
-   "measured": "300x400",
-   "source": "DAE:instance_1709/Component_1551",
-   "note": "grid 10, floor cross beam",
-   "roll": 0,
-   "assumed": false,
-   "pos": "XB6",
-   "kg": 355.0,
-   "grid": "10/A",
-   "util": 0.593,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "dgroup": "XB",
-   "pieces": [
-    {
-     "a": [
-      23.25,
-      0.34,
-      3.39
-     ],
-     "b": [
-      23.25,
-      5.86,
-      3.39
-     ],
-     "cutL": 5.52,
-     "shop_splices": 0,
-     "ends": "end plates both ends",
-     "part": "xb2",
-     "assembly_mark": "XB2"
-    }
-   ]
-  },
-  {
-   "id": 11,
-   "mark": "XB",
-   "assembly": "BAR-CROSS",
-   "group": "BAR",
-   "role": "cross beam",
-   "a": [
     29.05,
     0.15,
     3.39
@@ -621,16 +371,16 @@
     3.39
    ],
    "L": 5.9,
-   "profile": "H-250x250x9x14",
+   "profile": "H-294x200x8x12",
    "measured": "300x400",
    "source": "DAE:instance_1710/Component_1552",
    "note": "grid 12, floor cross beam (end frame)",
    "roll": 0,
    "assumed": false,
-   "pos": "XB7",
-   "kg": 389.9,
+   "pos": "XB2",
+   "kg": 310.4,
    "grid": "12/A",
-   "util": 0.471,
+   "util": 0.321,
    "gov": "H1-1b (T)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "RING",
@@ -638,24 +388,24 @@
     {
      "a": [
       29.05,
-      0.34,
-      3.465
+      0.26,
+      3.443
      ],
      "b": [
       29.05,
-      5.86,
-      3.465
+      5.94,
+      3.443
      ],
-     "cutL": 5.52,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "end plates both ends",
+     "ends": "square both ends, bolted to extended fin plates (no cope)",
      "part": "xb1",
      "assembly_mark": "XB1"
     }
    ]
   },
   {
-   "id": 12,
+   "id": 7,
    "mark": "XT",
    "assembly": "BAR-CROSS",
    "group": "BAR",
@@ -671,41 +421,41 @@
     6.99
    ],
    "L": 5.9,
-   "profile": "H-250x250x9x14",
+   "profile": "H-294x200x8x12",
    "measured": "300x400",
    "source": "DAE:instance_1721/Component_1563",
    "note": "grid 1, roof cross beam (end frame)",
    "roll": 0,
    "assumed": false,
    "pos": "XT1",
-   "kg": 389.9,
+   "kg": 310.4,
    "grid": "1/A",
-   "util": 0.139,
+   "util": 0.197,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U4 1.2D+W+L+0.5Lr (x)",
    "dgroup": "RING",
    "pieces": [
     {
      "a": [
       -1.75,
-      0.34,
-      7.065
+      0.26,
+      7.043
      ],
      "b": [
       -1.75,
-      5.86,
-      7.065
+      5.94,
+      7.043
      ],
-     "cutL": 5.52,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "end plates both ends",
+     "ends": "square both ends, bolted to extended fin plates (no cope)",
      "part": "xt1",
      "assembly_mark": "XT1"
     }
    ]
   },
   {
-   "id": 13,
+   "id": 8,
    "mark": "XT",
    "assembly": "BAR-CROSS",
    "group": "BAR",
@@ -721,41 +471,41 @@
     6.99
    ],
    "L": 5.9,
-   "profile": "H-250x250x9x14",
+   "profile": "H-294x200x8x12",
    "measured": "300x400",
    "source": "DAE:instance_1722/Component_232",
    "note": "grid 12, roof cross beam (end frame)",
    "roll": 0,
    "assumed": false,
    "pos": "XT2",
-   "kg": 389.9,
+   "kg": 310.4,
    "grid": "12/A",
-   "util": 0.171,
+   "util": 0.093,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RING",
    "pieces": [
     {
      "a": [
       29.05,
-      0.34,
-      7.065
+      0.26,
+      7.043
      ],
      "b": [
       29.05,
-      5.86,
-      7.065
+      5.94,
+      7.043
      ],
-     "cutL": 5.52,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "end plates both ends",
+     "ends": "square both ends, bolted to extended fin plates (no cope)",
      "part": "xt1",
      "assembly_mark": "XT1"
     }
    ]
   },
   {
-   "id": 14,
+   "id": 9,
    "mark": "PM",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -771,17 +521,17 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-125x125x6.5x9",
    "measured": "300x300",
    "source": "DAE:instance_1711/Component_1553",
    "note": "main post 5/A",
    "roll": 0,
    "assumed": false,
    "pos": "PM1",
-   "kg": 236.6,
+   "kg": 76.4,
    "grid": "5/A",
-   "util": 0.523,
-   "gov": "H1-1b (C)",
+   "util": 0.467,
+   "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "V-F",
    "pieces": [
@@ -794,9 +544,9 @@
      "b": [
       9.85,
       0.15,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
      "part": "pm1",
@@ -805,7 +555,7 @@
    ]
   },
   {
-   "id": 15,
+   "id": 10,
    "mark": "PM",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -821,18 +571,18 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-125x125x6.5x9",
    "measured": "300x300",
    "source": "DAE:instance_1712/Component_1554",
    "note": "main post 6/A",
    "roll": 0,
    "assumed": false,
    "pos": "PM2",
-   "kg": 236.6,
+   "kg": 76.4,
    "grid": "6/A",
-   "util": 0.541,
+   "util": 0.32,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "V-F",
    "pieces": [
     {
@@ -844,9 +594,9 @@
      "b": [
       11.65,
       0.15,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
      "part": "pm1",
@@ -855,7 +605,7 @@
    ]
   },
   {
-   "id": 16,
+   "id": 11,
    "mark": "PM",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -871,18 +621,18 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-125x125x6.5x9",
    "measured": "300x300",
    "source": "DAE:instance_1713/Component_1555",
    "note": "main post 8/A",
    "roll": 0,
    "assumed": false,
    "pos": "PM3",
-   "kg": 236.6,
+   "kg": 76.4,
    "grid": "8/A",
-   "util": 0.387,
+   "util": 0.046,
    "gov": "H1-1b (C)",
-   "combo": "U4 1.2D+W+L+0.5Lr (-y)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
    "dgroup": "V-F",
    "pieces": [
     {
@@ -894,9 +644,9 @@
      "b": [
       17.45,
       0.15,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
      "part": "pm1",
@@ -905,7 +655,7 @@
    ]
   },
   {
-   "id": 17,
+   "id": 12,
    "mark": "PM",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -921,18 +671,18 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-125x125x6.5x9",
    "measured": "300x300",
    "source": "DAE:instance_1714/Component_1556",
    "note": "main post 10/A",
    "roll": 0,
    "assumed": false,
    "pos": "PM4",
-   "kg": 236.6,
+   "kg": 76.4,
    "grid": "10/A",
-   "util": 0.359,
+   "util": 0.08,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "V-F",
    "pieces": [
     {
@@ -944,13 +694,263 @@
      "b": [
       23.25,
       0.15,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
      "part": "pm1",
      "assembly_mark": "TF2"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "mark": "PM",
+   "assembly": "BAR-FRONT",
+   "group": "BAR",
+   "role": "post",
+   "a": [
+    29.05,
+    0.15,
+    3.39
+   ],
+   "b": [
+    29.05,
+    0.15,
+    6.99
+   ],
+   "L": 3.6,
+   "profile": "H-125x125x6.5x9",
+   "measured": "300x300",
+   "source": "DAE:instance_1715/Component_1557",
+   "note": "main post 12/A",
+   "roll": 0,
+   "assumed": false,
+   "pos": "PM5",
+   "kg": 76.4,
+   "grid": "12/A",
+   "util": 0.138,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "dgroup": "V-F",
+   "pieces": [
+    {
+     "a": [
+      29.05,
+      0.15,
+      3.59
+     ],
+     "b": [
+      29.05,
+      0.15,
+      6.896
+     ],
+     "cutL": 3.306,
+     "shop_splices": 0,
+     "ends": "square both ends, milled",
+     "part": "pm1",
+     "assembly_mark": "TF2"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "mark": "PM",
+   "assembly": "BAR-BACK",
+   "group": "BAR",
+   "role": "post",
+   "a": [
+    -1.75,
+    6.05,
+    3.39
+   ],
+   "b": [
+    -1.75,
+    6.05,
+    6.99
+   ],
+   "L": 3.6,
+   "profile": "H-150x150x7x10",
+   "measured": "300x300",
+   "source": "DAE:instance_1716/Component_1558",
+   "note": "main post 1/B",
+   "roll": 0,
+   "assumed": false,
+   "pos": "PM6",
+   "kg": 101.5,
+   "grid": "1/B",
+   "util": 0.042,
+   "gov": "H1-1b (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "dgroup": "PM-B",
+   "pieces": [
+    {
+     "a": [
+      -1.75,
+      6.05,
+      3.59
+     ],
+     "b": [
+      -1.75,
+      6.05,
+      6.896
+     ],
+     "cutL": 3.306,
+     "shop_splices": 0,
+     "ends": "square both ends, milled",
+     "part": "pm2",
+     "assembly_mark": "TB1"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "mark": "PM",
+   "assembly": "BAR-BACK",
+   "group": "BAR",
+   "role": "post",
+   "a": [
+    4.05,
+    6.05,
+    3.39
+   ],
+   "b": [
+    4.05,
+    6.05,
+    6.99
+   ],
+   "L": 3.6,
+   "profile": "H-150x150x7x10",
+   "measured": "300x300",
+   "source": "DAE:instance_1717/Component_1559",
+   "note": "main post 3/B",
+   "roll": 0,
+   "assumed": false,
+   "pos": "PM7",
+   "kg": 101.5,
+   "grid": "3/B",
+   "util": 0.048,
+   "gov": "H1-1b (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "dgroup": "PM-B",
+   "pieces": [
+    {
+     "a": [
+      4.05,
+      6.05,
+      3.59
+     ],
+     "b": [
+      4.05,
+      6.05,
+      6.896
+     ],
+     "cutL": 3.306,
+     "shop_splices": 0,
+     "ends": "square both ends, milled",
+     "part": "pm2",
+     "assembly_mark": "TB1"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "mark": "PM",
+   "assembly": "BAR-BACK",
+   "group": "BAR",
+   "role": "post",
+   "a": [
+    23.25,
+    6.05,
+    3.39
+   ],
+   "b": [
+    23.25,
+    6.05,
+    6.99
+   ],
+   "L": 3.6,
+   "profile": "H-150x150x7x10",
+   "measured": "300x300",
+   "source": "DAE:instance_1718/Component_1560",
+   "note": "main post 10/B",
+   "roll": 0,
+   "assumed": false,
+   "pos": "PM8",
+   "kg": 101.5,
+   "grid": "10/B",
+   "util": 0.107,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "dgroup": "PM-B",
+   "pieces": [
+    {
+     "a": [
+      23.25,
+      6.05,
+      3.59
+     ],
+     "b": [
+      23.25,
+      6.05,
+      6.896
+     ],
+     "cutL": 3.306,
+     "shop_splices": 0,
+     "ends": "square both ends, milled",
+     "part": "pm2",
+     "assembly_mark": "TB2"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "mark": "PM",
+   "assembly": "BAR-BACK",
+   "group": "BAR",
+   "role": "post",
+   "a": [
+    29.05,
+    6.05,
+    3.39
+   ],
+   "b": [
+    29.05,
+    6.05,
+    6.99
+   ],
+   "L": 3.6,
+   "profile": "H-150x150x7x10",
+   "measured": "300x300",
+   "source": "DAE:instance_1719/Component_1561",
+   "note": "main post 12/B",
+   "roll": 0,
+   "assumed": false,
+   "pos": "PM9",
+   "kg": 101.5,
+   "grid": "12/B",
+   "util": 0.113,
+   "gov": "H1-1b (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "dgroup": "PM-B",
+   "pieces": [
+    {
+     "a": [
+      29.05,
+      6.05,
+      3.59
+     ],
+     "b": [
+      29.05,
+      6.05,
+      6.896
+     ],
+     "cutL": 3.306,
+     "shop_splices": 0,
+     "ends": "square both ends, milled",
+     "part": "pm2",
+     "assembly_mark": "TB2"
     }
    ]
   },
@@ -961,96 +961,96 @@
    "group": "BAR",
    "role": "post",
    "a": [
-    29.05,
+    4.05,
     0.15,
     3.39
    ],
    "b": [
-    29.05,
+    4.05,
     0.15,
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-125x125x6.5x9",
    "measured": "300x300",
-   "source": "DAE:instance_1715/Component_1557",
-   "note": "main post 12/A",
+   "source": "DAE:instance_1724/Component_1564",
+   "note": "main post 3/A",
    "roll": 0,
    "assumed": false,
-   "pos": "PM5",
-   "kg": 236.6,
-   "grid": "12/A",
-   "util": 0.44,
+   "pos": "PM10",
+   "kg": 76.4,
+   "grid": "3/A",
+   "util": 0.088,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
    "dgroup": "V-F",
    "pieces": [
     {
      "a": [
-      29.05,
+      4.05,
       0.15,
       3.59
      ],
      "b": [
-      29.05,
+      4.05,
       0.15,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
      "part": "pm1",
-     "assembly_mark": "TF2"
+     "assembly_mark": "TF1"
     }
    ]
   },
   {
    "id": 19,
    "mark": "PM",
-   "assembly": "BAR-BACK",
+   "assembly": "BAR-FRONT",
    "group": "BAR",
    "role": "post",
    "a": [
     -1.75,
-    6.05,
+    0.15,
     3.39
    ],
    "b": [
     -1.75,
-    6.05,
+    0.15,
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-125x125x6.5x9",
    "measured": "300x300",
-   "source": "DAE:instance_1716/Component_1558",
-   "note": "main post 1/B",
+   "source": "DAE:instance_1725/Component_1565",
+   "note": "main post 1/A",
    "roll": 0,
    "assumed": false,
-   "pos": "PM6",
-   "kg": 236.6,
-   "grid": "1/B",
-   "util": 0.616,
+   "pos": "PM11",
+   "kg": 76.4,
+   "grid": "1/A",
+   "util": 0.082,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "dgroup": "PM-B",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "dgroup": "V-F",
    "pieces": [
     {
      "a": [
       -1.75,
-      6.05,
+      0.15,
       3.59
      ],
      "b": [
       -1.75,
-      6.05,
-      6.94
+      0.15,
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
      "part": "pm1",
-     "assembly_mark": "TB1"
+     "assembly_mark": "TF1"
     }
    ]
   },
@@ -1061,45 +1061,45 @@
    "group": "BAR",
    "role": "post",
    "a": [
-    4.05,
+    9.85,
     6.05,
     3.39
    ],
    "b": [
-    4.05,
+    9.85,
     6.05,
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-150x150x7x10",
    "measured": "300x300",
-   "source": "DAE:instance_1717/Component_1559",
-   "note": "main post 3/B",
+   "source": "DAE:instance_1758/Component_1585",
+   "note": "main post 5/B",
    "roll": 0,
    "assumed": false,
-   "pos": "PM7",
-   "kg": 236.6,
-   "grid": "3/B",
-   "util": 0.694,
+   "pos": "PM12",
+   "kg": 101.5,
+   "grid": "5/B",
+   "util": 0.372,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
    "dgroup": "PM-B",
    "pieces": [
     {
      "a": [
-      4.05,
+      9.85,
       6.05,
       3.59
      ],
      "b": [
-      4.05,
+      9.85,
       6.05,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
-     "part": "pm1",
+     "part": "pm2",
      "assembly_mark": "TB1"
     }
    ]
@@ -1111,256 +1111,6 @@
    "group": "BAR",
    "role": "post",
    "a": [
-    23.25,
-    6.05,
-    3.39
-   ],
-   "b": [
-    23.25,
-    6.05,
-    6.99
-   ],
-   "L": 3.6,
-   "profile": "H-250x250x9x14",
-   "measured": "300x300",
-   "source": "DAE:instance_1718/Component_1560",
-   "note": "main post 10/B",
-   "roll": 0,
-   "assumed": false,
-   "pos": "PM8",
-   "kg": 236.6,
-   "grid": "10/B",
-   "util": 0.436,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "dgroup": "PM-B",
-   "pieces": [
-    {
-     "a": [
-      23.25,
-      6.05,
-      3.59
-     ],
-     "b": [
-      23.25,
-      6.05,
-      6.94
-     ],
-     "cutL": 3.35,
-     "shop_splices": 0,
-     "ends": "square both ends, milled",
-     "part": "pm1",
-     "assembly_mark": "TB2"
-    }
-   ]
-  },
-  {
-   "id": 22,
-   "mark": "PM",
-   "assembly": "BAR-BACK",
-   "group": "BAR",
-   "role": "post",
-   "a": [
-    29.05,
-    6.05,
-    3.39
-   ],
-   "b": [
-    29.05,
-    6.05,
-    6.99
-   ],
-   "L": 3.6,
-   "profile": "H-250x250x9x14",
-   "measured": "300x300",
-   "source": "DAE:instance_1719/Component_1561",
-   "note": "main post 12/B",
-   "roll": 0,
-   "assumed": false,
-   "pos": "PM9",
-   "kg": 236.6,
-   "grid": "12/B",
-   "util": 0.555,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
-   "dgroup": "PM-B",
-   "pieces": [
-    {
-     "a": [
-      29.05,
-      6.05,
-      3.59
-     ],
-     "b": [
-      29.05,
-      6.05,
-      6.94
-     ],
-     "cutL": 3.35,
-     "shop_splices": 0,
-     "ends": "square both ends, milled",
-     "part": "pm1",
-     "assembly_mark": "TB2"
-    }
-   ]
-  },
-  {
-   "id": 23,
-   "mark": "PM",
-   "assembly": "BAR-FRONT",
-   "group": "BAR",
-   "role": "post",
-   "a": [
-    4.05,
-    0.15,
-    3.39
-   ],
-   "b": [
-    4.05,
-    0.15,
-    6.99
-   ],
-   "L": 3.6,
-   "profile": "H-250x250x9x14",
-   "measured": "300x300",
-   "source": "DAE:instance_1724/Component_1564",
-   "note": "main post 3/A",
-   "roll": 0,
-   "assumed": false,
-   "pos": "PM10",
-   "kg": 236.6,
-   "grid": "3/A",
-   "util": 0.64,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "dgroup": "V-F",
-   "pieces": [
-    {
-     "a": [
-      4.05,
-      0.15,
-      3.59
-     ],
-     "b": [
-      4.05,
-      0.15,
-      6.94
-     ],
-     "cutL": 3.35,
-     "shop_splices": 0,
-     "ends": "square both ends, milled",
-     "part": "pm1",
-     "assembly_mark": "TF1"
-    }
-   ]
-  },
-  {
-   "id": 24,
-   "mark": "PM",
-   "assembly": "BAR-FRONT",
-   "group": "BAR",
-   "role": "post",
-   "a": [
-    -1.75,
-    0.15,
-    3.39
-   ],
-   "b": [
-    -1.75,
-    0.15,
-    6.99
-   ],
-   "L": 3.6,
-   "profile": "H-250x250x9x14",
-   "measured": "300x300",
-   "source": "DAE:instance_1725/Component_1565",
-   "note": "main post 1/A",
-   "roll": 0,
-   "assumed": false,
-   "pos": "PM11",
-   "kg": 236.6,
-   "grid": "1/A",
-   "util": 0.556,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "dgroup": "V-F",
-   "pieces": [
-    {
-     "a": [
-      -1.75,
-      0.15,
-      3.59
-     ],
-     "b": [
-      -1.75,
-      0.15,
-      6.94
-     ],
-     "cutL": 3.35,
-     "shop_splices": 0,
-     "ends": "square both ends, milled",
-     "part": "pm1",
-     "assembly_mark": "TF1"
-    }
-   ]
-  },
-  {
-   "id": 25,
-   "mark": "PM",
-   "assembly": "BAR-BACK",
-   "group": "BAR",
-   "role": "post",
-   "a": [
-    9.85,
-    6.05,
-    3.39
-   ],
-   "b": [
-    9.85,
-    6.05,
-    6.99
-   ],
-   "L": 3.6,
-   "profile": "H-250x250x9x14",
-   "measured": "300x300",
-   "source": "DAE:instance_1758/Component_1585",
-   "note": "main post 5/B",
-   "roll": 0,
-   "assumed": false,
-   "pos": "PM12",
-   "kg": 236.6,
-   "grid": "5/B",
-   "util": 0.841,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "dgroup": "PM-B",
-   "pieces": [
-    {
-     "a": [
-      9.85,
-      6.05,
-      3.59
-     ],
-     "b": [
-      9.85,
-      6.05,
-      6.94
-     ],
-     "cutL": 3.35,
-     "shop_splices": 0,
-     "ends": "square both ends, milled",
-     "part": "pm1",
-     "assembly_mark": "TB1"
-    }
-   ]
-  },
-  {
-   "id": 26,
-   "mark": "PM",
-   "assembly": "BAR-BACK",
-   "group": "BAR",
-   "role": "post",
-   "a": [
     17.45,
     6.05,
     3.39
@@ -1371,16 +1121,16 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-150x150x7x10",
    "measured": "300x300",
    "source": "DAE:instance_1759/Component_231",
    "note": "main post 8/B",
    "roll": 0,
    "assumed": false,
    "pos": "PM13",
-   "kg": 236.6,
+   "kg": 101.5,
    "grid": "8/B",
-   "util": 0.672,
+   "util": 0.395,
    "gov": "H1-1b (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "PM-B",
@@ -1394,18 +1144,18 @@
      "b": [
       17.45,
       6.05,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
-     "part": "pm1",
+     "part": "pm2",
      "assembly_mark": "TB2"
     }
    ]
   },
   {
-   "id": 27,
+   "id": 22,
    "mark": "PS",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -1421,18 +1171,18 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-125x125x6.5x9",
    "measured": "200x200",
    "source": "DAE:instance_1727/Component_328",
    "note": "mid post 4/A (DAE face y 0.00-0.20)",
    "roll": 0,
    "assumed": false,
    "pos": "PS1",
-   "kg": 236.6,
+   "kg": 76.4,
    "grid": "4/A",
-   "util": 0.142,
+   "util": 0.111,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
    "dgroup": "V-F",
    "pieces": [
     {
@@ -1444,9 +1194,9 @@
      "b": [
       6.95,
       0.15,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
      "part": "ps1",
@@ -1455,7 +1205,7 @@
    ]
   },
   {
-   "id": 28,
+   "id": 23,
    "mark": "PS",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -1471,16 +1221,16 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-125x125x6.5x9",
    "measured": "200x200",
    "source": "DAE:instance_1727/Component_328",
    "note": "mid post 7/A (DAE face y 0.00-0.20)",
    "roll": 0,
    "assumed": false,
    "pos": "PS2",
-   "kg": 236.6,
+   "kg": 76.4,
    "grid": "7/A",
-   "util": 0.078,
+   "util": 0.139,
    "gov": "H1-1b (T)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "V-F",
@@ -1494,9 +1244,9 @@
      "b": [
       14.55,
       0.15,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
      "part": "ps1",
@@ -1505,7 +1255,7 @@
    ]
   },
   {
-   "id": 29,
+   "id": 24,
    "mark": "PS",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -1521,16 +1271,16 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-125x125x6.5x9",
    "measured": "200x200",
    "source": "DAE:instance_1727/Component_328",
    "note": "mid post 11/A (DAE face y 0.00-0.20)",
    "roll": 0,
    "assumed": false,
    "pos": "PS3",
-   "kg": 236.6,
+   "kg": 76.4,
    "grid": "11/A",
-   "util": 0.096,
+   "util": 0.128,
    "gov": "H1-1b (T)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "V-F",
@@ -1544,9 +1294,9 @@
      "b": [
       26.15,
       0.15,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
      "part": "ps1",
@@ -1555,7 +1305,7 @@
    ]
   },
   {
-   "id": 30,
+   "id": 25,
    "mark": "PS",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -1571,16 +1321,16 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-125x125x6.5x9",
    "measured": "200x200",
    "source": "DAE:instance_1727/Component_328",
    "note": "mid post 9/A (DAE face y 0.00-0.20)",
    "roll": 0,
    "assumed": false,
    "pos": "PS4",
-   "kg": 236.6,
+   "kg": 76.4,
    "grid": "9/A",
-   "util": 0.136,
+   "util": 0.134,
    "gov": "H1-1b (T)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "V-F",
@@ -1594,9 +1344,9 @@
      "b": [
       20.35,
       0.15,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
      "part": "ps1",
@@ -1605,7 +1355,7 @@
    ]
   },
   {
-   "id": 31,
+   "id": 26,
    "mark": "PS",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -1621,16 +1371,16 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "H-250x250x9x14",
+   "profile": "H-125x125x6.5x9",
    "measured": "200x200",
    "source": "DAE:instance_1727/Component_328",
    "note": "mid post 2/A (DAE face y 0.00-0.20)",
    "roll": 0,
    "assumed": false,
    "pos": "PS5",
-   "kg": 236.6,
+   "kg": 76.4,
    "grid": "2/A",
-   "util": 0.126,
+   "util": 0.15,
    "gov": "H1-1b (T)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "V-F",
@@ -1644,9 +1394,9 @@
      "b": [
       1.15,
       0.15,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
      "part": "ps1",
@@ -1655,7 +1405,7 @@
    ]
   },
   {
-   "id": 32,
+   "id": 27,
    "mark": "DG",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -1678,9 +1428,9 @@
    "roll": 0,
    "assumed": false,
    "pos": "DG1",
-   "kg": 168.0,
+   "kg": 165.7,
    "grid": "3/A",
-   "util": 0.853,
+   "util": 0.725,
    "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "DG-F",
@@ -1692,11 +1442,11 @@
       3.598
      ],
      "b": [
-      6.903,
+      6.868,
       0.15,
-      6.932
+      6.888
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg1",
@@ -1705,7 +1455,7 @@
    ]
   },
   {
-   "id": 33,
+   "id": 28,
    "mark": "DG",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -1728,25 +1478,25 @@
    "roll": 0,
    "assumed": false,
    "pos": "DG2",
-   "kg": 168.0,
+   "kg": 165.7,
    "grid": "4/A",
-   "util": 0.504,
+   "util": 0.474,
    "gov": "H1-1a (T)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "DG-F",
    "pieces": [
     {
      "a": [
-      6.997,
+      7.032,
       0.15,
-      6.932
+      6.888
      ],
      "b": [
       9.683,
       0.15,
       3.598
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg1",
@@ -1755,7 +1505,7 @@
    ]
   },
   {
-   "id": 34,
+   "id": 29,
    "mark": "DG",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -1778,11 +1528,11 @@
    "roll": 0,
    "assumed": false,
    "pos": "DG3",
-   "kg": 168.0,
+   "kg": 165.7,
    "grid": "6/A",
-   "util": 0.217,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "util": 0.277,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "DG-F",
    "pieces": [
     {
@@ -1792,11 +1542,11 @@
       3.598
      ],
      "b": [
-      14.503,
+      14.468,
       0.15,
-      6.932
+      6.888
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg1",
@@ -1805,7 +1555,7 @@
    ]
   },
   {
-   "id": 35,
+   "id": 30,
    "mark": "DG",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -1828,25 +1578,25 @@
    "roll": 0,
    "assumed": false,
    "pos": "DG4",
-   "kg": 168.0,
+   "kg": 165.7,
    "grid": "7/A",
-   "util": 0.219,
+   "util": 0.187,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U4 1.2D+W+L+0.5Lr (-y)",
    "dgroup": "DG-F",
    "pieces": [
     {
      "a": [
-      14.597,
+      14.632,
       0.15,
-      6.932
+      6.888
      ],
      "b": [
       17.283,
       0.15,
       3.598
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg1",
@@ -1855,7 +1605,7 @@
    ]
   },
   {
-   "id": 36,
+   "id": 31,
    "mark": "DG",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -1878,11 +1628,11 @@
    "roll": 0,
    "assumed": false,
    "pos": "DG5",
-   "kg": 168.0,
+   "kg": 165.7,
    "grid": "10/A",
-   "util": 0.422,
+   "util": 0.311,
    "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "DG-F",
    "pieces": [
     {
@@ -1892,11 +1642,11 @@
       3.598
      ],
      "b": [
-      26.103,
+      26.068,
       0.15,
-      6.932
+      6.888
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg1",
@@ -1905,7 +1655,7 @@
    ]
   },
   {
-   "id": 37,
+   "id": 32,
    "mark": "DG",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -1928,25 +1678,25 @@
    "roll": 0,
    "assumed": false,
    "pos": "DG6",
-   "kg": 168.0,
+   "kg": 165.7,
    "grid": "11/A",
-   "util": 0.234,
+   "util": 0.113,
    "gov": "H1-1b (T)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "DG-F",
    "pieces": [
     {
      "a": [
-      26.197,
+      26.232,
       0.15,
-      6.932
+      6.888
      ],
      "b": [
       28.883,
       0.15,
       3.598
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg1",
@@ -1955,7 +1705,7 @@
    ]
   },
   {
-   "id": 38,
+   "id": 33,
    "mark": "DG",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -1978,9 +1728,9 @@
    "roll": 0,
    "assumed": false,
    "pos": "DG7",
-   "kg": 168.0,
+   "kg": 165.7,
    "grid": "8/A",
-   "util": 0.4,
+   "util": 0.276,
    "gov": "H1-1a (T)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "DG-F",
@@ -1992,11 +1742,11 @@
       3.598
      ],
      "b": [
-      20.303,
+      20.268,
       0.15,
-      6.932
+      6.888
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg1",
@@ -2005,7 +1755,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 34,
    "mark": "DG",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -2028,25 +1778,25 @@
    "roll": 0,
    "assumed": false,
    "pos": "DG8",
-   "kg": 168.0,
+   "kg": 165.7,
    "grid": "9/A",
-   "util": 0.685,
+   "util": 0.61,
    "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "DG-F",
    "pieces": [
     {
      "a": [
-      20.397,
+      20.432,
       0.15,
-      6.932
+      6.888
      ],
      "b": [
       23.083,
       0.15,
       3.598
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg1",
@@ -2055,7 +1805,7 @@
    ]
   },
   {
-   "id": 40,
+   "id": 35,
    "mark": "DG",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -2078,11 +1828,11 @@
    "roll": 0,
    "assumed": false,
    "pos": "DG9",
-   "kg": 168.0,
+   "kg": 165.7,
    "grid": "1/A",
-   "util": 0.288,
+   "util": 0.099,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
    "dgroup": "DG-F",
    "pieces": [
     {
@@ -2092,11 +1842,11 @@
       3.598
      ],
      "b": [
-      1.103,
+      1.068,
       0.15,
-      6.932
+      6.888
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg1",
@@ -2105,7 +1855,7 @@
    ]
   },
   {
-   "id": 41,
+   "id": 36,
    "mark": "DG",
    "assembly": "BAR-FRONT",
    "group": "BAR",
@@ -2128,25 +1878,25 @@
    "roll": 0,
    "assumed": false,
    "pos": "DG10",
-   "kg": 168.0,
+   "kg": 165.7,
    "grid": "2/A",
-   "util": 0.582,
+   "util": 0.43,
    "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "DG-F",
    "pieces": [
     {
      "a": [
-      1.197,
+      1.232,
       0.15,
-      6.932
+      6.888
      ],
      "b": [
       3.883,
       0.15,
       3.598
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg1",
@@ -2155,7 +1905,7 @@
    ]
   },
   {
-   "id": 42,
+   "id": 37,
    "mark": "PS",
    "assembly": "BAR-BACK",
    "group": "BAR",
@@ -2178,11 +1928,11 @@
    "roll": 0,
    "assumed": true,
    "pos": "PS6",
-   "kg": 77.5,
+   "kg": 76.4,
    "grid": "2/B",
-   "util": 0.497,
+   "util": 0.269,
    "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "PS-B",
    "pieces": [
     {
@@ -2194,18 +1944,18 @@
      "b": [
       1.15,
       6.05,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
-     "part": "ps2",
+     "part": "ps1",
      "assembly_mark": "TB1"
     }
    ]
   },
   {
-   "id": 43,
+   "id": 38,
    "mark": "DG",
    "assembly": "BAR-BACK",
    "group": "BAR",
@@ -2228,11 +1978,11 @@
    "roll": 0,
    "assumed": true,
    "pos": "DG11",
-   "kg": 99.0,
+   "kg": 97.7,
    "grid": "1/B",
-   "util": 0.369,
-   "gov": "H1-1a (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "util": 0.092,
+   "gov": "H1-1b (T)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
    "dgroup": "DG-B",
    "pieces": [
     {
@@ -2242,11 +1992,11 @@
       3.598
      ],
      "b": [
-      1.103,
+      1.068,
       6.05,
-      6.932
+      6.888
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg2",
@@ -2255,7 +2005,7 @@
    ]
   },
   {
-   "id": 44,
+   "id": 39,
    "mark": "DG",
    "assembly": "BAR-BACK",
    "group": "BAR",
@@ -2278,25 +2028,25 @@
    "roll": 0,
    "assumed": true,
    "pos": "DG12",
-   "kg": 99.0,
+   "kg": 97.7,
    "grid": "2/B",
-   "util": 0.205,
+   "util": 0.092,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
    "dgroup": "DG-B",
    "pieces": [
     {
      "a": [
-      1.197,
+      1.232,
       6.05,
-      6.932
+      6.888
      ],
      "b": [
       3.883,
       6.05,
       3.598
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg2",
@@ -2305,7 +2055,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 40,
    "mark": "PS",
    "assembly": "BAR-BACK",
    "group": "BAR",
@@ -2328,11 +2078,11 @@
    "roll": 0,
    "assumed": true,
    "pos": "PS7",
-   "kg": 77.5,
+   "kg": 76.4,
    "grid": "4/B",
-   "util": 0.154,
+   "util": 0.119,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
    "dgroup": "PS-B",
    "pieces": [
     {
@@ -2344,18 +2094,18 @@
      "b": [
       6.95,
       6.05,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
-     "part": "ps2",
+     "part": "ps1",
      "assembly_mark": "TB1"
     }
    ]
   },
   {
-   "id": 46,
+   "id": 41,
    "mark": "DG",
    "assembly": "BAR-BACK",
    "group": "BAR",
@@ -2378,11 +2128,11 @@
    "roll": 0,
    "assumed": true,
    "pos": "DG13",
-   "kg": 99.0,
+   "kg": 97.7,
    "grid": "3/B",
-   "util": 0.206,
+   "util": 0.116,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
    "dgroup": "DG-B",
    "pieces": [
     {
@@ -2392,11 +2142,11 @@
       3.598
      ],
      "b": [
-      6.903,
+      6.868,
       6.05,
-      6.932
+      6.888
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg2",
@@ -2405,7 +2155,7 @@
    ]
   },
   {
-   "id": 47,
+   "id": 42,
    "mark": "DG",
    "assembly": "BAR-BACK",
    "group": "BAR",
@@ -2428,25 +2178,25 @@
    "roll": 0,
    "assumed": true,
    "pos": "DG14",
-   "kg": 99.0,
+   "kg": 97.7,
    "grid": "4/B",
-   "util": 0.307,
+   "util": 0.264,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
    "dgroup": "DG-B",
    "pieces": [
     {
      "a": [
-      6.997,
+      7.032,
       6.05,
-      6.932
+      6.888
      ],
      "b": [
       9.683,
       6.05,
       3.598
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg2",
@@ -2455,7 +2205,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 43,
    "mark": "PS",
    "assembly": "BAR-BACK",
    "group": "BAR",
@@ -2478,11 +2228,11 @@
    "roll": 0,
    "assumed": true,
    "pos": "PS8",
-   "kg": 77.5,
+   "kg": 76.4,
    "grid": "9/B",
-   "util": 0.329,
+   "util": 0.118,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
    "dgroup": "PS-B",
    "pieces": [
     {
@@ -2494,18 +2244,18 @@
      "b": [
       20.35,
       6.05,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
-     "part": "ps2",
+     "part": "ps1",
      "assembly_mark": "TB2"
     }
    ]
   },
   {
-   "id": 49,
+   "id": 44,
    "mark": "DG",
    "assembly": "BAR-BACK",
    "group": "BAR",
@@ -2528,11 +2278,11 @@
    "roll": 0,
    "assumed": true,
    "pos": "DG15",
-   "kg": 99.0,
+   "kg": 97.7,
    "grid": "8/B",
-   "util": 0.204,
+   "util": 0.297,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "DG-B",
    "pieces": [
     {
@@ -2542,11 +2292,11 @@
       3.598
      ],
      "b": [
-      20.303,
+      20.268,
       6.05,
-      6.932
+      6.888
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg2",
@@ -2555,7 +2305,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 45,
    "mark": "DG",
    "assembly": "BAR-BACK",
    "group": "BAR",
@@ -2578,25 +2328,25 @@
    "roll": 0,
    "assumed": true,
    "pos": "DG16",
-   "kg": 99.0,
+   "kg": 97.7,
    "grid": "9/B",
-   "util": 0.075,
-   "gov": "H1-1b (C)",
-   "combo": "U1 1.4D",
+   "util": 0.419,
+   "gov": "H1-1a (C)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
    "dgroup": "DG-B",
    "pieces": [
     {
      "a": [
-      20.397,
+      20.432,
       6.05,
-      6.932
+      6.888
      ],
      "b": [
       23.083,
       6.05,
       3.598
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg2",
@@ -2605,7 +2355,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 46,
    "mark": "PS",
    "assembly": "BAR-BACK",
    "group": "BAR",
@@ -2628,11 +2378,11 @@
    "roll": 0,
    "assumed": true,
    "pos": "PS9",
-   "kg": 77.5,
+   "kg": 76.4,
    "grid": "11/B",
-   "util": 0.846,
+   "util": 0.519,
    "gov": "H1-1a (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "PS-B",
    "pieces": [
     {
@@ -2644,18 +2394,18 @@
      "b": [
       26.15,
       6.05,
-      6.94
+      6.896
      ],
-     "cutL": 3.35,
+     "cutL": 3.306,
      "shop_splices": 0,
      "ends": "square both ends, milled",
-     "part": "ps2",
+     "part": "ps1",
      "assembly_mark": "TB2"
     }
    ]
   },
   {
-   "id": 52,
+   "id": 47,
    "mark": "DG",
    "assembly": "BAR-BACK",
    "group": "BAR",
@@ -2678,11 +2428,11 @@
    "roll": 0,
    "assumed": true,
    "pos": "DG17",
-   "kg": 99.0,
+   "kg": 97.7,
    "grid": "10/B",
-   "util": 0.145,
+   "util": 0.054,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
    "dgroup": "DG-B",
    "pieces": [
     {
@@ -2692,11 +2442,11 @@
       3.598
      ],
      "b": [
-      26.103,
+      26.068,
       6.05,
-      6.932
+      6.888
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg2",
@@ -2705,7 +2455,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 48,
    "mark": "DG",
    "assembly": "BAR-BACK",
    "group": "BAR",
@@ -2728,25 +2478,25 @@
    "roll": 0,
    "assumed": true,
    "pos": "DG18",
-   "kg": 99.0,
+   "kg": 97.7,
    "grid": "11/B",
-   "util": 0.208,
+   "util": 0.189,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "DG-B",
    "pieces": [
     {
      "a": [
-      26.197,
+      26.232,
       6.05,
-      6.932
+      6.888
      ],
      "b": [
       28.883,
       6.05,
       3.598
      ],
-     "cutL": 4.282,
+     "cutL": 4.225,
      "shop_splices": 0,
      "ends": "mitre 51.1 deg both ends",
      "part": "dg2",
@@ -2755,252 +2505,502 @@
    ]
   },
   {
-   "id": 54,
-   "mark": "XT",
-   "assembly": "BAR-CROSS",
+   "id": 49,
+   "mark": "FJ",
+   "assembly": "BAR-FLOOR",
    "group": "BAR",
-   "role": "cross beam",
+   "role": "joist",
    "a": [
-    4.05,
+    -0.3,
+    0.15,
+    3.39
+   ],
+   "b": [
+    -0.3,
+    6.05,
+    3.39
+   ],
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "floor joist along y, extended fin plates to the chord webs",
+   "roll": 0,
+   "assumed": true,
+   "pos": "FJ1",
+   "kg": 240.9,
+   "grid": "-0.30/A",
+   "util": 0.682,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "dgroup": "FJ",
+   "pieces": [
+    {
+     "a": [
+      -0.3,
+      0.26,
+      3.468
+     ],
+     "b": [
+      -0.3,
+      5.94,
+      3.468
+     ],
+     "cutL": 5.68,
+     "shop_splices": 0,
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "fj1",
+     "assembly_mark": "FJ1"
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "mark": "RJ",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "joist",
+   "a": [
+    -0.3,
     0.15,
     6.99
    ],
    "b": [
-    4.05,
+    -0.3,
     6.05,
     6.99
    ],
    "L": 5.9,
-   "profile": "H-300x150x6.5x9",
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "grid 3, roof cross beam",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "XT3",
-   "kg": 196.4,
-   "grid": "3/A",
-   "util": 0.567,
+   "pos": "RJ1",
+   "kg": 93.8,
+   "grid": "-0.30/A",
+   "util": 0.631,
    "gov": "H1-1b (C)",
    "combo": "U3 1.2D+1.6Lr+L",
-   "dgroup": "XT",
+   "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      4.05,
-      0.34,
-      7.04
+      -0.3,
+      0.26,
+      7.14
      ],
      "b": [
-      4.05,
-      5.86,
-      7.04
+      -0.3,
+      5.94,
+      7.14
      ],
-     "cutL": 5.52,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "end plates both ends",
-     "part": "xt2",
-     "assembly_mark": "XT2"
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "rj1",
+     "assembly_mark": "RJ1"
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "mark": "FJ",
+   "assembly": "BAR-FLOOR",
+   "group": "BAR",
+   "role": "joist",
+   "a": [
+    1.15,
+    0.15,
+    3.39
+   ],
+   "b": [
+    1.15,
+    6.05,
+    3.39
+   ],
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "floor joist along y, extended fin plates to the chord webs",
+   "roll": 0,
+   "assumed": true,
+   "pos": "FJ2",
+   "kg": 240.9,
+   "grid": "2/A",
+   "util": 0.682,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "dgroup": "FJ",
+   "pieces": [
+    {
+     "a": [
+      1.15,
+      0.26,
+      3.468
+     ],
+     "b": [
+      1.15,
+      5.94,
+      3.468
+     ],
+     "cutL": 5.68,
+     "shop_splices": 0,
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "fj1",
+     "assembly_mark": "FJ1"
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "mark": "RJ",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "joist",
+   "a": [
+    1.15,
+    0.15,
+    6.99
+   ],
+   "b": [
+    1.15,
+    6.05,
+    6.99
+   ],
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof joist along y (strut for the roof bracing)",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RJ2",
+   "kg": 93.8,
+   "grid": "2/A",
+   "util": 0.631,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "dgroup": "RJ",
+   "pieces": [
+    {
+     "a": [
+      1.15,
+      0.26,
+      7.14
+     ],
+     "b": [
+      1.15,
+      5.94,
+      7.14
+     ],
+     "cutL": 5.68,
+     "shop_splices": 0,
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "rj1",
+     "assembly_mark": "RJ1"
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "mark": "FJ",
+   "assembly": "BAR-FLOOR",
+   "group": "BAR",
+   "role": "joist",
+   "a": [
+    2.6,
+    0.15,
+    3.39
+   ],
+   "b": [
+    2.6,
+    6.05,
+    3.39
+   ],
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "floor joist along y, extended fin plates to the chord webs",
+   "roll": 0,
+   "assumed": true,
+   "pos": "FJ3",
+   "kg": 240.9,
+   "grid": "2.60/A",
+   "util": 0.682,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "dgroup": "FJ",
+   "pieces": [
+    {
+     "a": [
+      2.6,
+      0.26,
+      3.468
+     ],
+     "b": [
+      2.6,
+      5.94,
+      3.468
+     ],
+     "cutL": 5.68,
+     "shop_splices": 0,
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "fj1",
+     "assembly_mark": "FJ1"
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "mark": "RJ",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "joist",
+   "a": [
+    2.6,
+    0.15,
+    6.99
+   ],
+   "b": [
+    2.6,
+    6.05,
+    6.99
+   ],
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof joist along y (strut for the roof bracing)",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RJ3",
+   "kg": 93.8,
+   "grid": "2.60/A",
+   "util": 0.631,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "dgroup": "RJ",
+   "pieces": [
+    {
+     "a": [
+      2.6,
+      0.26,
+      7.14
+     ],
+     "b": [
+      2.6,
+      5.94,
+      7.14
+     ],
+     "cutL": 5.68,
+     "shop_splices": 0,
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "rj1",
+     "assembly_mark": "RJ1"
     }
    ]
   },
   {
    "id": 55,
-   "mark": "XT",
-   "assembly": "BAR-CROSS",
+   "mark": "FJ",
+   "assembly": "BAR-FLOOR",
    "group": "BAR",
-   "role": "cross beam",
+   "role": "joist",
    "a": [
-    9.85,
+    4.05,
     0.15,
-    6.99
+    3.39
    ],
    "b": [
-    9.85,
+    4.05,
     6.05,
-    6.99
+    3.39
    ],
    "L": 5.9,
-   "profile": "H-300x150x6.5x9",
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "grid 5, roof cross beam",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "XT4",
-   "kg": 196.4,
-   "grid": "5/A",
-   "util": 0.546,
-   "gov": "H1-1b (C)",
-   "combo": "U3 1.2D+1.6Lr+L",
-   "dgroup": "XT",
+   "pos": "FJ4",
+   "kg": 240.9,
+   "grid": "3/A",
+   "util": 0.688,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      9.85,
-      0.34,
-      7.04
+      4.05,
+      0.26,
+      3.468
      ],
      "b": [
-      9.85,
-      5.86,
-      7.04
+      4.05,
+      5.94,
+      3.468
      ],
-     "cutL": 5.52,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "end plates both ends",
-     "part": "xt2",
-     "assembly_mark": "XT2"
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "fj1",
+     "assembly_mark": "FJ1"
     }
    ]
   },
   {
    "id": 56,
-   "mark": "XT",
-   "assembly": "BAR-CROSS",
+   "mark": "RJ",
+   "assembly": "BAR-ROOF",
    "group": "BAR",
-   "role": "cross beam",
+   "role": "joist",
    "a": [
-    11.65,
+    4.05,
     0.15,
     6.99
    ],
    "b": [
-    11.65,
+    4.05,
     6.05,
     6.99
    ],
    "L": 5.9,
-   "profile": "H-300x150x6.5x9",
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "grid 6, roof cross beam",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "XT5",
-   "kg": 196.4,
-   "grid": "6/A",
-   "util": 0.409,
+   "pos": "RJ4",
+   "kg": 93.8,
+   "grid": "3/A",
+   "util": 0.638,
    "gov": "H1-1b (C)",
    "combo": "U3 1.2D+1.6Lr+L",
-   "dgroup": "XT",
+   "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      11.65,
-      0.34,
-      7.04
+      4.05,
+      0.26,
+      7.14
      ],
      "b": [
-      11.65,
-      5.86,
-      7.04
+      4.05,
+      5.94,
+      7.14
      ],
-     "cutL": 5.52,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "end plates both ends",
-     "part": "xt2",
-     "assembly_mark": "XT2"
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "rj1",
+     "assembly_mark": "RJ1"
     }
    ]
   },
   {
    "id": 57,
-   "mark": "XT",
-   "assembly": "BAR-CROSS",
+   "mark": "FJ",
+   "assembly": "BAR-FLOOR",
    "group": "BAR",
-   "role": "cross beam",
+   "role": "joist",
    "a": [
-    17.45,
+    5.5,
     0.15,
-    6.99
+    3.39
    ],
    "b": [
-    17.45,
+    5.5,
     6.05,
-    6.99
+    3.39
    ],
    "L": 5.9,
-   "profile": "H-300x150x6.5x9",
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "grid 8, roof cross beam",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "XT6",
-   "kg": 196.4,
-   "grid": "8/A",
-   "util": 0.499,
-   "gov": "H1-1b (C)",
-   "combo": "U3 1.2D+1.6Lr+L",
-   "dgroup": "XT",
+   "pos": "FJ5",
+   "kg": 240.9,
+   "grid": "5.50/A",
+   "util": 0.682,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      17.45,
-      0.34,
-      7.04
+      5.5,
+      0.26,
+      3.468
      ],
      "b": [
-      17.45,
-      5.86,
-      7.04
+      5.5,
+      5.94,
+      3.468
      ],
-     "cutL": 5.52,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "end plates both ends",
-     "part": "xt2",
-     "assembly_mark": "XT2"
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "fj1",
+     "assembly_mark": "FJ1"
     }
    ]
   },
   {
    "id": 58,
-   "mark": "XT",
-   "assembly": "BAR-CROSS",
+   "mark": "RJ",
+   "assembly": "BAR-ROOF",
    "group": "BAR",
-   "role": "cross beam",
+   "role": "joist",
    "a": [
-    23.25,
+    5.5,
     0.15,
     6.99
    ],
    "b": [
-    23.25,
+    5.5,
     6.05,
     6.99
    ],
    "L": 5.9,
-   "profile": "H-300x150x6.5x9",
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "grid 10, roof cross beam",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "XT7",
-   "kg": 196.4,
-   "grid": "10/A",
-   "util": 0.593,
+   "pos": "RJ5",
+   "kg": 93.8,
+   "grid": "5.50/A",
+   "util": 0.633,
    "gov": "H1-1b (C)",
    "combo": "U3 1.2D+1.6Lr+L",
-   "dgroup": "XT",
+   "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      23.25,
-      0.34,
-      7.04
+      5.5,
+      0.26,
+      7.14
      ],
      "b": [
-      23.25,
-      5.86,
-      7.04
+      5.5,
+      5.94,
+      7.14
      ],
-     "cutL": 5.52,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "end plates both ends",
-     "part": "xt2",
-     "assembly_mark": "XT2"
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "rj1",
+     "assembly_mark": "RJ1"
     }
    ]
   },
@@ -3011,44 +3011,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    -1.75,
-    1.625,
-    3.49
+    6.95,
+    0.15,
+    3.39
    ],
    "b": [
-    4.05,
-    1.625,
-    3.49
+    6.95,
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ1",
-   "kg": 205.3,
-   "grid": "1/1.62",
-   "util": 0.683,
+   "pos": "FJ6",
+   "kg": 240.9,
+   "grid": "4/A",
+   "util": 0.682,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      -1.735,
-      1.625,
-      3.49
+      6.95,
+      0.26,
+      3.468
      ],
      "b": [
-      4.035,
-      1.625,
-      3.49
+      6.95,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -3061,44 +3061,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    -1.75,
-    1.625,
-    7.115
+    6.95,
+    0.15,
+    6.99
    ],
    "b": [
-    4.05,
-    1.625,
-    7.115
+    6.95,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ1",
-   "kg": 78.4,
-   "grid": "1/1.62",
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "pos": "RJ6",
+   "kg": 93.8,
+   "grid": "4/A",
+   "util": 0.631,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      -1.735,
-      1.625,
-      7.115
+      6.95,
+      0.26,
+      7.14
      ],
      "b": [
-      4.035,
-      1.625,
-      7.115
+      6.95,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -3111,44 +3111,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    -1.75,
-    3.1,
-    3.49
+    8.4,
+    0.15,
+    3.39
    ],
    "b": [
-    4.05,
-    3.1,
-    3.49
+    8.4,
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ2",
-   "kg": 205.3,
-   "grid": "1/3.10",
-   "util": 0.683,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "pos": "FJ7",
+   "kg": 240.9,
+   "grid": "8.40/A",
+   "util": 0.682,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      -1.735,
-      3.1,
-      3.49
+      8.4,
+      0.26,
+      3.468
      ],
      "b": [
-      4.035,
-      3.1,
-      3.49
+      8.4,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -3161,44 +3161,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    -1.75,
-    3.1,
-    7.115
+    8.4,
+    0.15,
+    6.99
    ],
    "b": [
-    4.05,
-    3.1,
-    7.115
+    8.4,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ2",
-   "kg": 78.4,
-   "grid": "1/3.10",
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "pos": "RJ7",
+   "kg": 93.8,
+   "grid": "8.40/A",
+   "util": 0.631,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      -1.735,
-      3.1,
-      7.115
+      8.4,
+      0.26,
+      7.14
      ],
      "b": [
-      4.035,
-      3.1,
-      7.115
+      8.4,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -3211,44 +3211,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    -1.75,
-    4.575,
-    3.49
+    9.85,
+    0.15,
+    3.39
    ],
    "b": [
-    4.05,
-    4.575,
-    3.49
+    9.85,
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ3",
-   "kg": 205.3,
-   "grid": "1/4.58",
-   "util": 0.683,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "pos": "FJ8",
+   "kg": 240.9,
+   "grid": "5/A",
+   "util": 0.557,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      -1.735,
-      4.575,
-      3.49
+      9.85,
+      0.26,
+      3.468
      ],
      "b": [
-      4.035,
-      4.575,
-      3.49
+      9.85,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -3261,44 +3261,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    -1.75,
-    4.575,
-    7.115
+    9.85,
+    0.15,
+    6.99
    ],
    "b": [
-    4.05,
-    4.575,
-    7.115
+    9.85,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ3",
-   "kg": 78.4,
-   "grid": "1/4.58",
-   "util": 0.466,
+   "pos": "RJ8",
+   "kg": 93.8,
+   "grid": "5/A",
+   "util": 0.521,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      -1.735,
-      4.575,
-      7.115
+      9.85,
+      0.26,
+      7.14
      ],
      "b": [
-      4.035,
-      4.575,
-      7.115
+      9.85,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -3311,44 +3311,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    4.05,
-    1.625,
-    3.49
+    10.75,
+    0.15,
+    3.39
    ],
    "b": [
-    9.85,
-    1.625,
-    3.49
+    10.75,
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ4",
-   "kg": 205.3,
-   "grid": "3/1.62",
-   "util": 0.683,
+   "pos": "FJ9",
+   "kg": 240.9,
+   "grid": "10.75/A",
+   "util": 0.431,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      4.065,
-      1.625,
-      3.49
+      10.75,
+      0.26,
+      3.468
      ],
      "b": [
-      9.835,
-      1.625,
-      3.49
+      10.75,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -3361,44 +3361,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    4.05,
-    1.625,
-    7.115
+    10.75,
+    0.15,
+    6.99
    ],
    "b": [
-    9.85,
-    1.625,
-    7.115
+    10.75,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ4",
-   "kg": 78.4,
-   "grid": "3/1.62",
-   "util": 0.466,
+   "pos": "RJ9",
+   "kg": 93.8,
+   "grid": "10.75/A",
+   "util": 0.411,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      4.065,
-      1.625,
-      7.115
+      10.75,
+      0.26,
+      7.14
      ],
      "b": [
-      9.835,
-      1.625,
-      7.115
+      10.75,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -3411,44 +3411,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    4.05,
-    3.1,
-    3.49
+    11.65,
+    0.15,
+    3.39
    ],
    "b": [
-    9.85,
-    3.1,
-    3.49
+    11.65,
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ5",
-   "kg": 205.3,
-   "grid": "3/3.10",
-   "util": 0.683,
+   "pos": "FJ10",
+   "kg": 240.9,
+   "grid": "6/A",
+   "util": 0.463,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      4.065,
-      3.1,
-      3.49
+      11.65,
+      0.26,
+      3.468
      ],
      "b": [
-      9.835,
-      3.1,
-      3.49
+      11.65,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -3461,44 +3461,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    4.05,
-    3.1,
-    7.115
+    11.65,
+    0.15,
+    6.99
    ],
    "b": [
-    9.85,
-    3.1,
-    7.115
+    11.65,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ5",
-   "kg": 78.4,
-   "grid": "3/3.10",
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "pos": "RJ10",
+   "kg": 93.8,
+   "grid": "6/A",
+   "util": 0.521,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      4.065,
-      3.1,
-      7.115
+      11.65,
+      0.26,
+      7.14
      ],
      "b": [
-      9.835,
-      3.1,
-      7.115
+      11.65,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -3511,44 +3511,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    4.05,
-    4.575,
-    3.49
+    13.1,
+    0.15,
+    3.39
    ],
    "b": [
-    9.85,
-    4.575,
-    3.49
+    13.1,
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ6",
-   "kg": 205.3,
-   "grid": "3/4.58",
-   "util": 0.683,
+   "pos": "FJ11",
+   "kg": 240.9,
+   "grid": "13.10/A",
+   "util": 0.554,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      4.065,
-      4.575,
-      3.49
+      13.1,
+      0.26,
+      3.468
      ],
      "b": [
-      9.835,
-      4.575,
-      3.49
+      13.1,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -3561,44 +3561,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    4.05,
-    4.575,
-    7.115
+    13.1,
+    0.15,
+    6.99
    ],
    "b": [
-    9.85,
-    4.575,
-    7.115
+    13.1,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ6",
-   "kg": 78.4,
-   "grid": "3/4.58",
-   "util": 0.466,
+   "pos": "RJ11",
+   "kg": 93.8,
+   "grid": "13.10/A",
+   "util": 0.633,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      4.065,
-      4.575,
-      7.115
+      13.1,
+      0.26,
+      7.14
      ],
      "b": [
-      9.835,
-      4.575,
-      7.115
+      13.1,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -3611,46 +3611,46 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    9.85,
-    1.625,
-    3.49
+    14.55,
+    0.15,
+    3.39
    ],
    "b": [
-    11.65,
-    1.625,
-    3.49
+    14.55,
+    6.05,
+    3.39
    ],
-   "L": 1.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ7",
-   "kg": 63.0,
-   "grid": "5/1.62",
-   "util": 0.066,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "pos": "FJ12",
+   "kg": 240.9,
+   "grid": "7/A",
+   "util": 0.554,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      9.865,
-      1.625,
-      3.49
+      14.55,
+      0.26,
+      3.468
      ],
      "b": [
-      11.635,
-      1.625,
-      3.49
+      14.55,
+      5.94,
+      3.468
      ],
-     "cutL": 1.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
-     "part": "fj2",
-     "assembly_mark": "FJ2"
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "fj1",
+     "assembly_mark": "FJ1"
     }
    ]
   },
@@ -3661,46 +3661,46 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    9.85,
-    1.625,
-    7.115
+    14.55,
+    0.15,
+    6.99
    ],
    "b": [
-    11.65,
-    1.625,
-    7.115
+    14.55,
+    6.05,
+    6.99
    ],
-   "L": 1.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ7",
-   "kg": 24.0,
-   "grid": "5/1.62",
-   "util": 0.045,
+   "pos": "RJ12",
+   "kg": 93.8,
+   "grid": "7/A",
+   "util": 0.632,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      9.865,
-      1.625,
-      7.115
+      14.55,
+      0.26,
+      7.14
      ],
      "b": [
-      11.635,
-      1.625,
-      7.115
+      14.55,
+      5.94,
+      7.14
      ],
-     "cutL": 1.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
-     "part": "rj2",
-     "assembly_mark": "RJ2"
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "rj1",
+     "assembly_mark": "RJ1"
     }
    ]
   },
@@ -3711,46 +3711,46 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    9.85,
-    3.1,
-    3.49
+    16.0,
+    0.15,
+    3.39
    ],
    "b": [
-    11.65,
-    3.1,
-    3.49
+    16.0,
+    6.05,
+    3.39
    ],
-   "L": 1.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ8",
-   "kg": 63.0,
-   "grid": "5/3.10",
-   "util": 0.066,
+   "pos": "FJ13",
+   "kg": 240.9,
+   "grid": "16.00/A",
+   "util": 0.554,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      9.865,
-      3.1,
-      3.49
+      16.0,
+      0.26,
+      3.468
      ],
      "b": [
-      11.635,
-      3.1,
-      3.49
+      16.0,
+      5.94,
+      3.468
      ],
-     "cutL": 1.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
-     "part": "fj2",
-     "assembly_mark": "FJ2"
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "fj1",
+     "assembly_mark": "FJ1"
     }
    ]
   },
@@ -3761,46 +3761,46 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    9.85,
-    3.1,
-    7.115
+    16.0,
+    0.15,
+    6.99
    ],
    "b": [
-    11.65,
-    3.1,
-    7.115
+    16.0,
+    6.05,
+    6.99
    ],
-   "L": 1.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ8",
-   "kg": 24.0,
-   "grid": "5/3.10",
-   "util": 0.045,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "pos": "RJ13",
+   "kg": 93.8,
+   "grid": "16.00/A",
+   "util": 0.631,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      9.865,
-      3.1,
-      7.115
+      16.0,
+      0.26,
+      7.14
      ],
      "b": [
-      11.635,
-      3.1,
-      7.115
+      16.0,
+      5.94,
+      7.14
      ],
-     "cutL": 1.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
-     "part": "rj2",
-     "assembly_mark": "RJ2"
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "rj1",
+     "assembly_mark": "RJ1"
     }
    ]
   },
@@ -3811,46 +3811,46 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    9.85,
-    4.575,
-    3.49
+    17.45,
+    0.15,
+    3.39
    ],
    "b": [
-    11.65,
-    4.575,
-    3.49
+    17.45,
+    6.05,
+    3.39
    ],
-   "L": 1.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ9",
-   "kg": 63.0,
-   "grid": "5/4.58",
-   "util": 0.066,
+   "pos": "FJ14",
+   "kg": 240.9,
+   "grid": "8/A",
+   "util": 0.569,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      9.865,
-      4.575,
-      3.49
+      17.45,
+      0.26,
+      3.468
      ],
      "b": [
-      11.635,
-      4.575,
-      3.49
+      17.45,
+      5.94,
+      3.468
      ],
-     "cutL": 1.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
-     "part": "fj2",
-     "assembly_mark": "FJ2"
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "fj1",
+     "assembly_mark": "FJ1"
     }
    ]
   },
@@ -3861,46 +3861,46 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    9.85,
-    4.575,
-    7.115
+    17.45,
+    0.15,
+    6.99
    ],
    "b": [
-    11.65,
-    4.575,
-    7.115
+    17.45,
+    6.05,
+    6.99
    ],
-   "L": 1.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ9",
-   "kg": 24.0,
-   "grid": "5/4.58",
-   "util": 0.045,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "pos": "RJ14",
+   "kg": 93.8,
+   "grid": "8/A",
+   "util": 0.636,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      9.865,
-      4.575,
-      7.115
+      17.45,
+      0.26,
+      7.14
      ],
      "b": [
-      11.635,
-      4.575,
-      7.115
+      17.45,
+      5.94,
+      7.14
      ],
-     "cutL": 1.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
-     "part": "rj2",
-     "assembly_mark": "RJ2"
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
+     "part": "rj1",
+     "assembly_mark": "RJ1"
     }
    ]
   },
@@ -3911,44 +3911,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    11.65,
-    1.625,
-    3.49
+    18.9,
+    0.15,
+    3.39
    ],
    "b": [
-    17.45,
-    1.625,
-    3.49
+    18.9,
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ10",
-   "kg": 205.3,
-   "grid": "6/1.62",
+   "pos": "FJ15",
+   "kg": 240.9,
+   "grid": "18.90/A",
    "util": 0.554,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      11.665,
-      1.625,
-      3.49
+      18.9,
+      0.26,
+      3.468
      ],
      "b": [
-      17.435,
-      1.625,
-      3.49
+      18.9,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -3961,44 +3961,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    11.65,
-    1.625,
-    7.115
+    18.9,
+    0.15,
+    6.99
    ],
    "b": [
-    17.45,
-    1.625,
-    7.115
+    18.9,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ10",
-   "kg": 78.4,
-   "grid": "6/1.62",
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "pos": "RJ15",
+   "kg": 93.8,
+   "grid": "18.90/A",
+   "util": 0.632,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      11.665,
-      1.625,
-      7.115
+      18.9,
+      0.26,
+      7.14
      ],
      "b": [
-      17.435,
-      1.625,
-      7.115
+      18.9,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -4011,44 +4011,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    11.65,
-    3.1,
-    3.49
+    20.35,
+    0.15,
+    3.39
    ],
    "b": [
-    17.45,
-    3.1,
-    3.49
+    20.35,
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ11",
-   "kg": 205.3,
-   "grid": "6/3.10",
-   "util": 0.554,
+   "pos": "FJ16",
+   "kg": 240.9,
+   "grid": "9/A",
+   "util": 0.557,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      11.665,
-      3.1,
-      3.49
+      20.35,
+      0.26,
+      3.468
      ],
      "b": [
-      17.435,
-      3.1,
-      3.49
+      20.35,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -4061,44 +4061,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    11.65,
-    3.1,
-    7.115
+    20.35,
+    0.15,
+    6.99
    ],
    "b": [
-    17.45,
-    3.1,
-    7.115
+    20.35,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ11",
-   "kg": 78.4,
-   "grid": "6/3.10",
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "pos": "RJ16",
+   "kg": 93.8,
+   "grid": "9/A",
+   "util": 0.636,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      11.665,
-      3.1,
-      7.115
+      20.35,
+      0.26,
+      7.14
      ],
      "b": [
-      17.435,
-      3.1,
-      7.115
+      20.35,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -4111,44 +4111,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    11.65,
-    4.575,
-    3.49
+    21.8,
+    0.15,
+    3.39
    ],
    "b": [
-    17.45,
-    4.575,
-    3.49
+    21.8,
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ12",
-   "kg": 205.3,
-   "grid": "6/4.58",
+   "pos": "FJ17",
+   "kg": 240.9,
+   "grid": "21.80/A",
    "util": 0.554,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      11.665,
-      4.575,
-      3.49
+      21.8,
+      0.26,
+      3.468
      ],
      "b": [
-      17.435,
-      4.575,
-      3.49
+      21.8,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -4161,44 +4161,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    11.65,
-    4.575,
-    7.115
+    21.8,
+    0.15,
+    6.99
    ],
    "b": [
-    17.45,
-    4.575,
-    7.115
+    21.8,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ12",
-   "kg": 78.4,
-   "grid": "6/4.58",
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "pos": "RJ17",
+   "kg": 93.8,
+   "grid": "21.80/A",
+   "util": 0.631,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      11.665,
-      4.575,
-      7.115
+      21.8,
+      0.26,
+      7.14
      ],
      "b": [
-      17.435,
-      4.575,
-      7.115
+      21.8,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -4211,44 +4211,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    17.45,
-    1.625,
-    3.49
+    23.25,
+    0.15,
+    3.39
    ],
    "b": [
     23.25,
-    1.625,
-    3.49
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ13",
-   "kg": 205.3,
-   "grid": "8/1.62",
-   "util": 0.554,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "pos": "FJ18",
+   "kg": 240.9,
+   "grid": "10/A",
+   "util": 0.555,
+   "gov": "H1-1b (T)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      17.465,
-      1.625,
-      3.49
+      23.25,
+      0.26,
+      3.468
      ],
      "b": [
-      23.235,
-      1.625,
-      3.49
+      23.25,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -4261,44 +4261,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    17.45,
-    1.625,
-    7.115
+    23.25,
+    0.15,
+    6.99
    ],
    "b": [
     23.25,
-    1.625,
-    7.115
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ13",
-   "kg": 78.4,
-   "grid": "8/1.62",
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "pos": "RJ18",
+   "kg": 93.8,
+   "grid": "10/A",
+   "util": 0.637,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      17.465,
-      1.625,
-      7.115
+      23.25,
+      0.26,
+      7.14
      ],
      "b": [
-      23.235,
-      1.625,
-      7.115
+      23.25,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -4311,44 +4311,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    17.45,
-    3.1,
-    3.49
+    24.7,
+    0.15,
+    3.39
    ],
    "b": [
-    23.25,
-    3.1,
-    3.49
+    24.7,
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ14",
-   "kg": 205.3,
-   "grid": "8/3.10",
+   "pos": "FJ19",
+   "kg": 240.9,
+   "grid": "24.70/A",
    "util": 0.554,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      17.465,
-      3.1,
-      3.49
+      24.7,
+      0.26,
+      3.468
      ],
      "b": [
-      23.235,
-      3.1,
-      3.49
+      24.7,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -4361,44 +4361,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    17.45,
-    3.1,
-    7.115
+    24.7,
+    0.15,
+    6.99
    ],
    "b": [
-    23.25,
-    3.1,
-    7.115
+    24.7,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ14",
-   "kg": 78.4,
-   "grid": "8/3.10",
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "pos": "RJ19",
+   "kg": 93.8,
+   "grid": "24.70/A",
+   "util": 0.632,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      17.465,
-      3.1,
-      7.115
+      24.7,
+      0.26,
+      7.14
      ],
      "b": [
-      23.235,
-      3.1,
-      7.115
+      24.7,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -4411,44 +4411,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    17.45,
-    4.575,
-    3.49
+    26.15,
+    0.15,
+    3.39
    ],
    "b": [
-    23.25,
-    4.575,
-    3.49
+    26.15,
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ15",
-   "kg": 205.3,
-   "grid": "8/4.58",
-   "util": 0.554,
+   "pos": "FJ20",
+   "kg": 240.9,
+   "grid": "11/A",
+   "util": 0.557,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      17.465,
-      4.575,
-      3.49
+      26.15,
+      0.26,
+      3.468
      ],
      "b": [
-      23.235,
-      4.575,
-      3.49
+      26.15,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -4461,44 +4461,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    17.45,
-    4.575,
-    7.115
+    26.15,
+    0.15,
+    6.99
    ],
    "b": [
-    23.25,
-    4.575,
-    7.115
+    26.15,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ15",
-   "kg": 78.4,
-   "grid": "8/4.58",
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "pos": "RJ20",
+   "kg": 93.8,
+   "grid": "11/A",
+   "util": 0.637,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      17.465,
-      4.575,
-      7.115
+      26.15,
+      0.26,
+      7.14
      ],
      "b": [
-      23.235,
-      4.575,
-      7.115
+      26.15,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -4511,44 +4511,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    23.25,
-    1.625,
-    3.49
+    27.6,
+    0.15,
+    3.39
    ],
    "b": [
-    29.05,
-    1.625,
-    3.49
+    27.6,
+    6.05,
+    3.39
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 5.9,
+   "profile": "H-244x175x7x11",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "floor joist along y, extended fin plates to the chord webs",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ16",
-   "kg": 205.3,
-   "grid": "10/1.62",
+   "pos": "FJ21",
+   "kg": 240.9,
+   "grid": "27.60/A",
    "util": 0.554,
    "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "FJ",
    "pieces": [
     {
      "a": [
-      23.265,
-      1.625,
-      3.49
+      27.6,
+      0.26,
+      3.468
      ],
      "b": [
-      29.035,
-      1.625,
-      3.49
+      27.6,
+      5.94,
+      3.468
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "fj1",
      "assembly_mark": "FJ1"
     }
@@ -4561,44 +4561,44 @@
    "group": "BAR",
    "role": "joist",
    "a": [
-    23.25,
-    1.625,
-    7.115
+    27.6,
+    0.15,
+    6.99
    ],
    "b": [
-    29.05,
-    1.625,
-    7.115
+    27.6,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 5.9,
+   "profile": "H-100x100x6x8",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "roof joist along y (strut for the roof bracing)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ16",
-   "kg": 78.4,
-   "grid": "10/1.62",
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
+   "pos": "RJ21",
+   "kg": 93.8,
+   "grid": "27.60/A",
+   "util": 0.631,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "RJ",
    "pieces": [
     {
      "a": [
-      23.265,
-      1.625,
-      7.115
+      27.6,
+      0.26,
+      7.14
      ],
      "b": [
-      29.035,
-      1.625,
-      7.115
+      27.6,
+      5.94,
+      7.14
      ],
-     "cutL": 5.77,
+     "cutL": 5.68,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
+     "ends": "square both ends, 10 mm from the chord flange tips, bolted to extended fin plates (no cope)",
      "part": "rj1",
      "assembly_mark": "RJ1"
     }
@@ -4606,201 +4606,201 @@
   },
   {
    "id": 91,
-   "mark": "FJ",
-   "assembly": "BAR-FLOOR",
+   "mark": "EV",
+   "assembly": "BAR-CROSS",
    "group": "BAR",
-   "role": "joist",
+   "role": "brace",
    "a": [
-    23.25,
-    3.1,
-    3.49
+    -1.75,
+    0.15,
+    3.39
    ],
    "b": [
-    29.05,
-    3.1,
-    3.49
+    -1.75,
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 6.912,
+   "profile": "L-40x40x4",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "end wall X brace (in the end wall cladding)",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ17",
-   "kg": 205.3,
-   "grid": "10/3.10",
-   "util": 0.554,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "dgroup": "FJ",
+   "pos": "EV1",
+   "kg": 16.5,
+   "grid": "1/A",
+   "util": 0.201,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "dgroup": "EV",
    "pieces": [
     {
      "a": [
-      23.265,
-      3.1,
-      3.49
+      -1.75,
+      0.15,
+      3.39
      ],
      "b": [
-      29.035,
-      3.1,
-      3.49
+      -1.75,
+      6.05,
+      6.99
      ],
-     "cutL": 5.77,
+     "cutL": 6.912,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
-     "part": "fj1",
-     "assembly_mark": "FJ1"
+     "ends": "square",
+     "part": "ev1",
+     "assembly_mark": "EV1"
     }
    ]
   },
   {
    "id": 92,
-   "mark": "RJ",
-   "assembly": "BAR-ROOF",
+   "mark": "EV",
+   "assembly": "BAR-CROSS",
    "group": "BAR",
-   "role": "joist",
+   "role": "brace",
    "a": [
-    23.25,
-    3.1,
-    7.115
+    -1.75,
+    6.05,
+    3.39
    ],
    "b": [
-    29.05,
-    3.1,
-    7.115
+    -1.75,
+    0.15,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 6.912,
+   "profile": "L-40x40x4",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "end wall X brace (in the end wall cladding)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ17",
-   "kg": 78.4,
-   "grid": "10/3.10",
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "dgroup": "RJ",
+   "pos": "EV2",
+   "kg": 16.5,
+   "grid": "1/B",
+   "util": 0.192,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U5 0.9D+W (-y)",
+   "dgroup": "EV",
    "pieces": [
     {
      "a": [
-      23.265,
-      3.1,
-      7.115
+      -1.75,
+      6.05,
+      3.39
      ],
      "b": [
-      29.035,
-      3.1,
-      7.115
+      -1.75,
+      0.15,
+      6.99
      ],
-     "cutL": 5.77,
+     "cutL": 6.912,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
-     "part": "rj1",
-     "assembly_mark": "RJ1"
+     "ends": "square",
+     "part": "ev1",
+     "assembly_mark": "EV1"
     }
    ]
   },
   {
    "id": 93,
-   "mark": "FJ",
-   "assembly": "BAR-FLOOR",
+   "mark": "EV",
+   "assembly": "BAR-CROSS",
    "group": "BAR",
-   "role": "joist",
+   "role": "brace",
    "a": [
-    23.25,
-    4.575,
-    3.49
+    29.05,
+    0.15,
+    3.39
    ],
    "b": [
     29.05,
-    4.575,
-    3.49
+    6.05,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-300x150x6.5x9",
+   "L": 6.912,
+   "profile": "L-40x40x4",
    "measured": "",
    "source": "ASSUMED",
-   "note": "floor joist, top flush +3.59 under deck",
+   "note": "end wall X brace (in the end wall cladding)",
    "roll": 0,
    "assumed": true,
-   "pos": "FJ18",
-   "kg": 205.3,
-   "grid": "10/4.58",
-   "util": 0.554,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6L+0.5Lr",
-   "dgroup": "FJ",
+   "pos": "EV3",
+   "kg": 16.5,
+   "grid": "12/A",
+   "util": 0.798,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "dgroup": "EV",
    "pieces": [
     {
      "a": [
-      23.265,
-      4.575,
-      3.49
+      29.05,
+      0.15,
+      3.39
      ],
      "b": [
-      29.035,
-      4.575,
-      3.49
+      29.05,
+      6.05,
+      6.99
      ],
-     "cutL": 5.77,
+     "cutL": 6.912,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
-     "part": "fj1",
-     "assembly_mark": "FJ1"
+     "ends": "square",
+     "part": "ev1",
+     "assembly_mark": "EV1"
     }
    ]
   },
   {
    "id": 94,
-   "mark": "RJ",
-   "assembly": "BAR-ROOF",
+   "mark": "EV",
+   "assembly": "BAR-CROSS",
    "group": "BAR",
-   "role": "joist",
+   "role": "brace",
    "a": [
-    23.25,
-    4.575,
-    7.115
+    29.05,
+    6.05,
+    3.39
    ],
    "b": [
     29.05,
-    4.575,
-    7.115
+    0.15,
+    6.99
    ],
-   "L": 5.8,
-   "profile": "H-150x75x5x7",
+   "L": 6.912,
+   "profile": "L-40x40x4",
    "measured": "",
    "source": "ASSUMED",
-   "note": "roof joist, top +7.19",
+   "note": "end wall X brace (in the end wall cladding)",
    "roll": 0,
    "assumed": true,
-   "pos": "RJ18",
-   "kg": 78.4,
-   "grid": "10/4.58",
-   "util": 0.466,
-   "gov": "H1-1b (C)",
-   "combo": "1.2D+1.6Lr+L",
-   "dgroup": "RJ",
+   "pos": "EV4",
+   "kg": 16.5,
+   "grid": "12/B",
+   "util": 0.055,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U5 0.9D+W (-y)",
+   "dgroup": "EV",
    "pieces": [
     {
      "a": [
-      23.265,
-      4.575,
-      7.115
+      29.05,
+      6.05,
+      3.39
      ],
      "b": [
-      29.035,
-      4.575,
-      7.115
+      29.05,
+      0.15,
+      6.99
      ],
-     "cutL": 5.77,
+     "cutL": 6.912,
      "shop_splices": 0,
-     "ends": "square, notched top flange",
-     "part": "rj1",
-     "assembly_mark": "RJ1"
+     "ends": "square",
+     "part": "ev1",
+     "assembly_mark": "EV1"
     }
    ]
   },
@@ -4869,34 +4869,34 @@
     3.39
    ],
    "L": 2.0,
-   "profile": "H-350x175x7x11",
+   "profile": "H-150x75x5x7",
    "measured": "",
    "source": "ASSUMED",
-   "note": "annex floor cantilever bracket 2.0 m",
+   "note": "annex floor bracket 2.0 m (pinned, fin plate)",
    "roll": 0,
    "assumed": true,
    "pos": "AB1",
-   "kg": 87.3,
+   "kg": 25.7,
    "grid": "8/B",
-   "util": 0.552,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "util": 0.541,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
    "dgroup": "AB",
    "pieces": [
     {
      "a": [
       17.45,
-      6.24,
-      3.415
+      6.16,
+      3.515
      ],
      "b": [
       17.45,
       8.05,
-      3.415
+      3.515
      ],
-     "cutL": 1.81,
+     "cutL": 1.89,
      "shop_splices": 0,
-     "ends": "end plate one end",
+     "ends": "square, fin plate at the chord, gusset at the tip",
      "part": "ab1",
      "assembly_mark": "AN1"
     }
@@ -4919,34 +4919,34 @@
     6.99
    ],
    "L": 2.0,
-   "profile": "H-350x175x7x11",
+   "profile": "H-150x75x5x7",
    "measured": "",
    "source": "ASSUMED",
-   "note": "annex roof cantilever bracket 2.0 m",
+   "note": "annex roof bracket 2.0 m (pinned, fin plate)",
    "roll": 0,
    "assumed": true,
    "pos": "AB2",
-   "kg": 87.3,
+   "kg": 25.7,
    "grid": "8/B",
-   "util": 0.15,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "util": 0.131,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "AB",
    "pieces": [
     {
      "a": [
       17.45,
-      6.24,
-      7.015
+      6.16,
+      7.115
      ],
      "b": [
       17.45,
       8.05,
-      7.015
+      7.115
      ],
-     "cutL": 1.81,
+     "cutL": 1.89,
      "shop_splices": 0,
-     "ends": "end plate one end",
+     "ends": "square, fin plate at the chord, gusset at the tip",
      "part": "ab1",
      "assembly_mark": "AN1"
     }
@@ -4954,51 +4954,51 @@
   },
   {
    "id": 98,
-   "mark": "AB",
+   "mark": "AD",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
-   "role": "bracket",
+   "role": "brace",
    "a": [
-    20.35,
+    17.45,
     6.05,
-    3.39
+    6.99
    ],
    "b": [
-    20.35,
+    17.45,
     8.05,
     3.39
    ],
-   "L": 2.0,
-   "profile": "H-350x175x7x11",
+   "L": 4.118,
+   "profile": "L-40x40x4",
    "measured": "",
    "source": "ASSUMED",
-   "note": "annex floor cantilever bracket 2.0 m",
+   "note": "annex diagonal: top chord node to bottom bracket tip (triangulates the pinned brackets)",
    "roll": 0,
    "assumed": true,
-   "pos": "AB3",
-   "kg": 87.3,
-   "grid": "9/B",
-   "util": 0.089,
-   "gov": "H1-1b (C)",
+   "pos": "AD1",
+   "kg": 9.8,
+   "grid": "8/B",
+   "util": 0.544,
+   "gov": "D3 tension (U 0.6)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "dgroup": "AB",
+   "dgroup": "AD",
    "pieces": [
     {
      "a": [
-      20.35,
-      6.24,
-      3.415
+      17.45,
+      6.05,
+      6.99
      ],
      "b": [
-      20.35,
+      17.45,
       8.05,
-      3.415
+      3.39
      ],
-     "cutL": 1.81,
+     "cutL": 4.118,
      "shop_splices": 0,
-     "ends": "end plate one end",
-     "part": "ab1",
-     "assembly_mark": "AN1"
+     "ends": "square",
+     "part": "ad1",
+     "assembly_mark": "AD1"
     }
    ]
   },
@@ -5011,42 +5011,42 @@
    "a": [
     20.35,
     6.05,
-    6.99
+    3.39
    ],
    "b": [
     20.35,
     8.05,
-    6.99
+    3.39
    ],
    "L": 2.0,
-   "profile": "H-350x175x7x11",
+   "profile": "H-150x75x5x7",
    "measured": "",
    "source": "ASSUMED",
-   "note": "annex roof cantilever bracket 2.0 m",
+   "note": "annex floor bracket 2.0 m (pinned, fin plate)",
    "roll": 0,
    "assumed": true,
-   "pos": "AB4",
-   "kg": 87.3,
+   "pos": "AB3",
+   "kg": 25.7,
    "grid": "9/B",
-   "util": 0.115,
-   "gov": "H1-1b (T)",
+   "util": 0.539,
+   "gov": "H1-1b (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "AB",
    "pieces": [
     {
      "a": [
       20.35,
-      6.24,
-      7.015
+      6.16,
+      3.515
      ],
      "b": [
       20.35,
       8.05,
-      7.015
+      3.515
      ],
-     "cutL": 1.81,
+     "cutL": 1.89,
      "shop_splices": 0,
-     "ends": "end plate one end",
+     "ends": "square, fin plate at the chord, gusset at the tip",
      "part": "ab1",
      "assembly_mark": "AN1"
     }
@@ -5059,44 +5059,44 @@
    "group": "BAR",
    "role": "bracket",
    "a": [
-    23.25,
+    20.35,
     6.05,
-    3.39
+    6.99
    ],
    "b": [
-    23.25,
+    20.35,
     8.05,
-    3.39
+    6.99
    ],
    "L": 2.0,
-   "profile": "H-350x175x7x11",
+   "profile": "H-150x75x5x7",
    "measured": "",
    "source": "ASSUMED",
-   "note": "annex floor cantilever bracket 2.0 m",
+   "note": "annex roof bracket 2.0 m (pinned, fin plate)",
    "roll": 0,
    "assumed": true,
-   "pos": "AB5",
-   "kg": 87.3,
-   "grid": "10/B",
-   "util": 0.671,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "pos": "AB4",
+   "kg": 25.7,
+   "grid": "9/B",
+   "util": 0.131,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "AB",
    "pieces": [
     {
      "a": [
-      23.25,
-      6.24,
-      3.415
+      20.35,
+      6.16,
+      7.115
      ],
      "b": [
-      23.25,
+      20.35,
       8.05,
-      3.415
+      7.115
      ],
-     "cutL": 1.81,
+     "cutL": 1.89,
      "shop_splices": 0,
-     "ends": "end plate one end",
+     "ends": "square, fin plate at the chord, gusset at the tip",
      "part": "ab1",
      "assembly_mark": "AN1"
     }
@@ -5104,51 +5104,51 @@
   },
   {
    "id": 101,
-   "mark": "AB",
+   "mark": "AD",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
-   "role": "bracket",
+   "role": "brace",
    "a": [
-    23.25,
+    20.35,
     6.05,
     6.99
    ],
    "b": [
-    23.25,
+    20.35,
     8.05,
-    6.99
+    3.39
    ],
-   "L": 2.0,
-   "profile": "H-350x175x7x11",
+   "L": 4.118,
+   "profile": "L-40x40x4",
    "measured": "",
    "source": "ASSUMED",
-   "note": "annex roof cantilever bracket 2.0 m",
+   "note": "annex diagonal: top chord node to bottom bracket tip (triangulates the pinned brackets)",
    "roll": 0,
    "assumed": true,
-   "pos": "AB6",
-   "kg": 87.3,
-   "grid": "10/B",
-   "util": 0.112,
-   "gov": "H1-1b (C)",
+   "pos": "AD2",
+   "kg": 9.8,
+   "grid": "9/B",
+   "util": 0.52,
+   "gov": "D3 tension (U 0.6)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
-   "dgroup": "AB",
+   "dgroup": "AD",
    "pieces": [
     {
      "a": [
-      23.25,
-      6.24,
-      7.015
+      20.35,
+      6.05,
+      6.99
      ],
      "b": [
-      23.25,
+      20.35,
       8.05,
-      7.015
+      3.39
      ],
-     "cutL": 1.81,
+     "cutL": 4.118,
      "shop_splices": 0,
-     "ends": "end plate one end",
-     "part": "ab1",
-     "assembly_mark": "AN1"
+     "ends": "square",
+     "part": "ad1",
+     "assembly_mark": "AD1"
     }
    ]
   },
@@ -5159,44 +5159,44 @@
    "group": "BAR",
    "role": "bracket",
    "a": [
-    26.15,
+    23.25,
     6.05,
     3.39
    ],
    "b": [
-    26.15,
+    23.25,
     8.05,
     3.39
    ],
    "L": 2.0,
-   "profile": "H-350x175x7x11",
+   "profile": "H-150x75x5x7",
    "measured": "",
    "source": "ASSUMED",
-   "note": "annex floor cantilever bracket 2.0 m",
+   "note": "annex floor bracket 2.0 m (pinned, fin plate)",
    "roll": 0,
    "assumed": true,
-   "pos": "AB7",
-   "kg": 87.3,
-   "grid": "11/B",
-   "util": 0.118,
+   "pos": "AB5",
+   "kg": 25.7,
+   "grid": "10/B",
+   "util": 0.55,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
    "dgroup": "AB",
    "pieces": [
     {
      "a": [
-      26.15,
-      6.24,
-      3.415
+      23.25,
+      6.16,
+      3.515
      ],
      "b": [
-      26.15,
+      23.25,
       8.05,
-      3.415
+      3.515
      ],
-     "cutL": 1.81,
+     "cutL": 1.89,
      "shop_splices": 0,
-     "ends": "end plate one end",
+     "ends": "square, fin plate at the chord, gusset at the tip",
      "part": "ab1",
      "assembly_mark": "AN1"
     }
@@ -5209,6 +5209,156 @@
    "group": "BAR",
    "role": "bracket",
    "a": [
+    23.25,
+    6.05,
+    6.99
+   ],
+   "b": [
+    23.25,
+    8.05,
+    6.99
+   ],
+   "L": 2.0,
+   "profile": "H-150x75x5x7",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "annex roof bracket 2.0 m (pinned, fin plate)",
+   "roll": 0,
+   "assumed": true,
+   "pos": "AB6",
+   "kg": 25.7,
+   "grid": "10/B",
+   "util": 0.131,
+   "gov": "H1-1b (T)",
+   "combo": "U3 1.2D+1.6Lr+L",
+   "dgroup": "AB",
+   "pieces": [
+    {
+     "a": [
+      23.25,
+      6.16,
+      7.115
+     ],
+     "b": [
+      23.25,
+      8.05,
+      7.115
+     ],
+     "cutL": 1.89,
+     "shop_splices": 0,
+     "ends": "square, fin plate at the chord, gusset at the tip",
+     "part": "ab1",
+     "assembly_mark": "AN1"
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "mark": "AD",
+   "assembly": "BAR-ANNEX",
+   "group": "BAR",
+   "role": "brace",
+   "a": [
+    23.25,
+    6.05,
+    6.99
+   ],
+   "b": [
+    23.25,
+    8.05,
+    3.39
+   ],
+   "L": 4.118,
+   "profile": "L-40x40x4",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "annex diagonal: top chord node to bottom bracket tip (triangulates the pinned brackets)",
+   "roll": 0,
+   "assumed": true,
+   "pos": "AD3",
+   "kg": 9.8,
+   "grid": "10/B",
+   "util": 0.662,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "dgroup": "AD",
+   "pieces": [
+    {
+     "a": [
+      23.25,
+      6.05,
+      6.99
+     ],
+     "b": [
+      23.25,
+      8.05,
+      3.39
+     ],
+     "cutL": 4.118,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "ad1",
+     "assembly_mark": "AD1"
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "mark": "AB",
+   "assembly": "BAR-ANNEX",
+   "group": "BAR",
+   "role": "bracket",
+   "a": [
+    26.15,
+    6.05,
+    3.39
+   ],
+   "b": [
+    26.15,
+    8.05,
+    3.39
+   ],
+   "L": 2.0,
+   "profile": "H-150x75x5x7",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "annex floor bracket 2.0 m (pinned, fin plate)",
+   "roll": 0,
+   "assumed": true,
+   "pos": "AB7",
+   "kg": 25.7,
+   "grid": "11/B",
+   "util": 0.542,
+   "gov": "H1-1b (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "dgroup": "AB",
+   "pieces": [
+    {
+     "a": [
+      26.15,
+      6.16,
+      3.515
+     ],
+     "b": [
+      26.15,
+      8.05,
+      3.515
+     ],
+     "cutL": 1.89,
+     "shop_splices": 0,
+     "ends": "square, fin plate at the chord, gusset at the tip",
+     "part": "ab1",
+     "assembly_mark": "AN1"
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "mark": "AB",
+   "assembly": "BAR-ANNEX",
+   "group": "BAR",
+   "role": "bracket",
+   "a": [
     26.15,
     6.05,
     6.99
@@ -5219,41 +5369,91 @@
     6.99
    ],
    "L": 2.0,
-   "profile": "H-350x175x7x11",
+   "profile": "H-150x75x5x7",
    "measured": "",
    "source": "ASSUMED",
-   "note": "annex roof cantilever bracket 2.0 m",
+   "note": "annex roof bracket 2.0 m (pinned, fin plate)",
    "roll": 0,
    "assumed": true,
    "pos": "AB8",
-   "kg": 87.3,
+   "kg": 25.7,
    "grid": "11/B",
-   "util": 0.061,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "util": 0.131,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "AB",
    "pieces": [
     {
      "a": [
       26.15,
-      6.24,
-      7.015
+      6.16,
+      7.115
      ],
      "b": [
       26.15,
       8.05,
-      7.015
+      7.115
      ],
-     "cutL": 1.81,
+     "cutL": 1.89,
      "shop_splices": 0,
-     "ends": "end plate one end",
+     "ends": "square, fin plate at the chord, gusset at the tip",
      "part": "ab1",
      "assembly_mark": "AN1"
     }
    ]
   },
   {
-   "id": 104,
+   "id": 107,
+   "mark": "AD",
+   "assembly": "BAR-ANNEX",
+   "group": "BAR",
+   "role": "brace",
+   "a": [
+    26.15,
+    6.05,
+    6.99
+   ],
+   "b": [
+    26.15,
+    8.05,
+    3.39
+   ],
+   "L": 4.118,
+   "profile": "L-40x40x4",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "annex diagonal: top chord node to bottom bracket tip (triangulates the pinned brackets)",
+   "roll": 0,
+   "assumed": true,
+   "pos": "AD4",
+   "kg": 9.8,
+   "grid": "11/B",
+   "util": 0.564,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "dgroup": "AD",
+   "pieces": [
+    {
+     "a": [
+      26.15,
+      6.05,
+      6.99
+     ],
+     "b": [
+      26.15,
+      8.05,
+      3.39
+     ],
+     "cutL": 4.118,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "ad1",
+     "assembly_mark": "AD1"
+    }
+   ]
+  },
+  {
+   "id": 108,
    "mark": "AP",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -5269,18 +5469,18 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "RHS-100x100x4.5",
+   "profile": "RHS-100x100x3.2",
    "measured": "",
    "source": "ASSUMED",
    "note": "annex tip post inside the annex wall, ties floor and roof brackets",
    "roll": 0,
    "assumed": true,
    "pos": "AP1",
-   "kg": 46.5,
+   "kg": 33.6,
    "grid": "8/8.05",
-   "util": 0.462,
+   "util": 0.021,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "AP",
    "pieces": [
     {
@@ -5303,7 +5503,7 @@
    ]
   },
   {
-   "id": 105,
+   "id": 109,
    "mark": "AP",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -5319,18 +5519,18 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "RHS-100x100x4.5",
+   "profile": "RHS-100x100x3.2",
    "measured": "",
    "source": "ASSUMED",
    "note": "annex tip post inside the annex wall, ties floor and roof brackets",
    "roll": 0,
    "assumed": true,
    "pos": "AP2",
-   "kg": 46.5,
+   "kg": 33.6,
    "grid": "9/8.05",
-   "util": 0.306,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "util": 0.02,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "AP",
    "pieces": [
     {
@@ -5353,7 +5553,7 @@
    ]
   },
   {
-   "id": 106,
+   "id": 110,
    "mark": "AP",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -5369,18 +5569,18 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "RHS-100x100x4.5",
+   "profile": "RHS-100x100x3.2",
    "measured": "",
    "source": "ASSUMED",
    "note": "annex tip post inside the annex wall, ties floor and roof brackets",
    "roll": 0,
    "assumed": true,
    "pos": "AP3",
-   "kg": 46.5,
+   "kg": 33.6,
    "grid": "10/8.05",
-   "util": 0.139,
+   "util": 0.028,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "AP",
    "pieces": [
     {
@@ -5403,7 +5603,7 @@
    ]
   },
   {
-   "id": 107,
+   "id": 111,
    "mark": "AP",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -5419,18 +5619,18 @@
     6.99
    ],
    "L": 3.6,
-   "profile": "RHS-100x100x4.5",
+   "profile": "RHS-100x100x3.2",
    "measured": "",
    "source": "ASSUMED",
    "note": "annex tip post inside the annex wall, ties floor and roof brackets",
    "roll": 0,
    "assumed": true,
    "pos": "AP4",
-   "kg": 46.5,
+   "kg": 33.6,
    "grid": "11/8.05",
-   "util": 0.888,
-   "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "util": 0.022,
+   "gov": "H1-1b (C)",
+   "combo": "U3 1.2D+1.6Lr+L",
    "dgroup": "AP",
    "pieces": [
     {
@@ -5453,7 +5653,7 @@
    ]
   },
   {
-   "id": 108,
+   "id": 112,
    "mark": "RB",
    "assembly": "BAR-ROOF",
    "group": "BAR",
@@ -5478,9 +5678,9 @@
    "pos": "RB1",
    "kg": 18.6,
    "grid": "1/A",
-   "util": 0.017,
+   "util": 0.249,
    "gov": "D3 tension (U 0.6)",
-   "combo": "U5 0.9D+W (+y)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
    "dgroup": "RB",
    "pieces": [
     {
@@ -5503,7 +5703,7 @@
    ]
   },
   {
-   "id": 109,
+   "id": 113,
    "mark": "RB",
    "assembly": "BAR-ROOF",
    "group": "BAR",
@@ -5528,7 +5728,7 @@
    "pos": "RB2",
    "kg": 18.6,
    "grid": "1/B",
-   "util": 0.045,
+   "util": 0.224,
    "gov": "D3 tension (U 0.6)",
    "combo": "U4 1.2D+W+L+0.5Lr (-y)",
    "dgroup": "RB",
@@ -5553,18 +5753,18 @@
    ]
   },
   {
-   "id": 110,
+   "id": 114,
    "mark": "RB",
    "assembly": "BAR-ROOF",
    "group": "BAR",
    "role": "brace",
    "a": [
-    23.25,
+    17.45,
     0.15,
     6.99
    ],
    "b": [
-    29.05,
+    23.25,
     6.05,
     6.99
    ],
@@ -5577,10 +5777,110 @@
    "assumed": true,
    "pos": "RB3",
    "kg": 18.6,
-   "grid": "10/A",
-   "util": 0.074,
+   "grid": "8/A",
+   "util": 0.135,
    "gov": "D3 tension (U 0.6)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (mid)",
+   "combo": "U5 0.9D+W (-y)",
+   "dgroup": "RB",
+   "pieces": [
+    {
+     "a": [
+      17.625,
+      0.328,
+      6.99
+     ],
+     "b": [
+      23.075,
+      5.872,
+      6.99
+     ],
+     "cutL": 7.773,
+     "shop_splices": 0,
+     "ends": "to gusset",
+     "part": "rb1",
+     "assembly_mark": "RB1"
+    }
+   ]
+  },
+  {
+   "id": 115,
+   "mark": "RB",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "brace",
+   "a": [
+    17.45,
+    6.05,
+    6.99
+   ],
+   "b": [
+    23.25,
+    0.15,
+    6.99
+   ],
+   "L": 8.273,
+   "profile": "L-40x40x4",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "bar roof X brace",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RB4",
+   "kg": 18.6,
+   "grid": "8/B",
+   "util": 0.377,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
+   "dgroup": "RB",
+   "pieces": [
+    {
+     "a": [
+      17.625,
+      5.872,
+      6.99
+     ],
+     "b": [
+      23.075,
+      0.328,
+      6.99
+     ],
+     "cutL": 7.773,
+     "shop_splices": 0,
+     "ends": "to gusset",
+     "part": "rb1",
+     "assembly_mark": "RB1"
+    }
+   ]
+  },
+  {
+   "id": 116,
+   "mark": "RB",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "brace",
+   "a": [
+    23.25,
+    0.15,
+    6.99
+   ],
+   "b": [
+    29.05,
+    6.05,
+    6.99
+   ],
+   "L": 8.273,
+   "profile": "L-40x40x4",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "bar roof X brace",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RB5",
+   "kg": 18.6,
+   "grid": "10/A",
+   "util": 0.054,
+   "gov": "D3 tension (U 0.6)",
+   "combo": "U5 0.9D+W (-y)",
    "dgroup": "RB",
    "pieces": [
     {
@@ -5603,7 +5903,7 @@
    ]
   },
   {
-   "id": 111,
+   "id": 117,
    "mark": "RB",
    "assembly": "BAR-ROOF",
    "group": "BAR",
@@ -5625,12 +5925,12 @@
    "note": "bar roof X brace",
    "roll": 0,
    "assumed": true,
-   "pos": "RB4",
+   "pos": "RB6",
    "kg": 18.6,
    "grid": "10/B",
-   "util": 0.005,
+   "util": 0.865,
    "gov": "D3 tension (U 0.6)",
-   "combo": "U5 0.9D+W (+y)",
+   "combo": "U4 1.2D+W+L+0.5Lr (+y)",
    "dgroup": "RB",
    "pieces": [
     {
@@ -5653,7 +5953,7 @@
    ]
   },
   {
-   "id": 112,
+   "id": 118,
    "mark": "AE",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -5678,9 +5978,9 @@
    "pos": "AE1",
    "kg": 133.1,
    "grid": "8/8.05",
-   "util": 0.768,
+   "util": 0.157,
    "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "combo": "U4 1.2D+W+L+0.5Lr (-y)",
    "dgroup": "AE",
    "pieces": [
     {
@@ -5703,7 +6003,7 @@
    ]
   },
   {
-   "id": 113,
+   "id": 119,
    "mark": "AE",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -5728,9 +6028,9 @@
    "pos": "AE2",
    "kg": 133.1,
    "grid": "8/8.05",
-   "util": 0.739,
+   "util": 0.17,
    "gov": "H1-1b (T)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
+   "combo": "U4 1.2D+W+L+0.5Lr (-y)",
    "dgroup": "AE",
    "pieces": [
     {
@@ -5753,7 +6053,7 @@
    ]
   },
   {
-   "id": 114,
+   "id": 120,
    "mark": "C2",
    "assembly": "COLUMNS",
    "group": "CR",
@@ -5776,7 +6076,7 @@
    "roll": 0,
    "assumed": false,
    "pos": "C2-1",
-   "kg": 79.2,
+   "kg": 101.3,
    "grid": "8/D",
    "util": 0.021,
    "gov": "H1-1b (C)",
@@ -5792,18 +6092,18 @@
      "b": [
       17.45,
       15.0,
-      3.17
+      3.89
      ],
-     "cutL": 2.58,
+     "cutL": 3.3,
      "shop_splices": 0,
-     "ends": "milled base, cap plate",
+     "ends": "milled base, cap plate under G1 (top of G1 at +4.19 in the plaster band)",
      "part": "c2-1",
      "assembly_mark": "C2-1"
     }
    ]
   },
   {
-   "id": 115,
+   "id": 121,
    "mark": "C2",
    "assembly": "COLUMNS",
    "group": "CR",
@@ -5826,7 +6126,7 @@
    "roll": 0,
    "assumed": false,
    "pos": "C2-2",
-   "kg": 79.2,
+   "kg": 101.3,
    "grid": "5/D",
    "util": 0.021,
    "gov": "H1-1b (C)",
@@ -5842,18 +6142,18 @@
      "b": [
       9.85,
       15.0,
-      3.17
+      3.89
      ],
-     "cutL": 2.58,
+     "cutL": 3.3,
      "shop_splices": 0,
-     "ends": "milled base, cap plate",
+     "ends": "milled base, cap plate under G1 (top of G1 at +4.19 in the plaster band)",
      "part": "c2-1",
      "assembly_mark": "C2-1"
     }
    ]
   },
   {
-   "id": 116,
+   "id": 122,
    "mark": "C1",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -5876,9 +6176,9 @@
    "roll": 0,
    "assumed": false,
    "pos": "C1-1",
-   "kg": 84.4,
+   "kg": 83.0,
    "grid": "5/B",
-   "util": 0.799,
+   "util": 0.387,
    "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "C12",
@@ -5892,9 +6192,9 @@
      "b": [
       9.85,
       6.05,
-      3.34
+      3.296
      ],
-     "cutL": 2.75,
+     "cutL": 2.706,
      "shop_splices": 0,
      "ends": "milled base, cap plate under BC2",
      "part": "c1-1",
@@ -5903,7 +6203,7 @@
    ]
   },
   {
-   "id": 117,
+   "id": 123,
    "mark": "C1",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -5926,9 +6226,9 @@
    "roll": 0,
    "assumed": false,
    "pos": "C1-2",
-   "kg": 84.4,
+   "kg": 83.0,
    "grid": "8/B",
-   "util": 0.729,
+   "util": 0.364,
    "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "C12",
@@ -5942,9 +6242,9 @@
      "b": [
       17.45,
       6.05,
-      3.34
+      3.296
      ],
-     "cutL": 2.75,
+     "cutL": 2.706,
      "shop_splices": 0,
      "ends": "milled base, cap plate under BC2",
      "part": "c1-1",
@@ -5953,7 +6253,7 @@
    ]
   },
   {
-   "id": 118,
+   "id": 124,
    "mark": "C4",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -5976,9 +6276,9 @@
    "roll": 0,
    "assumed": true,
    "pos": "C4-1",
-   "kg": 63.6,
+   "kg": 62.6,
    "grid": "2/B",
-   "util": 0.531,
+   "util": 0.491,
    "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
    "dgroup": "C4",
@@ -5992,9 +6292,9 @@
      "b": [
       1.15,
       6.05,
-      3.34
+      3.296
      ],
-     "cutL": 2.75,
+     "cutL": 2.706,
      "shop_splices": 0,
      "ends": "milled base, cap plate under BC2",
      "part": "c4-1",
@@ -6003,7 +6303,7 @@
    ]
   },
   {
-   "id": 119,
+   "id": 125,
    "mark": "C4",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -6026,9 +6326,9 @@
    "roll": 0,
    "assumed": true,
    "pos": "C4-2",
-   "kg": 63.6,
+   "kg": 62.6,
    "grid": "3/B",
-   "util": 0.82,
+   "util": 0.377,
    "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "C4",
@@ -6042,9 +6342,9 @@
      "b": [
       4.05,
       6.05,
-      3.34
+      3.296
      ],
-     "cutL": 2.75,
+     "cutL": 2.706,
      "shop_splices": 0,
      "ends": "milled base, cap plate under BC2",
      "part": "c4-1",
@@ -6053,7 +6353,7 @@
    ]
   },
   {
-   "id": 120,
+   "id": 126,
    "mark": "C4",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -6076,11 +6376,11 @@
    "roll": 0,
    "assumed": true,
    "pos": "C4-3",
-   "kg": 63.6,
+   "kg": 62.6,
    "grid": "4/B",
-   "util": 0.151,
-   "gov": "H1-1b (C)",
-   "combo": "U2 1.2D+1.6L+0.5Lr (all)",
+   "util": 0.239,
+   "gov": "H1-1a (C)",
+   "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
    "dgroup": "C4",
    "pieces": [
     {
@@ -6092,9 +6392,9 @@
      "b": [
       6.95,
       6.05,
-      3.34
+      3.296
      ],
-     "cutL": 2.75,
+     "cutL": 2.706,
      "shop_splices": 0,
      "ends": "milled base, cap plate under BC2",
      "part": "c4-1",
@@ -6103,7 +6403,7 @@
    ]
   },
   {
-   "id": 121,
+   "id": 127,
    "mark": "C4",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -6126,9 +6426,9 @@
    "roll": 0,
    "assumed": true,
    "pos": "C4-4",
-   "kg": 63.6,
+   "kg": 62.6,
    "grid": "9/B",
-   "util": 0.438,
+   "util": 0.272,
    "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
    "dgroup": "C4",
@@ -6142,9 +6442,9 @@
      "b": [
       20.35,
       6.05,
-      3.34
+      3.296
      ],
-     "cutL": 2.75,
+     "cutL": 2.706,
      "shop_splices": 0,
      "ends": "milled base, cap plate under BC2",
      "part": "c4-1",
@@ -6153,7 +6453,7 @@
    ]
   },
   {
-   "id": 122,
+   "id": 128,
    "mark": "C4",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -6176,9 +6476,9 @@
    "roll": 0,
    "assumed": true,
    "pos": "C4-5",
-   "kg": 63.6,
+   "kg": 62.6,
    "grid": "10/B",
-   "util": 0.73,
+   "util": 0.505,
    "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (all)",
    "dgroup": "C4",
@@ -6192,9 +6492,9 @@
      "b": [
       23.25,
       6.05,
-      3.34
+      3.296
      ],
-     "cutL": 2.75,
+     "cutL": 2.706,
      "shop_splices": 0,
      "ends": "milled base, cap plate under BC2",
      "part": "c4-1",
@@ -6203,7 +6503,7 @@
    ]
   },
   {
-   "id": 123,
+   "id": 129,
    "mark": "C4",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -6226,9 +6526,9 @@
    "roll": 0,
    "assumed": true,
    "pos": "C4-6",
-   "kg": 63.6,
+   "kg": 62.6,
    "grid": "11/B",
-   "util": 0.894,
+   "util": 0.689,
    "gov": "H1-1a (C)",
    "combo": "U2 1.2D+1.6L+0.5Lr (ends)",
    "dgroup": "C4",
@@ -6242,9 +6542,9 @@
      "b": [
       26.15,
       6.05,
-      3.34
+      3.296
      ],
-     "cutL": 2.75,
+     "cutL": 2.706,
      "shop_splices": 0,
      "ends": "milled base, cap plate under BC2",
      "part": "c4-1",
@@ -6253,7 +6553,7 @@
    ]
   },
   {
-   "id": 124,
+   "id": 130,
    "mark": "C3",
    "assembly": "COLUMNS",
    "group": "CR",
@@ -6276,7 +6576,7 @@
    "roll": 0,
    "assumed": true,
    "pos": "C3-1",
-   "kg": 79.2,
+   "kg": 101.3,
    "grid": "5/F",
    "util": 0.021,
    "gov": "H1-1b (C)",
@@ -6292,18 +6592,18 @@
      "b": [
       9.85,
       23.45,
-      3.17
+      3.89
      ],
-     "cutL": 2.58,
+     "cutL": 3.3,
      "shop_splices": 0,
-     "ends": "milled base, cap plate",
+     "ends": "milled base, cap plate under G1 (top of G1 at +4.19 in the plaster band)",
      "part": "c3-1",
      "assembly_mark": "C3-1"
     }
    ]
   },
   {
-   "id": 125,
+   "id": 131,
    "mark": "C3",
    "assembly": "COLUMNS",
    "group": "CR",
@@ -6326,7 +6626,7 @@
    "roll": 0,
    "assumed": true,
    "pos": "C3-2",
-   "kg": 79.2,
+   "kg": 101.3,
    "grid": "8/F",
    "util": 0.021,
    "gov": "H1-1b (C)",
@@ -6342,18 +6642,18 @@
      "b": [
       17.45,
       23.45,
-      3.17
+      3.89
      ],
-     "cutL": 2.58,
+     "cutL": 3.3,
      "shop_splices": 0,
-     "ends": "milled base, cap plate",
+     "ends": "milled base, cap plate under G1 (top of G1 at +4.19 in the plaster band)",
      "part": "c3-1",
      "assembly_mark": "C3-1"
     }
    ]
   },
   {
-   "id": 126,
+   "id": 132,
    "mark": "G1",
    "assembly": "CR-GIRDER",
    "group": "CR",
@@ -6376,7 +6676,7 @@
    "roll": 0,
    "assumed": true,
    "pos": "G1-1",
-   "kg": 619.1,
+   "kg": 615.5,
    "grid": "5/B",
    "util": 0.882,
    "gov": "H1-1b (C)",
@@ -6386,24 +6686,24 @@
     {
      "a": [
       9.85,
-      6.05,
-      3.94
+      6.15,
+      4.04
      ],
      "b": [
       9.85,
       23.45,
-      3.94
+      4.04
      ],
-     "cutL": 17.4,
+     "cutL": 17.3,
      "shop_splices": 1,
-     "ends": "square; 1 shop CJP butt splice(s), stock 12 m",
+     "ends": "end plate to the back truss post flange at y 6.05, square on the columns; 1 shop CJP butt splice(s), stock 12 m",
      "part": "g1-1",
      "assembly_mark": "G1-1"
     }
    ]
   },
   {
-   "id": 127,
+   "id": 133,
    "mark": "G1",
    "assembly": "CR-GIRDER",
    "group": "CR",
@@ -6426,7 +6726,7 @@
    "roll": 0,
    "assumed": true,
    "pos": "G1-2",
-   "kg": 619.1,
+   "kg": 615.5,
    "grid": "8/B",
    "util": 0.882,
    "gov": "H1-1b (C)",
@@ -6436,24 +6736,24 @@
     {
      "a": [
       17.45,
-      6.05,
-      3.94
+      6.15,
+      4.04
      ],
      "b": [
       17.45,
       23.45,
-      3.94
+      4.04
      ],
-     "cutL": 17.4,
+     "cutL": 17.3,
      "shop_splices": 1,
-     "ends": "square; 1 shop CJP butt splice(s), stock 12 m",
+     "ends": "end plate to the back truss post flange at y 6.05, square on the columns; 1 shop CJP butt splice(s), stock 12 m",
      "part": "g1-1",
      "assembly_mark": "G1-1"
     }
    ]
   },
   {
-   "id": 128,
+   "id": 134,
    "mark": "B4",
    "assembly": "CR-GIRDER",
    "group": "CR",
@@ -6503,7 +6803,7 @@
    ]
   },
   {
-   "id": 129,
+   "id": 135,
    "mark": "SB",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -6553,7 +6853,7 @@
    ]
   },
   {
-   "id": 130,
+   "id": 136,
    "mark": "SB",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -6603,7 +6903,7 @@
    ]
   },
   {
-   "id": 131,
+   "id": 137,
    "mark": "SB",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -6653,7 +6953,7 @@
    ]
   },
   {
-   "id": 132,
+   "id": 138,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -6703,7 +7003,7 @@
    ]
   },
   {
-   "id": 133,
+   "id": 139,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -6753,7 +7053,7 @@
    ]
   },
   {
-   "id": 134,
+   "id": 140,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -6803,7 +7103,7 @@
    ]
   },
   {
-   "id": 135,
+   "id": 141,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -6853,7 +7153,7 @@
    ]
   },
   {
-   "id": 136,
+   "id": 142,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -6903,7 +7203,7 @@
    ]
   },
   {
-   "id": 137,
+   "id": 143,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -6953,7 +7253,7 @@
    ]
   },
   {
-   "id": 138,
+   "id": 144,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -7003,7 +7303,7 @@
    ]
   },
   {
-   "id": 139,
+   "id": 145,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -7053,7 +7353,7 @@
    ]
   },
   {
-   "id": 140,
+   "id": 146,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -7103,7 +7403,7 @@
    ]
   },
   {
-   "id": 141,
+   "id": 147,
    "mark": "RC",
    "assembly": "CR-COLUMNS",
    "group": "CR",
@@ -7153,7 +7453,7 @@
    ]
   },
   {
-   "id": 142,
+   "id": 148,
    "mark": "RC",
    "assembly": "CR-COLUMNS",
    "group": "CR",
@@ -7203,7 +7503,7 @@
    ]
   },
   {
-   "id": 143,
+   "id": 149,
    "mark": "RC",
    "assembly": "CR-COLUMNS",
    "group": "CR",
@@ -7253,7 +7553,7 @@
    ]
   },
   {
-   "id": 144,
+   "id": 150,
    "mark": "RC",
    "assembly": "CR-COLUMNS",
    "group": "CR",
@@ -7303,7 +7603,7 @@
    ]
   },
   {
-   "id": 145,
+   "id": 151,
    "mark": "RC",
    "assembly": "CR-COLUMNS",
    "group": "CR",
@@ -7353,7 +7653,7 @@
    ]
   },
   {
-   "id": 146,
+   "id": 152,
    "mark": "RC",
    "assembly": "CR-COLUMNS",
    "group": "CR",
@@ -7403,7 +7703,7 @@
    ]
   },
   {
-   "id": 147,
+   "id": 153,
    "mark": "RC",
    "assembly": "CR-COLUMNS",
    "group": "CR",
@@ -7453,7 +7753,7 @@
    ]
   },
   {
-   "id": 148,
+   "id": 154,
    "mark": "RC",
    "assembly": "CR-COLUMNS",
    "group": "CR",
@@ -7503,7 +7803,7 @@
    ]
   },
   {
-   "id": 149,
+   "id": 155,
    "mark": "EB",
    "assembly": "CR-EAVE",
    "group": "CR",
@@ -7526,7 +7826,7 @@
    "roll": 0,
    "assumed": false,
    "pos": "EB1",
-   "kg": 556.0,
+   "kg": 553.9,
    "grid": "5/B",
    "util": 0.72,
    "gov": "H1-1b (C)",
@@ -7536,7 +7836,7 @@
     {
      "a": [
       9.59,
-      6.06,
+      6.16,
       6.985
      ],
      "b": [
@@ -7544,16 +7844,16 @@
       33.18,
       6.985
      ],
-     "cutL": 27.12,
+     "cutL": 27.02,
      "shop_splices": 2,
-     "ends": "square; 2 shop CJP butt splice(s), stock 12 m",
+     "ends": "fin plate to the bar top chord (outer side) at y 6.05, square end at y 33.18; 2 shop CJP butt splice(s), stock 12 m",
      "part": "eb1",
      "assembly_mark": "EB1"
     }
    ]
   },
   {
-   "id": 150,
+   "id": 156,
    "mark": "EB",
    "assembly": "CR-EAVE",
    "group": "CR",
@@ -7576,7 +7876,7 @@
    "roll": 0,
    "assumed": false,
    "pos": "EB2",
-   "kg": 556.0,
+   "kg": 553.9,
    "grid": "8/B",
    "util": 0.72,
    "gov": "H1-1b (C)",
@@ -7586,7 +7886,7 @@
     {
      "a": [
       17.713,
-      6.06,
+      6.16,
       6.985
      ],
      "b": [
@@ -7594,16 +7894,16 @@
       33.18,
       6.985
      ],
-     "cutL": 27.12,
+     "cutL": 27.02,
      "shop_splices": 2,
-     "ends": "square; 2 shop CJP butt splice(s), stock 12 m",
+     "ends": "fin plate to the bar top chord (outer side) at y 6.05, square end at y 33.18; 2 shop CJP butt splice(s), stock 12 m",
      "part": "eb1",
      "assembly_mark": "EB1"
     }
    ]
   },
   {
-   "id": 151,
+   "id": 157,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -7654,7 +7954,7 @@
    ]
   },
   {
-   "id": 152,
+   "id": 158,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -7705,7 +8005,7 @@
    ]
   },
   {
-   "id": 153,
+   "id": 159,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -7756,7 +8056,7 @@
    ]
   },
   {
-   "id": 154,
+   "id": 160,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -7807,7 +8107,7 @@
    ]
   },
   {
-   "id": 155,
+   "id": 161,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -7858,7 +8158,7 @@
    ]
   },
   {
-   "id": 156,
+   "id": 162,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -7909,7 +8209,7 @@
    ]
   },
   {
-   "id": 157,
+   "id": 163,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -7960,7 +8260,7 @@
    ]
   },
   {
-   "id": 158,
+   "id": 164,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8011,7 +8311,7 @@
    ]
   },
   {
-   "id": 159,
+   "id": 165,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8062,7 +8362,7 @@
    ]
   },
   {
-   "id": 160,
+   "id": 166,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8113,7 +8413,7 @@
    ]
   },
   {
-   "id": 161,
+   "id": 167,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8164,7 +8464,7 @@
    ]
   },
   {
-   "id": 162,
+   "id": 168,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8215,7 +8515,7 @@
    ]
   },
   {
-   "id": 163,
+   "id": 169,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8266,7 +8566,7 @@
    ]
   },
   {
-   "id": 164,
+   "id": 170,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8317,7 +8617,7 @@
    ]
   },
   {
-   "id": 165,
+   "id": 171,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8367,7 +8667,7 @@
    ]
   },
   {
-   "id": 166,
+   "id": 172,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8417,7 +8717,7 @@
    ]
   },
   {
-   "id": 167,
+   "id": 173,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8467,7 +8767,7 @@
    ]
   },
   {
-   "id": 168,
+   "id": 174,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8517,7 +8817,7 @@
    ]
   },
   {
-   "id": 169,
+   "id": 175,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8567,7 +8867,7 @@
    ]
   },
   {
-   "id": 170,
+   "id": 176,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8617,7 +8917,7 @@
    ]
   },
   {
-   "id": 171,
+   "id": 177,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8667,7 +8967,7 @@
    ]
   },
   {
-   "id": 172,
+   "id": 178,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8717,7 +9017,7 @@
    ]
   },
   {
-   "id": 173,
+   "id": 179,
    "mark": "TR",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8767,7 +9067,7 @@
    ]
   },
   {
-   "id": 174,
+   "id": 180,
    "mark": "TR",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8817,7 +9117,7 @@
    ]
   },
   {
-   "id": 175,
+   "id": 181,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -8867,7 +9167,7 @@
    ]
   },
   {
-   "id": 176,
+   "id": 182,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -8915,7 +9215,7 @@
    ]
   },
   {
-   "id": 177,
+   "id": 183,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -8965,7 +9265,7 @@
    ]
   },
   {
-   "id": 178,
+   "id": 184,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -9013,7 +9313,7 @@
    ]
   },
   {
-   "id": 179,
+   "id": 185,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -9063,7 +9363,7 @@
    ]
   },
   {
-   "id": 180,
+   "id": 186,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -9111,7 +9411,7 @@
    ]
   },
   {
-   "id": 181,
+   "id": 187,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -9161,7 +9461,7 @@
    ]
   },
   {
-   "id": 182,
+   "id": 188,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -9209,7 +9509,7 @@
    ]
   },
   {
-   "id": 183,
+   "id": 189,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -9259,7 +9559,7 @@
    ]
   },
   {
-   "id": 184,
+   "id": 190,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -9307,7 +9607,7 @@
    ]
   },
   {
-   "id": 185,
+   "id": 191,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -9357,7 +9657,7 @@
    ]
   },
   {
-   "id": 186,
+   "id": 192,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -9405,7 +9705,7 @@
    ]
   },
   {
-   "id": 187,
+   "id": 193,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -9455,7 +9755,7 @@
    ]
   },
   {
-   "id": 188,
+   "id": 194,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -9503,7 +9803,7 @@
    ]
   },
   {
-   "id": 189,
+   "id": 195,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -9553,7 +9853,7 @@
    ]
   },
   {
-   "id": 190,
+   "id": 196,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -9603,7 +9903,7 @@
    ]
   },
   {
-   "id": 191,
+   "id": 197,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -9653,7 +9953,7 @@
    ]
   },
   {
-   "id": 192,
+   "id": 198,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -9703,7 +10003,7 @@
    ]
   },
   {
-   "id": 193,
+   "id": 199,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -9753,7 +10053,7 @@
    ]
   },
   {
-   "id": 194,
+   "id": 200,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -9803,7 +10103,7 @@
    ]
   },
   {
-   "id": 195,
+   "id": 201,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -9853,7 +10153,7 @@
    ]
   },
   {
-   "id": 196,
+   "id": 202,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -9903,7 +10203,7 @@
    ]
   },
   {
-   "id": 197,
+   "id": 203,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -9953,7 +10253,7 @@
    ]
   },
   {
-   "id": 198,
+   "id": 204,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10003,7 +10303,7 @@
    ]
   },
   {
-   "id": 199,
+   "id": 205,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10053,7 +10353,7 @@
    ]
   },
   {
-   "id": 200,
+   "id": 206,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10103,7 +10403,7 @@
    ]
   },
   {
-   "id": 201,
+   "id": 207,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10153,7 +10453,7 @@
    ]
   },
   {
-   "id": 202,
+   "id": 208,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10203,7 +10503,7 @@
    ]
   },
   {
-   "id": 203,
+   "id": 209,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10253,7 +10553,7 @@
    ]
   },
   {
-   "id": 204,
+   "id": 210,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10303,7 +10603,7 @@
    ]
   },
   {
-   "id": 205,
+   "id": 211,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10353,7 +10653,7 @@
    ]
   },
   {
-   "id": 206,
+   "id": 212,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10403,7 +10703,7 @@
    ]
   },
   {
-   "id": 207,
+   "id": 213,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10453,7 +10753,7 @@
    ]
   },
   {
-   "id": 208,
+   "id": 214,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10503,7 +10803,7 @@
    ]
   },
   {
-   "id": 209,
+   "id": 215,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10553,7 +10853,7 @@
    ]
   },
   {
-   "id": 210,
+   "id": 216,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10603,7 +10903,7 @@
    ]
   },
   {
-   "id": 211,
+   "id": 217,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10653,7 +10953,7 @@
    ]
   },
   {
-   "id": 212,
+   "id": 218,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10703,7 +11003,7 @@
    ]
   },
   {
-   "id": 213,
+   "id": 219,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10753,7 +11053,7 @@
    ]
   },
   {
-   "id": 214,
+   "id": 220,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10803,7 +11103,7 @@
    ]
   },
   {
-   "id": 215,
+   "id": 221,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10853,7 +11153,7 @@
    ]
   },
   {
-   "id": 216,
+   "id": 222,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10903,7 +11203,7 @@
    ]
   },
   {
-   "id": 217,
+   "id": 223,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10953,7 +11253,7 @@
    ]
   },
   {
-   "id": 218,
+   "id": 224,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11003,7 +11303,7 @@
    ]
   },
   {
-   "id": 219,
+   "id": 225,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11053,7 +11353,7 @@
    ]
   },
   {
-   "id": 220,
+   "id": 226,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11103,7 +11403,7 @@
    ]
   },
   {
-   "id": 221,
+   "id": 227,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11153,7 +11453,7 @@
    ]
   },
   {
-   "id": 222,
+   "id": 228,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11203,7 +11503,7 @@
    ]
   },
   {
-   "id": 223,
+   "id": 229,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11253,7 +11553,7 @@
    ]
   },
   {
-   "id": 224,
+   "id": 230,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11303,7 +11603,7 @@
    ]
   },
   {
-   "id": 225,
+   "id": 231,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11353,7 +11653,7 @@
    ]
   },
   {
-   "id": 226,
+   "id": 232,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11403,7 +11703,7 @@
    ]
   },
   {
-   "id": 227,
+   "id": 233,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11453,7 +11753,7 @@
    ]
   },
   {
-   "id": 228,
+   "id": 234,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11503,7 +11803,7 @@
    ]
   },
   {
-   "id": 229,
+   "id": 235,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11553,7 +11853,7 @@
    ]
   },
   {
-   "id": 230,
+   "id": 236,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11603,7 +11903,7 @@
    ]
   },
   {
-   "id": 231,
+   "id": 237,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11653,7 +11953,7 @@
    ]
   },
   {
-   "id": 232,
+   "id": 238,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11703,7 +12003,7 @@
    ]
   },
   {
-   "id": 233,
+   "id": 239,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11753,7 +12053,7 @@
    ]
   },
   {
-   "id": 234,
+   "id": 240,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11806,7 +12106,7 @@
    ]
   },
   {
-   "id": 235,
+   "id": 241,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11859,7 +12159,7 @@
    ]
   },
   {
-   "id": 236,
+   "id": 242,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11912,7 +12212,7 @@
    ]
   },
   {
-   "id": 237,
+   "id": 243,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11965,7 +12265,7 @@
    ]
   },
   {
-   "id": 238,
+   "id": 244,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12018,7 +12318,7 @@
    ]
   },
   {
-   "id": 239,
+   "id": 245,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12071,7 +12371,7 @@
    ]
   },
   {
-   "id": 240,
+   "id": 246,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12124,7 +12424,7 @@
    ]
   },
   {
-   "id": 241,
+   "id": 247,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12177,7 +12477,7 @@
    ]
   },
   {
-   "id": 242,
+   "id": 248,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12230,7 +12530,7 @@
    ]
   },
   {
-   "id": 243,
+   "id": 249,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12283,7 +12583,7 @@
    ]
   },
   {
-   "id": 244,
+   "id": 250,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12336,7 +12636,7 @@
    ]
   },
   {
-   "id": 245,
+   "id": 251,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12389,7 +12689,7 @@
    ]
   },
   {
-   "id": 246,
+   "id": 252,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12442,7 +12742,7 @@
    ]
   },
   {
-   "id": 247,
+   "id": 253,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12495,7 +12795,7 @@
    ]
   },
   {
-   "id": 248,
+   "id": 254,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12548,7 +12848,7 @@
    ]
   },
   {
-   "id": 249,
+   "id": 255,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12601,7 +12901,7 @@
    ]
   },
   {
-   "id": 250,
+   "id": 256,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12654,7 +12954,7 @@
    ]
   },
   {
-   "id": 251,
+   "id": 257,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12707,7 +13007,7 @@
    ]
   },
   {
-   "id": 252,
+   "id": 258,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12760,7 +13060,7 @@
    ]
   },
   {
-   "id": 253,
+   "id": 259,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12813,7 +13113,7 @@
    ]
   },
   {
-   "id": 254,
+   "id": 260,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12866,7 +13166,7 @@
    ]
   },
   {
-   "id": 255,
+   "id": 261,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12919,7 +13219,7 @@
    ]
   },
   {
-   "id": 256,
+   "id": 262,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12972,7 +13272,7 @@
    ]
   },
   {
-   "id": 257,
+   "id": 263,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13025,7 +13325,7 @@
    ]
   },
   {
-   "id": 258,
+   "id": 264,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13078,7 +13378,7 @@
    ]
   },
   {
-   "id": 259,
+   "id": 265,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13131,7 +13431,7 @@
    ]
   },
   {
-   "id": 260,
+   "id": 266,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13184,7 +13484,7 @@
    ]
   },
   {
-   "id": 261,
+   "id": 267,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13237,7 +13537,7 @@
    ]
   },
   {
-   "id": 262,
+   "id": 268,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13290,7 +13590,7 @@
    ]
   },
   {
-   "id": 263,
+   "id": 269,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13343,7 +13643,7 @@
    ]
   },
   {
-   "id": 264,
+   "id": 270,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13396,7 +13696,7 @@
    ]
   },
   {
-   "id": 265,
+   "id": 271,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13449,7 +13749,7 @@
    ]
   },
   {
-   "id": 266,
+   "id": 272,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13502,7 +13802,7 @@
    ]
   },
   {
-   "id": 267,
+   "id": 273,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13555,7 +13855,7 @@
    ]
   },
   {
-   "id": 268,
+   "id": 274,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13608,7 +13908,7 @@
    ]
   },
   {
-   "id": 269,
+   "id": 275,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13661,7 +13961,7 @@
    ]
   },
   {
-   "id": 270,
+   "id": 276,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13714,7 +14014,7 @@
    ]
   },
   {
-   "id": 271,
+   "id": 277,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13767,7 +14067,7 @@
    ]
   },
   {
-   "id": 272,
+   "id": 278,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13820,7 +14120,7 @@
    ]
   },
   {
-   "id": 273,
+   "id": 279,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13873,7 +14173,7 @@
    ]
   },
   {
-   "id": 274,
+   "id": 280,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13926,7 +14226,7 @@
    ]
   },
   {
-   "id": 275,
+   "id": 281,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13979,7 +14279,7 @@
    ]
   },
   {
-   "id": 276,
+   "id": 282,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14032,7 +14332,7 @@
    ]
   },
   {
-   "id": 277,
+   "id": 283,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14085,7 +14385,7 @@
    ]
   },
   {
-   "id": 278,
+   "id": 284,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14138,7 +14438,7 @@
    ]
   },
   {
-   "id": 279,
+   "id": 285,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14191,7 +14491,7 @@
    ]
   },
   {
-   "id": 280,
+   "id": 286,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14244,7 +14544,7 @@
    ]
   },
   {
-   "id": 281,
+   "id": 287,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14297,7 +14597,7 @@
    ]
   },
   {
-   "id": 282,
+   "id": 288,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14350,7 +14650,7 @@
    ]
   },
   {
-   "id": 283,
+   "id": 289,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14403,7 +14703,7 @@
    ]
   },
   {
-   "id": 284,
+   "id": 290,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14456,7 +14756,7 @@
    ]
   },
   {
-   "id": 285,
+   "id": 291,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14509,7 +14809,7 @@
    ]
   },
   {
-   "id": 286,
+   "id": 292,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14562,7 +14862,7 @@
    ]
   },
   {
-   "id": 287,
+   "id": 293,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14615,7 +14915,7 @@
    ]
   },
   {
-   "id": 288,
+   "id": 294,
    "mark": "KG",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -14668,7 +14968,7 @@
    ]
   },
   {
-   "id": 289,
+   "id": 295,
    "mark": "KG",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -14721,7 +15021,7 @@
    ]
   },
   {
-   "id": 290,
+   "id": 296,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -14771,7 +15071,7 @@
    ]
   },
   {
-   "id": 291,
+   "id": 297,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -14821,7 +15121,7 @@
    ]
   },
   {
-   "id": 292,
+   "id": 298,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -14871,7 +15171,7 @@
    ]
   },
   {
-   "id": 293,
+   "id": 299,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -14921,7 +15221,7 @@
    ]
   },
   {
-   "id": 294,
+   "id": 300,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -14971,7 +15271,7 @@
    ]
   },
   {
-   "id": 295,
+   "id": 301,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15021,7 +15321,7 @@
    ]
   },
   {
-   "id": 296,
+   "id": 302,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15071,7 +15371,7 @@
    ]
   },
   {
-   "id": 297,
+   "id": 303,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15121,7 +15421,7 @@
    ]
   },
   {
-   "id": 298,
+   "id": 304,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15171,7 +15471,7 @@
    ]
   },
   {
-   "id": 299,
+   "id": 305,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15221,7 +15521,7 @@
    ]
   },
   {
-   "id": 300,
+   "id": 306,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15271,7 +15571,7 @@
    ]
   },
   {
-   "id": 301,
+   "id": 307,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15321,7 +15621,7 @@
    ]
   },
   {
-   "id": 302,
+   "id": 308,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15371,7 +15671,7 @@
    ]
   },
   {
-   "id": 303,
+   "id": 309,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15421,7 +15721,7 @@
    ]
   },
   {
-   "id": 304,
+   "id": 310,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15471,7 +15771,7 @@
    ]
   },
   {
-   "id": 305,
+   "id": 311,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15521,7 +15821,7 @@
    ]
   },
   {
-   "id": 306,
+   "id": 312,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15571,7 +15871,7 @@
    ]
   },
   {
-   "id": 307,
+   "id": 313,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15621,7 +15921,7 @@
    ]
   },
   {
-   "id": 308,
+   "id": 314,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15671,7 +15971,7 @@
    ]
   },
   {
-   "id": 309,
+   "id": 315,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15721,7 +16021,7 @@
    ]
   },
   {
-   "id": 310,
+   "id": 316,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15771,7 +16071,7 @@
    ]
   },
   {
-   "id": 311,
+   "id": 317,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -15821,7 +16121,7 @@
    ]
   },
   {
-   "id": 312,
+   "id": 318,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -15871,7 +16171,7 @@
    ]
   },
   {
-   "id": 313,
+   "id": 319,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -15921,7 +16221,7 @@
    ]
   },
   {
-   "id": 314,
+   "id": 320,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -15971,7 +16271,7 @@
    ]
   },
   {
-   "id": 315,
+   "id": 321,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16021,7 +16321,7 @@
    ]
   },
   {
-   "id": 316,
+   "id": 322,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16071,7 +16371,7 @@
    ]
   },
   {
-   "id": 317,
+   "id": 323,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16121,7 +16421,7 @@
    ]
   },
   {
-   "id": 318,
+   "id": 324,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16171,7 +16471,7 @@
    ]
   },
   {
-   "id": 319,
+   "id": 325,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16221,7 +16521,7 @@
    ]
   },
   {
-   "id": 320,
+   "id": 326,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16271,7 +16571,7 @@
    ]
   },
   {
-   "id": 321,
+   "id": 327,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16321,7 +16621,7 @@
    ]
   },
   {
-   "id": 322,
+   "id": 328,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16371,7 +16671,7 @@
    ]
   },
   {
-   "id": 323,
+   "id": 329,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16421,7 +16721,7 @@
    ]
   },
   {
-   "id": 324,
+   "id": 330,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16471,7 +16771,7 @@
    ]
   },
   {
-   "id": 325,
+   "id": 331,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16521,7 +16821,7 @@
    ]
   },
   {
-   "id": 326,
+   "id": 332,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16571,7 +16871,7 @@
    ]
   },
   {
-   "id": 327,
+   "id": 333,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16621,7 +16921,7 @@
    ]
   },
   {
-   "id": 328,
+   "id": 334,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16671,7 +16971,7 @@
    ]
   },
   {
-   "id": 329,
+   "id": 335,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16721,7 +17021,7 @@
    ]
   },
   {
-   "id": 330,
+   "id": 336,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16771,7 +17071,7 @@
    ]
   },
   {
-   "id": 331,
+   "id": 337,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -16821,7 +17121,7 @@
    ]
   },
   {
-   "id": 332,
+   "id": 338,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -16878,7 +17178,7 @@
    ]
   },
   {
-   "id": 333,
+   "id": 339,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -16935,7 +17235,7 @@
    ]
   },
   {
-   "id": 334,
+   "id": 340,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -16992,7 +17292,7 @@
    ]
   },
   {
-   "id": 335,
+   "id": 341,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17049,7 +17349,7 @@
    ]
   },
   {
-   "id": 336,
+   "id": 342,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17106,7 +17406,7 @@
    ]
   },
   {
-   "id": 337,
+   "id": 343,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17163,7 +17463,7 @@
    ]
   },
   {
-   "id": 338,
+   "id": 344,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17220,7 +17520,7 @@
    ]
   },
   {
-   "id": 339,
+   "id": 345,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17277,7 +17577,7 @@
    ]
   },
   {
-   "id": 340,
+   "id": 346,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17334,7 +17634,7 @@
    ]
   },
   {
-   "id": 341,
+   "id": 347,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17391,7 +17691,7 @@
    ]
   },
   {
-   "id": 342,
+   "id": 348,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17448,7 +17748,7 @@
    ]
   },
   {
-   "id": 343,
+   "id": 349,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17505,7 +17805,7 @@
    ]
   },
   {
-   "id": 344,
+   "id": 350,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17562,7 +17862,7 @@
    ]
   },
   {
-   "id": 345,
+   "id": 351,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17619,7 +17919,7 @@
    ]
   },
   {
-   "id": 346,
+   "id": 352,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17676,7 +17976,7 @@
    ]
   },
   {
-   "id": 347,
+   "id": 353,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17733,7 +18033,7 @@
    ]
   },
   {
-   "id": 348,
+   "id": 354,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17790,7 +18090,7 @@
    ]
   },
   {
-   "id": 349,
+   "id": 355,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17847,7 +18147,7 @@
    ]
   },
   {
-   "id": 350,
+   "id": 356,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17904,7 +18204,7 @@
    ]
   },
   {
-   "id": 351,
+   "id": 357,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -17961,7 +18261,7 @@
    ]
   },
   {
-   "id": 352,
+   "id": 358,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18018,7 +18318,7 @@
    ]
   },
   {
-   "id": 353,
+   "id": 359,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18075,7 +18375,7 @@
    ]
   },
   {
-   "id": 354,
+   "id": 360,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18132,7 +18432,7 @@
    ]
   },
   {
-   "id": 355,
+   "id": 361,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18189,7 +18489,7 @@
    ]
   },
   {
-   "id": 356,
+   "id": 362,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18246,7 +18546,7 @@
    ]
   },
   {
-   "id": 357,
+   "id": 363,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18303,7 +18603,7 @@
    ]
   },
   {
-   "id": 358,
+   "id": 364,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18360,7 +18660,7 @@
    ]
   },
   {
-   "id": 359,
+   "id": 365,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18417,7 +18717,7 @@
    ]
   },
   {
-   "id": 360,
+   "id": 366,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18474,7 +18774,7 @@
    ]
   },
   {
-   "id": 361,
+   "id": 367,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18531,7 +18831,7 @@
    ]
   },
   {
-   "id": 362,
+   "id": 368,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18588,7 +18888,7 @@
    ]
   },
   {
-   "id": 363,
+   "id": 369,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18645,7 +18945,7 @@
    ]
   },
   {
-   "id": 364,
+   "id": 370,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18702,7 +19002,7 @@
    ]
   },
   {
-   "id": 365,
+   "id": 371,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18759,7 +19059,7 @@
    ]
   },
   {
-   "id": 366,
+   "id": 372,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18816,7 +19116,7 @@
    ]
   },
   {
-   "id": 367,
+   "id": 373,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18873,7 +19173,7 @@
    ]
   },
   {
-   "id": 368,
+   "id": 374,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18930,7 +19230,7 @@
    ]
   },
   {
-   "id": 369,
+   "id": 375,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18987,7 +19287,7 @@
    ]
   },
   {
-   "id": 370,
+   "id": 376,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19044,7 +19344,7 @@
    ]
   },
   {
-   "id": 371,
+   "id": 377,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19101,7 +19401,7 @@
    ]
   },
   {
-   "id": 372,
+   "id": 378,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19158,7 +19458,7 @@
    ]
   },
   {
-   "id": 373,
+   "id": 379,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19215,7 +19515,7 @@
    ]
   },
   {
-   "id": 374,
+   "id": 380,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19272,7 +19572,7 @@
    ]
   },
   {
-   "id": 375,
+   "id": 381,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19329,7 +19629,7 @@
    ]
   },
   {
-   "id": 376,
+   "id": 382,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19386,7 +19686,7 @@
    ]
   },
   {
-   "id": 377,
+   "id": 383,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19443,7 +19743,7 @@
    ]
   },
   {
-   "id": 378,
+   "id": 384,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19500,7 +19800,7 @@
    ]
   },
   {
-   "id": 379,
+   "id": 385,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19557,7 +19857,7 @@
    ]
   },
   {
-   "id": 380,
+   "id": 386,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19614,7 +19914,7 @@
    ]
   },
   {
-   "id": 381,
+   "id": 387,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19671,7 +19971,7 @@
    ]
   },
   {
-   "id": 382,
+   "id": 388,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19728,7 +20028,7 @@
    ]
   },
   {
-   "id": 383,
+   "id": 389,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19785,7 +20085,7 @@
    ]
   },
   {
-   "id": 384,
+   "id": 390,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19842,7 +20142,7 @@
    ]
   },
   {
-   "id": 385,
+   "id": 391,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19899,7 +20199,7 @@
    ]
   },
   {
-   "id": 386,
+   "id": 392,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19956,7 +20256,7 @@
    ]
   },
   {
-   "id": 387,
+   "id": 393,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20013,7 +20313,7 @@
    ]
   },
   {
-   "id": 388,
+   "id": 394,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20070,7 +20370,7 @@
    ]
   },
   {
-   "id": 389,
+   "id": 395,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20127,7 +20427,7 @@
    ]
   },
   {
-   "id": 390,
+   "id": 396,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20184,7 +20484,7 @@
    ]
   },
   {
-   "id": 391,
+   "id": 397,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20241,7 +20541,7 @@
    ]
   },
   {
-   "id": 392,
+   "id": 398,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20298,7 +20598,7 @@
    ]
   },
   {
-   "id": 393,
+   "id": 399,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20355,7 +20655,7 @@
    ]
   },
   {
-   "id": 394,
+   "id": 400,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20412,7 +20712,7 @@
    ]
   },
   {
-   "id": 395,
+   "id": 401,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20469,7 +20769,7 @@
    ]
   },
   {
-   "id": 396,
+   "id": 402,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20526,7 +20826,7 @@
    ]
   },
   {
-   "id": 397,
+   "id": 403,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20583,7 +20883,7 @@
    ]
   },
   {
-   "id": 398,
+   "id": 404,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20640,7 +20940,7 @@
    ]
   },
   {
-   "id": 399,
+   "id": 405,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20697,7 +20997,7 @@
    ]
   },
   {
-   "id": 400,
+   "id": 406,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20754,7 +21054,7 @@
    ]
   },
   {
-   "id": 401,
+   "id": 407,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20811,7 +21111,7 @@
    ]
   },
   {
-   "id": 402,
+   "id": 408,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20868,7 +21168,7 @@
    ]
   },
   {
-   "id": 403,
+   "id": 409,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20925,7 +21225,7 @@
    ]
   },
   {
-   "id": 404,
+   "id": 410,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20982,7 +21282,7 @@
    ]
   },
   {
-   "id": 405,
+   "id": 411,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21039,7 +21339,7 @@
    ]
   },
   {
-   "id": 406,
+   "id": 412,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21096,7 +21396,7 @@
    ]
   },
   {
-   "id": 407,
+   "id": 413,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21153,7 +21453,7 @@
    ]
   },
   {
-   "id": 408,
+   "id": 414,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21210,7 +21510,7 @@
    ]
   },
   {
-   "id": 409,
+   "id": 415,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21267,7 +21567,7 @@
    ]
   },
   {
-   "id": 410,
+   "id": 416,
    "mark": "MS",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -21317,7 +21617,7 @@
    ]
   },
   {
-   "id": 411,
+   "id": 417,
    "mark": "MS",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -21367,7 +21667,7 @@
    ]
   },
   {
-   "id": 412,
+   "id": 418,
    "mark": "MS",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -21417,7 +21717,7 @@
    ]
   },
   {
-   "id": 413,
+   "id": 419,
    "mark": "MP",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -21467,7 +21767,7 @@
    ]
   },
   {
-   "id": 414,
+   "id": 420,
    "mark": "ML",
    "assembly": "MAIN-STAIR",
    "group": "MS",

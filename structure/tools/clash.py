@@ -66,7 +66,8 @@ def expected(b, ty, obj, mat):
     if b['mark'] == 'PB1': return 'bearing on the RC pier'
     if b['mark'] in ('RC', 'BP3') and ('group_262' in obj or 'group_263' in obj or 'Component_437' in obj): return 'round column on the wing roof slab (F3)'
     if mat in ('Plastic_Leather_A01_Black_10cm', 'iDrawnics-Steel'): return 'architectural column skin of the same round column'
-    if b['mark'] in ('AB', 'AE', 'AP', 'EP3', 'FP3') and any(g in obj for g in ('group_52', 'group_643')): return 'annex frame inside the annex cladding / floor build-up (G6)'
+    if b['mark'] in ('AB', 'AE', 'AP', 'AD', 'AD1', 'FP3', 'FP4') and any(g in obj for g in ('group_52', 'group_643', 'group_360')): return 'annex frame inside the annex cladding / floor build-up (G6)'
+    if b['mark'] in ('C4', 'BP1', 'CC1') and any(g in obj for g in ('group_275', 'group_230', 'group_387', 'group_393')): return 'column hidden in the existing wall (G14)'
     return None
 rows = []
 for b in boxes:

@@ -36,7 +36,7 @@ sh design/viewer/bundle.sh           # only if the viewer source changed
 {grp}
 | **Total** | **{B['total_kg'] / 1000:.1f}** |
 
-Bolts/anchors {B['n_bolts']} ({B['bolts_kg']:.0f} kg), welds {B['weld_m']:.0f} m, paint {B['paint_m2']:.0f} m2. Rev A (STOP 1 look kept) 62.2 t, rev B 47.7 t.
+Bolts/anchors {B['n_bolts']} ({B['bolts_kg']:.0f} kg), welds {B['weld_m']:.0f} m, paint {B['paint_m2']:.0f} m2. Rev A (STOP 1 look kept) 62.2 t, rev B 47.7 t, rev C 47.0 t.
 
 ## Highest utilisation
 | # | Member | Section | Grid | u | Check | Combination |
@@ -68,6 +68,7 @@ extract_steel -> layout -> analysis (3D frame + AISC 360 checks + sizing: greedy
 ## Design changes vs the DAE (all [ASSUMED])
 - Back truss diagonals and mid posts inside the back wall panels; floor joists, roof joists, roof cross beams; bar roof X-bracing; annex brackets + tip posts.
 - Girder G1 in the plaster band on grids 5 and 8, columns C3 at 5/F and 8/F, two round columns at the factory end (y 33.00), main stair landing post.
+- Rev D: standard connections only: joists along y on extended fin plates (no cross beams inside the bar), pinned ring end beams + end wall X-bracing, column cap plates, pier stool, cover-plate splices, gussets. Connection close-ups: `out/connections_closeup.png`.
 - Rev C: ring beams one section on all 4 sides (top + bottom); 6 hidden columns C4 in the existing walls on the back line (grids 2, 3, 4, 9, 10, 11).
 - Rev B: chords of different depth (tops fixed at +3.59 / +7.19), H stubs under shallow chords at the cross beam lines; carport one column line at x -2.00 / 29.30 with cantilever frames, knee braces and purlins; portal knees at the 4 clerestory post lines (thrust to the wing RC roofs, F4).
 
@@ -93,10 +94,10 @@ a{{color:var(--acc)}} .grid{{display:grid;grid-template-columns:repeat(auto-fill
 table{{border-collapse:collapse;width:100%;font-size:14px}} td,th{{border-bottom:1px solid var(--line);padding:6px;text-align:left}}
 .sheets img{{width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}} .sheets a{{text-decoration:none;font-size:13px}}
 </style></head><body><main>
-<h1>S-2000 Head Office · Steel BIM LOD 400 (Phase 3, rev C)</h1>
+<h1>S-2000 Head Office · Steel BIM LOD 400 (Phase 3, rev D)</h1>
 <p>Generated from the architect's SketchUp model. Rev B: sections minimised (load-bearing t ≥ 3.2 mm), carports one column line, portal knees. Preliminary: licensed engineer review required.</p>
 <div class="grid" style="margin-top:16px">
-<div class="card"><div class="big">{B['total_kg'] / 1000:.1f} t</div><p>total steel (members {B['members_kg'] / 1000:.1f} t + plates {B['plates_kg'] / 1000:.1f} t) · rev A 62.2 t · rev B 47.7 t</p></div>
+<div class="card"><div class="big">{B['total_kg'] / 1000:.1f} t</div><p>total steel (members {B['members_kg'] / 1000:.1f} t + plates {B['plates_kg'] / 1000:.1f} t) · rev A 62.2 t · rev B 47.7 t · rev C 47.0 t</p></div>
 <div class="card"><div class="big">{umax:.2f}</div><p>max utilisation (target ≤ 0.90)</p></div>
 <div class="card"><div class="big">{B['n_bolts']}</div><p>bolts and anchors · welds {B['weld_m']:.0f} m · paint {B['paint_m2']:.0f} m²</p></div>
 <div class="card"><div class="big"><a href="../model/?steel">3D ▸</a></div><p>viewer layer "เหล็ก BIM" + "สี utilization", click a member</p></div>

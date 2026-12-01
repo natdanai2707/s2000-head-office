@@ -65,6 +65,7 @@ for o in pick(lambda o: inbar(o) and near(o['L'], 31.10) and near(o['sw'], 0.30)
            ('top' if top else 'bottom') + ' ring beam = truss chord; spliced on site (see assembly)')
 for o in pick(lambda o: inbar(o) and near(o['L'], 5.88) and near(o['sw'], 0.30) and near(o['sh'], 0.40)):
     x = round(o['a'][0], 2); top = o['a'][2] > 5; z = ZT if top else ZB
+    if x not in (-1.75, 29.05): continue       # rev D: interior cross beams replaced by joists along y (standard fin-plate floor)
     member('XT' if top else 'XB', 'BAR-CROSS', 'BAR', 'cross beam', [x, YF, z], [x, YB, z], 'H-390x300x10x16' if (top or x in (-1.75, 29.05)) else 'H-400x200x8x13',
            mm(o), key2(o), f'grid {gx(x)}, ' + ('roof' if top else 'floor') + ' cross beam (end frame)' if x in (-1.75, 29.05) else f'grid {gx(x)}, floor cross beam')
 for o in pick(lambda o: inbar(o) and near(o['L'], 3.20) and near(o['sw'], 0.30) and near(o['sh'], 0.30)):
@@ -88,14 +89,15 @@ for x0, x1 in [(-1.75, 4.05), (4.05, 9.85), (17.45, 23.25), (23.25, 29.05)]:
     member('DG', 'BAR-BACK', 'BAR', 'diagonal', [x0, YB, ZB], [xm, YB, ZT], 'H-200x200x8x12', '', 'ASSUMED', f'back diagonal bay {gx(x0)}-{gx(xm)} inside wall panel')
     member('DG', 'BAR-BACK', 'BAR', 'diagonal', [xm, YB, ZT], [x1, YB, ZB], 'H-200x200x8x12', '', 'ASSUMED', f'back diagonal bay {gx(xm)}-{gx(x1)} inside wall panel')
 # roof cross beams on every main post line (DAE has them only at the two ends)
-for g in ('3', '5', '6', '8', '10'):
-    x = GX[g]; member('XT', 'BAR-CROSS', 'BAR', 'cross beam', [x, YF, ZT], [x, YB, ZT], 'H-300x150x6.5x9', '', 'ASSUMED', f'grid {g}, roof cross beam')
-# floor joists and roof joists, 3 lines @ 1.475 between chords, between cross-beam lines
-xl = [GX[g] for g in ('1', '3', '5', '6', '8', '10', '12')]
-for x0, x1 in zip(xl[:-1], xl[1:]):
-    for y in (1.625, 3.100, 4.575):
-        member('FJ', 'BAR-FLOOR', 'BAR', 'joist', [x0, y, 3.49], [x1, y, 3.49], 'H-200x100x5.5x8', '', 'ASSUMED', 'floor joist, top flush +3.59 under deck')
-        member('RJ', 'BAR-ROOF', 'BAR', 'joist', [x0, y, 7.115], [x1, y, 7.115], 'H-150x75x5x7', '', 'ASSUMED', 'roof joist, top +7.19')
+
+# floor and roof joists along y, at every truss node and mid-panel (~1.45 m), spanning chord to chord, top flush, extended fin plates (rev D)
+XN = list(GX.values()); JX = sorted(set([round(x, 3) for x in XN[1:-1]] + [round((a_ + b_) / 2, 3) for a_, b_ in zip(XN[:-1], XN[1:])]))
+for x in JX:
+    member('FJ', 'BAR-FLOOR', 'BAR', 'joist', [x, YF, ZB], [x, YB, ZB], 'H-250x125x6x9', '', 'ASSUMED', 'floor joist along y, extended fin plates to the chord webs')
+    member('RJ', 'BAR-ROOF', 'BAR', 'joist', [x, YF, ZT], [x, YB, ZT], 'H-150x75x5x7', '', 'ASSUMED', 'roof joist along y (strut for the roof bracing)')
+for x in (-1.75, 29.05):   # end walls: vertical X bracing (the ring end beams are pinned)
+    member('EV', 'BAR-CROSS', 'BAR', 'brace', [x, YF, ZB], [x, YB, ZT], 'L-65x65x6', '', 'ASSUMED', 'end wall X brace (in the end wall cladding)')
+    member('EV', 'BAR-CROSS', 'BAR', 'brace', [x, YB, ZB], [x, YF, ZT], 'L-65x65x6', '', 'ASSUMED', 'end wall X brace (in the end wall cladding)')
 # floor deck (DAE group_506, 100 thick at +3.59..+3.69)
 for o in pick(lambda o: inbar(o) and 'group_506' in o['key']):
     member('DK1', 'BAR-FLOOR', 'BAR', 'deck', [-1.90, 3.10, 3.64], [29.20, 3.10, 3.64], 'DECK-0.9+RC100', '6195x100 slab', key2(o),
@@ -103,11 +105,12 @@ for o in pick(lambda o: inbar(o) and 'group_506' in o['key']):
 # back annex (DAE group_522..529/643: steel-coloured box x 17.4..27.3, y 6.2..8.1, +3.19..+7.19) hangs 1.9 m off the back truss
 for x in (17.45, 20.35, 23.25, 26.15):
     for z, zt in ((3.39, 'floor'), (6.99, 'roof')):
-        member('AB', 'BAR-ANNEX', 'BAR', 'bracket', [x, YB, z], [x, 8.05, z], 'H-200x100x5.5x8', '', 'ASSUMED', f'annex {zt} cantilever bracket 2.0 m')
+        member('AB', 'BAR-ANNEX', 'BAR', 'bracket', [x, YB, z], [x, 8.05, z], 'H-200x100x5.5x8', '', 'ASSUMED', f'annex {zt} bracket 2.0 m (pinned, fin plate)')
+    member('AD', 'BAR-ANNEX', 'BAR', 'brace', [x, YB, ZT], [x, 8.05, ZB], 'L-65x65x6', '', 'ASSUMED', 'annex diagonal: top chord node to bottom bracket tip (triangulates the pinned brackets)')
 for x in (17.45, 20.35, 23.25, 26.15):
     member('AP', 'BAR-ANNEX', 'BAR', 'post', [x, 8.05, ZB], [x, 8.05, ZT], 'RHS-100x100x4.5', '', 'ASSUMED', 'annex tip post inside the annex wall, ties floor and roof brackets')
 # bar roof plane X-bracing (diaphragm for the metal roof), end modules 1-3 and 10-12
-for x0, x1 in ((-1.75, 4.05), (23.25, 29.05)):
+for x0, x1 in ((-1.75, 4.05), (17.45, 23.25), (23.25, 29.05)):
     member('RB', 'BAR-ROOF', 'BAR', 'brace', [x0, YF, ZT], [x1, YB, ZT], 'L-65x65x6', '', 'ASSUMED', 'bar roof X brace')
     member('RB', 'BAR-ROOF', 'BAR', 'brace', [x0, YB, ZT], [x1, YF, ZT], 'L-65x65x6', '', 'ASSUMED', 'bar roof X brace')
 member('AE', 'BAR-ANNEX', 'BAR', 'edge beam', [17.45, 8.05, 3.39], [27.25, 8.05, 3.39], 'H-150x75x5x7', '', 'ASSUMED', 'annex floor edge beam')

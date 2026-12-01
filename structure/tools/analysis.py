@@ -54,8 +54,10 @@ CAND = {
     'DG-B': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15'), True),
     'XB': (H('200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13', '450x200x9x14', '500x200x10x16'), True),
     'XT': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13'), True),
-    'FJ': (H('150x75x5x7', '175x90x5x8', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11'), True),
-    'RJ': (H('150x75x5x7', '175x90x5x8', '200x100x5.5x8', '250x125x6x9'), True),
+    'FJ': (H('150x75x5x7', '175x90x5x8', '200x100x5.5x8', '250x125x6x9', '200x200x8x12', '244x175x7x11', '300x150x6.5x9', '250x250x9x14', '350x175x7x11'), True),
+    'RJ': (H('100x100x6x8', '150x75x5x7', '175x90x5x8', '200x100x5.5x8', '250x125x6x9'), True),
+    'EV': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5', 'L-65x65x6', 'L-75x75x6'], True),
+    'AD': (['L-40x40x4', 'L-50x50x5', 'L-65x65x6', 'L-75x75x6', 'RHS-100x100x3.2', 'RHS-100x100x4.5'], True),
     'RB': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5', 'L-65x65x6'], True),
     'AB': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13'), True),
     'AE': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9'), True),
@@ -116,26 +118,24 @@ def bar_model():
     for m in M:
         if m['group'] != 'BAR' and m['mark'] not in ('C1',): continue
         g = dgroup(m)
-        if m['role'] in ('deck',) or m['mark'] in ('FJ', 'RJ'): continue
+        if m['role'] in ('deck',): continue
         s = sec(P(g)) if g in PROF else sec(m['profile'])
         a, b = np.array(m['a']), np.array(m['b'])
         if m['role'] == 'chord':
             xs = [-1.90] + XS + [29.20]
             for x0, x1 in zip(xs[:-1], xs[1:]):
-                Ly = module_len((x0 + x1) / 2) if m['mark'].startswith('TC') else module_len((x0 + x1) / 2)
                 ids = F.add([x0, a[1], a[2]], [x1, a[1], a[2]], s, [0, 0, 1], m['id'], nseg=2)
-                for i in ids: F.el[i].update(Lx=x1 - x0, Ly=Ly, Lb=Ly)
+                for i in ids: F.el[i].update(Lx=x1 - x0, Ly=(x1 - x0) / 2, Lb=(x1 - x0) / 2)      # joists at every node and mid-panel brace the chords
                 EL[m['id']] += ids; lines[m['mark']] += ids
-        elif m['role'] == 'cross beam':
-            ids = []
-            for y0, y1 in zip(YJ[:-1], YJ[1:]):
-                ids += F.add([a[0], y0, a[2]], [a[0], y1, a[2]], s, [0, 0, 1], m['id'], nseg=1)
-            for i in ids: F.el[i].update(Lx=5.9, Ly=5.9 if m['mark'] == 'XT' else 1.475, Lb=1.475 if m['mark'] == 'XB' else 5.9)
+        elif m['role'] in ('cross beam', 'joist'):         # pinned both ends (fin plates to the chord webs)
+            ids = F.add([a[0], YF, a[2]], [a[0], YB, a[2]], s, [0, 0, 1], m['id'], nseg=4, rel=(True, True))
+            for i in ids: F.el[i].update(Lx=5.9, Ly=5.9 if m['mark'] in ('RJ', 'XT') else 1.0, Lb=2.95 if m['mark'] in ('RJ', 'XT') else 1.0)
+            if m['role'] == 'joist': EL[m['id']] += ids; lines[m['mark']].append((a[0], ids)); continue
             EL[m['id']] += ids; lines['XB_end' if m['mark'] == 'XB' and a[0] in (-1.75, 29.05) else ('XT_end' if a[0] in (-1.75, 29.05) else m['mark'])] += ids
         elif m['role'] in ('post', 'diagonal'):
             d = b - a; v = np.cross(d, [0, 1, 0]); v = v / np.linalg.norm(v)
             if m['mark'] == 'AP': v = np.array([0, 1.0, 0])
-            ids = F.add(a, b, s, v, m['id'], nseg=2)
+            ids = F.add(a, b, s, v, m['id'], nseg=2, rel=(True, True) if m['mark'] == 'AP' else None)
             for i in ids: F.el[i].update(Lx=m['L'], Ly=m['L'], Lb=m['L'])
             EL[m['id']] += ids
         elif m['role'] == 'brace':
@@ -146,11 +146,11 @@ def bar_model():
             if m['role'] == 'edge beam':
                 xs = [17.45, 20.35, 23.25, 26.15, 27.25]; ids = []
                 for x0, x1 in zip(xs[:-1], xs[1:]): ids += F.add([x0, 8.05, a[2]], [x1, 8.05, a[2]], s, [0, 0, 1], m['id'])
-            else: ids = F.add(a, b, s, [0, 0, 1], m['id'], nseg=2)
-            for i in ids: F.el[i].update(Lx=F_len(F, i), Ly=F_len(F, i), Lb=F_len(F, i))
+            else: ids = F.add(a, b, s, [0, 0, 1], m['id'], nseg=2, rel=(True, True))
+            for i in ids: F.el[i].update(Lx=2.0, Ly=2.0, Lb=2.0)
             EL[m['id']] += ids; lines[m['role'] + ('_top' if a[2] > 5 else '_bot')] += ids
         elif m['role'] == 'column':
-            ids = F.add([a[0], a[1], 0.59], [a[0], a[1], ZB], s, [1, 0, 0], m['id'], nseg=2)
+            ids = F.add([a[0], a[1], 0.59], [a[0], a[1], ZB], s, [1, 0, 0], m['id'], nseg=2, rel=(False, True))   # cap plate to the chord: pinned
             for i in ids: F.el[i].update(Lx=2.8, Ly=2.8, Lb=2.8)
             EL[m['id']] += ids; F.support([a[0], a[1], 0.59], 'xyzZ')
     # floor diaphragm (RC topping): stiff pinned diagonals, not designed
@@ -176,32 +176,27 @@ def bar_loads(F, lines):
     for i, e in enumerate(F.el):
         if e.get('dummy'): continue
         line('D', [i], [0, 0, -e['s']['kgm'] * G])
-    fj = sec(P('FJ')); rj = sec(P('RJ'))
     regions = dict(L_all=lambda x: True, L_ends=lambda x: x < 9.85 or x > 17.45, L_mid=lambda x: 9.85 <= x <= 17.45)
     qLL = lambda x: Q['LL_meeting'] if x < 9.85 else (Q['LL_stair'] if x < 11.65 else Q['LL_office'])
-    for x0, x1 in zip(XM[:-1], XM[1:]):
-        Lm = x1 - x0; xc = (x0 + x1) / 2
-        for y in YJ[1:-1]:
-            for x in (x0, x1):
-                pt('D', [x, y, ZB], [0, 0, -((Q['floor_D'] + Q['floor_SDL']) * 1.475 + fj['kgm'] * G) * Lm / 2])
-                pt('D', [x, y, ZT], [0, 0, -(Q['roof_D'] * 1.475 + rj['kgm'] * G) * Lm / 2])
-                pt('Lr', [x, y, ZT], [0, 0, -Q['roof_Lr'] * 1.475 * Lm / 2])
-                pt('Wyp', [x, y, ZT], [0, 0, -Q['Cp_roof'] * QW * 1.475 * Lm / 2]); pt('Wym', [x, y, ZT], [0, 0, -Q['Cp_roof'] * QW * 1.475 * Lm / 2])
-                pt('Wx', [x, y, ZT], [0, 0, -Q['Cp_roof'] * QW * 1.475 * Lm / 2])
-                for c in ('Wyp', 'Wym', 'Wx'): pt(c, [x, y, ZB], [0, 0, Q['Cp_soffit'] * QW * 1.475 * Lm / 2])
+    for mk, lvl in (('FJ', 'floor'), ('RJ', 'roof')):
+        js = sorted(lines[mk], key=lambda t: t[0]); xsj = [-1.75] + [x for x, _ in js] + [29.05]
+        for k, (x, ids) in enumerate(js):
+            t = (xsj[k + 2] - xsj[k]) / 2
+            if lvl == 'floor':
+                line('D', ids, [0, 0, -(Q['floor_D'] + Q['floor_SDL']) * t])
                 for c, f in regions.items():
-                    if f(xc): pt(c, [x, y, ZB], [0, 0, -qLL(xc) * 1.475 * Lm / 2])
-    strip = 0.7375 + 0.15
-    for mk in ('BC1', 'BC2'):
-        chord(mk, 'D', [0, 0, -(Q['floor_D'] + Q['floor_SDL']) * strip])
-        for c, f in regions.items():
-            for x0, x1 in zip(XM[:-1], XM[1:]):
-                xc = (x0 + x1) / 2
-                if f(xc): chord(mk, c, [0, 0, -qLL(xc) * strip], xr=lambda x, a=x0, b=x1: a <= x <= b)
-        for c in ('Wyp', 'Wym', 'Wx'): chord(mk, c, [0, 0, Q['Cp_soffit'] * QW * strip])
-    for mk in ('TC1', 'TC2'):
-        chord(mk, 'D', [0, 0, -Q['roof_D'] * strip]); chord(mk, 'Lr', [0, 0, -Q['roof_Lr'] * strip])
-        for c in ('Wyp', 'Wym', 'Wx'): chord(mk, c, [0, 0, -Q['Cp_roof'] * QW * strip])
+                    if f(x): line(c, ids, [0, 0, -qLL(x) * t])
+                for c in ('Wyp', 'Wym', 'Wx'): line(c, ids, [0, 0, Q['Cp_soffit'] * QW * t])
+            else:
+                line('D', ids, [0, 0, -Q['roof_D'] * t]); line('Lr', ids, [0, 0, -Q['roof_Lr'] * t])
+                for c in ('Wyp', 'Wym', 'Wx'): line(c, ids, [0, 0, -Q['Cp_roof'] * QW * t])
+        tend = (xsj[1] - xsj[0]) / 2 + 0.15                      # end ring beams take the first half bay + the 150 overhang
+        endk = 'XB_end' if lvl == 'floor' else 'XT_end'
+        if lvl == 'floor':
+            line('D', lines[endk], [0, 0, -(Q['floor_D'] + Q['floor_SDL']) * tend])
+            for c, f in regions.items():
+                if c != 'L_mid': line(c, lines[endk], [0, 0, -Q['LL_meeting'] * tend])
+        else: line('D', lines[endk], [0, 0, -Q['roof_D'] * tend]); line('Lr', lines[endk], [0, 0, -Q['roof_Lr'] * tend])
     # facades
     for mk in ('TC1', 'BC1'): chord(mk, 'D', [0, 0, -Q['glass'] * 3.2 / 2])
     for mk in ('TC2', 'BC2'): chord(mk, 'D', [0, 0, -Q['panel'] * 3.6 / 2])
@@ -246,12 +241,13 @@ def run_bar():
         dcheck(f'front span 19.20 mid {cn}', ['RING', 'DG-F'], mid, 19.2 / (360 if live else 240), cn)
         mid = u[nd([11.65, YB, ZB])][2] - (u[nd([9.85, YB, ZB])][2] + u[nd([17.45, YB, ZB])][2]) / 2
         dcheck(f'back span 7.60 mid {cn}', ['RING'], mid, 7.6 / (360 if live else 240), cn)
-        worst = 0
-        for x in XM[1:-1]:
-            worst = max(worst, abs(u[nd([x, 3.10, ZB])][2] - (u[nd([x, YF, ZB])][2] + u[nd([x, YB, ZB])][2]) / 2))
-        dcheck(f'floor cross beam 5.90 mid {cn}', ['XB'], worst, 5.9 / (360 if live else 240), cn)
+        for mk, zz in (('FJ', ZB), ('RJ', ZT)):
+            worst = 0
+            for x, ids in lines[mk]:
+                worst = max(worst, abs(u[nd([x, 3.10, zz])][2] - (u[nd([x, YF, zz])][2] + u[nd([x, YB, zz])][2]) / 2))
+            dcheck(f'{"floor" if mk == "FJ" else "roof"} joist 5.90 mid {cn}', [mk], worst, 5.9 / (360 if live and mk == 'FJ' else 240), cn)
         tip = max(abs(u[nd([x, 8.05, ZB])][2] - u[nd([x, YB, ZB])][2]) for x in (17.45, 20.35, 23.25, 26.15))
-        dcheck(f'annex bracket tip (L 2.0) {cn}', ['AB', 'AP'], tip, 2 * 2.0 / (360 if live else 240), cn)
+        dcheck(f'annex bracket tip (L 2.0) {cn}', ['AD'], tip, 2 * 2.0 / (360 if live else 240), cn)
     # reactions for connection / foundation design
     reac = {}
     for cn, fac in list(COMBOS.items()) + list(SERV.items()):
@@ -338,13 +334,7 @@ def check_frame(F, ids, fac, tag_to_members, brace_tags=()):
 def run_secondary():
     out = {}
     # ---------------- floor and roof joists (top flange braced by deck / roof sheet)
-    for m in M:
-        if m['mark'] == 'FJ':
-            x = m['a'][0]; ql = Q['LL_meeting'] if x < 9.85 else (Q['LL_stair'] if x < 11.65 else Q['LL_office'])
-            ss_beam(m['id'], sec(P('FJ')), m['L'], (Q['floor_D'] + Q['floor_SDL']) * 1.475, ql * 1.475, Lb_top=0.0, name='floor joist FJ', groups=['FJ'] if m['L'] > 5 else None)
-        if m['mark'] == 'RJ':
-            ss_beam(m['id'], sec(P('RJ')), m['L'], Q['roof_D'] * 1.475, 0, Q['roof_Lr'] * 1.475, wW=(-Q['Cp_roof'] * QW) * 1.475, Lb_top=0.0, Lb_unb=m['L'] / 2,
-                    limT=240, limL=240, name='roof joist RJ', groups=['RJ'] if m['L'] > 5 else None)
+
     # ---------------- common roof: (a) portal frames at the 4 post lines (rafters rigid to the clerestory posts, knee brace
     # triangle at each post head, posts pinned on G1, thrust to the wing RC roofs F4); (b) simple kinked rafters at the 3 frames without posts
     trib = 4.80; sR = sec(P('RF-P')); sP = sec(P('CP')); sK = sec(P('KN'))
@@ -546,6 +536,9 @@ def run_all():
     R.clear(); DEF.clear()
     reac, env, F, U = run_bar(); extra = run_secondary()
     return reac, env, extra
+def fits():
+    r = sec(P('RING')); clear = r['H'] - 2 * r['tf'] - 20
+    return all(sec(P(g))['H'] <= clear for g in ('FJ', 'RJ', 'AB') if g in PROF)
 def group_status():
     st = {}
     for m in M:
@@ -555,6 +548,7 @@ def group_status():
     for d in DEF:
         for g in d['groups']:
             if g in st: st[g]['d'] = max(st[g]['d'], d['ratio'])
+    if 'RING' in st and not fits(): st['RING']['u'] = max(st['RING']['u'], 9.99); st['RING']['fit'] = False
     return st
 log = []
 for it in range(40):
@@ -574,16 +568,19 @@ for it in range(30):
     if not moved: break
 import itertools
 def gweight(g): return sum(sec(P(g))['kgm'] * m['L'] for m in M if dgroup(m) == g and not P(g).startswith('PL'))
-def search(groups):
+def search(groups, full=False, ranges=None):
     best = None; keep = {g: PROF[g] for g in groups}
-    for combo in itertools.product(*[range(len(CAND[g][0])) for g in groups]):
+    for combo in itertools.product(*[ranges[g] if ranges else range(len(CAND[g][0])) for g in groups]):
         for g, i in zip(groups, combo): PROF[g] = i
-        R.clear(); DEF.clear(); run_secondary(); st = group_status()
+        if full: run_all()
+        else: R.clear(); DEF.clear(); run_secondary()
+        st = group_status()
         if all(st.get(g, dict(u=0, d=0))['u'] <= UTIL_MAX and st.get(g, dict(u=0, d=0))['d'] <= 1.0 for g in groups):
             w = sum(gweight(g) for g in groups)
             if best is None or w < best[0]: best = (w, combo)
     for g, i in zip(groups, best[1] if best else [keep[g] for g in groups]): PROF[g] = i
     log.append(f'search {groups}: ' + ', '.join(P(g) for g in groups) + (f' ({best[0]:.0f} kg)' if best else ' (no feasible combo, kept)'))
+search(['RING', 'FJ'], full=True, ranges={'RING': range(len(CAND['RING'][0])), 'FJ': range(len(CAND['FJ'][0]))})
 search(['KC', 'KF', 'KK']); search(['RF-P', 'CP', 'KN']); search(['G1', 'C3'])
 reac, env, extra = run_all(); st = group_status()
 # write back

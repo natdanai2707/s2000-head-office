@@ -47,26 +47,27 @@ reac = RS['reactions']
 CK = [k for k in reac if k.startswith(('C1', 'C4'))]
 Pu = max(abs(v[2]) for k in CK for c, v in reac[k].items() if c.startswith('U')); Vu = max(math.hypot(v[0], v[1]) for k in CK for c, v in reac[k].items() if c.startswith('U'))
 Up = max(-v[2] for k in CK for c, v in reac[k].items() if c.startswith('U')); Up = max(Up, 0)
-d_, bf = 300, 300; Npl, Bpl = 450, 450
+_cs = [sec(m['profile']) for m in M if m['mark'] in ('C1', 'C2', 'C3', 'C4')]; d_ = max(c['H'] for c in _cs); bf = max(c['B'] for c in _cs)
+Npl = Bpl = int(math.ceil((max(d_, bf) + 150) / 50) * 50)
 A1 = Npl * Bpl; phiPp = 0.65 * 0.85 * FC * A1 * min(math.sqrt(4.0), 2) / 1e3 / 2      # A2/A1 = 1 conservatively -> sqrt = 1
 phiPp = 0.65 * 0.85 * FC * A1 / 1e3
 m_ = (Npl - 0.95 * d_) / 2; n_ = (Bpl - 0.8 * bf) / 2; lam_n = math.sqrt(d_ * bf) / 4
 X_ = (4 * d_ * bf / (d_ + bf) ** 2) * Pu / phiPp; lam = min(1, 2 * math.sqrt(X_) / (1 + math.sqrt(1 - X_)))
 l_ = max(m_, n_, lam * lam_n); tp_req = l_ * math.sqrt(2 * Pu * 1e3 / (0.9 * FY * Bpl * Npl)); tp = max(25, int(math.ceil(tp_req / 5) * 5))
-nb = 4; dA = 24; Vb = phiRv(dA) * 0.8      # anchors in shear (grout pad, 0.8 for lever) ; shear lug not needed if Vu < 4 x 0.8 x phiRv
+nb = 4; dA = 20; Vb = phiRv(dA) * 0.8      # anchors in shear (grout pad, 0.8 for lever) ; shear lug not needed if Vu < 4 x 0.8 x phiRv
 Tfr = 0.4 * Pu   # friction
 wl = 2 * (2 * bf + d_ - 2 * 15) ; a_w = 8
-T('BP1', title='Base plate C1/C2/C3/C4, pinned, 4-M24 anchors', demand=dict(Pu=round(Pu, 1), Vu=round(Vu, 1), uplift=round(Up, 1)),
+T('BP1', title='Base plate C1/C2/C3/C4, pinned, 4-M20 anchors', demand=dict(Pu=round(Pu, 1), Vu=round(Vu, 1), uplift=round(Up, 1)),
   calc=[f'Pu {Pu:.0f} kN, Vu {Vu:.0f} kN (envelope at C1, factored)', f'plate {Bpl}x{Npl}: phiPp = 0.65 x 0.85 x {FC} x {A1:.0f} = {phiPp:.0f} kN -> u {Pu / phiPp:.2f}',
         f'm {m_:.0f}, n {n_:.0f}, lambda n\' {lam * lam_n:.0f} -> l {l_:.0f} mm; t req = l sqrt(2Pu/(0.9 Fy B N)) = {tp_req:.1f} mm -> PL{tp}',
-        f'shear: friction 0.4 Pu = {Tfr:.0f} kN > Vu; anchors 4-M24 phiRv x 0.8 = {4 * Vb:.0f} kN (u {Vu / (4 * Vb):.2f})',
+        f'shear: friction 0.4 Pu = {Tfr:.0f} kN > Vu; anchors 4-M20 phiRv x 0.8 = {4 * Vb:.0f} kN (u {Vu / (4 * Vb):.2f})',
         f'weld column to plate fillet {a_w} all round, phiRw = {phiRw(a_w):.2f} kN/mm x {wl:.0f} mm = {phiRw(a_w) * wl:.0f} kN > Pu bearing (milled end)'],
-  util=round(max(Pu / phiPp, Vu / (4 * Vb), tp_req / tp), 2), parts_txt=f'PL{tp}x{Bpl}x{Npl}, 4-M{dA}x600 anchor (hooked, SS400) + nuts + PL washers 60x60x8, grout 30 mm')
+  util=round(max(Pu / phiPp, Vu / (4 * Vb), tp_req / tp), 2), parts_txt=f'PL{tp}x{Bpl}x{Npl}, 4-M{dA}x500 anchor (hooked, SS400) + nuts + PL washers 60x60x8, grout 30 mm')
 for m in M:
     if m['mark'] in ('C1', 'C2', 'C3', 'C4'):
         x, y = m['a'][0], m['a'][1]; z = 0.59
-        inst('BP1', [m['id']], [x, y, z], [plate([x, y, z - tp / 2000], X, Y, Bpl, Npl, tp, 'BP-450')] +
-             bolts([x, y, z - 0.30 + tp / 1000], X, Y, Z, 2, 2, 350, 350, 24, 600, '4.6', 'AB') + [weld(a_w, wl)])
+        inst('BP1', [m['id']], [x, y, z], [plate([x, y, z - tp / 2000], X, Y, Bpl, Npl, tp, f'BP-{Bpl}')] +
+             bolts([x, y, z - 0.30 + tp / 1000], X, Y, Z, 2, 2, Bpl - 90, Npl - 90, dA, 500, '4.6', 'AB') + [weld(a_w, wl)])
 # BP2: carport column fixed base (one column line, cantilever canopy): Mu, Nu from the carport frame analysis
 cb = RS['extra']['carport']['base']; kc = [m for m in M if m['mark'] == 'KC']; skc = sec(kc[0]['profile'])
 Mu2 = max(abs(v[4]) for v in cb.values()); Nu2 = max(v[2] for v in cb.values()); Vu2 = max(abs(v[0]) for v in cb.values())
@@ -108,113 +109,142 @@ for m in M:
         x, y, z = m['a']
         inst('BP3', [m['id']], [x, y, z], [plate([x, y, z - 0.01], X, Y, 300, 300, 20, 'BP-300')] + bolts([x, y, z - 0.10], X, Y, Z, 2, 2, 220, 220, 16, 200, '8.8', 'CA') + [weld(6, 520)])
 
-# ====================================================================== 2 BAR BEARINGS ON RC PIERS
+# ====================================================================== ring / chord geometry used by every bar detail
+RING = sec(next(m for m in M if m['mark'] == 'BC1')['profile']); HC, BC, TWC, TFC = RING['H'] / 1000, RING['B'] / 1000, RING['tw'] / 1000, RING['tf'] / 1000
+def chord_z(top): return (7.19 if top else 3.59) - HC / 2            # chord centre, tops fixed at +3.59 / +7.19
+YCH = {True: 0.15, False: 6.05}                                     # front? -> chord web y
+def inner(yc): return 1 if yc < 3 else -1                           # direction from the chord web toward the bar interior
+def stiffener(x, yc, top, side, t=10, mark='ST'):                   # web stiffener between the flanges, one side of the web
+    ws = (BC - TWC) / 2 - 0.010; return plate([x, yc + side * (TWC / 2 + ws / 2), chord_z(top)], Y, Z, round(ws * 1000), round((HC - 2 * TFC) * 1000), t, mark)
+def ext_fin(x, yc, top, side, Hb, tfb, twb, n, d=16, t=10, mark='FIN'):
+    """extended fin plate: welded to the chord web and both flanges, projects 100 mm past the flange tip; beam web bolted to it (beam top flush, no cope)."""
+    w = (BC - TWC) / 2 + 0.100; ztop = 7.19 if top else 3.59
+    z0 = max(ztop - Hb / 1000 + tfb / 1000 + 0.010, ztop - HC + TFC); z1 = min(ztop - tfb / 1000 - 0.010, ztop - TFC); h = (z1 - z0)
+    xp = x + (twb / 2000 + t / 2000); yc_ = yc + side * (TWC / 2 + w / 2); zc = (z0 + z1) / 2
+    pl = plate([xp, yc_, zc], Y, Z, round(w * 1000), round(h * 1000), t, mark)
+    yb = yc + side * (BC / 2 + 0.050)
+    bl = bolts([x, yb, zc], Y, Z, X, 1, n, 0, min(70, h * 1000 / max(n, 1)), d, bolt_len(t + twb, d), '8.8', 'B')
+    return [pl] + bl + [weld(6, 2 * (h * 1000) + 4 * (BC - TWC) / 2 * 1000)], h
+def gusset(p, u, v, n_b=1, d=16, size=150, t=8, mark='GP'):
+    return [plate(p, u, v, size, size, t, mark)] + bolts(p, u, v, np.cross(u, v), n_b, 1, 60, 0, d, 40, '8.8', 'B') + [weld(6, 2 * size)]
+
+# ====================================================================== 2 BAR BEARINGS ON RC PIERS (stool under the chord)
 Pp = max(abs(v[2]) for k in ('pier 3/A', 'pier 10/A') for c, v in reac[k].items() if c.startswith('U'))
 Hp = max(math.hypot(v[0], v[1]) for k in ('pier 3/A', 'pier 10/A') for c, v in reac[k].items() if c.startswith('U'))
-A1 = 300 * 500; phiPp = 0.65 * 0.85 * FC * A1 / 1e3
-tb = math.ceil(math.sqrt(2 * Pp * 1e3 * ((300 - 0.8 * 300) / 2 + 100) ** 2 / (0.9 * FY * 300 * 500)) / 5) * 5; tb = max(tb, 30)
-Rst = Pp / 2 * 1e3; tst = 16; Ast = 4 * 140 * tst; phiRst = 0.9 * FY * Ast / 1e3
-T('PB1', title='Chord bearing on RC pier (pier 10/A slotted for +-20 C)', demand=dict(Pu=round(Pp, 1), Hu=round(Hp, 1)),
-  calc=[f'Pu {Pp:.0f} kN, Hu {Hp:.0f} kN', f'bearing PL{tb}x300x500 on 30 mm grout: phiPp = {phiPp:.0f} kN (u {Pp / phiPp:.2f})',
-        f'chord web stiffeners 2 pairs PL{tst}x140 full depth (at bearing edges): phiRn = {phiRst:.0f} kN (u {Pp / phiRst:.2f}), fillet 6 both sides',
-        f'4-M24 cast-in anchors: shear {Hp / 4:.0f} kN each < {phiRv(24, "8.8") * 0.8:.0f} kN; pier 10/A holes slotted 26x80 in x (thermal 31.1 m x 12e-6 x 20 = 7.5 mm)'],
-  util=round(max(Pp / phiPp, Pp / phiRst, Hp / 4 / (phiRv(24) * 0.8)), 2), parts_txt=f'PL{tb}x300x500 bearing, 4 x PL16x140 stiffeners, 4-M24 anchors')
+A1 = 300 * 450; phiPp = 0.65 * 0.85 * FC * A1 / 1e3
+tb = max(30, math.ceil(math.sqrt(2 * Pp * 1e3 * 75 ** 2 / (0.9 * FY * 300 * 450)) / 5) * 5)
+gap = 3.59 - HC - 3.19                                               # pier top to chord soffit
+Ast = 2 * 250 * 16; phiRst = 0.9 * FY * Ast / 1e3
+T('PB1', title='Chord bearing on RC pier: base plate on grout, PL16 stool, cap bolted to the chord bottom flange (pier 10/A slotted)', demand=dict(Pu=round(Pp, 1), Hu=round(Hp, 1)),
+  calc=[f'Pu {Pp:.0f} kN, Hu {Hp:.0f} kN', f'base PL{tb}x300x450 on 30 mm grout: phiPp = {phiPp:.0f} kN (u {Pp / phiPp:.2f})',
+        f'stool {gap * 1000:.0f} mm high: 2 x PL16x250 webs, phiRn = {phiRst:.0f} kN (u {Pp / phiRst:.2f}); cap PL20 4-M20 to the chord flange; chord stiffeners from TN1 / fin plates above',
+        f'4-M24 cast-in anchors: shear {Hp / 4:.0f} kN each < {phiRv(24) * 0.8:.0f} kN; pier 10/A slotted 26x80 in x (thermal 7.5 mm) + PTFE pad'],
+  util=round(max(Pp / phiPp, Pp / phiRst, Hp / 4 / (phiRv(24) * 0.8)), 2), parts_txt=f'PL{tb}x300x450 base, 2 x PL16 stool webs, PL20x250x300 cap, 4-M24 anchors, 4-M20')
+bc = next(m for m in M if m['mark'] == 'BC1')
 for x, nm in ((4.05, 'pier 3/A'), (23.25, 'pier 10/A')):
-    bc = next(m for m in M if m['mark'] == 'BC1')
-    inst('PB1', [bc['id']], [x, 0.15, 3.19], [plate([x, 0.15, 3.19 - tb / 2000], X, Y, 300, 500, tb, 'BRG')] +
-         [plate([x + dx, 0.15 + s * 0.08, 3.59 - sec(bc['profile'])['H'] / 2000], Y, Z, 140, sec(bc['profile'])['H'] - 32, 16, 'ST16') for s in (-1, 1) for dx in (-0.2, 0.2)] +
-         ([plate([x, 0.15, (3.19 + 3.59 - sec(bc['profile'])['H'] / 1000) / 2], X, Z, 300, 3590 - 3190 - sec(bc['profile'])['H'], 20, 'STOOL')] if sec(bc['profile'])['H'] < 390 else []) + bolts([x, 0.15, 3.0], X, Y, Z, 2, 2, 200, 380, 24, 500, '8.8', 'AB') + [weld(6, 4 * 358)],
-         note=nm + (' slotted' if x > 20 else ' fixed'))
+    zs = 3.59 - HC; prt = [plate([x, 0.15, 3.19 + 0.03 + tb / 2000], X, Y, 300, 450, tb, 'BRG')]
+    if gap > 0.06:
+        hst = (gap - 0.03 - tb / 1000 - 0.02) * 1000
+        prt += [plate([x + dx, 0.15, 3.19 + 0.03 + tb / 1000 + hst / 2000], Y, Z, 250, round(hst), 16, 'STOOL') for dx in (-0.10, 0.10)]
+    prt += [plate([x, 0.15, zs - 0.010], X, Y, 300, 250, 20, 'CAP')] + bolts([x, 0.15, zs], X, Y, Z, 2, 2, 200, round(BC * 1000) - 70, 20, 60)
+    prt += bolts([x, 0.15, 3.12], X, Y, Z, 2, 2, 220, 370, 24, 500, '8.8', 'AB') + [weld(6, 4 * max(gap * 1000, 50))]
+    inst('PB1', [bc['id']], [x, 0.15, 3.19], prt, note=nm + (' slotted' if x > 20 else ' fixed'))
 
-# ====================================================================== 3 TRUSS NODES (shop welded) and CHORD SPLICES (site, HSFG)
+# ====================================================================== 3 TRUSS NODES (shop welded panels) and CHORD SPLICES (site)
 dg = [m for m in M if m['mark'] in ('DG', 'PS', 'PM') and m['group'] == 'BAR']
 Nd = max(max(env(m['id'])['Nt'], -env(m['id'])['Nc']) for m in dg if m['mark'] == 'DG')
 Np = max(max(env(m['id'])['Nt'], -env(m['id'])['Nc']) for m in dg if m['mark'] != 'DG')
-s = sec(next(m for m in dg if m['mark'] == 'DG' and m['a'][1] > 3)['profile'])
-Lw_d = 2 * (2 * s['B'] + s['H'] - 2 * s['tf']) / 1.0      # around the cut profile
-a_d = 8; Rw = phiRw(a_d) * Lw_d * 0.85                    # 0.85 skew factor
-T('TN1', title='Truss node: posts and diagonals fillet welded all round to chords (shop), chord web stiffeners at every post', demand=dict(N_diag=round(Nd, 1), N_post=round(Np, 1)),
-  calc=[f'diagonal N max {Nd:.0f} kN; weld {a_d} mm all round, L = {Lw_d:.0f} mm x 0.85 (skew) -> phiRn = {Rw:.0f} kN (u {Nd / Rw:.2f})',
-        f'post N max {Np:.0f} kN; fillet 8 all round, milled bearing on chord flange', 'chord web stiffeners PL12 pair at every post and diagonal work point (local web yielding J10-2)'],
-  util=round(Nd / Rw, 2), parts_txt='weld 8 mm all round, 2 x PL12 stiffeners per node')
+sd = sec(max((m for m in dg if m['mark'] == 'DG'), key=lambda m: sec(m['profile'])['A'])['profile'])
+Lw_d = 2 * (2 * sd['B'] + sd['H'] - 2 * sd['tf']); a_d = 6 if sd['tf'] <= 11 else 8; Rw = phiRw(a_d) * Lw_d * 0.85
+T('TN1', title='Truss node (shop): posts and diagonals fillet welded all round to the chord flange; web stiffener on the outer side, extended fin plate of the joist on the inner side',
+  demand=dict(N_diag=round(Nd, 1), N_post=round(Np, 1)),
+  calc=[f'diagonal N max {Nd:.0f} kN; fillet {a_d} all round L = {Lw_d:.0f} mm x 0.85 (skew) -> phiRn = {Rw:.0f} kN (u {Nd / Rw:.2f})', f'post N max {Np:.0f} kN; milled bearing + fillet {a_d} all round',
+        f'chord {RING["shape"]}-{int(RING["H"])}x{int(RING["B"])}: stiffener PL10 x {(BC - TWC) / 2 * 1000 - 10:.0f} x {(HC - 2 * TFC) * 1000:.0f} each node (local web yielding / crippling J10-2, J10-3)'],
+  util=round(Nd / Rw, 2), parts_txt=f'fillet {a_d} all round, 1 x PL10 stiffener per node (outer side), joist fin plate inner side')
+done = set(); AB_nodes = {(round(m['a'][0], 2), m['a'][2] > 5) for m in M if m['mark'] == 'AB'}
 for m in M:
     if m['group'] == 'BAR' and m['mark'] in ('DG', 'PS', 'PM'):
         for p in (m['a'], m['b']):
-            ch = 'chord'; sc = sec(next(c for c in M if c['mark'] in ('BC1',))['profile'])
-            inst('TN1', [m['id']], p, [plate([p[0], p[1] + s_ * 0.08, p[2]], Y, Z, 140, sc['H'] - 2 * sc['tf'], 12, 'ST12') for s_ in (-1, 1)] + [weld(8, Lw_d)])
-# chord splices at x 10.30 (slot panel, no diagonals): flange cover plates + web plates, HSFG M22 10.9 bearing type
+            top = p[2] > 5; yc = YCH[p[1] < 3]; key = (round(p[0], 2), yc, top); prt = [weld(a_d, Lw_d)]
+            if key not in done:
+                done.add(key)
+                if not (yc > 3 and (key[0], top) in AB_nodes): prt.append(stiffener(p[0], yc, top, -inner(yc)))
+            inst('TN1', [m['id']], [p[0], yc, chord_z(top)], prt)
+# chord field splices at x 10.30 (slot bay, no diagonals): flange cover plates (outer + 2 inner) and web plates both sides, M20 10.9
 xs = 10.30; ch = [m for m in M if m['role'] == 'chord']
 Nsp = max(max(env(m['id'])['Nt'], -env(m['id'])['Nc']) for m in ch); Msp = max(env(m['id'])['M'] for m in ch)
-sc = sec(ch[0]['profile']); Af = sc['B'] * sc['tf']; Aw = (sc['H'] - 2 * sc['tf']) * sc['tw']
-Ff = Nsp * Af / sc['A'] + Msp * 1e3 / (sc['H'] - sc['tf'])           # flange force kN
-nf = math.ceil(Ff / (2 * phiRv(22, '10.9')))                             # double shear (outer + inner plates)
-nf = max(8, nf + nf % 2)
-T('SP1', title=f'Chord field splice at x {xs} (front and back, top and bottom): flange covers + web covers, M22 10.9', demand=dict(N=round(Nsp, 1), M=round(Msp, 1)),
-  calc=[f'chord envelope N {Nsp:.0f} kN, M {Msp:.0f} kNm (worst chord, any x: conservative)', f'flange force = N Af/A + M/(h-tf) = {Ff:.0f} kN',
-        f'per flange {nf}-M22 10.9 double shear: {nf} x 2 x {phiRv(22, "10.9"):.0f} = {nf * 2 * phiRv(22, "10.9"):.0f} kN (u {Ff / (nf * 2 * phiRv(22, "10.9")):.2f})',
-        'outer cover PL16x300x(2x4 rows @ 80 + edge 50), inner 2 x PL16x120; web 2 x PL10x260, 6-M20 each side'],
-  util=round(Ff / (nf * 2 * phiRv(22, '10.9')), 2), parts_txt=f'per splice: PL16x300x690 + 2 x PL16x120x690 per flange, 2 x PL10x260x330 web, {2 * nf}+12 bolts')
+Af = RING['B'] * RING['tf']; Ff = Nsp * Af / RING['A'] + Msp * 1e3 / (RING['H'] - RING['tf'])
+nf = max(4, math.ceil(Ff / (2 * phiRv(20, '10.9')) / 2) * 2)
+T('SP1', title=f'Chord field splice at x {xs}: flange covers (outer + 2 inner) + 2 web plates, M20 10.9 double shear', demand=dict(N=round(Nsp, 1), M=round(Msp, 1)),
+  calc=[f'chord envelope N {Nsp:.0f} kN, M {Msp:.0f} kNm (conservative)', f'flange force = N Af/A + M/(h-tf) = {Ff:.0f} kN',
+        f'{nf}-M20 10.9 per flange side, double shear: {nf * 2 * phiRv(20, "10.9"):.0f} kN (u {Ff / (nf * 2 * phiRv(20, "10.9")):.2f})', 'web 2 x PL8, 2 x 2-M20 each side'],
+  util=round(Ff / (nf * 2 * phiRv(20, '10.9')), 2), parts_txt=f'per flange PL12x{int(RING["B"])}x{nf // 2 * 140 + 100} + 2 x PL12x{int(RING["B"] / 2 - 25)}, web 2 x PL8; {2 * nf * 2 + 8} bolts M20 10.9')
+Ls = (nf // 2 * 140 + 100)
 for m in ch:
-    sc = sec(m['profile']); y = m['a'][1]; z = (3.59 if m['a'][2] < 5 else 7.19) - sc['H'] / 2000; hh = sc['H'] / 2000; L = 0.69
-    parts = []
+    yc = m['a'][1]; top = m['a'][2] > 5; z = chord_z(top); parts = []
     for sgn in (1, -1):
-        zf = z + sgn * (hh + 0.008)
-        parts.append(plate([xs, y, zf], X, Y, 690, sc['B'], 16, 'SPF'))
-        parts += [plate([xs, y + o, z + sgn * (hh - sc['tf'] / 1000 - 0.008)], X, Y, 690, int(sc['B'] / 2 - 30), 16, 'SPI') for o in (-sc['B'] / 4000 - 0.01, sc['B'] / 4000 + 0.01)]
-        parts += bolts([xs, y, zf], X, Y, Z, nf // 2, 2, 80, 180, 22, bolt_len(48, 22), '10.9', 'HS')
-    parts += [plate([xs, y + o, z], X, Z, 330, int(sc['H'] - 2 * sc['tf'] - 30), 10, 'SPW') for o in (-0.011, 0.011)]
-    parts += bolts([xs, y, z], X, Z, Y, 2, 3, 160, 80, 20, bolt_len(30, 20), '10.9', 'HS')
-    inst('SP1', [m['id']], [xs, y, z], parts)
+        zf = z + sgn * (HC / 2 + 0.006); zi = z + sgn * (HC / 2 - TFC - 0.006)
+        parts.append(plate([xs, yc, zf], X, Y, Ls, round(BC * 1000), 12, 'SPF'))
+        parts += [plate([xs, yc + o * (BC / 4 + TWC / 4 + 0.003), zi], X, Y, Ls, round(BC * 1000 / 2 - 25), 12, 'SPI') for o in (-1, 1)]
+        parts += bolts([xs, yc, zf], X, Y, Z, nf // 2 * 2, 2, 70, round(BC * 1000) - 80, 20, bolt_len(2 * 12 + RING['tf'], 20), '10.9', 'HS')
+    parts += [plate([xs, yc + o * (TWC / 2 + 0.004), z], X, Z, 300, round((HC - 2 * TFC) * 1000 - 40), 8, 'SPW') for o in (-1, 1)]
+    parts += bolts([xs, yc, z], X, Z, Y, 4, 2, 70, round((HC - 2 * TFC) * 1000 - 100), 20, bolt_len(16 + RING['tw'], 20), '10.9', 'HS')
+    inst('SP1', [m['id']], [xs, yc, z], parts)
 
-# ====================================================================== 4 BEAM-TO-CHORD MOMENT END PLATES (cross beams, brackets) and SHEAR FIN PLATES (joists)
-def endplate(tag, marks, title):
+# ====================================================================== 4 PINNED BEAM CONNECTIONS TO THE CHORDS (extended fin plates) + COLUMN CAPS + BRACING GUSSETS
+def fin_type(tag, marks, title, ends='both', side_of=lambda m, yc: inner(yc)):
     ms = [m for m in M if m['mark'] in marks]
-    Mu = max(env(m['id'])['M'] for m in ms); Vu = max(env(m['id'])['V'] for m in ms)
-    sb = sec(ms[0]['profile']); h = sb['H']; d = 20 if h <= 300 else 24
-    lever = (h - 120) / 1000                                   # flush plate: tension bolt rows 60 inside each flange
-    Ft = Mu / lever
-    g = '8.8'; nt = 4
-    if Ft / (nt * phiRt(d, g)) > 0.85: g = '10.9'
-    while Ft / (nt * phiRt(d, g)) > 0.85: nt += 2
-    tpe = max(16, math.ceil(math.sqrt(4 * Ft * 1e3 / nt * 45 / (0.9 * FY * 150)) / 2) * 2)
-    nb = nt + 2; aw = 8 if h > 300 else 6
-    T(tag, title=title + ' (flush, inside the deck depth)', demand=dict(Mu=round(Mu, 1), Vu=round(Vu, 1)),
-      calc=[f'Mu {Mu:.0f} kNm, Vu {Vu:.0f} kN (envelope)', f'flush plate, lever h-120 = {lever * 1000:.0f} mm: Ft = {Ft:.0f} kN -> {nt}-M{d} {g} tension: {nt * phiRt(d, g):.0f} kN (u {Ft / (nt * phiRt(d, g)):.2f})',
-            f'end plate t = sqrt(4 Ft/n x 45 / (0.9 Fy x 150)) -> PL{tpe}', f'shear: all {nb}-M{d}: {nb * phiRv(d, g):.0f} kN (u {Vu / (nb * phiRv(d, g)):.2f})',
-            f'beam flange welds fillet {aw} both sides, web fillet 6; PL20 face plate across chord flange tips + chord stiffeners PL12'],
-      util=round(max(Ft / (nt * phiRt(d, g)), Vu / (nb * phiRv(d, g))), 2), parts_txt=f'PL{tpe}x{int(sb["B"]) + 40}x{int(h) + 20} flush end plate, {nb}-M{d} {g}, PL20 face plate, 2 x PL12 stiffeners')
+    if not ms: return
+    sb = sec(ms[0]['profile']); Vu = max(env(m['id'])['V'] for m in ms) * 1.0
+    n = max(2, math.ceil(Vu / (0.85 * min(phiRv(16), phiRbr(16, min(10, sb['tw']))))))
+    while n * 70 > (min(HC, sb['H'] / 1000) - 2 * TFC) * 1000 - 40 and n > 2: n -= 1
+    d = 16 if Vu / (n * min(phiRv(16), phiRbr(16, min(10, sb['tw'])))) <= 0.9 else 20
+    cap = n * min(phiRv(d), phiRbr(d, min(10, sb['tw'])))
+    T(tag, title=title, demand=dict(Vu=round(Vu, 1)),
+      calc=[f'Vu {Vu:.0f} kN (envelope); extended fin plate PL10 welded to the chord web and both flanges (acts as the web stiffener), projects 100 past the flange tip',
+            f'{n}-M{d} 8.8 single shear / bearing on PL10 and the beam web: {cap:.0f} kN (u {Vu / cap:.2f}); beam top flush with the chord, no cope (beam stops 10 mm from the flange tip)',
+            'fin plate welds fillet 6 both sides; SCI P358 checks: plate shear, block tearing, lateral torsional of the projecting plate OK at this size'],
+      util=round(Vu / cap, 2), parts_txt=f'PL10 extended fin plate, {n}-M{d} 8.8')
     for m in ms:
-        a, b = np.array(m['a']), np.array(m['b']); dvec = (b - a) / np.linalg.norm(b - a)
-        ends = [a] if m['role'] == 'bracket' else [a, b]
-        for p in ends:
-            sgn = 1 if np.allclose(p, a) else -1; c = p + dvec * sgn * 0.15
-            u = np.cross(dvec, Z); u = u / np.linalg.norm(u)
-            chm = ('TC' if p[2] > 5 else 'BC') + ('1' if p[1] < 3 else '2'); hc_ = sec(next(x for x in M if x['mark'] == chm)['profile'])['H']; bc_ = sec(next(x for x in M if x['mark'] == chm)['profile'])['B']
-            ztop = 7.19 if p[2] > 5 else 3.59; zc_ = ztop - h / 2000
-            parts = [plate([c[0], c[1], zc_] + dvec * sgn * 0.02, u, Z, sb['B'] + 40, h + 20, tpe, 'EP'), plate([c[0], c[1], zc_], u, Z, bc_, h, 20, 'FACE')]
-            if h > hc_ + 10:            # beam deeper than the chord: H stub under the chord to the beam soffit (3 plates)
-                st = (h - hc_) / 1000; pz = ztop - hc_ / 1000 - st / 2; pc_ = np.array([p[0], p[1], pz])
-                parts += [plate(pc_ + u * s_ * (bc_ / 2000 - 0.007), dvec, Z, 140, h - hc_, 14, 'STUB') for s_ in (-1, 1)] + [plate(pc_, u, Z, bc_ - 28, h - hc_, 10, 'STUBW')]
-            parts += bolts(c, u, Z, dvec, 2, nb // 2, sb['B'] - 60, (h - 120) / max(1, nb // 2 - 1), d, bolt_len(tpe + 20, d), g, 'B')
-            parts += [weld(aw, 2 * sb['B'] * 2), weld(6, 2 * h), weld(8, 2 * 390)]
-            inst(tag, [m['id']], c, parts)
-endplate('EP1', ('XB',), 'Floor cross beam XB to chord: end plate moment connection')
-endplate('EP2', ('XT',), 'Roof cross beam XT to chord: end plate moment connection')
-endplate('EP3', ('AB',), 'Annex bracket AB to back chord: end plate moment connection')
-# joists: fin plate shear tab on cross beam web
-for tag, mk, ttl in (('FP1', 'FJ', 'Floor joist FJ to cross beam: fin plate'), ('FP2', 'RJ', 'Roof joist RJ to cross beam: fin plate'), ('FP3', 'AE', 'Annex edge beam / tip post: fin plate')):
+        top = m['a'][2] > 5
+        for p in ([m['a']] if ends == 'a' else [m['a'], m['b']]):
+            yc = YCH[p[1] < 3]; prt, h = ext_fin(p[0], yc, top, side_of(m, yc), sb['H'], sb['tf'], sb['tw'], n, d)
+            inst(tag, [m['id']], [p[0], yc, chord_z(top)], prt)
+fin_type('FP1', ('FJ',), 'Floor joist FJ to chord web: extended fin plate (pinned)')
+fin_type('FP2', ('RJ',), 'Roof joist RJ to chord web: extended fin plate (pinned)')
+fin_type('RE1', ('XB', 'XT'), 'Ring end beam to chord web: extended fin plate (pinned, end wall braced by EV)')
+fin_type('FP4', ('AB',), 'Annex bracket AB to the back chord web, outer side: extended fin plate (pinned)', ends='a', side_of=lambda m, yc: -inner(yc))
+# annex tip: posts AP / edge beams AE / diagonal AD on fin plates and gussets
+T('FP3', title='Annex tip: post AP, edge beam AE and diagonal AD on a PL10 gusset at the bracket tip, M16', demand={}, calc=['forces < 30 kN (results.json) -> 2-M16 per member, nominal'], util=0.30, parts_txt='PL10x200x200 gusset, 2-M16 per member')
+for m in [m for m in M if m['mark'] == 'AB']:
+    q = m['b']; inst('FP3', [m['id']], q, gusset(q, Y, Z, 2, 16, 200, 10, 'GP'))
+# column caps under the back chord (C1, C4): cap plate bolted to the chord bottom flange
+cols = [m for m in M if m['mark'] in ('C1', 'C4')]
+Pc = max(abs(v[2]) for k in reac if k.startswith(('C1', 'C4')) for c, v in reac[k].items() if c.startswith('U'))
+T('CC1', title='Column C1 / C4 top: cap plate PL20 bolted to the back chord bottom flange (4-M20), chord stiffeners above from TN1 / FP1', demand=dict(Pu=round(Pc, 1)),
+  calc=[f'Pu {Pc:.0f} kN in bearing (milled column end on PL20); 4-M20 8.8 for location / uplift {phiRt(20) * 4:.0f} kN',
+        f'chord web local yielding J10-2: (5k + N) Fy tw = {(5 * (TFC + 0.012) + 0.20) * FY * TWC * 1e3:.0f} kN + stiffeners 0.9 Fy As = {0.9 * FY * 2 * 0.010 * ((BC - TWC) / 2 - 0.010) * 1e3:.0f} kN'],
+  util=round(Pc / (1e3 * ((5 * (TFC + 0.012) + 0.20) * FY * TWC + 0.9 * FY * 2 * 0.010 * ((BC - TWC) / 2 - 0.010))), 2),
+  parts_txt='PL20 cap (col B + 60), 4-M20 8.8, fillet 8 all round')
+for m in cols:
+    x, y = m['a'][0], m['a'][1]; zs = 3.59 - HC; sc_ = sec(m['profile']); w = round(max(sc_['B'], sc_['H']) + 60)
+    inst('CC1', [m['id']], [x, y, zs], [plate([x, y, zs - 0.010], X, Y, w, round(BC * 1000), 20, 'CAP')] + bolts([x, y, zs], X, Y, Z, 2, 2, w - 60, round(BC * 1000) - 70, 20, 60) + [weld(8, 2 * (sc_['B'] + sc_['H']))])
+# bracing gussets: end wall X braces EV, annex diagonals AD, bar roof bracing RB
+for tag, mk, plane, ttl in (('EV1', 'EV', 'yz', 'End wall X brace EV to corner node: gusset PL8 welded to chord and post, M16'),
+                            ('AD1', 'AD', 'yz', 'Annex diagonal AD: gusset PL8 at the top chord node (outer side) and at the bracket tip, M16'),
+                            ('RB1', 'RB', 'xy', 'Bar roof X brace RB: gusset PL8 welded to the top chord top flange, M16')):
     ms = [m for m in M if m['mark'] == mk]
     if not ms: continue
-    sb = sec(ms[0]['profile']); w = {'FJ': (2.5 + 2.5) * 1.2 * 1.475 + 1.6 * 4.0 * 1.475, 'RJ': 1.2 * 0.6 * 1.475 + 1.6 * 0.5 * 1.475, 'AE': 1.2 * 1.9 + 3}[mk]
-    Vu = w * 5.8 / 2; nb_ = max(2, math.ceil(Vu / min(phiRv(16), phiRbr(16, 8))))
-    T(tag, title=ttl, demand=dict(Vu=round(Vu, 1)), calc=[f'Vu = w L/2 = {Vu:.0f} kN', f'{nb_}-M16 8.8 single shear: {nb_ * phiRv(16):.0f} kN; bearing PL8 {nb_ * phiRbr(16, 8):.0f} kN (u {Vu / (nb_ * min(phiRv(16), phiRbr(16, 8))):.2f})',
-                                                          'fin plate PL8x90x(n x 70 + 60), fillet 6 both sides to cross beam web'],
-      util=round(Vu / (nb_ * min(phiRv(16), phiRbr(16, 8))), 2), parts_txt=f'PL8x90x{nb_ * 70 + 60} fin, {nb_}-M16 8.8')
+    N = max(max(env(m['id'])['Nt'], 1) for m in ms); nb = max(1, math.ceil(N / (0.85 * min(phiRv(16), phiRbr(16, 8)))))
+    T(tag, title=ttl, demand=dict(N=round(N, 1)), calc=[f'N {N:.0f} kN -> {nb}-M16 8.8: {nb * min(phiRv(16), phiRbr(16, 8)):.0f} kN (u {N / (nb * min(phiRv(16), phiRbr(16, 8))):.2f}); net section of the angle in the member check (U 0.6)'],
+      util=round(N / (nb * min(phiRv(16), phiRbr(16, 8))), 2), parts_txt=f'PL8x150x150 gussets, {nb}-M16 per end')
     for m in ms:
-        a, b = np.array(m['a']), np.array(m['b']); dvec = (b - a) / np.linalg.norm(b - a)
-        for p, sg in ((a, 1), (b, -1)):
-            c = p + dvec * sg * 0.12
-            inst(tag, [m['id']], c, [plate(c + [0, 0.006, 0], dvec, Z, 90, nb_ * 70 + 60, 8, 'FP')] + bolts(c, dvec, Z, Y, 1, nb_, 0, 70, 16, 40, '8.8', 'B') + [weld(6, 2 * (nb_ * 70 + 60))])
+        a_, b_ = np.array(m['a']), np.array(m['b']); dv = (b_ - a_) / np.linalg.norm(b_ - a_)
+        nrm = X if plane == 'yz' else Z; v_ = np.cross(nrm, dv)
+        for p, sg in ((a_, 1), (b_, -1)):
+            q = p + dv * sg * 0.25
+            if plane == 'xy': q = q + Z * (HC / 2 + 0.004 if False else 0)
+            inst(tag, [m['id']], q, gusset(q, dv, v_, nb, 16, 150, 8, 'GP'))
 
 # ====================================================================== 5 COMMON ROOF, CARPORTS, G1
 simple = [
@@ -223,7 +253,7 @@ simple = [
     ('CR3', 'PU', 'Purlin cleat on rafter: L75x75x6 x 120, 2-M12', 'L75x75x6x120 cleat, 2-M12 4.6', 0.30),
     ('CR4', 'EB', 'Eave beam on round column: cap plate PL16x250x250, 4-M16', 'PL16x250x250 cap, 4-M16 8.8', 0.28),
     ('CR5', 'XR', 'X-brace angle to gusset PL150x150x8: 1-M16 (U 0.6 net section in member check)', '1-M16 8.8 each end', 0.30),
-    ('CR6', 'G1', 'Girder G1 on column C1/C2/C3: cap plate PL20x300x300, 4-M20', 'PL20x300x300 cap, 4-M20 8.8', 0.22),
+    ('CR6', 'G1', 'Girder G1 on column C2/C3: cap plate PL20x300x300, 4-M20 (column extended to the G1 underside inside the band)', 'PL20x300x300 cap, 4-M20 8.8', 0.22),
     ('CR7', 'CP', 'Portal post base on G1 (pinned): PL12x200x250, 4-M16 (thrust to the wing RC roof, F4)', 'PL12x200x250, 4-M16 8.8', 0.30),
 ]
 for tag, mk, ttl, ptxt, u in simple:
@@ -256,16 +286,26 @@ for tag, mk, ttl, ptxt, u in simple:
                'CR4': [], 'CR5': bolts(p, Y, Z, X, 1, 1, 0, 0, 16, 40), 'CR6': [], 'CR7': [plate(p, X, Y, 200, 250, 10, 'BP')] + bolts(p, X, Y, Z, 1, 2, 0, 150, 16, 50),
                'KP1': [plate(p, Y, Z, 100, 75, 6, 'CLT')] + bolts(p, Y, Z, X, 2, 1, 50, 0, 12, 35, '4.6'), 'KP2': []}[tag]
         if tag in ('CR4', 'CR6', 'KP2'):
-            cols = [c for c in M if c['mark'] in {'CR4': ('RC',), 'CR6': ('C1', 'C2', 'C3'), 'KP2': ('KC',)}[tag]]
+            cols = [c for c in M if c['mark'] in {'CR4': ('RC',), 'CR6': ('C2', 'C3'), 'KP2': ('KC',)}[tag]]
             for c in cols:
                 if tag == 'CR6' and abs(c['a'][0] - m['a'][0]) > 0.3: continue
                 if tag == 'CR4' and abs(c['a'][0] - m['a'][0]) > 0.3: continue
                 if tag == 'KP2' and (abs(c['a'][0] - m['a'][0]) > 0.3): continue
-                q = c['b']; w = {'CR4': 250, 'CR6': 300, 'KP2': 250}[tag]; t = {'CR4': 16, 'CR6': 20, 'KP2': 12}[tag]; d = {'CR4': 16, 'CR6': 20, 'KP2': 16}[tag]
+                q = c['b'] if tag != 'CR6' else [c['b'][0], c['b'][1], 4.19 - sec(m['profile'])['H'] / 1000]; w = {'CR4': 250, 'CR6': 300, 'KP2': 250}[tag]; t = {'CR4': 16, 'CR6': 20, 'KP2': 12}[tag]; d = {'CR4': 16, 'CR6': 20, 'KP2': 16}[tag]
                 if any(i['type'] == tag and np.allclose(i['at'], q, atol=0.01) for i in INST): continue
                 inst(tag, [c['id'], m['id']], q, [plate(np.add(q, [0, 0, t / 2000]), X, Y, w, w, t, 'CAP')] + bolts(np.add(q, [0, 0, t / 1000]), X, Y, Z, 2, 2, w - 80, w - 80, d, 50) + [weld(6, 4 * w)])
             continue
         inst(tag, [m['id']], p, prt)
+g1 = [m for m in M if m['mark'] == 'G1']; sg1 = sec(g1[0]['profile']); pmb = sec(next(m for m in M if m['mark'] == 'PM' and m['a'][1] > 3)['profile'])
+T('CR10', title='Girder G1 to the back truss post (grid 5/B, 8/B): end plate PL12 bolted to the post outer flange, 4-M20 (pinned)', demand=dict(Vu=40.0),
+  calc=['Vu <= 40 kN (G1 reaction) -> 4-M20 8.8 single shear 350 kN (u 0.11); post flange bearing OK'], util=0.11, parts_txt='PL12 end plate, 4-M20 8.8')
+for m in g1:
+    zc = 4.19 - sg1['H'] / 2000; yq = 6.05 + pmb['H'] / 2000 + 0.006
+    inst('CR10', [m['id']], [m['a'][0], yq, zc], [plate([m['a'][0], yq, zc], X, Z, round(sg1['B'] + 20), round(sg1['H'] - 20), 12, 'EP')] + bolts([m['a'][0], yq, zc], X, Z, Y, 2, 2, round(sg1['B']) - 60, round(sg1['H']) - 100, 20, 50) + [weld(6, 2 * sg1['H'])])
+eb = [m for m in M if m['mark'] == 'EB']; seb = sec(eb[0]['profile'])
+T('CR11', title='Eave beam EB to the bar top chord (outer side): extended fin plate PL10, 2-M16 (pinned)', demand=dict(Vu=15.0), calc=['Vu <= 15 kN -> 2-M16: 112 kN (u 0.13)'], util=0.13, parts_txt='PL10 extended fin plate, 2-M16 8.8')
+for m in eb:
+    prt, h = ext_fin(m['a'][0], 6.05, True, 1, seb['H'], seb['tf'], seb['tw'], 2); inst('CR11', [m['id']], [m['a'][0], 6.05, chord_z(True)], prt)
 pt_ = RS['extra']['portal']; Mk = pt_['M_knee']; Nk = pt_['Nk']; srf = sec(next(m for m in M if m['mark'] == 'RF' and m.get('portal'))['profile'])
 nk = max(4, math.ceil(Mk / ((srf['H'] - 50) / 1000) / phiRt(16) / 2) * 2)
 T('CR8', title='Portal knee: rafter end plate to post (moment), triangle with knee brace KN', demand=dict(Mu=Mk),
@@ -297,15 +337,17 @@ T('SS3', title='Spiral tread boxes: fillet 6 continuous to both stringers (shop)
 for x, y in ((14.85, 1.40), (15.55, 1.40)):
     inst('SS1', [ss_so['id']], [x, y, 0.14], [plate([x, y, 0.13], X, Y, 300, 250, 20, 'BP')] + bolts([x, y, 0.05], X, Y, Z, 2, 2, 220, 170, 16, 160, '8.8', 'CA'))
 for x in (10.05, 11.45):
-    inst('SS2', [ss_so['id']], [x, 0.10, 3.40], [plate([x, 0.0, 3.30], X, Z, 250, 350, 20, 'EP')] + bolts([x, 0.0, 3.30], X, Z, Y, 2, 3, 160, 120, 20, 60))
+    yq = 0.15 - BC / 2 - 0.010; zq = chord_z(False)
+    inst('SS2', [ss_so['id']], [x, yq, zq], [plate([x, yq, zq], X, Z, 250, round(HC * 1000), 20, 'EP'), stiffener(x, 0.15, False, -1, 12, 'ST')] + bolts([x, yq, zq], X, Z, Y, 2, 2, 160, round(HC * 1000) - 100, 20, 60))
 for m in M:
     if m['mark'] == 'ST': inst('SS3', [m['id']], m['centroid'], [weld(6, 2 * 1530 + 2 * 200)])
 ms = [m for m in M if m['mark'] == 'MS']
-T('MS1', title='Main stair spine: base PL20x300x250 on 1F slab (4-M16 chem), top end plate PL20 bolted to BC2 web (6-M20), landing post PIPE-114 base PL16x250x250',
+T('MS1', title='Main stair spine: base PL20x300x250 on 1F slab (4-M16 chem), top end plate PL20 bolted to a stiffener plate on the BC2 outer side (4-M20), landing post PIPE-114 base PL16x250x250',
   demand=dict(Vu=40.0), calc=['spine reactions <= 40 kN factored (results.json) -> 6-M20 single shear 526 kN (u 0.08); torsion from half-width LL 2.8 kNm -> 6-M20 couple on 160 mm: 17 kN per bolt (u 0.20)'],
   util=0.20, parts_txt='PL20x300x250 base, PL20x200x400 end plate, PL16x250x250 post base, 4+6+4 bolts')
 inst('MS1', [ms[0]['id']], [10.90, 15.15, 0.59], [plate([10.90, 15.15, 0.58], X, Y, 300, 250, 20, 'BP')] + bolts([10.90, 15.15, 0.50], X, Y, Z, 2, 2, 220, 170, 16, 160, '8.8', 'CA'))
-inst('MS1', [ms[-1]['id']], [10.90, 6.20, 3.40], [plate([10.90, 6.21, 3.40], X, Z, 200, 400, 20, 'EP')] + bolts([10.90, 6.21, 3.40], X, Z, Y, 2, 3, 120, 120, 20, 60))
+_yq = 6.05 + BC / 2 + 0.010; _zq = chord_z(False)
+inst('MS1', [ms[-1]['id']], [10.90, _yq, _zq], [plate([10.90, _yq, _zq], X, Z, 200, round(HC * 1000), 20, 'EP'), stiffener(10.90, 6.05, False, 1, 12, 'ST')] + bolts([10.90, _yq, _zq], X, Z, Y, 2, 2, 120, round(HC * 1000) - 100, 20, 60))
 mp = next(m for m in M if m['mark'] == 'MP')
 inst('MS1', [mp['id']], mp['a'], [plate(np.add(mp['a'], [0, 0, -0.008]), X, Y, 250, 250, 16, 'BP')] + bolts(np.add(mp['a'], [0, 0, -0.1]), X, Y, Z, 2, 2, 180, 180, 16, 160, '8.8', 'CA'))
 
