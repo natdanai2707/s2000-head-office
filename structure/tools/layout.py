@@ -1,0 +1,242 @@
+"""Phase 3: steel layout from the SketchUp DAE (design/source/S2000_HQ_lite3.dae).
+Every member below is measured on the DAE geometry (centreline, section envelope, length) except those flagged ASSUMED
+(members the architect's model does not show but the structure needs: hidden back-truss diagonals, joists, roof beams, ...).
+Writes structure/model/members.json = the single source of truth for analysis, IFC, DXF, drawings, BOM and the web layer.
+Run: python3 structure/tools/extract_steel.py && python3 structure/tools/layout.py"""
+import os, sys, json, pickle, collections, math
+import numpy as np
+sys.path.insert(0, os.path.dirname(__file__))
+from pieces import split, obb
+from sections import sec
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+W = os.path.join(ROOT, 'structure', 'work')
+S = pickle.load(open(os.path.join(W, 'steel_raw.pkl'), 'rb'))
+A = pickle.load(open(os.path.join(W, 'arch_raw.pkl'), 'rb'))
+
+# all candidate solids (steel materials + carport Steel_Brushed + common-roof light steel), split into connected pieces
+P = []
+SEEN = set()
+def add(key, V, mat):
+    for T in split(V):
+        o = obb(T); o.update(key=key, mat=mat, tris=T, ntri=len(T))
+        sig = (key, tuple(np.round(np.minimum(o['a'], o['b']), 2)), tuple(np.round(np.maximum(o['a'], o['b']), 2)))
+        if sig in SEEN: continue          # multi-material components come through both dumps
+        SEEN.add(sig); P.append(o)
+for k, V in S.items(): add(k, V, 'M07_4/I05')
+agg = collections.defaultdict(list)
+for (ty, k, n), V in A.items():
+    if n == 'Steel_Brushed_5cm' and ('instance_2658' in k or 'instance_2686' in k): agg[(k, n)].append(V)
+    elif any(s in k for s in ('Steel_angle', 'Gusset_Plate', 'Component_437', 'group_560/')) and n not in ('Plastic_Leather_A01_Black_10cm',):
+        agg[(k, n)].append(V)
+    elif 'group_276' in k and n.startswith('Aluminum_Brushed_5cm_6') and ('Component_339' in k or k.split('/')[-1].startswith('Component_1') or 'Component_340' in k):
+        agg[(k, n)].append(V)
+for (k, n), L in agg.items(): add(k, np.concatenate(L), n)
+
+r3 = lambda v: [round(float(x), 3) for x in v]
+M = []; used = set()
+def mm(o): return f"{round(o['sw']*1000):d}x{round(o['sh']*1000):d}"
+def member(mark, asm, group, role, a, b, prof, meas='', src='ASSUMED', note='', roll=0, **kw):
+    d = dict(id=len(M) + 1, mark=mark, assembly=asm, group=group, role=role, a=r3(a), b=r3(b), L=round(float(np.linalg.norm(np.subtract(b, a))), 3),
+             profile=prof, measured=meas, source=src, note=note, roll=roll, assumed=(src == 'ASSUMED'))
+    d.update(kw); M.append(d); return d
+def pick(cond):
+    out = [o for i, o in enumerate(P) if i not in used and cond(o)]
+    for o in out: used.add(next(i for i, p in enumerate(P) if p is o))
+    return out
+near = lambda v, t, e=0.03: abs(v - t) < e
+key2 = lambda o: 'DAE:' + '/'.join(o['key'].split('/')[-2:])
+
+# ---------------------------------------------------------------- GRIDS (from the measured members)
+GX = collections.OrderedDict([('1', -1.75), ('2', 1.15), ('3', 4.05), ('4', 6.95), ('5', 9.85), ('6', 11.65), ('7', 14.55), ('8', 17.45),
+                              ('9', 20.35), ('10', 23.25), ('11', 26.15), ('12', 29.05)])
+GY = collections.OrderedDict([('A', 0.15), ('B', 6.05), ('C', 10.48), ('D', 15.00), ('E', 19.18), ('F', 23.45), ('G', 28.33), ('H', 33.00)])
+ZB, ZT = 3.39, 6.99            # bar bottom / top chord centrelines (ring beams 300x400: +3.19..+3.59 and +6.79..+7.19)
+YF, YB = 0.15, 6.05
+def gx(x): k = min(GX, key=lambda g: abs(GX[g] - x)); return k if abs(GX[k] - x) < 0.35 else f'{x:.2f}'
+def gy(y): k = min(GY, key=lambda g: abs(GY[g] - y)); return k if abs(GY[k] - y) < 0.35 else f'{y:.2f}'
+
+# ================================================================= BAR (2F truss bar, x -1.90..29.20, y 0..6.20)
+inbar = lambda o: 'group_426' in o['key'] and 'group_430' not in o['key']
+for o in pick(lambda o: inbar(o) and near(o['L'], 31.10) and near(o['sw'], 0.30) and near(o['sh'], 0.40)):
+    y = (o['a'][1] + o['b'][1]) / 2; z = (o['a'][2] + o['b'][2]) / 2
+    top = z > 5; front = y < 3
+    mark = ('TC' if top else 'BC') + ('1' if front else '2')
+    member(mark, 'BAR-' + ('FRONT' if front else 'BACK'), 'BAR', 'chord', [-1.90, y, z], [29.20, y, z], 'H-390x300x10x16', mm(o), key2(o),
+           ('top' if top else 'bottom') + ' ring beam = truss chord; spliced on site (see assembly)')
+for o in pick(lambda o: inbar(o) and near(o['L'], 5.88) and near(o['sw'], 0.30) and near(o['sh'], 0.40)):
+    x = round(o['a'][0], 2); z = o['a'][2]; top = z > 5
+    member('XT' if top else 'XB', 'BAR-CROSS', 'BAR', 'cross beam', [x, YF, z], [x, YB, z], 'H-390x300x10x16' if (top or x in (-1.75, 29.05)) else 'H-400x200x8x13',
+           mm(o), key2(o), f'grid {gx(x)}, ' + ('roof' if top else 'floor') + ' cross beam (end frame)' if x in (-1.75, 29.05) else f'grid {gx(x)}, floor cross beam')
+for o in pick(lambda o: inbar(o) and near(o['L'], 3.20) and near(o['sw'], 0.30) and near(o['sh'], 0.30)):
+    x, y = o['a'][0], o['a'][1]
+    member('PM', 'BAR-' + ('FRONT' if y < 3 else 'BACK'), 'BAR', 'post', [x, y, ZB], [x, y, ZT], 'H-300x300x10x15', mm(o), key2(o), f'main post {gx(x)}/{gy(y)}', roll=0)
+for o in pick(lambda o: inbar(o) and near(o['L'], 3.20) and near(o['sw'], 0.20) and near(o['sh'], 0.20)):
+    x = o['a'][0]
+    member('PS', 'BAR-FRONT', 'BAR', 'post', [x, YF, ZB], [x, YF, ZT], 'H-200x200x8x12', mm(o), key2(o), f'mid post {gx(x)}/A (DAE face y 0.00-0.20)')
+for o in pick(lambda o: inbar(o) and near(o['L'], 4.16, 0.05) and near(o['sw'], 0.20)):
+    xa, xb = sorted([o['a'][0], o['b'][0]]); lowx = o['a'][0] if o['a'][2] < o['b'][2] else o['b'][0]
+    # node to node: main post bottom node <-> mid post top node
+    xs = [v for v in GX.values() if xa - 0.3 < v < xb + 0.3]; x0, x1 = min(xs), max(xs)
+    if abs(lowx - xa) < abs(lowx - xb): a, b = [x0, YF, ZB], [x1, YF, ZT]
+    else: a, b = [x0, YF, ZT], [x1, YF, ZB]
+    member('DG', 'BAR-FRONT', 'BAR', 'diagonal', a, b, 'H-200x200x8x12', '200x200 (DAE 200x226 cut)', key2(o), f'bay {gx(x0)}-{gx(x1)}')
+# back plane: the DAE fills grids 1-3, 3-5, 8-10, 10-12 with 300 mm steel-coloured wall panels (group_507/508/517/509) and shows no
+# diagonals. A back truss is required for the 11.6 m back cantilevers: same Lambda pattern hidden in those panels. ASSUMED.
+for x0, x1 in [(-1.75, 4.05), (4.05, 9.85), (17.45, 23.25), (23.25, 29.05)]:
+    xm = (x0 + x1) / 2
+    member('PS', 'BAR-BACK', 'BAR', 'post', [xm, YB, ZB], [xm, YB, ZT], 'H-200x200x8x12', '', 'ASSUMED', f'back mid post {gx(xm)}/B inside wall panel')
+    member('DG', 'BAR-BACK', 'BAR', 'diagonal', [x0, YB, ZB], [xm, YB, ZT], 'H-200x200x8x12', '', 'ASSUMED', f'back diagonal bay {gx(x0)}-{gx(xm)} inside wall panel')
+    member('DG', 'BAR-BACK', 'BAR', 'diagonal', [xm, YB, ZT], [x1, YB, ZB], 'H-200x200x8x12', '', 'ASSUMED', f'back diagonal bay {gx(xm)}-{gx(x1)} inside wall panel')
+# roof cross beams on every main post line (DAE has them only at the two ends)
+for g in ('3', '5', '6', '8', '10'):
+    x = GX[g]; member('XT', 'BAR-CROSS', 'BAR', 'cross beam', [x, YF, ZT], [x, YB, ZT], 'H-300x150x6.5x9', '', 'ASSUMED', f'grid {g}, roof cross beam')
+# floor joists and roof joists, 3 lines @ 1.475 between chords, between cross-beam lines
+xl = [GX[g] for g in ('1', '3', '5', '6', '8', '10', '12')]
+for x0, x1 in zip(xl[:-1], xl[1:]):
+    for y in (1.625, 3.100, 4.575):
+        member('FJ', 'BAR-FLOOR', 'BAR', 'joist', [x0, y, 3.49], [x1, y, 3.49], 'H-200x100x5.5x8', '', 'ASSUMED', 'floor joist, top flush +3.59 under deck')
+        member('RJ', 'BAR-ROOF', 'BAR', 'joist', [x0, y, 7.115], [x1, y, 7.115], 'H-150x75x5x7', '', 'ASSUMED', 'roof joist, top +7.19')
+# floor deck (DAE group_506, 100 thick at +3.59..+3.69)
+for o in pick(lambda o: inbar(o) and 'group_506' in o['key']):
+    member('DK1', 'BAR-FLOOR', 'BAR', 'deck', [-1.90, 3.10, 3.64], [29.20, 3.10, 3.64], 'DECK-0.9+RC100', '6195x100 slab', key2(o),
+           'metal deck 0.9 mm + 100 mm RC topping (non-structural steel item, weight in DL)', width=6.20)
+# back annex (DAE group_522..529/643: steel-coloured box x 17.4..27.3, y 6.2..8.1, +3.19..+7.19) hangs 1.9 m off the back truss
+for x in (17.45, 20.35, 23.25, 27.25):
+    for z, zt in ((3.39, 'floor'), (6.99, 'roof')):
+        member('AB', 'BAR-ANNEX', 'BAR', 'bracket', [x, YB, z], [x, 8.05, z], 'H-200x100x5.5x8', '', 'ASSUMED', f'annex {zt} cantilever bracket 2.0 m')
+member('AE', 'BAR-ANNEX', 'BAR', 'edge beam', [17.45, 8.05, 3.39], [27.25, 8.05, 3.39], 'H-150x75x5x7', '', 'ASSUMED', 'annex floor edge beam')
+member('AE', 'BAR-ANNEX', 'BAR', 'edge beam', [17.45, 8.05, 6.99], [27.25, 8.05, 6.99], 'H-150x75x5x7', '', 'ASSUMED', 'annex roof edge beam')
+# columns under the bar back + common-space columns (DAE instance_2687..2690: 300x300, +0.59..+3.19)
+for o in pick(lambda o: o['key'].split('/')[1] in ('instance_2687', 'instance_2688', 'instance_2689', 'instance_2690') and o['ntri'] >= 40):
+    x, y = (o['a'][0] + o['b'][0]) / 2, (o['a'][1] + o['b'][1]) / 2
+    x = 9.85 if x < 13 else 17.45; y = 6.05 if y < 10 else 15.00
+    member('C1' if y < 10 else 'C2', 'COLUMNS', 'BAR' if y < 10 else 'CR', 'column', [x, y, 0.59], [x, y, 3.19 if y > 10 else 3.19], 'H-300x300x10x15', mm(o), key2(o),
+           f'column {gx(x)}/{gy(y)}; base plate on RC footing at +0.59 [ASSUMED]')
+for g in ('5', '8'):
+    member('C3', 'COLUMNS', 'CR', 'column', [GX[g], 23.45, 0.59], [GX[g], 23.45, 3.19], 'H-300x300x10x15', '', 'ASSUMED', f'column {g}/F inside back wall, carries girder G1 end')
+
+# ================================================================= COMMON ROOF (x 9.4..17.9, y 6.06..33.18)
+for g in ('5', '8'):
+    member('G1', 'CR-GIRDER', 'CR', 'girder', [GX[g], 6.05, 3.94], [GX[g], 23.45, 3.94], 'H-500x200x10x16', '300x1000 band (group_551/552/555)', 'ASSUMED',
+           f'girder in the 300x1000 plaster band on grid {g}, top +4.19; DAE band is plaster, steel inside ASSUMED')
+for o in pick(lambda o: 'Component_373' in o['key']):
+    member('B4', 'CR-GIRDER', 'CR', 'beam', [9.85, 23.50, 4.09], [17.45, 23.50, 4.09], 'H-200x200x8x12', mm(o), key2(o), 'back clerestory beam on grid F')
+for o in pick(lambda o: any(s in o['key'] for s in ('group_554', 'group_563', 'group_557'))):
+    a, b = o['a'], o['b']
+    member('SB', 'CR-CLERESTORY', 'CR', 'sill beam', a, b, 'RHS-100x100x3.2', mm(o), key2(o), 'clerestory sill on girder, +4.19..+4.29')
+for o in pick(lambda o: any(f'Component_{c}' in o['key'] for c in (1586, 1587, 1588, 1603, 1604, 1605, 1606, 369, 383)) and o['L'] > 2):
+    a, b = sorted([o['a'], o['b']], key=lambda v: v[2])
+    member('CP', 'CR-CLERESTORY', 'CR', 'post', a, b, 'RHS-150x100x4.5', mm(o), key2(o), f'clerestory post y {a[1]:.2f}')
+for o in pick(lambda o: 'Component_437' in o['key'] and o['L'] > 2):
+    if any(m['mark'] == 'RC' and abs(m['a'][0] - o['a'][0]) < 0.05 and abs(m['a'][1] - o['a'][1]) < 0.05 for m in M): continue
+    a, b = sorted([o['a'], o['b']], key=lambda v: v[2])
+    member('RC', 'CR-COLUMNS', 'CR', 'column', a, b, 'PIPE-165.2x5', f"ø{round(max(o['sw'], o['sh'])*1000)}", key2(o),
+           'round column on the wing roof edge +4.14; cap bracket to girder G1 (0.28 m offset)')
+for x in (9.57, 17.68):
+    member('RC', 'CR-COLUMNS', 'CR', 'column', [x, 33.00, 0.15], [x, 33.00, 6.79], 'PIPE-165.2x5', '', 'ASSUMED',
+           'new column at the factory end: the DAE eave beam cantilevers 9.96 m past y 23.22 with no support')
+for o in pick(lambda o: 'Component_439' in o['key']):
+    x = (o['a'][0] + o['b'][0]) / 2
+    member('EB', 'CR-EAVE', 'CR', 'eave beam', [x, 6.06, 6.985], [x, 33.18, 6.985], 'H-400x200x8x13', mm(o), key2(o), 'eave beam on round columns, clad to the 400x390 box')
+for o in pick(lambda o: 'Component_380' in o['key']):
+    a, b = sorted([o['a'], o['b']], key=lambda v: v[0])
+    member('RF', 'CR-FRAME', 'CR', 'rafter', a, b, 'RHS-150x100x4.5', mm(o), key2(o), f'gable rafter y {a[1]:.2f}')
+for o in pick(lambda o: 'Component_379' in o['key']):
+    a, b = sorted([o['a'], o['b']], key=lambda v: v[0])
+    member('TR', 'CR-FRAME', 'CR', 'trimmer', a, b, 'C-150x50x20x3.2', mm(o), key2(o), 'skylight trimmer')
+pl = sorted(pick(lambda o: ('Component_387' in o['key'] or 'Component_388' in o['key']) and o['L'] > 20), key=lambda o: o['a'][0])
+pl = [o for i, o in enumerate(pl) if not (i and abs(o['a'][0] - pl[i - 1]['a'][0]) < 0.05)]      # ridge pair 13.637/13.664 -> one line
+for i, o in enumerate(pl):
+    a, b = sorted([o['a'], o['b']], key=lambda v: v[1])
+    if i % 2 == 0 or i == len(pl) - 1:
+        member('PU', 'CR-PURLIN', 'CR', 'purlin', a, b, 'C-100x50x20x2.3', mm(o), key2(o), 'purlin (every 2nd DAE rib line, ~1.1 m) spans 4.35-4.80 between rafters')
+    else:
+        member('BT', 'CR-PURLIN', 'CR', 'batten', a, b, 'RHS-100x50x3.2' if False else 'C-100x50x20x2.3', mm(o), key2(o), 'DAE rib line between purlins: sheet batten, not structural steel', nonstructural=True)
+for o in pick(lambda o: 'Steel_angle' in o['key']):
+    a, b = sorted([o['a'], o['b']], key=lambda v: (v[1], v[0]))
+    member('XR' if abs(a[2] - b[2]) < 0.6 or (a[2] > 6.5 and b[2] > 6.5) else 'XW', 'CR-BRACING', 'CR', 'brace', a, b, 'L-50x50x5', 'L2x2x1/8 (51x51x3.2)', key2(o),
+           'roof plane X brace' if a[2] > 6.5 and b[2] > 6.5 else 'wall plane X brace')
+gs = {}
+for o in pick(lambda o: 'Gusset_Plate' in o['key']):
+    c = (np.array(o['a']) + np.array(o['b'])) / 2; gs.setdefault(tuple(np.round(c / 0.15).astype(int)), (o, c))
+for o, c in gs.values():
+    member('GP', 'CR-BRACING', 'CR', 'gusset', c, c + [0, 0, 0.001], 'PL-150x8', f"{mm(o)} (DAE 66x6)", key2(o), 'brace gusset 150x150x8', plate=[150, 150, 8])
+
+# ================================================================= CARPORTS (2 units, Steel_Brushed_5cm)
+for o in pick(lambda o: o['mat'] == 'Steel_Brushed_5cm'):
+    side = 'L' if o['a'][0] < 10 else 'R'; asm = f'CARPORT-{side}'
+    a, b = sorted([o['a'], o['b']], key=lambda v: (v[2], v[1]))
+    if o['axis'][2] > 0.9:
+        member('KC', asm, 'CP', 'column', a, b, 'RHS-200x200x6', mm(o), key2(o), f'carport column, base +0.00')
+    elif near(o['sw'], 0.391, 0.02):
+        member('KG', asm, 'CP', 'gutter', a, b, 'PL-1000x2', mm(o), key2(o), 'box gutter 390x310, folded PL2 (non-structural)', plate=[1000, 0, 2])
+    elif abs(o['axis'][1]) > 0.9:
+        member('KB', asm, 'CP', 'beam', a, b, 'RHS-200x100x4.5', mm(o), key2(o), f'longitudinal beam x {a[0]:.2f}')
+    else:
+        a, b = sorted([o['a'], o['b']], key=lambda v: -v[2])
+        member('KR', asm, 'CP', 'rafter', a, b, 'RHS-200x100x3.2' if False else 'RHS-200x100x4.5', mm(o), key2(o), 'rafter @ 1.95, slope to the building')
+
+# ================================================================= SPIRAL STAIR (group_430)
+SPC = (12.82, -0.40)
+for o in pick(lambda o: 'group_430' in o['key']):
+    v = o['tris'].reshape(-1, 3); r = np.hypot(v[:, 0] - SPC[0], v[:, 1] - SPC[1]); n = o['ntri']; e = v.max(0) - v.min(0)
+    if n == 232: role, mark, prof, note = 'tread', 'ST', 'PL-1530x8', 'folded tread PL8, 200 deep box'
+    elif n == 200 and e[2] > 1.4: role, mark, prof, note = 'stringer', 'SO', 'PL-1470x16', 'outer helical stringer/guard plate segment'
+    elif n == 200: role, mark, prof, note = 'stringer', 'SI', 'PL-1270x12', 'inner helical stringer/guard plate segment'
+    elif n == 12: role, mark, prof, note = 'riser', 'SR', 'PL-350x10', 'tread support block'
+    else: role, mark, prof, note = 'landing', 'SL', 'PL-1500x10', 'landing / start plate'
+    c = v.mean(0)
+    member(mark, 'SPIRAL', 'SS', role, v.min(0), v.max(0), prof, f"{e[0]*1000:.0f}x{e[1]*1000:.0f}x{e[2]*1000:.0f} bbox, r {r.min():.2f}-{r.max():.2f}",
+           key2(o), note, mesh=o['key'], centroid=r3(c), area=round(float(np.sum(np.linalg.norm(np.cross(o['tris'][:, 1] - o['tris'][:, 0], o['tris'][:, 2] - o['tris'][:, 0]), axis=1)) / 2), 3))
+
+# ================================================================= MAIN STAIR (group_276, central spine stair)
+sp = pick(lambda o: 'group_276' in o['key'] and near(o['sw'], 0.113, 0.008))
+f1 = sorted([o for o in sp if (o['a'][1] + o['b'][1]) / 2 > 11.8], key=lambda o: -o['a'][1])
+f2 = sorted([o for o in sp if (o['a'][1] + o['b'][1]) / 2 < 8.7], key=lambda o: -o['a'][1])
+for f, nm in ((f1, 'flight 1'), (f2, 'flight 2')):
+    pts = np.concatenate([o['tris'].reshape(-1, 3) for o in f]); ys = pts[:, 1]
+    y0, y1 = ys.max(), ys.min(); z0 = pts[ys > y0 - 0.3][:, 2].min(); z1 = pts[ys < y1 + 0.3][:, 2].max()
+    member('MS', 'MAIN-STAIR', 'MS', 'spine', [10.90, y0, z0], [10.90, y1, z1], 'RHS-300x100x9', f'100x~330 sawtooth ({len(f)} pieces)', 'DAE:group_276 spine', f'central spine {nm}')
+for o in pick(lambda o: 'Component_339' in o['key']):
+    member('MS', 'MAIN-STAIR', 'MS', 'landing beam', o['a'], o['b'], 'RHS-300x100x9', mm(o), key2(o), 'landing spine')
+for o in pick(lambda o: 'group_302' in o['key']):
+    member('ML', 'MAIN-STAIR', 'MS', 'landing plate', o['a'], o['b'], 'PL-1840x10', '1835x165 envelope', key2(o), 'landing chequer PL10 + 2 edge flats', plate=[1840, 3260, 10])
+for o in pick(lambda o: 'group_276' in o['key'] and 'Component_340' in o['key'] and o['L'] < 0.6):
+    pass
+
+# ================================================================= unused steel-coloured items = cladding / non-structural (reported)
+rest = [o for i, o in enumerate(P) if i not in used]
+nonstruct = collections.Counter()
+for o in rest:
+    k = o['key']
+    if 'instance_24' in k: nonstruct['existing factory (portal frames, out of scope)'] += 1
+    elif any(f'Component_{c}' in k for c in range(1589, 1633)) or 'Component_371' in k or 'Component_284' in k: nonstruct['clerestory louver blades'] += 1
+    elif any(s in k for s in ('Component_150', 'Component_1647')): nonstruct['end-wall sign plates'] += 1
+    elif any(s in k for s in ('group_507', 'group_508', 'group_509', 'group_510', 'group_511', 'group_512', 'group_517', 'group_518', 'group_519', 'group_521',
+                              'group_527', 'group_528', 'group_520', 'group_522', 'group_523', 'group_524', 'group_525', 'group_526', 'group_529', 'group_643', 'group_645', 'group_646')):
+        nonstruct['bar wall/roof cladding panels (steel colour)'] += 1
+    elif 'Component_37' in k: nonstruct['skylight sheets'] += 1
+    else: nonstruct['other: ' + '/'.join(k.split('/')[-2:])] += 1
+
+# marks with running numbers per (mark, profile)
+cnt = collections.Counter()
+for m in M:
+    cnt[m['mark']] += 1; m['pos'] = f"{m['mark']}{cnt[m['mark']]}"
+for m in M:
+    s = sec(m['profile']) if not m['profile'].startswith('DECK') else None
+    if m['role'] in ('tread', 'stringer', 'riser', 'landing') and m['group'] == 'SS':
+        t = float(m['profile'].split('x')[-1]); m['kg'] = round(m['area'] / 2 * t / 1000 * 7850, 1) if m['role'] != 'tread' else round(m['area'] / 2 * t / 1000 * 7850 * 0.62, 1)
+    elif m.get('plate'):
+        pw, pl, t = m['plate']; m['kg'] = round(pw * (pl or m['L'] * 1000) * t * 7.85e-6, 1)
+    elif s and not m.get('nonstructural'): m['kg'] = round(s['kgm'] * m['L'], 1)
+    else: m['kg'] = 0.0
+    m['grid'] = f"{gx(m['a'][0])}/{gy(m['a'][1])}"
+os.makedirs(os.path.join(ROOT, 'structure', 'model'), exist_ok=True)
+json.dump(dict(grids=dict(x=GX, y=GY), levels={'road': 0.0, '1F': 0.59, 'bar soffit (bottom chord underside)': 3.19, '2F': 3.69, 'clerestory base': 4.19,
+                                                'bar top chord top': 7.19, 'common roof eave': 6.79, 'common roof ridge': 7.48},
+               members=M, nonstructural=dict(nonstruct), source='design/source/S2000_HQ_lite3.dae'),
+          open(os.path.join(ROOT, 'structure', 'model', 'members.json'), 'w'), indent=1)
+c = collections.Counter((m['group'], m['mark']) for m in M)
+print('members', len(M), 'assumed', sum(m['assumed'] for m in M), 'kg', round(sum(m['kg'] for m in M)))
+for k, v in sorted(c.items()): print(' ', k, v)
+print('non-structural', dict(nonstruct))
