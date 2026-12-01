@@ -539,6 +539,7 @@ def run_all():
 def fits():
     r = sec(P('RING')); clear = r['H'] - 2 * r['tf'] - 20
     return all(sec(P(g))['H'] <= clear for g in ('FJ', 'RJ', 'AB') if g in PROF)
+NODE_PAIRS = (('V-F', 'DG-F'), ('PS-B', 'DG-B'), ('PM-B', 'DG-B'))   # post flange at least as wide as the diagonal welded to it
 def group_status():
     st = {}
     for m in M:
@@ -549,6 +550,8 @@ def group_status():
         for g in d['groups']:
             if g in st: st[g]['d'] = max(st[g]['d'], d['ratio'])
     if 'RING' in st and not fits(): st['RING']['u'] = max(st['RING']['u'], 9.99); st['RING']['fit'] = False
+    for po, dg in NODE_PAIRS:
+        if po in st and dg in PROF and sec(P(po))['B'] < sec(P(dg))['B']: st[po]['u'] = max(st[po]['u'], 9.99); st[po]['fit'] = False
     return st
 log = []
 for it in range(40):

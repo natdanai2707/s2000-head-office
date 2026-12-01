@@ -1,8 +1,8 @@
 # Clash report: steel BIM vs architecture (SketchUp DAE)
 
-Steel: 281 member pieces (profile envelope, shrunk 5 mm) + 537 connection plates. Architecture: 237,646 triangles (walls, glass, floors, ceilings, roofs of the DAE; steel-coloured items and the existing factory excluded). Test: separating axis, triangle vs oriented box.
+Steel: 281 member pieces (profile envelope, shrunk 5 mm) + 501 connection plates. Architecture: 237,646 triangles (walls, glass, floors, ceilings, roofs of the DAE; steel-coloured items and the existing factory excluded). Test: separating axis, triangle vs oriented box.
 
-**Result: 345 hard, 17 soft (< 20 mm), 149 expected (designed embedment).**
+**Result: 337 hard, 15 soft (< 20 mm), 149 expected (designed embedment).**
 
 | Status | Arch type | Steel mark | Clashes |
 |---|---|---|---|
@@ -31,15 +31,12 @@ Steel: 281 member pieces (profile envelope, shrunk 5 mm) + 537 connection plates
 | hard | slab | RF | 3 |
 | hard | ceiling | RF | 3 |
 | hard | wall | CC1 | 3 |
-| hard | slab | TN1 | 3 |
-| hard | ceiling | TN1 | 3 |
 | hard | wall | FP3 | 3 |
 | hard | wall | SB | 2 |
 | hard | wall | XW | 2 |
 | hard | slab | BC2 | 2 |
 | hard | ceiling | BC2 | 2 |
 | hard | wall | C4 | 2 |
-| hard | wall | TN1 | 2 |
 | hard | wall | TC2 | 1 |
 | hard | wall | AE | 1 |
 | hard | wall | G1 | 1 |
@@ -64,7 +61,6 @@ Steel: 281 member pieces (profile envelope, shrunk 5 mm) + 537 connection plates
 | soft | wall | CR9 | 6 |
 | soft | wall | DG | 4 |
 | soft | wall | C4 | 2 |
-| soft | wall | TN1 | 2 |
 | soft | wall | PS | 1 |
 | soft | wall | CR6 | 1 |
 | soft | wall | CR3 | 1 |
@@ -133,8 +129,8 @@ Steel: 281 member pieces (profile envelope, shrunk 5 mm) + 537 connection plates
 | 27 | RF6 (RF2/rf2) RHS-150x100x3.2 | wall: instance_2038/Component_293 [cable] | 10.9, 19.18, 6.75 | 1066 | light fitting / cable tray: hang below the steel (MEP coordination) |
 | 28 | RF8 (RF2/rf2) RHS-150x100x3.2 | wall: instance_2020/Component_293 [Metal1] | 10.9, 10.48, 6.75 | 1065 | light fitting / cable tray: hang below the steel (MEP coordination) |
 | 29 | RF8 (RF2/rf2) RHS-150x100x3.2 | wall: instance_2020/Component_293 [cable] | 10.9, 10.48, 6.75 | 1065 | light fitting / cable tray: hang below the steel (MEP coordination) |
-| 30 | PS8 (TB2/ps1) H-125x125x6.5x9 | slab: Component_1583/group_542 [__Color_M07_1] | 20.04, 6.13, 5.87 | 997 | set slab / deck level to steel top or notch the finish |
-| 31 | PS8 (TB2/ps1) H-125x125x6.5x9 | ceiling: Component_1583/group_542 [__Color_M07_1] | 20.04, 6.13, 5.87 | 997 | drop ceiling below steel or box out around the member |
+| 30 | PS8 (TB2/ps2) H-125x125x6.5x9 | slab: Component_1583/group_542 [__Color_M07_1] | 20.04, 6.13, 5.87 | 997 | set slab / deck level to steel top or notch the finish |
+| 31 | PS8 (TB2/ps2) H-125x125x6.5x9 | ceiling: Component_1583/group_542 [__Color_M07_1] | 20.04, 6.13, 5.87 | 997 | drop ceiling below steel or box out around the member |
 | 32 | FJ15 (FJ1/fj1) H-244x175x7x11 | wall: instance_1952/Component_291 [Whoite_plastic] | 18.88, 4.9, 3.39 | 954 | wall finish to wrap the truss member (dry lining both sides) |
 | 33 | DG18 (TB2/dg2) H-125x125x6.5x9 | wall: instance_1752/Component_1584 [Aluminum_Anodized_Clear_4] | 27.97, 5.98, 5.29 | 925 | wall finish to wrap the truss member (dry lining both sides) |
 | 34 | C2-1 (C2-1/c2-1) H-150x150x7x10 | slab: SketchUp/group_649 [material_27] | 17.97, 16.52, 3.19 | 691 | wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord |

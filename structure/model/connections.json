@@ -82,11 +82,11 @@
   "PB1": {
    "title": "Chord bearing on RC pier: base plate on grout, PL16 stool, cap bolted to the chord bottom flange (pier 10/A slotted)",
    "demand": {
-    "Pu": 717.1,
+    "Pu": 721.3,
     "Hu": 44.8
    },
    "calc": [
-    "Pu 717 kN, Hu 45 kN",
+    "Pu 721 kN, Hu 45 kN",
     "base PL30x300x450 on 30 mm grout: phiPp = 1790 kN (u 0.40)",
     "stool 106 mm high: 2 x PL16x250 webs, phiRn = 1764 kN (u 0.41); cap PL20 4-M20 to the chord flange; chord stiffeners from TN1 / fin plates above",
     "4-M24 cast-in anchors: shear 11 kN each < 101 kN; pier 10/A slotted 26x80 in x (thermal 7.5 mm) + PTFE pad"
@@ -97,26 +97,26 @@
   "TN1": {
    "title": "Truss node (shop): posts and diagonals fillet welded all round to the chord flange; web stiffener on the outer side, extended fin plate of the joist on the inner side",
    "demand": {
-    "N_diag": 431.2,
+    "N_diag": 433.6,
     "N_post": 161.3
    },
    "calc": [
-    "diagonal N max 431 kN; fillet 6 all round L = 1006 mm x 0.85 (skew) -> phiRn = 784 kN (u 0.55)",
+    "diagonal N max 434 kN; fillet 6 all round L = 1006 mm x 0.85 (skew) -> phiRn = 784 kN (u 0.55)",
     "post N max 161 kN; milled bearing + fillet 6 all round",
-    "chord H-294x200: stiffener PL10 x 86 x 270 each node (local web yielding / crippling J10-2, J10-3)"
+    "chord web J10-2 local yielding: (5k + lb) Fy tw = 685 kN; J10-3 crippling: 0.75 x 0.8 tw2 [1 + 3 lb/d (tw/tf)^1.5] sqrt(E Fy tf/tw) = 739 kN -> no stiffener needed (u 0.63); joist extended fin plate on the inner side adds stiffness"
    ],
-   "util": 0.55,
-   "parts_txt": "fillet 6 all round, 1 x PL10 stiffener per node (outer side), joist fin plate inner side"
+   "util": 0.63,
+   "parts_txt": "fillet 6 all round, mitred ends, no stiffener (inner joist fin plate)"
   },
   "SP1": {
    "title": "Chord field splice at x 10.3: flange covers (outer + 2 inner) + 2 web plates, M20 10.9 double shear",
    "demand": {
-    "N": 332.3,
+    "N": 333.8,
     "M": 137.2
    },
    "calc": [
-    "chord envelope N 332 kN, M 137 kNm (conservative)",
-    "flange force = N Af/A + M/(h-tf) = 601 kN",
+    "chord envelope N 334 kN, M 137 kNm (conservative)",
+    "flange force = N Af/A + M/(h-tf) = 602 kN",
     "4-M20 10.9 per flange side, double shear: 861 kN (u 0.70)",
     "web 2 x PL8, 2 x 2-M20 each side"
    ],
@@ -199,7 +199,7 @@
   "EV1": {
    "title": "End wall X brace EV to corner node: gusset PL8 welded to chord and post, M16",
    "demand": {
-    "N": 43.7
+    "N": 43.6
    },
    "calc": [
     "N 44 kN -> 1-M16 8.8: 56 kN (u 0.78); net section of the angle in the member check (U 0.6)"
@@ -221,7 +221,7 @@
   "RB1": {
    "title": "Bar roof X brace RB: gusset PL8 welded to the top chord top flange, M16",
    "demand": {
-    "N": 47.4
+    "N": 47.3
    },
    "calc": [
     "N 47 kN -> 1-M16 8.8: 56 kN (u 0.84); net section of the angle in the member check (U 0.6)"
@@ -12541,38 +12541,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      9.85,
-      0.103,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -12593,38 +12565,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      9.85,
-      0.103,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -12645,38 +12589,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      11.65,
-      0.103,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -12697,38 +12613,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      11.65,
-      0.103,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -12749,38 +12637,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      17.45,
-      0.103,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -12801,38 +12661,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      17.45,
-      0.103,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -12853,38 +12685,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      23.25,
-      0.103,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -12905,38 +12709,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      23.25,
-      0.103,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -12957,38 +12733,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      29.05,
-      0.103,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13009,38 +12757,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      29.05,
-      0.103,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13061,38 +12781,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      -1.75,
-      6.097,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13113,38 +12805,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      -1.75,
-      6.097,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13165,38 +12829,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      4.05,
-      6.097,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13217,38 +12853,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      4.05,
-      6.097,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13317,38 +12925,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      29.05,
-      6.097,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13369,38 +12949,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      29.05,
-      6.097,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13421,38 +12973,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      4.05,
-      0.103,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13473,38 +12997,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      4.05,
-      0.103,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13525,38 +13021,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      -1.75,
-      0.103,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13577,38 +13045,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      -1.75,
-      0.103,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13629,38 +13069,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      9.85,
-      6.097,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13681,38 +13093,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      9.85,
-      6.097,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13781,38 +13165,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      6.95,
-      0.103,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13833,38 +13189,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      6.95,
-      0.103,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13885,38 +13213,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      14.55,
-      0.103,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13937,38 +13237,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      14.55,
-      0.103,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -13989,38 +13261,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      26.15,
-      0.103,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -14041,38 +13285,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      26.15,
-      0.103,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -14093,38 +13309,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      20.35,
-      0.103,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -14145,38 +13333,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      20.35,
-      0.103,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -14197,38 +13357,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      1.15,
-      0.103,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -14249,38 +13381,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      1.15,
-      0.103,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -14781,38 +13885,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      1.15,
-      6.097,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -14833,38 +13909,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      1.15,
-      6.097,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -14981,38 +14029,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      6.95,
-      6.097,
-      3.443
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },
@@ -15033,38 +14053,10 @@
      "mark": "fillet 6 mm",
      "a": 6,
      "L": 1006
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      6.95,
-      6.097,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
     }
    ],
    "note": "",
-   "kg_plates": 1.82,
+   "kg_plates": 0,
    "n_bolts": 0,
    "weld_mm": 1006
   },

@@ -90,7 +90,7 @@ async function load() {
     const m = new THREE.Mesh(g, mats[ch.k]);
     const opaque = !mats[ch.k].transparent;
     m.castShadow = opaque && ch.ty !== 'site' && ch.ty !== 'parking'; m.receiveShadow = true;
-    m.userData = { ci, ty: ch.ty };
+    m.userData = { ci, ty: ch.ty, daeSteel: /^(__Color_M07_4|Color_I05)#/.test(ch.k) };
     scene.add(m); (groups[ch.ty] || (groups[ch.ty] = [])).push(m);
   });
   status.remove();
@@ -174,7 +174,7 @@ load().then(({ meta, faceObj, groups }) => {
   for (const ty of Object.keys(TYPE_TH)) {
     if (!groups[ty]) continue;
     const b = document.createElement('button'); b.textContent = TYPE_TH[ty]; b.className = hidden.has(ty) ? '' : 'on';
-    const apply = () => groups[ty].forEach(m => m.visible = !hidden.has(ty));
+    const apply = () => groups[ty].forEach(m => m.visible = !hidden.has(ty) && !m.userData.steelOff);
     const set = (show) => { show ? hidden.delete(ty) : hidden.add(ty); b.className = show ? 'on' : ''; apply(); };
     b.onclick = () => set(hidden.has(ty));
     LB[ty] = set; apply(); lbox.appendChild(b);
@@ -184,13 +184,15 @@ load().then(({ meta, faceObj, groups }) => {
   const ub = document.createElement('button'); ub.textContent = 'สี utilization'; ub.style.display = 'none'; lbox.appendChild(ub);
   const showSteel = async (on) => {
     const st = await loadSteel(); st.root.visible = on; sb.className = on ? 'on' : ''; ub.style.display = on ? '' : 'none';
-    if (LB.steel) LB.steel(!on);            // the architect's DAE steel (ring bands, cladding in steel colour) off while the BIM layer is on
+    if (LB.steel) LB.steel(!on);            // the architect's DAE steel off while the BIM layer is on
+    // every DAE face in the steel materials goes, whatever group it was sorted into (top / bottom faces land in slab / ceiling)
+    for (const ty of Object.keys(groups)) groups[ty].forEach(m => { if (m.userData.daeSteel) { m.userData.steelOff = on; m.visible = !on && !hidden.has(ty); } });
     if (on) info.innerHTML = `<b>เหล็ก BIM (Phase 3)</b><br>${st.d.members.length} ชิ้น + ${st.d.plates.length} เพลท · ${(st.d.total_kg / 1000).toFixed(1)} ตัน<br>คลิกชิ้นเหล็กดูหน้าตัด ความยาว น้ำหนัก utilization`;
   };
   sb.onclick = () => showSteel(!(STEEL && STEEL.root.visible));
   ub.onclick = () => { STEEL.setUtil(!STEEL.utilMode); ub.className = STEEL.utilMode ? 'on' : '';
     if (STEEL.utilMode) info.innerHTML = 'utilization: <span style="color:#16a34a">■</span> &lt;0.50 <span style="color:#eab308">■</span> 0.50-0.75 <span style="color:#f97316">■</span> 0.75-0.90 <span style="color:#dc2626">■</span> &gt;0.90'; };
-  if (qs.has('steel')) showSteel(true).then(() => { if (qs.get('steel') === 'util') ub.onclick(); });
+  if (qs.get('steel') !== '0') showSteel(true).then(() => { if (qs.get('steel') === 'util') ub.onclick(); });
   // level cut
   const cut = ui('cut'), cutv = ui('cutv');
   const setCut = (h) => { clip.constant = h >= 9.9 ? 1000 : h; cutv.textContent = h >= 9.9 ? 'ไม่ตัด' : `+${(+h).toFixed(2)}`; };
@@ -233,6 +235,7 @@ load().then(({ meta, faceObj, groups }) => {
       `จุด x ${loc[0].toFixed(2)} y ${loc[1].toFixed(2)} z ${loc[2].toFixed(2)}${extra ? '<br>' + extra : ''}`;
   });
   setView(qs.get('view') || 'p11');
+  if (qs.has('cam')) { const c = qs.get('cam').split(',').map(Number); cam.position.copy(T(c[0], c[1], c[2])); ctl.target.copy(T(c[3], c[4], c[5])); ctl.update(); }
   if (SHOT) document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
   window.S2K_READY = true;
 });

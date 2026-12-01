@@ -22,10 +22,10 @@
     "ps1": 2,
     "dg1": 4
    },
-   "kg": 2465.5,
+   "kg": 2712.5,
    "group": "BAR",
    "qty": 1,
-   "kg_each": 2465.5
+   "kg_each": 2712.5
   },
   {
    "mark": "TF2",
@@ -53,10 +53,10 @@
     "ps1": 3,
     "dg1": 6
    },
-   "kg": 3606.6,
+   "kg": 3951.4,
    "group": "BAR",
    "qty": 1,
-   "kg_each": 3606.6
+   "kg_each": 3951.4
   },
   {
    "mark": "TB1",
@@ -77,13 +77,13 @@
     "bc2-1": 1,
     "tc2-1": 1,
     "pm2": 3,
-    "ps1": 2,
+    "ps2": 2,
     "dg2": 4
    },
-   "kg": 2223.6,
+   "kg": 2214.5,
    "group": "BAR",
    "qty": 1,
-   "kg_each": 2223.6
+   "kg_each": 2214.5
   },
   {
    "mark": "TB2",
@@ -104,13 +104,13 @@
     "bc2-2": 1,
     "tc2-2": 1,
     "pm2": 3,
-    "ps1": 2,
+    "ps2": 2,
     "dg2": 4
    },
-   "kg": 2914.8,
+   "kg": 2913.0,
    "group": "BAR",
    "qty": 1,
-   "kg_each": 2914.8
+   "kg_each": 2913.0
   },
   {
    "mark": "XB1",
@@ -1481,7 +1481,7 @@
    "mark": "XT"
   },
   "pm1": {
-   "profile": "H-125x125x6.5x9",
+   "profile": "H-175x175x7.5x11",
    "cut_mm": 3306,
    "ends": "square both ends, milled",
    "mark": "PM"
@@ -1493,21 +1493,27 @@
    "mark": "PM"
   },
   "ps1": {
-   "profile": "H-125x125x6.5x9",
+   "profile": "H-175x175x7.5x11",
    "cut_mm": 3306,
    "ends": "square both ends, milled",
    "mark": "PS"
   },
   "dg1": {
    "profile": "H-175x175x7.5x11",
-   "cut_mm": 4225,
-   "ends": "mitre 51.1 deg both ends",
+   "cut_mm": 4157,
+   "ends": "double cut both ends: on the chord flange + square to the post flange, fillet welded all round",
    "mark": "DG"
+  },
+  "ps2": {
+   "profile": "H-125x125x6.5x9",
+   "cut_mm": 3306,
+   "ends": "square both ends, milled",
+   "mark": "PS"
   },
   "dg2": {
    "profile": "H-125x125x6.5x9",
    "cut_mm": 4225,
-   "ends": "mitre 51.1 deg both ends",
+   "ends": "double cut both ends: on the chord flange + square to the post flange, fillet welded all round",
    "mark": "DG"
   },
   "fj1": {

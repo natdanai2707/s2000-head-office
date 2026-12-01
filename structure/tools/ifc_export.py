@@ -81,11 +81,19 @@ for m in M:
         if L < 1e-3: continue
         d = (b - a) / L; v = web_dir(m, d); xr = np.cross(v, d); xr /= np.linalg.norm(xr)
         prof = profile(m['profile'])
-        sol = f.createIfcExtrudedAreaSolid(prof, None, dr([0, 0, 1]), L)
+        if p.get('cuts'):                     # mitred ends: extrude long, clip with half spaces at the cut planes (local coordinates)
+            ext = 0.4; a = a - d * ext; L = L + 2 * ext
+            sol = f.createIfcExtrudedAreaSolid(prof, None, dr([0, 0, 1]), L)
+            Rm = np.array([xr, np.cross(d, xr), d])            # rows: local x, y, z in world
+            for cp, cn in p['cuts']:
+                lp = Rm @ (np.array(cp) - a); ln = Rm @ np.array(cn); ref = np.cross(ln, [0, 0, 1.0]) if abs(ln[2]) < 0.9 else np.cross(ln, [1.0, 0, 0])
+                hs = f.createIfcHalfSpaceSolid(f.createIfcPlane(f.createIfcAxis2Placement3D(pt(lp), dr(ln / np.linalg.norm(ln)), dr(ref / np.linalg.norm(ref)))), False)
+                sol = f.createIfcBooleanClippingResult('DIFFERENCE', sol, hs)
+        else: sol = f.createIfcExtrudedAreaSolid(prof, None, dr([0, 0, 1]), L)
         cls = CLS.get(m['role'], 'IfcMember')
         el = api('root.create_entity', f, ifc_class=cls, name=f"{p['assembly_mark']} / {p['part']} {m['profile']}")
         el.ObjectPlacement = placement(a, d, xr)
-        el.Representation = f.createIfcProductDefinitionShape(None, None, [f.createIfcShapeRepresentation(body, 'Body', 'SweptSolid', [sol])])
+        el.Representation = f.createIfcProductDefinitionShape(None, None, [f.createIfcShapeRepresentation(body, 'Body', 'Clipping' if p.get('cuts') else 'SweptSolid', [sol])])
         el.Tag = p['part']
         api('spatial.assign_container', f, relating_structure=storey((a[2] + b[2]) / 2), products=[el])
         api('material.assign_material', f, products=[el], material=material('SS400' if m['profile'].startswith('H') else 'STKR400'))

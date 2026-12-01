@@ -155,12 +155,14 @@ dg = [m for m in M if m['mark'] in ('DG', 'PS', 'PM') and m['group'] == 'BAR']
 Nd = max(max(env(m['id'])['Nt'], -env(m['id'])['Nc']) for m in dg if m['mark'] == 'DG')
 Np = max(max(env(m['id'])['Nt'], -env(m['id'])['Nc']) for m in dg if m['mark'] != 'DG')
 sd = sec(max((m for m in dg if m['mark'] == 'DG'), key=lambda m: sec(m['profile'])['A'])['profile'])
+_k = RING['tf'] + 13; _lb = sd['H'] / 0.78; WLY = 1.0 * (5 * _k + _lb) * FY * RING['tw'] / 1e3
+WCR = 0.75 * 0.8 * RING['tw'] ** 2 * (1 + 3 * (_lb / RING['H']) * (RING['tw'] / RING['tf']) ** 1.5) * math.sqrt(200000 * FY * RING['tf'] / RING['tw']) / 1e3
 Lw_d = 2 * (2 * sd['B'] + sd['H'] - 2 * sd['tf']); a_d = 6 if sd['tf'] <= 11 else 8; Rw = phiRw(a_d) * Lw_d * 0.85
 T('TN1', title='Truss node (shop): posts and diagonals fillet welded all round to the chord flange; web stiffener on the outer side, extended fin plate of the joist on the inner side',
   demand=dict(N_diag=round(Nd, 1), N_post=round(Np, 1)),
   calc=[f'diagonal N max {Nd:.0f} kN; fillet {a_d} all round L = {Lw_d:.0f} mm x 0.85 (skew) -> phiRn = {Rw:.0f} kN (u {Nd / Rw:.2f})', f'post N max {Np:.0f} kN; milled bearing + fillet {a_d} all round',
-        f'chord {RING["shape"]}-{int(RING["H"])}x{int(RING["B"])}: stiffener PL10 x {(BC - TWC) / 2 * 1000 - 10:.0f} x {(HC - 2 * TFC) * 1000:.0f} each node (local web yielding / crippling J10-2, J10-3)'],
-  util=round(Nd / Rw, 2), parts_txt=f'fillet {a_d} all round, 1 x PL10 stiffener per node (outer side), joist fin plate inner side')
+        f'chord web J10-2 local yielding: (5k + lb) Fy tw = {WLY:.0f} kN; J10-3 crippling: 0.75 x 0.8 tw2 [1 + 3 lb/d (tw/tf)^1.5] sqrt(E Fy tf/tw) = {WCR:.0f} kN -> no stiffener needed (u {Nd / min(WLY, WCR):.2f}); joist extended fin plate on the inner side adds stiffness'],
+  util=round(max(Nd / Rw, Nd / min(WLY, WCR)), 2), parts_txt=f'fillet {a_d} all round, mitred ends, no stiffener (inner joist fin plate)')
 done = set(); AB_nodes = {(round(m['a'][0], 2), m['a'][2] > 5) for m in M if m['mark'] == 'AB'}
 for m in M:
     if m['group'] == 'BAR' and m['mark'] in ('DG', 'PS', 'PM'):
@@ -168,7 +170,7 @@ for m in M:
             top = p[2] > 5; yc = YCH[p[1] < 3]; key = (round(p[0], 2), yc, top); prt = [weld(a_d, Lw_d)]
             if key not in done:
                 done.add(key)
-                if not (yc > 3 and (key[0], top) in AB_nodes): prt.append(stiffener(p[0], yc, top, -inner(yc)))
+                pass   # no outer stiffener: web local yielding / crippling OK unstiffened (J10-2, J10-3), joist fin plate stiffens the inner side
             inst('TN1', [m['id']], [p[0], yc, chord_z(top)], prt)
 # chord field splices at x 10.30 (slot bay, no diagonals): flange cover plates (outer + 2 inner) and web plates both sides, M20 10.9
 xs = 10.30; ch = [m for m in M if m['role'] == 'chord']

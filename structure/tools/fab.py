@@ -64,6 +64,28 @@ for m in M:
         Lc = float(np.linalg.norm(s1 - s0)); nsp = max(0, math.ceil(Lc / STOCK - 1e-6) - 1)
         pcs.append(dict(a=[round(float(x), 3) for x in s0], b=[round(float(x), 3) for x in s1], cutL=round(Lc, 3), shop_splices=nsp,
                         ends=ends + (f'; {nsp} shop CJP butt splice(s), stock {STOCK:.0f} m' if nsp else '')))
+    if m['mark'] == 'DG' and len(pcs) == 1:        # double cut each end: flat on the chord flange + square to the post flange (10 mm gap)
+        p0, p1 = np.array(pcs[0]['a']), np.array(pcs[0]['b']); lo, hi = (p0, p1) if p0[2] < p1[2] else (p1, p0)
+        cuts = [[list(map(float, lo)), [0.0, 0.0, -1.0]], [list(map(float, hi)), [0.0, 0.0, 1.0]]]
+        for node, other in ((m['a'], m['b']), (m['b'], m['a'])):
+            po = next((x for x in M if x['mark'] in ('PM', 'PS') and x['group'] == 'BAR' and abs(x['a'][0] - node[0]) < 0.02 and abs(x['a'][1] - node[1]) < 0.02), None)
+            if po is None: continue
+            sx = 1.0 if other[0] > node[0] else -1.0; xf = node[0] + sx * (sec(po['profile'])['H'] / 2000 + GAP)
+            cuts.append([[float(xf), float(node[1]), float(node[2])], [-sx, 0.0, 0.0]])
+        pcs[0]['cuts'] = cuts; pcs[0]['ends'] = 'double cut both ends: on the chord flange + square to the post flange, fillet welded all round'
+        # cut length = longest edge after both cuts
+        d = (p1 - p0) / np.linalg.norm(p1 - p0); sdg = sec(m['profile']); hw = sdg['H'] / 2000
+        n = np.cross(d, [0, 1.0, 0]); n /= np.linalg.norm(n); Ls = []
+        for off in (-hw, hw):
+            q = p0 + n * off; ts = []
+            for cp, cn in cuts:
+                cp, cn = np.array(cp), np.array(cn); den = np.dot(d, cn)
+                ts.append((np.dot(cp - q, cn) / den, den))
+            t0 = max(t for t, dn in ts if dn < 0); t1 = min(t for t, dn in ts if dn > 0); Ls.append(t1 - t0)
+        pcs[0]['cutL'] = round(float(max(Ls)), 3)
+    if m['mark'] == 'RF' and len(pcs) == 1:        # vertical cuts at the eave / knee and at the ridge
+        p0, p1 = np.array(pcs[0]['a']), np.array(pcs[0]['b']); sx = 1.0 if p1[0] > p0[0] else -1.0
+        pcs[0]['cuts'] = [[list(map(float, p0)), [-sx, 0.0, 0.0]], [list(map(float, p1)), [sx, 0.0, 0.0]]]
     m['pieces'] = pcs
     if not m['profile'].startswith(('PL', 'DECK')):
         m['kg'] = round(sum(p['cutL'] for p in pcs) * sec(m['profile'])['kgm'], 1)
