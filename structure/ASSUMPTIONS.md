@@ -31,6 +31,7 @@ Every value below is [ASSUMED] until Surf confirms (STOP 1). Geometry comes from
 | G6 | Back annex | cantilever brackets AB H-200x100 (floor and roof) at x 17.45/20.35/23.25/27.25 | DAE box x 17.4..27.3, y 6.2..8.1 shows cladding only |
 | G8 | Bar roof bracing | L-65x65x6 X-bracing in the roof plane, modules 1-3 and 10-12 | metal roof is no diaphragm |
 | G9 | Main stair landing post | PIPE-114.3x4.5 under the landing at y 10.22 | spine alone 9 m span deflects L/155 |
+| L12 | PV panels (Surf 1 Dec 2026) | 33 x 2278x1134 (~32 kg, 580 Wp) on the common roof south slope, rails across the purlins with L-feet through the sheet: +0.15 kPa DL on the common roof, applied to both slopes (conservative); wind on the panels = roof pressure (flush-mounted, 5 deg) | 34 requested, 33 fit before the factory eave (y 31.9), see out/pv/ |
 | L11 | Back annex use | AC ledge / plant: DL 1.0 kPa + equipment 3.0 kPa, walls 0.5 kPa | function not shown in DAE |
 | G10 | Carports (Surf, 1 Dec 2026) | outer column line removed; one line moved 0.60 m toward the aisle (x -2.00 / 29.30), fixed bases; cantilever frame at every column + knee brace from +1.95 (ahead of the door hinge, > +2.4 where doors open); purlins along y | replaces the DAE 2-line carport |
 | G11 | Common roof portals (Surf, 1 Dec 2026) | rafters rigid to the clerestory posts at the 4 post lines with a triangular knee brace at each post head; posts pinned on G1; frames without posts stay simple rafters on the eave beams | |

@@ -208,6 +208,21 @@ load().then(({ meta, faceObj, groups }) => {
   sb.onclick = () => showSteel(!(STEEL && STEEL.root.visible));
   ub.onclick = () => { STEEL.setUtil(!STEEL.utilMode); ub.className = STEEL.utilMode ? 'on' : '';
     if (STEEL.utilMode) info.innerHTML = 'utilization: <span style="color:#16a34a">■</span> &lt;0.50 <span style="color:#eab308">■</span> 0.50-0.75 <span style="color:#f97316">■</span> 0.75-0.90 <span style="color:#dc2626">■</span> &gt;0.90'; };
+  // PV panels (structure/tools/pv_layout.py -> model/pv.json)
+  const pvb = document.createElement('button'); pvb.textContent = 'โซลาร์'; lbox.appendChild(pvb); let PV = null;
+  const showPV = async (on) => {
+    if (!PV) {
+      const d = await fetch(`pv.json?v=${V}`).then(r => r.json()); PV = new THREE.Group(); scene.add(PV);
+      const mat = new THREE.MeshStandardMaterial({ color: 0x0f2a5c, roughness: 0.25, metalness: 0.4, clippingPlanes: [clip] });
+      for (const p of d.panels) {
+        const g = new THREE.BoxGeometry(p.x1 - p.x0, d.panel.t, p.y1 - p.y0); const me = new THREE.Mesh(g, mat);
+        me.position.copy(T(...p.c)); me.rotation.z = p.tilt * Math.PI / 180; me.castShadow = true; me.userData.pv = Object.assign({ n: d.n, kWp: d.kWp, area: d.area_m2 }, p); PV.add(me);
+      }
+    }
+    PV.visible = on; pvb.className = on ? 'on' : '';
+  };
+  pvb.onclick = () => showPV(!(PV && PV.visible));
+  if (qs.get('pv') !== '0') showPV(true);
   if (qs.get('steel') !== '0') showSteel(true).then(() => { if (qs.get('steel') === 'util') ub.onclick(); });
   // level cut
   const cut = ui('cut'), cutv = ui('cutv');
@@ -231,6 +246,7 @@ load().then(({ meta, faceObj, groups }) => {
     if (!visHits.length) return;
     const h = visHits[0]; const p = h.point; const loc = [p.x, -p.z, p.y];
     if (!measuring && h.object.userData.steel) { info.innerHTML = steelInfo(h.object.userData.steel); return; }
+    if (!measuring && h.object.userData.pv) { const p = h.object.userData.pv; info.innerHTML = `<b>แผงโซลาร์ ${p.id}</b><br>2278x1134 · เอียง ${p.tilt}° หันทิศใต้<br>แสงหายจากเงาทั้งปี ${(p.loss * 100).toFixed(1)}%<br>รวม ${p.n} แผง ${p.area} ตร.ม. ~${p.kWp} kWp`; return; }
     if (!measuring && h.object.userData.plate) { const q = h.object.userData.plate; info.innerHTML = `<b>${q.k}</b> · PL${q.s[2]}x${q.s[0]}x${q.s[1]}<br>${q.title}<br>utilization ${q.util}`; return; }
     if (measuring) {
       pts.push(p.clone());

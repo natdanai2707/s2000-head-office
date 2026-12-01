@@ -18,67 +18,67 @@ sh design/viewer/bundle.sh           # only if the viewer source changed
 | Group | t (members + connection plates) |
 |---|---|
 | Bar 2F truss | 22.01 |
-| Common roof | 8.18 |
+| Common roof | 9.10 |
 | Carports | 5.42 |
 | Spiral stair | 4.03 |
 | Main stair | 0.78 |
-| **Total** | **40.4** |
+| **Total** | **41.3** |
 
-Bolts/anchors 1022 (321 kg), welds 271 m, paint 1463 m2. Rev A (STOP 1 look kept) 62.2 t, rev B 47.7 t, rev C 47.0 t, rev D 39.7 t.
+Bolts/anchors 1022 (321 kg), welds 271 m, paint 1469 m2. Rev A (STOP 1 look kept) 62.2 t, rev B 47.7 t, rev C 47.0 t, rev D 39.7 t.
 
 ## Highest utilisation
 | # | Member | Section | Grid | u | Check | Combination |
 |---|---|---|---|---|---|---|
 | 1 | KP1 | C-100x50x20x3.2 | -0.44/A | 0.89 | H1-1b (C) | 1.2D+1.6Lr |
-| 2 | CP5 | RHS-200x100x4.5 | 8/F | 0.87 | H1-1b (C) | 1.2D+1.6Lr (+EB bracket) |
-| 3 | RB6 | L-40x40x4 | 10/B | 0.86 | D3 tension (U 0.6) | U4 1.2D+W+L+0.5Lr (+y) |
-| 4 | G1-1 | H-350x175x7x11 | 5/B | 0.86 | H1-1b (C) | 1.2D+1.6Lr+L |
-| 5 | EV3 | L-40x40x4 | 12/A | 0.80 | D3 tension (U 0.6) | U4 1.2D+W+L+0.5Lr (+y) |
+| 2 | RB6 | L-40x40x4 | 10/B | 0.86 | D3 tension (U 0.6) | U4 1.2D+W+L+0.5Lr (+y) |
+| 3 | EV3 | L-40x40x4 | 12/A | 0.80 | D3 tension (U 0.6) | U4 1.2D+W+L+0.5Lr (+y) |
+| 4 | EB1 | H-200x100x5.5x8 | 5/B | 0.78 | H1-1b (C) | 1.2D+1.6Lr |
+| 5 | B4-1 | H-150x150x7x10 | 5/F | 0.78 | H1-1b (C) | 1.4D |
 
 Every member <= 0.90 and every deflection within its limit. Main stair fn 12.3 Hz, spiral 21.4 Hz.
 
 ## Sections (STOP 1 proposal -> rev B)
 | Group | STOP 1 | Rev B | u | defl ratio |
 |---|---|---|---|---|
-| AB | H-200x100x5.5x8 | H-150x75x5x7 | 0.55 | 0.00 |
-| AD | L-65x65x6 | L-40x40x4 | 0.66 | 0.92 |
+| AB | H-150x75x5x7 | H-150x75x5x7 | 0.55 | 0.00 |
+| AD | L-40x40x4 | L-40x40x4 | 0.66 | 0.92 |
 | AE | H-150x75x5x7 | H-150x75x5x7 | 0.17 | 0.00 |
-| AP | RHS-100x100x4.5 | RHS-100x100x3.2 | 0.03 | 0.00 |
-| B4 | H-200x200x8x12 | H-150x150x7x10 | 0.70 | 0.55 |
-| C12 | H-300x300x10x15 | H-150x150x7x10 | 0.39 | 0.17 |
-| C3 | H-150x150x7x10 | H-150x150x7x10 | 0.07 | 0.00 |
-| C4 | H-150x150x7x10 | H-125x125x6.5x9 | 0.69 | 0.17 |
-| CP | RHS-150x100x4.5 | RHS-200x100x4.5 | 0.87 | 0.61 |
-| CP-R | RHS-150x100x4.5 | RHS-100x100x3.2 | 0.36 | 0.02 |
-| DG-B | H-200x200x8x12 | H-125x125x6.5x9 | 0.42 | 0.04 |
-| DG-F | H-200x200x8x12 | H-175x175x7.5x11 | 0.73 | 0.11 |
-| EB | H-400x200x8x13 | H-200x100x5.5x8 | 0.68 | 0.06 |
-| EC | H-150x150x7x10 | H-100x100x6x8 | 0.52 | 0.00 |
-| EV | L-65x65x6 | L-40x40x4 | 0.80 | 0.00 |
-| FJ | H-250x125x6x9 | H-244x175x7x11 | 0.69 | 0.70 |
-| G1 | H-200x100x5.5x8 | H-350x175x7x11 | 0.86 | 0.75 |
-| KC | RHS-150x150x4.5 | H-300x150x6.5x9 | 0.57 | 0.99 |
-| KF | RHS-200x100x3.2 | H-200x100x5.5x8 | 0.77 | 0.99 |
+| AP | RHS-100x100x3.2 | RHS-100x100x3.2 | 0.03 | 0.00 |
+| B4 | H-150x150x7x10 | H-150x150x7x10 | 0.78 | 0.55 |
+| C12 | H-150x150x7x10 | H-150x150x7x10 | 0.39 | 0.17 |
+| C3 | H-150x150x7x10 | H-150x150x7x10 | 0.09 | 0.00 |
+| C4 | H-125x125x6.5x9 | H-125x125x6.5x9 | 0.69 | 0.17 |
+| CP | RHS-200x200x6 | RHS-200x100x6 | 0.76 | 0.57 |
+| CP-R | RHS-100x100x3.2 | RHS-100x100x3.2 | 0.36 | 0.02 |
+| DG-B | H-125x125x6.5x9 | H-125x125x6.5x9 | 0.42 | 0.04 |
+| DG-F | H-175x175x7.5x11 | H-175x175x7.5x11 | 0.73 | 0.11 |
+| EB | H-200x100x5.5x8 | H-200x100x5.5x8 | 0.78 | 0.07 |
+| EC | H-100x100x6x8 | H-100x100x6x8 | 0.60 | 0.00 |
+| EV | L-40x40x4 | L-40x40x4 | 0.80 | 0.00 |
+| FJ | H-244x175x7x11 | H-244x175x7x11 | 0.69 | 0.70 |
+| G1 | H-400x200x8x13 | H-400x200x8x13 | 0.60 | 0.50 |
+| KC | H-300x150x6.5x9 | H-300x150x6.5x9 | 0.57 | 0.99 |
+| KF | H-200x100x5.5x8 | H-200x100x5.5x8 | 0.77 | 0.99 |
 | KK | RHS-100x100x3.2 | RHS-100x100x3.2 | 0.50 | 0.99 |
-| KN | RHS-100x100x3.2 | RHS-75x75x3.2 | 0.26 | 0.61 |
-| KP | C-150x50x20x3.2 | C-100x50x20x3.2 | 0.89 | 0.70 |
-| MP | PIPE-114.3x4.5 | PIPE-89.1x3.2 | 0.50 | 0.36 |
-| MS | RHS-300x100x9 | RHS-250x150x4.5 | 0.75 | 0.41 |
-| PM-B | H-300x300x10x15 | H-150x150x7x10 | 0.40 | 0.17 |
-| PS-B | H-200x200x8x12 | H-125x125x6.5x9 | 0.52 | 0.04 |
-| PU | C-100x50x20x3.2 | C-100x50x20x3.2 | 0.70 | 0.80 |
-| RB | L-65x65x6 | L-40x40x4 | 0.86 | 0.00 |
-| RF-P | RHS-150x100x4.5 | RHS-150x100x3.2 | 0.59 | 0.61 |
-| RF-S | RHS-150x100x4.5 | RHS-250x150x4.5 | 0.64 | 0.90 |
-| RING | H-390x300x10x16 | H-294x200x8x12 | 0.77 | 0.30 |
-| RJ | H-150x75x5x7 | H-100x100x6x8 | 0.64 | 0.85 |
+| KN | RHS-75x75x3.2 | RHS-75x75x3.2 | 0.30 | 0.57 |
+| KP | C-100x50x20x3.2 | C-100x50x20x3.2 | 0.89 | 0.70 |
+| MP | PIPE-89.1x3.2 | PIPE-89.1x3.2 | 0.50 | 0.36 |
+| MS | RHS-250x150x4.5 | RHS-250x150x4.5 | 0.75 | 0.41 |
+| PM-B | H-150x150x7x10 | H-150x150x7x10 | 0.40 | 0.17 |
+| PS-B | H-125x125x6.5x9 | H-125x125x6.5x9 | 0.52 | 0.04 |
+| PU | C-100x50x20x3.2 | C-100x50x20x3.2 | 0.78 | 0.90 |
+| RB | L-40x40x4 | L-40x40x4 | 0.86 | 0.00 |
+| RF-P | RHS-150x100x3.2 | RHS-150x100x3.2 | 0.70 | 0.57 |
+| RF-S | RHS-250x150x6 | RHS-250x150x6 | 0.57 | 0.83 |
+| RING | H-294x200x8x12 | H-294x200x8x12 | 0.77 | 0.30 |
+| RJ | H-100x100x6x8 | H-100x100x6x8 | 0.64 | 0.85 |
 | SB | RHS-100x100x3.2 | RHS-100x100x3.2 | 0.18 | 0.05 |
 | SI | PL-1270x6 | PL-1270x6 | 0.13 | 0.06 |
 | SO | PL-1470x6 | PL-1470x6 | 0.13 | 0.06 |
-| TR | C-150x50x20x3.2 | C-100x50x20x3.2 | 0.11 | 0.05 |
-| V-F | H-300x300x10x15 | H-175x175x7.5x11 | 0.31 | 0.17 |
-| XR | L-50x50x5 | L-40x40x4 | 0.32 | 0.00 |
-| XW | L-50x50x5 | L-40x40x4 | 0.17 | 0.00 |
+| TR | C-100x50x20x3.2 | C-100x50x20x3.2 | 0.11 | 0.05 |
+| V-F | H-175x175x7.5x11 | H-175x175x7.5x11 | 0.31 | 0.17 |
+| XR | L-40x40x4 | L-40x40x4 | 0.32 | 0.00 |
+| XW | L-40x40x4 | L-40x40x4 | 0.17 | 0.00 |
 
 ## Outputs
 | Path | What |
@@ -90,6 +90,7 @@ Every member <= 0.90 and every deflection within its limit. Main stair fn 12.3 H
 | `out/S2000_HQ_steel_BOM.xlsx` | by section (stock bars), assembly, part, plates, bolts, welds, paint |
 | `out/CLASH_REPORT.md`, `clash.json`, `clash.png` | steel vs DAE architecture. Result: 337 hard, 15 soft (< 20 mm), 125 expected (designed embedment). |
 | `../model/steel.json` | web layer for /model/ |
+| `out/pv/PV_LAYOUT.png`, `out/pv/shade_map.png`, `../model/pv.json` | PV layout on the common roof + annual shading study |
 | `ASSUMPTIONS.md` | every [ASSUMED] value |
 
 ## Tools (`structure/tools/`)
@@ -98,6 +99,7 @@ extract_steel -> layout -> analysis (3D frame + AISC 360 checks + sizing: greedy
 ## Design changes vs the DAE (all [ASSUMED])
 - Back truss diagonals and mid posts inside the back wall panels; floor joists, roof joists, roof cross beams; bar roof X-bracing; annex brackets + tip posts.
 - Girder G1 in the plaster band on grids 5 and 8, columns C3 at 5/F and 8/F, two end columns EC H-100x100 at the factory end (y 33.00), main stair landing post.
+- PV: 33 panels 2278x1134 (85.2 m2, ~19.1 kWp) on the common roof south slope, 3 landscape rows x 11, y 6.30-31.48; annual direct-sun loss 0.4 % mean (worst panel 4.8 %, west end next to the factory). Common roof DL +0.15 kPa: CP RHS-200x100x6, G1 H-400x200, RF-S RHS-250x150x6. `out/pv/PV_LAYOUT.png`, `shade_map.png`; tools solar.py, pv_layout.py.
 - Rev E2: the 6 round pipes on the wing roofs (DAE Component_437) are rainwater downpipes, not columns: removed from the structure; eave beams now sit on bracket CR12 at the portal post heads, posts RHS-200x100x4.5, girder G1 H-350x175; end columns at y 33.00 changed to H (EC). Viewer hides every face of the architect's steel objects (any material), the existing factory frame stays.
 - Rev E: truss nodes buildable: diagonals double cut (flat on the chord flange + square to the post flange, 10 mm gap), no overlap; post flange at least as wide as the diagonal (front posts H-175x175 = diagonals); no outer node stiffeners (J10-2 / J10-3 OK). Viewer shows only the designed steel: every DAE face in the steel colours is hidden while "เหล็ก BIM" is on (default on, `?steel=0` for the architect's original).
 - Rev D: standard connections only: joists along y on extended fin plates (no cross beams inside the bar), pinned ring end beams + end wall X-bracing, column cap plates, pier stool, cover-plate splices, gussets. Connection close-ups: `out/connections_closeup.png`.

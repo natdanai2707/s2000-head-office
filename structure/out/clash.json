@@ -187,7 +187,7 @@
   "fix": "adjust architectural element or member position"
  },
  {
-  "steel": "G1-2 (G1-1/g1-1) H-350x175x7x11",
+  "steel": "G1-2 (G1-1/g1-1) H-400x200x8x13",
   "kind": "member",
   "mark": "G1",
   "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
@@ -571,7 +571,7 @@
    16.52,
    3.19
   ],
-  "pen_mm": 641,
+  "pen_mm": 591,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -588,7 +588,7 @@
    16.52,
    3.19
   ],
-  "pen_mm": 641,
+  "pen_mm": 591,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -605,7 +605,7 @@
    23.53,
    3.19
   ],
-  "pen_mm": 641,
+  "pen_mm": 591,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -622,7 +622,7 @@
    23.53,
    3.19
   ],
-  "pen_mm": 641,
+  "pen_mm": 591,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -639,7 +639,7 @@
    23.27,
    3.19
   ],
-  "pen_mm": 641,
+  "pen_mm": 591,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -656,7 +656,7 @@
    23.27,
    3.19
   ],
-  "pen_mm": 641,
+  "pen_mm": 591,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -673,7 +673,7 @@
    23.27,
    3.19
   ],
-  "pen_mm": 641,
+  "pen_mm": 591,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -690,7 +690,7 @@
    23.27,
    3.19
   ],
-  "pen_mm": 641,
+  "pen_mm": 591,
   "ntri": 1,
   "status": "hard",
   "note": "",
@@ -1173,7 +1173,7 @@
   "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
  },
  {
-  "steel": "RF9 (RF3/rf3) RHS-250x150x4.5",
+  "steel": "RF9 (RF3/rf3) RHS-250x150x6",
   "kind": "member",
   "mark": "RF",
   "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
@@ -5957,8 +5957,8 @@
   "type": "wall",
   "loc": [
    17.59,
-   17.77,
-   3.99
+   12.93,
+   3.59
   ],
   "pen_mm": 7,
   "ntri": 2,

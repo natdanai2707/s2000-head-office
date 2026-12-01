@@ -5,6 +5,8 @@ cd "$(dirname "$0")"
 python3 extract_steel.py     # DAE -> work/*.pkl
 python3 layout.py            # members.json (measured + ASSUMED)
 python3 analysis.py          # analysis, sizing, utilisation -> members.json, calc/results.json
+python3 solar.py            # annual sun shading on the south roofs -> out/pv/
+python3 pv_layout.py        # 33 PV panels -> ../../model/pv.json, out/pv/PV_LAYOUT.png
 python3 connections.py       # connection design -> model/connections.json
 python3 fab.py               # cut lengths, splices, part / assembly marks
 python3 ifc_export.py        # out/S2000_HQ_steel.ifc

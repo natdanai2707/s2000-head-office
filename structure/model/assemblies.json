@@ -293,10 +293,10 @@
    "parts": {
     "c2-1": 2
    },
-   "kg": 231.2,
+   "kg": 228.2,
    "group": "CR",
    "qty": 2,
-   "kg_each": 115.6
+   "kg_each": 114.1
   },
   {
    "mark": "C1-1",
@@ -339,10 +339,10 @@
    "parts": {
     "c3-1": 2
    },
-   "kg": 231.2,
+   "kg": 228.2,
    "group": "CR",
    "qty": 2,
-   "kg_each": 115.6
+   "kg_each": 114.1
   },
   {
    "mark": "G1-1",
@@ -353,10 +353,10 @@
    "parts": {
     "g1-1": 2
    },
-   "kg": 1675.5,
+   "kg": 2233.1,
    "group": "CR",
    "qty": 2,
-   "kg_each": 837.8
+   "kg_each": 1116.5
   },
   {
    "mark": "B4-1",
@@ -413,10 +413,10 @@
    "parts": {
     "cp1": 8
    },
-   "kg": 519.4,
+   "kg": 672.2,
    "group": "CR",
    "qty": 8,
-   "kg_each": 64.9
+   "kg_each": 84.0
   },
   {
    "mark": "CP2",
@@ -501,10 +501,10 @@
    "parts": {
     "rf3": 3
    },
-   "kg": 325.1,
+   "kg": 429.2,
    "group": "CR",
    "qty": 3,
-   "kg_each": 108.4
+   "kg_each": 143.1
   },
   {
    "mark": "RF4",
@@ -516,10 +516,10 @@
    "parts": {
     "rf4": 3
    },
-   "kg": 350.0,
+   "kg": 454.1,
    "group": "CR",
    "qty": 3,
-   "kg_each": 116.7
+   "kg_each": 151.4
   },
   {
    "mark": "KN1",
@@ -1554,7 +1554,7 @@
   },
   "c2-1": {
    "profile": "H-150x150x7x10",
-   "cut_mm": 3250,
+   "cut_mm": 3200,
    "ends": "milled base, cap plate under G1 (top of G1 at +4.19 in the plaster band)",
    "mark": "C2"
   },
@@ -1572,12 +1572,12 @@
   },
   "c3-1": {
    "profile": "H-150x150x7x10",
-   "cut_mm": 3250,
+   "cut_mm": 3200,
    "ends": "milled base, cap plate under G1 (top of G1 at +4.19 in the plaster band)",
    "mark": "C3"
   },
   "g1-1": {
-   "profile": "H-350x175x7x11",
+   "profile": "H-400x200x8x13",
    "cut_mm": 17300,
    "ends": "end plate to the back truss post flange at y 6.05, square on the columns; 1 shop CJP butt splice(s), stock 12 m",
    "mark": "G1"
@@ -1601,7 +1601,7 @@
    "mark": "SB"
   },
   "cp1": {
-   "profile": "RHS-200x100x4.5",
+   "profile": "RHS-200x100x6",
    "cut_mm": 2912,
    "ends": "square",
    "mark": "CP"
@@ -1637,13 +1637,13 @@
    "mark": "RF"
   },
   "rf3": {
-   "profile": "RHS-250x150x4.5",
+   "profile": "RHS-250x150x6",
    "cut_mm": 3882,
    "ends": "square",
    "mark": "RF"
   },
   "rf4": {
-   "profile": "RHS-250x150x4.5",
+   "profile": "RHS-250x150x6",
    "cut_mm": 3881,
    "ends": "square",
    "mark": "RF"

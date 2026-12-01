@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461376.2614930556
+2461376.296122685
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461376.2614930556
+2461376.296122685
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{28CB6C34-7AF5-49C6-9734-89FF243B22ED}
+{095A3CF9-1C4B-40BA-8C43-A994EF61C561}
   9
 $VERSIONGUID
   2
-{EA1589A7-71F3-45EF-AE88-3F11A9F2CFF6}
+{6BA0BED6-E81A-4A82-9C52-601E01E6DC27}
   9
 $EXTNAMES
 290
@@ -2299,11 +2299,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-BRACE
+S-BEAM
  70
 0
  62
-6
+3
   6
 Continuous
 370
@@ -2323,11 +2323,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-BEAM
+S-TRUSS-CHORD
  70
 0
  62
-3
+5
   6
 Continuous
 370
@@ -2347,11 +2347,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-TEXT
+S-COLUMN
  70
 0
  62
-7
+1
   6
 Continuous
 370
@@ -2371,11 +2371,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-TRUSS-CHORD
+S-STAIR
  70
 0
  62
-5
+210
   6
 Continuous
 370
@@ -2419,11 +2419,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-MISC
+S-TEXT
  70
 0
  62
-9
+7
   6
 Continuous
 370
@@ -2443,13 +2443,13 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-GRID
+S-RAFTER
  70
 0
  62
-252
+30
   6
-DASHDOT
+Continuous
 370
 -3
 390
@@ -2491,11 +2491,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-DIM
+S-MISC
  70
 0
  62
-7
+9
   6
 Continuous
 370
@@ -2508,150 +2508,6 @@ Continuous
 LAYER
   5
 93
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-BOLT
- 70
-0
- 62
-1
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-94
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-TRUSS-POST
- 70
-0
- 62
-5
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-95
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-TRUSS-DIAG
- 70
-0
- 62
-4
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-96
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-STAIR
- 70
-0
- 62
-210
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-97
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-COLUMN
- 70
-0
- 62
-1
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-98
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-ASSUMED
- 70
-0
- 62
-2
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-99
 330
 1
 100
@@ -2675,6 +2531,150 @@ Continuous
   0
 LAYER
   5
+94
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-BOLT
+ 70
+0
+ 62
+1
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+95
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-TRUSS-POST
+ 70
+0
+ 62
+5
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+96
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-ASSUMED
+ 70
+0
+ 62
+2
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+97
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-GRID
+ 70
+0
+ 62
+252
+  6
+DASHDOT
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+98
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-DIM
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+99
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-BRACE
+ 70
+0
+ 62
+6
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
 9A
 330
 1
@@ -2683,11 +2683,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-RAFTER
+S-TRUSS-DIAG
  70
 0
  62
-30
+4
   6
 Continuous
 370
@@ -15507,19 +15507,19 @@ AcDbPolyline
  70
 1
  10
-9.7625
+9.75
  20
 6.15
  10
-9.7625
+9.75
  20
 23.45
  10
-9.9375
+9.95
  20
 23.45
  10
-9.9375
+9.95
  20
 6.15
   0
@@ -15543,7 +15543,7 @@ AcDbText
  40
 0.08
   1
-G1-1 H-350x175x7x11
+G1-1 H-400x200x8x13
  11
 9.85
  21
@@ -15595,19 +15595,19 @@ AcDbPolyline
  70
 1
  10
-17.3625
+17.349999999999998
  20
 6.15
  10
-17.3625
+17.349999999999998
  20
 23.45
  10
-17.537499999999998
+17.55
  20
 23.45
  10
-17.537499999999998
+17.55
  20
 6.15
   0
@@ -15631,7 +15631,7 @@ AcDbText
  40
 0.08
   1
-G1-2 H-350x175x7x11
+G1-2 H-400x200x8x13
  11
 17.45
  21
@@ -15971,7 +15971,7 @@ AcDbText
  40
 0.08
   1
-CP1 RHS-200x100x4.5
+CP1 RHS-200x100x6
  11
 9.94
  21
@@ -16057,7 +16057,7 @@ AcDbText
  40
 0.08
   1
-CP2 RHS-200x100x4.5
+CP2 RHS-200x100x6
  11
 9.94
  21
@@ -16143,7 +16143,7 @@ AcDbText
  40
 0.08
   1
-CP3 RHS-200x100x4.5
+CP3 RHS-200x100x6
  11
 9.94
  21
@@ -16229,7 +16229,7 @@ AcDbText
  40
 0.08
   1
-CP4 RHS-200x100x4.5
+CP4 RHS-200x100x6
  11
 17.36
  21
@@ -16315,7 +16315,7 @@ AcDbText
  40
 0.08
   1
-CP5 RHS-200x100x4.5
+CP5 RHS-200x100x6
  11
 17.36
  21
@@ -16401,7 +16401,7 @@ AcDbText
  40
 0.08
   1
-CP6 RHS-200x100x4.5
+CP6 RHS-200x100x6
  11
 17.36
  21
@@ -16487,7 +16487,7 @@ AcDbText
  40
 0.08
   1
-CP7 RHS-200x100x4.5
+CP7 RHS-200x100x6
  11
 17.36
  21
@@ -16573,7 +16573,7 @@ AcDbText
  40
 0.08
   1
-CP8 RHS-200x100x4.5
+CP8 RHS-200x100x6
  11
 9.94
  21
@@ -17781,7 +17781,7 @@ AcDbText
  40
 0.08
   1
-RF9 RHS-250x150x4.5
+RF9 RHS-250x150x6
  11
 15.576500000000001
  21
@@ -17867,7 +17867,7 @@ AcDbText
  40
 0.08
   1
-RF10 RHS-250x150x4.5
+RF10 RHS-250x150x6
  11
 11.722999999999999
  21
@@ -17953,7 +17953,7 @@ AcDbText
  40
 0.08
   1
-RF11 RHS-250x150x4.5
+RF11 RHS-250x150x6
  11
 15.576500000000001
  21
@@ -18039,7 +18039,7 @@ AcDbText
  40
 0.08
   1
-RF12 RHS-250x150x4.5
+RF12 RHS-250x150x6
  11
 11.722999999999999
  21
@@ -18125,7 +18125,7 @@ AcDbText
  40
 0.08
   1
-RF13 RHS-250x150x4.5
+RF13 RHS-250x150x6
  11
 15.576500000000001
  21
@@ -18211,7 +18211,7 @@ AcDbText
  40
 0.08
   1
-RF14 RHS-250x150x4.5
+RF14 RHS-250x150x6
  11
 11.722999999999999
  21
@@ -39731,7 +39731,7 @@ AcDbLine
  11
 60.0
  21
--31.16
+-31.21
  31
 0.0
   0
@@ -39757,11 +39757,11 @@ AcDbPolyline
  10
 59.925
  20
--31.16
+-31.21
  10
 60.075
  20
--31.16
+-31.21
  10
 60.075
  20
@@ -39819,7 +39819,7 @@ AcDbLine
  11
 68.45
  21
--31.16
+-31.21
  31
 0.0
   0
@@ -39845,11 +39845,11 @@ AcDbPolyline
  10
 68.375
  20
--31.16
+-31.21
  10
 68.525
  20
--31.16
+-31.21
  10
 68.525
  20
@@ -39901,13 +39901,13 @@ AcDbLine
  10
 51.15
  20
--30.985
+-31.009999999999998
  30
 0.0
  11
 68.45
  21
--30.985
+-31.009999999999998
  31
 0.0
   0
@@ -39937,11 +39937,11 @@ AcDbPolyline
  10
 68.45
  20
--31.16
+-31.209999999999997
  10
 51.15
  20
--31.16
+-31.209999999999997
   0
 TEXT
   5
@@ -39963,7 +39963,7 @@ AcDbText
  40
 0.08
   1
-G1-1 H-350x175x7x11
+G1-1 H-400x200x8x13
  11
 59.75
  21
@@ -40105,7 +40105,7 @@ AcDbText
  40
 0.08
   1
-CP1 RHS-200x100x4.5
+CP1 RHS-200x100x6
  11
 55.476
  21
@@ -40191,7 +40191,7 @@ AcDbText
  40
 0.08
   1
-CP2 RHS-200x100x4.5
+CP2 RHS-200x100x6
  11
 59.825
  21
@@ -40277,7 +40277,7 @@ AcDbText
  40
 0.08
   1
-CP3 RHS-200x100x4.5
+CP3 RHS-200x100x6
  11
 64.175
  21
@@ -40363,7 +40363,7 @@ AcDbText
  40
 0.08
   1
-CP8 RHS-200x100x4.5
+CP8 RHS-200x100x6
  11
 68.525
  21
@@ -46327,7 +46327,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-01T06:16:33.717627+00:00
+1.4.5 @ 2026-12-01T07:06:25.146343+00:00
   0
 VISUALSTYLE
   5
@@ -52889,7 +52889,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-01T06:16:33.772361+00:00
+1.4.5 @ 2026-12-01T07:06:25.219409+00:00
   0
 ENDSEC
   0
