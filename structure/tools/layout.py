@@ -95,6 +95,14 @@ XN = list(GX.values()); JX = sorted(set([round(x, 3) for x in XN[1:-1]] + [round
 for x in JX:
     member('FJ', 'BAR-FLOOR', 'BAR', 'joist', [x, YF, ZB], [x, YB, ZB], 'H-250x125x6x9', '', 'ASSUMED', 'floor joist along y, extended fin plates to the chord webs')
     member('RJ', 'BAR-ROOF', 'BAR', 'joist', [x, YF, ZT], [x, YB, ZT], 'H-150x75x5x7', '', 'ASSUMED', 'roof joist along y (strut for the roof bracing)')
+# bar roof sheet lifted onto the joists (Surf 1 Dec 2026): DAE group_644 +0.76 m so the gutter sole (+7.20) sits on the joists; sheet 5 deg
+# from +7.95 (y 0.30) to +7.49 (y 5.55). Purlins along x on RHS stools at every joist crossing carry the sheet.
+ZS = lambda y: 7.95 - (0.46 / 5.25) * (y - 0.30)           # sheet underside
+for yp in (0.55, 1.75, 2.95, 4.15, 5.35):
+    zc = ZS(yp) - 0.05
+    member('RU', 'BAR-ROOF', 'BAR', 'purlin', [-1.60, yp, zc], [28.90, yp, zc], 'C-100x50x20x3.2', '', 'ASSUMED', f'bar roof purlin y {yp:.2f} on stools (sheet lifted onto the joists)')
+    for x in JX:
+        member('RT', 'BAR-ROOF', 'BAR', 'stool', [x, yp, 7.19], [x, yp, zc - 0.05], 'RHS-75x75x3.2', '', 'ASSUMED', f'roof stool on joist x {x:.2f}, h {zc - 0.05 - 7.19:.2f}')
 for x in (-1.75, 29.05):   # end walls: vertical X bracing (the ring end beams are pinned)
     member('EV', 'BAR-CROSS', 'BAR', 'brace', [x, YF, ZB], [x, YB, ZT], 'L-65x65x6', '', 'ASSUMED', 'end wall X brace (in the end wall cladding)')
     member('EV', 'BAR-CROSS', 'BAR', 'brace', [x, YB, ZB], [x, YF, ZT], 'L-65x65x6', '', 'ASSUMED', 'end wall X brace (in the end wall cladding)')

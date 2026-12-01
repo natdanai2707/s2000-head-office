@@ -75,6 +75,7 @@ CAND = {
     'CP': (['RHS-100x100x3.2', 'RHS-125x75x3.2', 'RHS-150x100x3.2', 'RHS-150x100x4.5', 'RHS-200x100x3.2', 'RHS-200x100x4.5', 'RHS-150x150x4.5', 'RHS-200x100x6', 'RHS-250x150x4.5', 'RHS-200x200x6'], True),
     'CP-R': (['RHS-100x100x3.2', 'RHS-125x75x3.2', 'RHS-150x100x3.2', 'RHS-150x100x4.5'], True),
     'SB': (['RHS-100x100x3.2', 'RHS-100x100x4.5'], True), 'TR': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2'], True),
+    'RU': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2'], True), 'RT': (['RHS-75x75x3.2', 'RHS-100x100x3.2'], True),
     'PU': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2', 'C-150x65x20x3.2'], True),
     'EC': (H('100x100x6x8', '125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12'), True),
     'XR': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5'], True), 'XW': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5'], True),
@@ -120,7 +121,7 @@ def bar_model():
     for m in M:
         if m['group'] != 'BAR' and m['mark'] not in ('C1',): continue
         g = dgroup(m)
-        if m['role'] in ('deck',): continue
+        if m['role'] in ('deck',) or m['mark'] in ('RU', 'RT'): continue      # sheet purlins + stools on the roof joists: checked locally (run_secondary)
         s = sec(P(g)) if g in PROF else sec(m['profile'])
         a, b = np.array(m['a']), np.array(m['b'])
         if m['role'] == 'chord':
@@ -384,6 +385,20 @@ def run_secondary():
             for mid in mp('RF', lambda m: not m.get('portal')): check_beam(mid, s, cn, fa[6], max(abs(fa[5]), abs(fa[11])), 0, max(abs(fa[1]), abs(fa[7])), 3.88, 1.1, 3.88 if cn.startswith('0.9') else 1.12)
     rf_react = {cn: float(sum(solr[c][2][Fr.node(pts[0])][2] * k for c, k in f.items())) for cn, f in rcomb.items()}
     dcheck('simple rafter ridge (L 7.72)', ['RF-S'], solr['D'][0][Fr.node(pts[1])][2] + solr['Lr'][0][Fr.node(pts[1])][2], 7.72 / 240, 'S D+Lr')
+    # ---------------- bar roof (sheet lifted onto the joists): purlins RU continuous over the joists (span 1.45, spacing 1.20, checked simply supported),
+    # stools RT = cantilever posts from the joist top flange: axial = purlin reaction, lateral = wind on the 0.76 m fascia above the ring (front line)
+    for m in M:
+        if m['mark'] == 'RU':
+            ss_beam(m['id'], sec(P('RU')), 1.45, Q['roof_D'] * 1.20, 0, Q['roof_Lr'] * 1.20, wW=-Q['Cp_roof'] * QW * 1.20, Lb_top=0, Lb_unb=1.45,
+                    limL=180, limT=180, name='bar roof purlin RU', groups=['RU'])
+    sT = sec(P('RT')); swU = sec(P('RU'))['kgm'] * G
+    for m in M:
+        if m['mark'] == 'RT':
+            h = max(m['L'], 0.1); A = 1.20 * 1.45; Fw = QW * Q['Cp_wall'] * 0.76 * 1.45 if m['a'][1] < 1.0 else QW * 0.2 * 0.30 * 1.45
+            for cn, N, H_ in (('1.2D+1.6Lr', -(1.2 * (Q['roof_D'] * A + swU * 1.45) + 1.6 * Q['roof_Lr'] * A), 0.0),
+                              ('1.2D+1.0W+0.5Lr', -(1.2 * Q['roof_D'] * A + 0.5 * Q['roof_Lr'] * A), Fw),
+                              ('0.9D+1.0W', 0.9 * Q['roof_D'] * A * 0 - (0.9 * Q['roof_D'] * A) - Q['Cp_roof'] * QW * A, Fw)):
+                check_beam(m['id'], sT, cn, N, H_ * h, 0, H_, 2 * h, 2 * h, 2 * h)
     # ---------------- purlins (span 4.80, spacing 1.12; uplift: inner flange unbraced, sag rod at mid)
     for m in M:
         if m['mark'] == 'PU':

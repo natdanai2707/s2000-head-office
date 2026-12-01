@@ -4,45 +4,47 @@
 
 | Group | STOP 1 | Final | u max | defl | governing |
 |---|---|---|---|---|---|
-| KP | C-100x50x20x3.2 | C-100x50x20x3.2 | 0.89 | 0.70 | H1-1b (C) / 1.2D+1.6Lr |
-| RB | L-40x40x4 | L-40x40x4 | 0.86 | 0.00 | D3 tension (U 0.6) / U4 1.2D+W+L+0.5Lr (+y) |
-| EV | L-40x40x4 | L-40x40x4 | 0.80 | 0.00 | D3 tension (U 0.6) / U4 1.2D+W+L+0.5Lr (+y) |
-| EB | H-200x100x5.5x8 | H-200x100x5.5x8 | 0.78 | 0.07 | H1-1b (C) / 1.2D+1.6Lr |
-| B4 | H-150x150x7x10 | H-150x150x7x10 | 0.78 | 0.55 | H1-1b (C) / 1.4D |
+| KP | C-150x50x20x3.2 | C-100x50x20x3.2 | 0.89 | 0.70 | H1-1b (C) / 1.2D+1.6Lr |
+| RB | L-65x65x6 | L-40x40x4 | 0.86 | 0.00 | D3 tension (U 0.6) / U4 1.2D+W+L+0.5Lr (+y) |
+| EV | L-65x65x6 | L-40x40x4 | 0.80 | 0.00 | D3 tension (U 0.6) / U4 1.2D+W+L+0.5Lr (+y) |
+| EB | H-400x200x8x13 | H-200x100x5.5x8 | 0.78 | 0.07 | H1-1b (C) / 1.2D+1.6Lr |
+| B4 | H-200x200x8x12 | H-150x150x7x10 | 0.78 | 0.55 | H1-1b (C) / 1.4D |
 | PU | C-100x50x20x3.2 | C-100x50x20x3.2 | 0.78 | 0.90 | H1-1b (C) / 1.2D+1.6Lr+L |
-| RING | H-294x200x8x12 | H-294x200x8x12 | 0.77 | 0.30 | H1-1b (C) / U2 1.2D+1.6L+0.5Lr (all) |
-| KF | H-200x100x5.5x8 | H-200x100x5.5x8 | 0.77 | 0.99 | H1-1b (C) / 1.2D+W(down)+0.5Lr |
-| CP | RHS-200x200x6 | RHS-200x100x6 | 0.76 | 0.57 | H1-1b (C) / 1.2D+1.6Lr (+EB bracket) |
-| MS | RHS-250x150x4.5 | RHS-250x150x4.5 | 0.75 | 0.41 | H3 flexure + torsion / 1.2D+1.6L |
-| DG-F | H-175x175x7.5x11 | H-175x175x7.5x11 | 0.73 | 0.11 | H1-1a (C) / U2 1.2D+1.6L+0.5Lr (all) |
-| RF-P | RHS-150x100x3.2 | RHS-150x100x3.2 | 0.70 | 0.57 | H1-1b (T) / 1.2D+1.6Lr |
-| C4 | H-125x125x6.5x9 | H-125x125x6.5x9 | 0.69 | 0.17 | H1-1a (C) / U2 1.2D+1.6L+0.5Lr (ends) |
-| FJ | H-244x175x7x11 | H-244x175x7x11 | 0.69 | 0.70 | H1-1b (T) / U2 1.2D+1.6L+0.5Lr (ends) |
-| AD | L-40x40x4 | L-40x40x4 | 0.66 | 0.92 | D3 tension (U 0.6) / U2 1.2D+1.6L+0.5Lr (ends) |
-| RJ | H-100x100x6x8 | H-100x100x6x8 | 0.64 | 0.85 | H1-1b (C) / U3 1.2D+1.6Lr+L |
-| EC | H-100x100x6x8 | H-100x100x6x8 | 0.60 | 0.00 | H1-1a (C) / 1.2D+1.6Lr |
-| G1 | H-400x200x8x13 | H-400x200x8x13 | 0.60 | 0.50 | H1-1b (C) / 1.2D+1.6Lr+L |
-| RF-S | RHS-250x150x6 | RHS-250x150x6 | 0.57 | 0.83 | H1-1b (C) / 1.2D+1.6Lr |
-| KC | H-300x150x6.5x9 | H-300x150x6.5x9 | 0.57 | 0.99 | H1-1b (C) / 1.2D+W(down)+0.5Lr |
-| AB | H-150x75x5x7 | H-150x75x5x7 | 0.55 | 0.00 | H1-1b (C) / U2 1.2D+1.6L+0.5Lr (all) |
-| PS-B | H-125x125x6.5x9 | H-125x125x6.5x9 | 0.52 | 0.04 | H1-1a (C) / U2 1.2D+1.6L+0.5Lr (all) |
+| RING | H-390x300x10x16 | H-294x200x8x12 | 0.77 | 0.30 | H1-1b (C) / U2 1.2D+1.6L+0.5Lr (all) |
+| KF | RHS-200x100x3.2 | H-200x100x5.5x8 | 0.77 | 0.99 | H1-1b (C) / 1.2D+W(down)+0.5Lr |
+| CP | RHS-150x100x4.5 | RHS-200x100x6 | 0.76 | 0.57 | H1-1b (C) / 1.2D+1.6Lr (+EB bracket) |
+| MS | RHS-300x100x9 | RHS-250x150x4.5 | 0.75 | 0.41 | H3 flexure + torsion / 1.2D+1.6L |
+| DG-F | H-200x200x8x12 | H-175x175x7.5x11 | 0.73 | 0.11 | H1-1a (C) / U2 1.2D+1.6L+0.5Lr (all) |
+| RF-P | RHS-150x100x4.5 | RHS-150x100x3.2 | 0.70 | 0.57 | H1-1b (T) / 1.2D+1.6Lr |
+| C4 | H-150x150x7x10 | H-125x125x6.5x9 | 0.69 | 0.17 | H1-1a (C) / U2 1.2D+1.6L+0.5Lr (ends) |
+| FJ | H-250x125x6x9 | H-244x175x7x11 | 0.69 | 0.70 | H1-1b (T) / U2 1.2D+1.6L+0.5Lr (ends) |
+| AD | L-65x65x6 | L-40x40x4 | 0.66 | 0.92 | D3 tension (U 0.6) / U2 1.2D+1.6L+0.5Lr (ends) |
+| RJ | H-150x75x5x7 | H-100x100x6x8 | 0.64 | 0.85 | H1-1b (C) / U3 1.2D+1.6Lr+L |
+| EC | H-150x150x7x10 | H-100x100x6x8 | 0.60 | 0.00 | H1-1a (C) / 1.2D+1.6Lr |
+| G1 | H-200x100x5.5x8 | H-400x200x8x13 | 0.60 | 0.50 | H1-1b (C) / 1.2D+1.6Lr+L |
+| RF-S | RHS-150x100x4.5 | RHS-250x150x6 | 0.57 | 0.83 | H1-1b (C) / 1.2D+1.6Lr |
+| KC | RHS-150x150x4.5 | H-300x150x6.5x9 | 0.57 | 0.99 | H1-1b (C) / 1.2D+W(down)+0.5Lr |
+| AB | H-200x100x5.5x8 | H-150x75x5x7 | 0.55 | 0.00 | H1-1b (C) / U2 1.2D+1.6L+0.5Lr (all) |
+| PS-B | H-200x200x8x12 | H-125x125x6.5x9 | 0.52 | 0.04 | H1-1a (C) / U2 1.2D+1.6L+0.5Lr (all) |
 | KK | RHS-100x100x3.2 | RHS-100x100x3.2 | 0.50 | 0.99 | D2/E3 axial (pinned brace) / 1.2D+W(down)+0.5Lr |
-| MP | PIPE-89.1x3.2 | PIPE-89.1x3.2 | 0.50 | 0.36 | H1-1a (C) / 1.2D+1.6L |
-| DG-B | H-125x125x6.5x9 | H-125x125x6.5x9 | 0.42 | 0.04 | H1-1a (C) / U4 1.2D+W+L+0.5Lr (+y) |
-| PM-B | H-150x150x7x10 | H-150x150x7x10 | 0.40 | 0.17 | H1-1b (C) / U2 1.2D+1.6L+0.5Lr (all) |
-| C12 | H-150x150x7x10 | H-150x150x7x10 | 0.39 | 0.17 | H1-1a (C) / U2 1.2D+1.6L+0.5Lr (all) |
-| CP-R | RHS-100x100x3.2 | RHS-100x100x3.2 | 0.36 | 0.02 | H1-1b (C) / 0.9D+W |
-| XR | L-40x40x4 | L-40x40x4 | 0.32 | 0.00 | D3 tension (U 0.6) / W |
-| V-F | H-175x175x7.5x11 | H-175x175x7.5x11 | 0.31 | 0.17 | H1-1b (C) / U2 1.2D+1.6L+0.5Lr (all) |
-| KN | RHS-75x75x3.2 | RHS-75x75x3.2 | 0.30 | 0.57 | D2/E3 axial (pinned brace) / 1.2D+1.6Lr |
+| MP | PIPE-114.3x4.5 | PIPE-89.1x3.2 | 0.50 | 0.36 | H1-1a (C) / 1.2D+1.6L |
+| DG-B | H-200x200x8x12 | H-125x125x6.5x9 | 0.42 | 0.04 | H1-1a (C) / U4 1.2D+W+L+0.5Lr (+y) |
+| PM-B | H-300x300x10x15 | H-150x150x7x10 | 0.40 | 0.17 | H1-1b (C) / U2 1.2D+1.6L+0.5Lr (all) |
+| C12 | H-300x300x10x15 | H-150x150x7x10 | 0.39 | 0.17 | H1-1a (C) / U2 1.2D+1.6L+0.5Lr (all) |
+| CP-R | RHS-150x100x4.5 | RHS-100x100x3.2 | 0.36 | 0.02 | H1-1b (C) / 0.9D+W |
+| XR | L-50x50x5 | L-40x40x4 | 0.32 | 0.00 | D3 tension (U 0.6) / W |
+| V-F | H-300x300x10x15 | H-175x175x7.5x11 | 0.31 | 0.17 | H1-1b (C) / U2 1.2D+1.6L+0.5Lr (all) |
+| KN | RHS-100x100x3.2 | RHS-75x75x3.2 | 0.30 | 0.57 | D2/E3 axial (pinned brace) / 1.2D+1.6Lr |
 | SB | RHS-100x100x3.2 | RHS-100x100x3.2 | 0.18 | 0.05 | H1-1b (C) / 0.9D+W |
-| XW | L-40x40x4 | L-40x40x4 | 0.17 | 0.00 | D3 tension (U 0.6) / W |
+| XW | L-50x50x5 | L-40x40x4 | 0.17 | 0.00 | D3 tension (U 0.6) / W |
 | AE | H-150x75x5x7 | H-150x75x5x7 | 0.17 | 0.00 | H1-1b (T) / U4 1.2D+W+L+0.5Lr (-y) |
 | SO | PL-1470x6 | PL-1470x6 | 0.13 | 0.06 | F11 plate flexure (helical beam x1.3) / 1.2D+1.6L |
 | SI | PL-1270x6 | PL-1270x6 | 0.13 | 0.06 | F11 plate flexure (helical beam x1.3) / 1.2D+1.6L |
-| TR | C-100x50x20x3.2 | C-100x50x20x3.2 | 0.11 | 0.05 | H1-1b (C) / 1.2D+1.6Lr+L |
+| TR | C-150x50x20x3.2 | C-100x50x20x3.2 | 0.11 | 0.05 | H1-1b (C) / 1.2D+1.6Lr+L |
+| RU | C-100x50x20x3.2 | C-100x50x20x3.2 | 0.10 | 0.04 | H1-1b (C) / 1.2D+1.6Lr+L |
+| RT | RHS-75x75x3.2 | RHS-75x75x3.2 | 0.09 | 0.00 | H1-1b (C) / 1.2D+1.0W+0.5Lr |
 | C3 | H-150x150x7x10 | H-150x150x7x10 | 0.09 | 0.00 | H1-1b (C) / 1.2D+1.6Lr |
-| AP | RHS-100x100x3.2 | RHS-100x100x3.2 | 0.03 | 0.00 | H1-1b (C) / U3 1.2D+1.6Lr+L |
+| AP | RHS-100x100x4.5 | RHS-100x100x3.2 | 0.03 | 0.00 | H1-1b (C) / U3 1.2D+1.6Lr+L |
 
 ## Top 5 utilisation
 
@@ -87,9 +89,11 @@
 | sill SB (wind) total (L 4.35) | 1.1 | 24.2 | 0.05 |
 | front cantilever tip x -1.75 (L 5.8) S1 D+L (ends) | 2.0 | 48.3 | 0.04 |
 | back cantilever tip x 29.05 (L 11.6) S1 D+L (all) | 4.0 | 96.7 | 0.04 |
+| bar roof purlin RU total (L 1.45) | 0.3 | 8.1 | 0.04 |
 | trimmer TR live (L 1.82) | 0.3 | 10.1 | 0.03 |
 | back cantilever tip x -1.75 (L 11.6) S1 D+L (all) | 2.3 | 96.7 | 0.02 |
 | gable ridge post CP-R (wind) total (L 3.24) | 0.4 | 18.0 | 0.02 |
+| bar roof purlin RU live (L 1.45) | 0.1 | 8.1 | 0.02 |
 | back beam B4 live (L 7.60) | 0.0 | 21.1 | 0.00 |
 | gable ridge post CP-R (wind) live (L 3.24) | 0.0 | 18.0 | 0.00 |
 
@@ -103,6 +107,7 @@ Floor joist fn 6.5 Hz, main stair 12.3 Hz, spiral 21.4 Hz.
 - **KP3** Carport knee brace: gusset PL12 each end, 2-M20 8.8 (x20), u 0.71: 2 x PL12x200x200 gussets, 4-M20 per brace
 - **KP1** Carport purlin on frame beam: cleat L75x75x6, 2-M12 (x60), u 0.16: L75x75x6x100 cleat, 2-M12
 - **BP3** End column EC base, pinned: PL16x250x250, 4-M16 cast-in anchors (x2), u 0.10: PL16x250x250, 4-M16 cast-in anchors L 300
+- **RT1** Bar roof stool: RHS-75x75x3.2 welded to the joist top flange, cap PL8 + 2-M12 to purlin RU (x105), u 0.20: PL8x100x150 cap, 2-M12 4.6, fillet 4 all round
 - **CR12** Eave beam bracket at the portal post head: RHS stub + seat PL12, 2-M16 (x8), u 0.25: RHS-100x100x3.2 x 350 stub, PL12x150x200 seat, 2-M16 8.8
 - **PB1** Chord bearing on RC pier: base plate on grout, PL16 stool, cap bolted to the chord bottom flange (pier 10/A slotted) (x2), u 0.41: PL30x300x450 base, 2 x PL16 stool webs, PL20x250x300 cap, 4-M24 anchors, 4-M20
 - **TN1** Truss node (shop): posts and diagonals fillet welded all round to the chord flange; web stiffener on the outer side, extended fin plate of the joist on the inner side (x80), u 0.63: fillet 6 all round, mitred ends, no stiffener (inner joist fin plate)

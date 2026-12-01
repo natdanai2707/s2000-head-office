@@ -4,6 +4,7 @@ Also dumps every non-steel triangle grouped by material type for clash work (arc
 import os, sys, pickle, collections
 import numpy as np, collada
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'design', 'tools')); import arch_changes
 SRC = os.path.join(ROOT, 'design', 'source', 'S2000_HQ_lite3.dae')
 INCH = 0.0254; X_FRONT = 246.357; Y_BAR0 = 117.886; Z_ROAD = 18.80; BAR_X0 = -1.90
 def to_local(P): return np.stack([P[..., 1] - Y_BAR0 + BAR_X0, X_FRONT - P[..., 0], P[..., 2] - Z_ROAD], -1)
@@ -29,7 +30,7 @@ def walk(node, M, path):
                 V = to_local((t.vertex[t.vertex_index] @ M[:3, :3].T + M[:3, 3]) * INCH)
                 if V[..., 2].max() > 40: continue
                 mid = mm.get(p.material, ''); name = MN.get(mid, '')
-                key = '/'.join(path)
+                key = '/'.join(path); V = arch_changes.apply(key, V)      # agreed architecture changes (design/tools/arch_changes.py)
                 if name in STEEL: steel[key].append(V)
                 else:
                     n = np.cross(V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]); nz = n[:, 2] / (np.linalg.norm(n, axis=1) + 1e-12)

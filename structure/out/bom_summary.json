@@ -1,12 +1,12 @@
 {
- "total_kg": 41340.1,
- "members_kg": 39252.0,
- "plates_kg": 2088.1,
- "bolts_kg": 321.0,
- "paint_m2": 1469.4,
- "weld_m": 271.3,
+ "total_kg": 42681.7,
+ "members_kg": 40494.9,
+ "plates_kg": 2186.8,
+ "bolts_kg": 329.9,
+ "paint_m2": 1559.2,
+ "weld_m": 302.8,
  "by_group": {
-  "Bar 2F truss": 22009.6,
+  "Bar 2F truss": 23351.2,
   "Common roof": 9099.4,
   "Carports": 5417.2,
   "Spiral stair": 4032.2,
@@ -15,8 +15,8 @@
  "by_section": [
   {
    "section": "C-100x50x20x3.2",
-   "L": 500.3,
-   "kg": 3016.8
+   "L": 652.8,
+   "kg": 3936.3
   },
   {
    "section": "H-100x100x6x8",
@@ -145,9 +145,9 @@
   },
   {
    "section": "RHS-75x75x3.2",
-   "L": 10.2,
-   "kg": 73.6
+   "L": 55.1,
+   "kg": 397.0
   }
  ],
- "n_bolts": 1022
+ "n_bolts": 1232
 }

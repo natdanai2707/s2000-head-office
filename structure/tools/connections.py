@@ -108,6 +108,13 @@ for m in M:
     if m['mark'] == 'EC':
         x, y, z = m['a']
         inst('BP3', [m['id']], [x, y, z], [plate([x, y, z - 0.008], X, Y, 250, 250, 16, 'BP-250')] + bolts([x, y, z - 0.10], X, Y, Z, 2, 2, 170, 170, 16, 200, '8.8', 'AB') + [weld(6, 600)])
+# RT1: bar roof stool (sheet lifted onto the joists): RHS-75 welded all round to the joist top flange, cap PL8x100x150 + 2-M12 to the purlin
+T('RT1', title='Bar roof stool: RHS-75x75x3.2 welded to the joist top flange, cap PL8 + 2-M12 to purlin RU', demand=dict(N=6, H=0.8),
+  calc=['N <= 6 kN, H <= 0.8 kN (wind on the 0.76 m fascia, front line); fillet 4 all round RHS 75: 0.75 x 0.6 x 480 x 0.7 x 4 x 300 / 1e3 = 181 kN',
+        '2-M12 4.6 in shear/tension on the purlin web cleat: 2 x 15 kN'], util=0.20, parts_txt='PL8x100x150 cap, 2-M12 4.6, fillet 4 all round')
+for m in M:
+    if m['mark'] == 'RT':
+        q = m['b']; inst('RT1', [m['id']], q, [plate(np.add(q, [0, 0, 0.004]), X, Y, 100, 150, 8, 'CAP')] + bolts(np.add(q, [0, 0, 0.008]), X, Y, Z, 1, 2, 0, 90, 12, 35, '4.6') + [weld(4, 300)])
 # CR12: eave beam seated on a bracket at the portal post head (the round pipes on the wing roof are downpipes, not columns)
 T('CR12', title='Eave beam bracket at the portal post head: RHS stub + seat PL12, 2-M16', demand=dict(Ru=8, e=0.35),
   calc=['bracket RHS-100x100x3.2 x 350 welded to the post face (fillet 5 all round), seat PL12x150x200, EB bottom flange 2-M16 8.8',

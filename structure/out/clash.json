@@ -969,210 +969,6 @@
   "fix": "drop ceiling below steel or box out around the member"
  },
  {
-  "steel": "RB1 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   8.57,
-   3.8,
-   6.89
-  ],
-  "pen_mm": 216,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   8.57,
-   3.8,
-   6.89
-  ],
-  "pen_mm": 216,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB2 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   8.57,
-   3.8,
-   6.89
-  ],
-  "pen_mm": 216,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB2 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   8.57,
-   3.8,
-   6.89
-  ],
-  "pen_mm": 216,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB3 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 216,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB3 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 216,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB4 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 216,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB4 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 216,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB5 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 216,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB5 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 216,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB6 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 216,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB6 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 216,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
   "steel": "RF9 (RF3/rf3) RHS-250x150x6",
   "kind": "member",
   "mark": "RF",
@@ -1392,720 +1188,6 @@
   "status": "hard",
   "note": "",
   "fix": "drop ceiling below steel or box out around the member"
- },
- {
-  "steel": "RJ1 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   13.65,
-   2.93,
-   6.96
-  ],
-  "pen_mm": 102,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ1 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   13.65,
-   2.93,
-   6.96
-  ],
-  "pen_mm": 102,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ2 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   13.65,
-   2.93,
-   6.96
-  ],
-  "pen_mm": 102,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ2 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   13.65,
-   2.93,
-   6.96
-  ],
-  "pen_mm": 102,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ3 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   13.65,
-   2.93,
-   6.96
-  ],
-  "pen_mm": 102,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ3 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   13.65,
-   2.93,
-   6.96
-  ],
-  "pen_mm": 102,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ4 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   13.65,
-   2.93,
-   6.96
-  ],
-  "pen_mm": 102,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ4 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   13.65,
-   2.93,
-   6.96
-  ],
-  "pen_mm": 102,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ5 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ5 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ6 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ6 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ7 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ7 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ8 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ8 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ9 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ9 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ10 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ10 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ11 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ11 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ12 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ12 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ13 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ13 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ14 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ14 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ15 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ15 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ16 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ16 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ17 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ17 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ18 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ18 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ19 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ19 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ20 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ20 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ21 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "ceiling: SketchUp/group_644 [material]",
-  "type": "ceiling",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ21 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "slab: SketchUp/group_644 [material_32]",
-  "type": "slab",
-  "loc": [
-   18.73,
-   2.05,
-   7.04
-  ],
-  "pen_mm": 102,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
  },
  {
   "steel": "BC2-1 (TB1/bc2-1) H-294x200x8x12",
@@ -2431,176 +1513,6 @@
   "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
  },
  {
-  "steel": "RB1-2 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.88,
-   6.81
-  ],
-  "pen_mm": 81,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-2 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.88,
-   6.81
-  ],
-  "pen_mm": 81,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-6 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.88,
-   7.0
-  ],
-  "pen_mm": 81,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-6 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.88,
-   7.0
-  ],
-  "pen_mm": 81,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-7 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.88,
-   7.0
-  ],
-  "pen_mm": 81,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-7 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.88,
-   7.0
-  ],
-  "pen_mm": 81,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-10 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   23.82,
-   5.88,
-   6.97
-  ],
-  "pen_mm": 81,
-  "ntri": 4,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-10 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   23.82,
-   5.88,
-   6.97
-  ],
-  "pen_mm": 81,
-  "ntri": 4,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-11 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.88,
-   7.0
-  ],
-  "pen_mm": 81,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-11 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.88,
-   7.0
-  ],
-  "pen_mm": 81,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
   "steel": "CR5-60 PL8x150x150",
   "kind": "plate",
   "mark": "CR5",
@@ -2635,74 +1547,6 @@
   "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
  },
  {
-  "steel": "RB1-1 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   3.48,
-   0.43,
-   6.93
-  ],
-  "pen_mm": 76,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-1 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   3.48,
-   0.43,
-   6.93
-  ],
-  "pen_mm": 76,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-3 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   3.48,
-   5.88,
-   6.87
-  ],
-  "pen_mm": 76,
-  "ntri": 4,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-3 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   3.48,
-   5.88,
-   6.87
-  ],
-  "pen_mm": 76,
-  "ntri": 4,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
   "steel": "CR5-62 PL8x150x150",
   "kind": "plate",
   "mark": "CR5",
@@ -2718,176 +1562,6 @@
   "status": "hard",
   "note": "",
   "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
- },
- {
-  "steel": "RB1-4 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   0.3,
-   6.93
-  ],
-  "pen_mm": 74,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-4 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   0.3,
-   6.93
-  ],
-  "pen_mm": 74,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-5 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 74,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-5 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 74,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-8 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 74,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-8 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 74,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-9 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 74,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-9 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 74,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-12 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   23.82,
-   0.43,
-   6.99
-  ],
-  "pen_mm": 74,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1-12 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   23.82,
-   0.43,
-   6.99
-  ],
-  "pen_mm": 74,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
  },
  {
   "steel": "AE1 (AN1/ae1) H-150x75x5x7",
@@ -3060,1434 +1734,6 @@
   "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
  },
  {
-  "steel": "FP2-2 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   6.93
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-2 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   6.93
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-4 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   5.9,
-   6.99
-  ],
-  "pen_mm": 48,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-4 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   5.9,
-   6.99
-  ],
-  "pen_mm": 48,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-6 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   5.9,
-   6.99
-  ],
-  "pen_mm": 48,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-6 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   5.9,
-   6.99
-  ],
-  "pen_mm": 48,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-8 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   5.9,
-   6.99
-  ],
-  "pen_mm": 48,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-8 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   5.9,
-   6.99
-  ],
-  "pen_mm": 48,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-10 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-10 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-12 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-12 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-14 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-14 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-16 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-16 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-18 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-18 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-20 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-20 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-22 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-22 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-24 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-24 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-26 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-26 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-28 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-28 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-30 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-30 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-32 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-32 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-34 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-34 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-36 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-36 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-38 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-38 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-40 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-40 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-42 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-42 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.06
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-1 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   0.3,
-   6.93
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-1 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   0.3,
-   6.93
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-3 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   0.3,
-   6.99
-  ],
-  "pen_mm": 47,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-3 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   0.3,
-   6.99
-  ],
-  "pen_mm": 47,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-5 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   0.3,
-   6.99
-  ],
-  "pen_mm": 47,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-5 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   0.3,
-   6.99
-  ],
-  "pen_mm": 47,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-7 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   0.3,
-   6.99
-  ],
-  "pen_mm": 47,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-7 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   0.3,
-   6.99
-  ],
-  "pen_mm": 47,
-  "ntri": 2,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-9 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-9 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-11 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-11 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-13 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-13 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-15 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-15 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-17 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-17 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-19 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-19 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-21 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-21 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-23 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-23 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-25 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-25 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-27 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-27 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-29 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-29 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-31 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-31 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-33 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-33 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-35 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-35 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-37 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-37 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-39 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-39 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-41 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "FP2-41 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.06
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
   "steel": "FP3-3 PL10x200x200",
   "kind": "plate",
   "mark": "FP3",
@@ -4607,720 +1853,6 @@
   "fix": "adjust architectural element or member position"
  },
  {
-  "steel": "RJ1 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   4.02,
-   6.94
-  ],
-  "pen_mm": 35,
-  "ntri": 6,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ1 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   4.02,
-   6.94
-  ],
-  "pen_mm": 35,
-  "ntri": 6,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ2 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   4.02,
-   6.94
-  ],
-  "pen_mm": 35,
-  "ntri": 6,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ2 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   4.02,
-   6.94
-  ],
-  "pen_mm": 35,
-  "ntri": 6,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ3 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   14.67,
-   3.65,
-   6.98
-  ],
-  "pen_mm": 35,
-  "ntri": 5,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ3 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   14.67,
-   3.65,
-   6.98
-  ],
-  "pen_mm": 35,
-  "ntri": 5,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ4 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   14.67,
-   3.65,
-   6.98
-  ],
-  "pen_mm": 35,
-  "ntri": 5,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ4 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   14.67,
-   3.65,
-   6.98
-  ],
-  "pen_mm": 35,
-  "ntri": 5,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ5 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   14.67,
-   3.65,
-   6.98
-  ],
-  "pen_mm": 35,
-  "ntri": 5,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ5 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   14.67,
-   3.65,
-   6.98
-  ],
-  "pen_mm": 35,
-  "ntri": 5,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ6 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ6 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ7 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ7 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ8 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ8 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ9 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ9 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ10 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ10 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ11 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ11 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ12 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ12 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ13 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ13 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ14 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ14 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ15 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ15 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ16 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ16 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ17 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ17 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ18 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ18 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ19 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ19 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ20 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ20 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ21 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RJ21 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   4.02,
-   7.02
-  ],
-  "pen_mm": 35,
-  "ntri": 3,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
   "steel": "CR2-1 PL16x200x330",
   "kind": "plate",
   "mark": "CR2",
@@ -5421,210 +1953,6 @@
   "status": "hard",
   "note": "",
   "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
- },
- {
-  "steel": "RB1 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.85,
-   6.69
-  ],
-  "pen_mm": 28,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB1 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.85,
-   6.69
-  ],
-  "pen_mm": 28,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB2 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.85,
-   6.69
-  ],
-  "pen_mm": 28,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB2 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.85,
-   6.69
-  ],
-  "pen_mm": 28,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB3 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.85,
-   6.94
-  ],
-  "pen_mm": 28,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB3 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.85,
-   6.94
-  ],
-  "pen_mm": 28,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB4 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.85,
-   6.94
-  ],
-  "pen_mm": 28,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB4 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.85,
-   6.94
-  ],
-  "pen_mm": 28,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB5 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.85,
-   6.94
-  ],
-  "pen_mm": 28,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB5 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.85,
-   6.94
-  ],
-  "pen_mm": 28,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB6 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.85,
-   6.94
-  ],
-  "pen_mm": 28,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
- },
- {
-  "steel": "RB6 (RB1/rb1) L-40x40x4",
-  "kind": "member",
-  "mark": "RB",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.85,
-   6.94
-  ],
-  "pen_mm": 28,
-  "ntri": 1,
-  "status": "hard",
-  "note": "",
-  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
  },
  {
   "steel": "KN2 (KN1/kn1) RHS-75x75x3.2",
@@ -6896,6 +3224,390 @@
   "note": "column hidden in the existing wall (G14)"
  },
  {
+  "steel": "RB1-1 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   3.48,
+   0.43,
+   7.18
+  ],
+  "pen_mm": 76,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-1 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   3.48,
+   0.43,
+   7.18
+  ],
+  "pen_mm": 76,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-3 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   0.43,
+   5.56,
+   7.09
+  ],
+  "pen_mm": 76,
+  "ntri": 5,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-3 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   0.43,
+   5.56,
+   7.09
+  ],
+  "pen_mm": 76,
+  "ntri": 5,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-4 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 74,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-4 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 74,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-5 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 74,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-5 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 74,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-8 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 74,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-8 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 74,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-9 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 74,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-9 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 74,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-12 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   23.82,
+   0.43,
+   7.37
+  ],
+  "pen_mm": 74,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-12 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   23.82,
+   0.43,
+   7.37
+  ],
+  "pen_mm": 74,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-2 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 73,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-2 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 73,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-6 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 73,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-6 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 73,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-7 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 73,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-7 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 73,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-10 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   26.87,
+   5.56,
+   7.16
+  ],
+  "pen_mm": 73,
+  "ntri": 5,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-10 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   26.87,
+   5.56,
+   7.16
+  ],
+  "pen_mm": 73,
+  "ntri": 5,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-11 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 73,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-11 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 73,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
   "steel": "AE1 (AN1/ae1) H-150x75x5x7",
   "kind": "member",
   "mark": "AE",
@@ -6990,6 +3702,1350 @@
   "ntri": 2,
   "status": "expected",
   "note": "column hidden in the existing wall (G14)"
+ },
+ {
+  "steel": "FP2-2 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-2 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-4 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-4 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-6 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-6 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-8 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-8 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-10 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-10 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-12 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-12 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-14 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-14 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-16 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-16 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-18 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-18 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-20 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-20 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-22 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-22 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-24 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-24 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-26 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-26 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-28 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-28 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-30 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-30 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   7.18
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-32 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   7.37
+  ],
+  "pen_mm": 48,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-32 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   7.37
+  ],
+  "pen_mm": 48,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-34 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   7.57
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-34 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   7.57
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-36 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   7.57
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-36 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   7.57
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-38 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   7.57
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-38 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   7.57
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-40 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   7.57
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-40 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   7.57
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-42 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   7.57
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-42 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   7.57
+  ],
+  "pen_mm": 48,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-1 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-1 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-3 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-3 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-5 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-5 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-7 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-7 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-9 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-9 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-11 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-11 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-13 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-13 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-15 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-15 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-17 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-17 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-19 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-19 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-21 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-21 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-23 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-23 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-25 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-25 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-27 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-27 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-29 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-29 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   7.18
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-31 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   7.37
+  ],
+  "pen_mm": 47,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-31 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   7.37
+  ],
+  "pen_mm": 47,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-33 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.57
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-33 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.57
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-35 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.57
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-35 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.57
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-37 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.57
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-37 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.57
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-39 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.57
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-39 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.57
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-41 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.57
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-41 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.57
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP3-3 PL10x200x200",
@@ -7534,6 +5590,678 @@
   "ntri": 2,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "RJ1 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ1 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ2 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ2 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ3 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ3 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ4 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ4 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ5 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ5 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ6 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ6 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ7 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ7 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ8 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ8 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ9 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ9 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ10 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ10 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ11 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ11 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ12 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ12 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ13 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ13 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ14 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ14 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   7.18
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ15 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   3.1,
+   7.37
+  ],
+  "pen_mm": 35,
+  "ntri": 4,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ15 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   3.1,
+   7.37
+  ],
+  "pen_mm": 35,
+  "ntri": 4,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ16 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   3.1,
+   7.37
+  ],
+  "pen_mm": 35,
+  "ntri": 4,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ16 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   3.1,
+   7.37
+  ],
+  "pen_mm": 35,
+  "ntri": 4,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ17 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   7.57
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ17 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   7.57
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ18 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   7.57
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ18 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   7.57
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ19 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   7.57
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ19 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   7.57
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ20 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   7.57
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ20 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   7.57
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ21 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   7.57
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ21 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   7.57
+  ],
+  "pen_mm": 35,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
  },
  {
   "steel": "AD1-2 PL8x150x150",

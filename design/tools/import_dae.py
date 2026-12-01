@@ -86,6 +86,9 @@ for path, mid, V in prims:
     if zmax > 40: continue                                   # stray geometry floating at +54 m in the SketchUp file
     key = '/'.join(path.split('/')[:4])
     objs.setdefault(key, []).append((mid, V))
+# ---------------- architecture changes agreed with Surf (design/tools/arch_changes.py, shared with structure/tools/extract_steel.py)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import arch_changes
+for key in list(objs): objs[key] = [(mid, arch_changes.apply(key, V)) for mid, V in objs[key]]
 DEFCOUNT = collections.Counter(k.split('/')[-1] for k in objs if 'Component' in k.split('/')[-1])
 def classify_obj(key, parts):
     allv = np.concatenate([V.reshape(-1, 3) for _, V in parts]); mn, mx = allv.min(0), allv.max(0); ext = mx - mn
@@ -111,7 +114,7 @@ def tri_type(V, mid, objtype, key):
     out[nz < -0.7] = 'ceiling'
     return out
 
-# ---------------- roof vs floor: an up face above +2.0 with nothing over it is roof; the face right under a roof face (< 1 m) is roof too
+# ---------------- roof vs floor: an up face above +2.0 with nothing over it is roof; the faces right under a roof face (< 1.5 m) are roof too
 def roof_pass(items):
     """items: list of (oi, mid, V, tt) -> relabels tt in place."""
     allT = np.concatenate([V for _, _, V, tt in items if len(V)]); glassT = None
@@ -139,6 +142,7 @@ def roof_pass(items):
         return cand[sel], z[sel]
     roof = np.zeros(len(allT), bool)
     n = np.cross(B - A, Cc - A); nz = n[:, 2] / (np.linalg.norm(n, axis=1) + 1e-12); cen = (A + B + Cc) / 3
+    OID = np.array([items[k][0] for k in owner])
     tt_all = np.concatenate([tt for _, _, V, tt in items if len(V)])
     for i in np.where((tt_all == 'slab') & (cen[:, 2] > 2.0))[0]:
         h, _ = hits_above(cen[i], i)
@@ -153,7 +157,8 @@ def roof_pass(items):
     for _ in range(2):
         for i in np.where(np.isin(tt_all, ('ceiling', 'slab')) & (cen[:, 2] > 2.0) & ~roof)[0]:
             h, z = hits_above(cen[i], i, -0.01)
-            near = h[z - cen[i, 2] < 1.0]
+            dz = z - cen[i, 2]
+            near = h[(dz < 1.0) | ((dz < 1.5) & (OID[h] == OID[i]))]      # 1.5 m only inside the roof's own object (lifted bar roof box)
             if len(near) and roof[near].any(): roof[i] = True
     for i in np.where(roof)[0]: items[owner[i]][3][lid[i]] = 'roof'
 

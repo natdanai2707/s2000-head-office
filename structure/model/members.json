@@ -5506,6 +5506,5506 @@
   },
   {
    "id": 91,
+   "mark": "RU",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "purlin",
+   "a": [
+    -1.6,
+    0.55,
+    7.878
+   ],
+   "b": [
+    28.9,
+    0.55,
+    7.878
+   ],
+   "L": 30.5,
+   "profile": "C-100x50x20x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "bar roof purlin y 0.55 on stools (sheet lifted onto the joists)",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RU1",
+   "kg": 183.9,
+   "grid": "1/0.55",
+   "util": 0.104,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr+L",
+   "dgroup": "RU",
+   "pieces": [
+    {
+     "a": [
+      -1.6,
+      0.55,
+      7.878
+     ],
+     "b": [
+      28.9,
+      0.55,
+      7.878
+     ],
+     "cutL": 30.5,
+     "shop_splices": 2,
+     "ends": "square; 2 shop CJP butt splice(s), stock 12 m",
+     "part": "ru1",
+     "assembly_mark": "RU1"
+    }
+   ]
+  },
+  {
+   "id": 92,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    -0.3,
+    0.55,
+    7.19
+   ],
+   "b": [
+    -0.3,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x -0.30, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT1",
+   "kg": 4.6,
+   "grid": "-0.30/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      -0.3,
+      0.55,
+      7.19
+     ],
+     "b": [
+      -0.3,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 93,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    1.15,
+    0.55,
+    7.19
+   ],
+   "b": [
+    1.15,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 1.15, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT2",
+   "kg": 4.6,
+   "grid": "2/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      1.15,
+      0.55,
+      7.19
+     ],
+     "b": [
+      1.15,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 94,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    2.6,
+    0.55,
+    7.19
+   ],
+   "b": [
+    2.6,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 2.60, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT3",
+   "kg": 4.6,
+   "grid": "2.60/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      2.6,
+      0.55,
+      7.19
+     ],
+     "b": [
+      2.6,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 95,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    4.05,
+    0.55,
+    7.19
+   ],
+   "b": [
+    4.05,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 4.05, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT4",
+   "kg": 4.6,
+   "grid": "3/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      4.05,
+      0.55,
+      7.19
+     ],
+     "b": [
+      4.05,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 96,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    5.5,
+    0.55,
+    7.19
+   ],
+   "b": [
+    5.5,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 5.50, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT5",
+   "kg": 4.6,
+   "grid": "5.50/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      5.5,
+      0.55,
+      7.19
+     ],
+     "b": [
+      5.5,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 97,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    6.95,
+    0.55,
+    7.19
+   ],
+   "b": [
+    6.95,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 6.95, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT6",
+   "kg": 4.6,
+   "grid": "4/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      6.95,
+      0.55,
+      7.19
+     ],
+     "b": [
+      6.95,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 98,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    8.4,
+    0.55,
+    7.19
+   ],
+   "b": [
+    8.4,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 8.40, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT7",
+   "kg": 4.6,
+   "grid": "8.40/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      8.4,
+      0.55,
+      7.19
+     ],
+     "b": [
+      8.4,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 99,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    9.85,
+    0.55,
+    7.19
+   ],
+   "b": [
+    9.85,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 9.85, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT8",
+   "kg": 4.6,
+   "grid": "5/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      9.85,
+      0.55,
+      7.19
+     ],
+     "b": [
+      9.85,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 100,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    10.75,
+    0.55,
+    7.19
+   ],
+   "b": [
+    10.75,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 10.75, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT9",
+   "kg": 4.6,
+   "grid": "10.75/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      10.75,
+      0.55,
+      7.19
+     ],
+     "b": [
+      10.75,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 101,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    11.65,
+    0.55,
+    7.19
+   ],
+   "b": [
+    11.65,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 11.65, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT10",
+   "kg": 4.6,
+   "grid": "6/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      11.65,
+      0.55,
+      7.19
+     ],
+     "b": [
+      11.65,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    13.1,
+    0.55,
+    7.19
+   ],
+   "b": [
+    13.1,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 13.10, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT11",
+   "kg": 4.6,
+   "grid": "13.10/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      13.1,
+      0.55,
+      7.19
+     ],
+     "b": [
+      13.1,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    14.55,
+    0.55,
+    7.19
+   ],
+   "b": [
+    14.55,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 14.55, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT12",
+   "kg": 4.6,
+   "grid": "7/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      14.55,
+      0.55,
+      7.19
+     ],
+     "b": [
+      14.55,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    16.0,
+    0.55,
+    7.19
+   ],
+   "b": [
+    16.0,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 16.00, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT13",
+   "kg": 4.6,
+   "grid": "16.00/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      16.0,
+      0.55,
+      7.19
+     ],
+     "b": [
+      16.0,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    17.45,
+    0.55,
+    7.19
+   ],
+   "b": [
+    17.45,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 17.45, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT14",
+   "kg": 4.6,
+   "grid": "8/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      17.45,
+      0.55,
+      7.19
+     ],
+     "b": [
+      17.45,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    18.9,
+    0.55,
+    7.19
+   ],
+   "b": [
+    18.9,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 18.90, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT15",
+   "kg": 4.6,
+   "grid": "18.90/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      18.9,
+      0.55,
+      7.19
+     ],
+     "b": [
+      18.9,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 107,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    20.35,
+    0.55,
+    7.19
+   ],
+   "b": [
+    20.35,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 20.35, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT16",
+   "kg": 4.6,
+   "grid": "9/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      20.35,
+      0.55,
+      7.19
+     ],
+     "b": [
+      20.35,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 108,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    21.8,
+    0.55,
+    7.19
+   ],
+   "b": [
+    21.8,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 21.80, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT17",
+   "kg": 4.6,
+   "grid": "21.80/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      21.8,
+      0.55,
+      7.19
+     ],
+     "b": [
+      21.8,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 109,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    23.25,
+    0.55,
+    7.19
+   ],
+   "b": [
+    23.25,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 23.25, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT18",
+   "kg": 4.6,
+   "grid": "10/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      23.25,
+      0.55,
+      7.19
+     ],
+     "b": [
+      23.25,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 110,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    24.7,
+    0.55,
+    7.19
+   ],
+   "b": [
+    24.7,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 24.70, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT19",
+   "kg": 4.6,
+   "grid": "24.70/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      24.7,
+      0.55,
+      7.19
+     ],
+     "b": [
+      24.7,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 111,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    26.15,
+    0.55,
+    7.19
+   ],
+   "b": [
+    26.15,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 26.15, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT20",
+   "kg": 4.6,
+   "grid": "11/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      26.15,
+      0.55,
+      7.19
+     ],
+     "b": [
+      26.15,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 112,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    27.6,
+    0.55,
+    7.19
+   ],
+   "b": [
+    27.6,
+    0.55,
+    7.828
+   ],
+   "L": 0.638,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 27.60, h 0.64",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT21",
+   "kg": 4.6,
+   "grid": "27.60/0.55",
+   "util": 0.089,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      27.6,
+      0.55,
+      7.19
+     ],
+     "b": [
+      27.6,
+      0.55,
+      7.828
+     ],
+     "cutL": 0.638,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt1",
+     "assembly_mark": "RT1"
+    }
+   ]
+  },
+  {
+   "id": 113,
+   "mark": "RU",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "purlin",
+   "a": [
+    -1.6,
+    1.75,
+    7.773
+   ],
+   "b": [
+    28.9,
+    1.75,
+    7.773
+   ],
+   "L": 30.5,
+   "profile": "C-100x50x20x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "bar roof purlin y 1.75 on stools (sheet lifted onto the joists)",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RU2",
+   "kg": 183.9,
+   "grid": "1/1.75",
+   "util": 0.104,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr+L",
+   "dgroup": "RU",
+   "pieces": [
+    {
+     "a": [
+      -1.6,
+      1.75,
+      7.773
+     ],
+     "b": [
+      28.9,
+      1.75,
+      7.773
+     ],
+     "cutL": 30.5,
+     "shop_splices": 2,
+     "ends": "square; 2 shop CJP butt splice(s), stock 12 m",
+     "part": "ru1",
+     "assembly_mark": "RU1"
+    }
+   ]
+  },
+  {
+   "id": 114,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    -0.3,
+    1.75,
+    7.19
+   ],
+   "b": [
+    -0.3,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x -0.30, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT22",
+   "kg": 3.8,
+   "grid": "-0.30/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      -0.3,
+      1.75,
+      7.19
+     ],
+     "b": [
+      -0.3,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 115,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    1.15,
+    1.75,
+    7.19
+   ],
+   "b": [
+    1.15,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 1.15, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT23",
+   "kg": 3.8,
+   "grid": "2/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      1.15,
+      1.75,
+      7.19
+     ],
+     "b": [
+      1.15,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 116,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    2.6,
+    1.75,
+    7.19
+   ],
+   "b": [
+    2.6,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 2.60, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT24",
+   "kg": 3.8,
+   "grid": "2.60/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      2.6,
+      1.75,
+      7.19
+     ],
+     "b": [
+      2.6,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 117,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    4.05,
+    1.75,
+    7.19
+   ],
+   "b": [
+    4.05,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 4.05, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT25",
+   "kg": 3.8,
+   "grid": "3/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      4.05,
+      1.75,
+      7.19
+     ],
+     "b": [
+      4.05,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 118,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    5.5,
+    1.75,
+    7.19
+   ],
+   "b": [
+    5.5,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 5.50, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT26",
+   "kg": 3.8,
+   "grid": "5.50/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      5.5,
+      1.75,
+      7.19
+     ],
+     "b": [
+      5.5,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 119,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    6.95,
+    1.75,
+    7.19
+   ],
+   "b": [
+    6.95,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 6.95, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT27",
+   "kg": 3.8,
+   "grid": "4/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      6.95,
+      1.75,
+      7.19
+     ],
+     "b": [
+      6.95,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 120,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    8.4,
+    1.75,
+    7.19
+   ],
+   "b": [
+    8.4,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 8.40, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT28",
+   "kg": 3.8,
+   "grid": "8.40/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      8.4,
+      1.75,
+      7.19
+     ],
+     "b": [
+      8.4,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 121,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    9.85,
+    1.75,
+    7.19
+   ],
+   "b": [
+    9.85,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 9.85, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT29",
+   "kg": 3.8,
+   "grid": "5/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      9.85,
+      1.75,
+      7.19
+     ],
+     "b": [
+      9.85,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 122,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    10.75,
+    1.75,
+    7.19
+   ],
+   "b": [
+    10.75,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 10.75, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT30",
+   "kg": 3.8,
+   "grid": "10.75/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      10.75,
+      1.75,
+      7.19
+     ],
+     "b": [
+      10.75,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 123,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    11.65,
+    1.75,
+    7.19
+   ],
+   "b": [
+    11.65,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 11.65, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT31",
+   "kg": 3.8,
+   "grid": "6/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      11.65,
+      1.75,
+      7.19
+     ],
+     "b": [
+      11.65,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 124,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    13.1,
+    1.75,
+    7.19
+   ],
+   "b": [
+    13.1,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 13.10, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT32",
+   "kg": 3.8,
+   "grid": "13.10/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      13.1,
+      1.75,
+      7.19
+     ],
+     "b": [
+      13.1,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 125,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    14.55,
+    1.75,
+    7.19
+   ],
+   "b": [
+    14.55,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 14.55, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT33",
+   "kg": 3.8,
+   "grid": "7/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      14.55,
+      1.75,
+      7.19
+     ],
+     "b": [
+      14.55,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 126,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    16.0,
+    1.75,
+    7.19
+   ],
+   "b": [
+    16.0,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 16.00, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT34",
+   "kg": 3.8,
+   "grid": "16.00/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      16.0,
+      1.75,
+      7.19
+     ],
+     "b": [
+      16.0,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 127,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    17.45,
+    1.75,
+    7.19
+   ],
+   "b": [
+    17.45,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 17.45, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT35",
+   "kg": 3.8,
+   "grid": "8/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      17.45,
+      1.75,
+      7.19
+     ],
+     "b": [
+      17.45,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 128,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    18.9,
+    1.75,
+    7.19
+   ],
+   "b": [
+    18.9,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 18.90, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT36",
+   "kg": 3.8,
+   "grid": "18.90/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      18.9,
+      1.75,
+      7.19
+     ],
+     "b": [
+      18.9,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 129,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    20.35,
+    1.75,
+    7.19
+   ],
+   "b": [
+    20.35,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 20.35, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT37",
+   "kg": 3.8,
+   "grid": "9/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      20.35,
+      1.75,
+      7.19
+     ],
+     "b": [
+      20.35,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 130,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    21.8,
+    1.75,
+    7.19
+   ],
+   "b": [
+    21.8,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 21.80, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT38",
+   "kg": 3.8,
+   "grid": "21.80/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      21.8,
+      1.75,
+      7.19
+     ],
+     "b": [
+      21.8,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 131,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    23.25,
+    1.75,
+    7.19
+   ],
+   "b": [
+    23.25,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 23.25, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT39",
+   "kg": 3.8,
+   "grid": "10/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      23.25,
+      1.75,
+      7.19
+     ],
+     "b": [
+      23.25,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 132,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    24.7,
+    1.75,
+    7.19
+   ],
+   "b": [
+    24.7,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 24.70, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT40",
+   "kg": 3.8,
+   "grid": "24.70/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      24.7,
+      1.75,
+      7.19
+     ],
+     "b": [
+      24.7,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 133,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    26.15,
+    1.75,
+    7.19
+   ],
+   "b": [
+    26.15,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 26.15, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT41",
+   "kg": 3.8,
+   "grid": "11/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      26.15,
+      1.75,
+      7.19
+     ],
+     "b": [
+      26.15,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 134,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    27.6,
+    1.75,
+    7.19
+   ],
+   "b": [
+    27.6,
+    1.75,
+    7.723
+   ],
+   "L": 0.533,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 27.60, h 0.53",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT42",
+   "kg": 3.8,
+   "grid": "27.60/1.75",
+   "util": 0.009,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      27.6,
+      1.75,
+      7.19
+     ],
+     "b": [
+      27.6,
+      1.75,
+      7.723
+     ],
+     "cutL": 0.533,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt2",
+     "assembly_mark": "RT2"
+    }
+   ]
+  },
+  {
+   "id": 135,
+   "mark": "RU",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "purlin",
+   "a": [
+    -1.6,
+    2.95,
+    7.668
+   ],
+   "b": [
+    28.9,
+    2.95,
+    7.668
+   ],
+   "L": 30.5,
+   "profile": "C-100x50x20x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "bar roof purlin y 2.95 on stools (sheet lifted onto the joists)",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RU3",
+   "kg": 183.9,
+   "grid": "1/2.95",
+   "util": 0.104,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr+L",
+   "dgroup": "RU",
+   "pieces": [
+    {
+     "a": [
+      -1.6,
+      2.95,
+      7.668
+     ],
+     "b": [
+      28.9,
+      2.95,
+      7.668
+     ],
+     "cutL": 30.5,
+     "shop_splices": 2,
+     "ends": "square; 2 shop CJP butt splice(s), stock 12 m",
+     "part": "ru1",
+     "assembly_mark": "RU1"
+    }
+   ]
+  },
+  {
+   "id": 136,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    -0.3,
+    2.95,
+    7.19
+   ],
+   "b": [
+    -0.3,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x -0.30, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT43",
+   "kg": 3.1,
+   "grid": "-0.30/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      -0.3,
+      2.95,
+      7.19
+     ],
+     "b": [
+      -0.3,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 137,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    1.15,
+    2.95,
+    7.19
+   ],
+   "b": [
+    1.15,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 1.15, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT44",
+   "kg": 3.1,
+   "grid": "2/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      1.15,
+      2.95,
+      7.19
+     ],
+     "b": [
+      1.15,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 138,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    2.6,
+    2.95,
+    7.19
+   ],
+   "b": [
+    2.6,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 2.60, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT45",
+   "kg": 3.1,
+   "grid": "2.60/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      2.6,
+      2.95,
+      7.19
+     ],
+     "b": [
+      2.6,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 139,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    4.05,
+    2.95,
+    7.19
+   ],
+   "b": [
+    4.05,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 4.05, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT46",
+   "kg": 3.1,
+   "grid": "3/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      4.05,
+      2.95,
+      7.19
+     ],
+     "b": [
+      4.05,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 140,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    5.5,
+    2.95,
+    7.19
+   ],
+   "b": [
+    5.5,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 5.50, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT47",
+   "kg": 3.1,
+   "grid": "5.50/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      5.5,
+      2.95,
+      7.19
+     ],
+     "b": [
+      5.5,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 141,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    6.95,
+    2.95,
+    7.19
+   ],
+   "b": [
+    6.95,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 6.95, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT48",
+   "kg": 3.1,
+   "grid": "4/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      6.95,
+      2.95,
+      7.19
+     ],
+     "b": [
+      6.95,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 142,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    8.4,
+    2.95,
+    7.19
+   ],
+   "b": [
+    8.4,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 8.40, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT49",
+   "kg": 3.1,
+   "grid": "8.40/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      8.4,
+      2.95,
+      7.19
+     ],
+     "b": [
+      8.4,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 143,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    9.85,
+    2.95,
+    7.19
+   ],
+   "b": [
+    9.85,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 9.85, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT50",
+   "kg": 3.1,
+   "grid": "5/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      9.85,
+      2.95,
+      7.19
+     ],
+     "b": [
+      9.85,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 144,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    10.75,
+    2.95,
+    7.19
+   ],
+   "b": [
+    10.75,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 10.75, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT51",
+   "kg": 3.1,
+   "grid": "10.75/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      10.75,
+      2.95,
+      7.19
+     ],
+     "b": [
+      10.75,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 145,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    11.65,
+    2.95,
+    7.19
+   ],
+   "b": [
+    11.65,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 11.65, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT52",
+   "kg": 3.1,
+   "grid": "6/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      11.65,
+      2.95,
+      7.19
+     ],
+     "b": [
+      11.65,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 146,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    13.1,
+    2.95,
+    7.19
+   ],
+   "b": [
+    13.1,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 13.10, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT53",
+   "kg": 3.1,
+   "grid": "13.10/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      13.1,
+      2.95,
+      7.19
+     ],
+     "b": [
+      13.1,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 147,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    14.55,
+    2.95,
+    7.19
+   ],
+   "b": [
+    14.55,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 14.55, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT54",
+   "kg": 3.1,
+   "grid": "7/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      14.55,
+      2.95,
+      7.19
+     ],
+     "b": [
+      14.55,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 148,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    16.0,
+    2.95,
+    7.19
+   ],
+   "b": [
+    16.0,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 16.00, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT55",
+   "kg": 3.1,
+   "grid": "16.00/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      16.0,
+      2.95,
+      7.19
+     ],
+     "b": [
+      16.0,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 149,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    17.45,
+    2.95,
+    7.19
+   ],
+   "b": [
+    17.45,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 17.45, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT56",
+   "kg": 3.1,
+   "grid": "8/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      17.45,
+      2.95,
+      7.19
+     ],
+     "b": [
+      17.45,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 150,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    18.9,
+    2.95,
+    7.19
+   ],
+   "b": [
+    18.9,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 18.90, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT57",
+   "kg": 3.1,
+   "grid": "18.90/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      18.9,
+      2.95,
+      7.19
+     ],
+     "b": [
+      18.9,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 151,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    20.35,
+    2.95,
+    7.19
+   ],
+   "b": [
+    20.35,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 20.35, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT58",
+   "kg": 3.1,
+   "grid": "9/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      20.35,
+      2.95,
+      7.19
+     ],
+     "b": [
+      20.35,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 152,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    21.8,
+    2.95,
+    7.19
+   ],
+   "b": [
+    21.8,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 21.80, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT59",
+   "kg": 3.1,
+   "grid": "21.80/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      21.8,
+      2.95,
+      7.19
+     ],
+     "b": [
+      21.8,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 153,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    23.25,
+    2.95,
+    7.19
+   ],
+   "b": [
+    23.25,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 23.25, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT60",
+   "kg": 3.1,
+   "grid": "10/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      23.25,
+      2.95,
+      7.19
+     ],
+     "b": [
+      23.25,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 154,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    24.7,
+    2.95,
+    7.19
+   ],
+   "b": [
+    24.7,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 24.70, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT61",
+   "kg": 3.1,
+   "grid": "24.70/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      24.7,
+      2.95,
+      7.19
+     ],
+     "b": [
+      24.7,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 155,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    26.15,
+    2.95,
+    7.19
+   ],
+   "b": [
+    26.15,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 26.15, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT62",
+   "kg": 3.1,
+   "grid": "11/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      26.15,
+      2.95,
+      7.19
+     ],
+     "b": [
+      26.15,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 156,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    27.6,
+    2.95,
+    7.19
+   ],
+   "b": [
+    27.6,
+    2.95,
+    7.618
+   ],
+   "L": 0.428,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 27.60, h 0.43",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT63",
+   "kg": 3.1,
+   "grid": "27.60/2.95",
+   "util": 0.008,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.0W+0.5Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      27.6,
+      2.95,
+      7.19
+     ],
+     "b": [
+      27.6,
+      2.95,
+      7.618
+     ],
+     "cutL": 0.428,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt3",
+     "assembly_mark": "RT3"
+    }
+   ]
+  },
+  {
+   "id": 157,
+   "mark": "RU",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "purlin",
+   "a": [
+    -1.6,
+    4.15,
+    7.563
+   ],
+   "b": [
+    28.9,
+    4.15,
+    7.563
+   ],
+   "L": 30.5,
+   "profile": "C-100x50x20x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "bar roof purlin y 4.15 on stools (sheet lifted onto the joists)",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RU4",
+   "kg": 183.9,
+   "grid": "1/4.15",
+   "util": 0.104,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr+L",
+   "dgroup": "RU",
+   "pieces": [
+    {
+     "a": [
+      -1.6,
+      4.15,
+      7.563
+     ],
+     "b": [
+      28.9,
+      4.15,
+      7.563
+     ],
+     "cutL": 30.5,
+     "shop_splices": 2,
+     "ends": "square; 2 shop CJP butt splice(s), stock 12 m",
+     "part": "ru1",
+     "assembly_mark": "RU1"
+    }
+   ]
+  },
+  {
+   "id": 158,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    -0.3,
+    4.15,
+    7.19
+   ],
+   "b": [
+    -0.3,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x -0.30, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT64",
+   "kg": 2.3,
+   "grid": "-0.30/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      -0.3,
+      4.15,
+      7.19
+     ],
+     "b": [
+      -0.3,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 159,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    1.15,
+    4.15,
+    7.19
+   ],
+   "b": [
+    1.15,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 1.15, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT65",
+   "kg": 2.3,
+   "grid": "2/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      1.15,
+      4.15,
+      7.19
+     ],
+     "b": [
+      1.15,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 160,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    2.6,
+    4.15,
+    7.19
+   ],
+   "b": [
+    2.6,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 2.60, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT66",
+   "kg": 2.3,
+   "grid": "2.60/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      2.6,
+      4.15,
+      7.19
+     ],
+     "b": [
+      2.6,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 161,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    4.05,
+    4.15,
+    7.19
+   ],
+   "b": [
+    4.05,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 4.05, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT67",
+   "kg": 2.3,
+   "grid": "3/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      4.05,
+      4.15,
+      7.19
+     ],
+     "b": [
+      4.05,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 162,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    5.5,
+    4.15,
+    7.19
+   ],
+   "b": [
+    5.5,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 5.50, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT68",
+   "kg": 2.3,
+   "grid": "5.50/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      5.5,
+      4.15,
+      7.19
+     ],
+     "b": [
+      5.5,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 163,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    6.95,
+    4.15,
+    7.19
+   ],
+   "b": [
+    6.95,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 6.95, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT69",
+   "kg": 2.3,
+   "grid": "4/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      6.95,
+      4.15,
+      7.19
+     ],
+     "b": [
+      6.95,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 164,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    8.4,
+    4.15,
+    7.19
+   ],
+   "b": [
+    8.4,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 8.40, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT70",
+   "kg": 2.3,
+   "grid": "8.40/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      8.4,
+      4.15,
+      7.19
+     ],
+     "b": [
+      8.4,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 165,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    9.85,
+    4.15,
+    7.19
+   ],
+   "b": [
+    9.85,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 9.85, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT71",
+   "kg": 2.3,
+   "grid": "5/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      9.85,
+      4.15,
+      7.19
+     ],
+     "b": [
+      9.85,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 166,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    10.75,
+    4.15,
+    7.19
+   ],
+   "b": [
+    10.75,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 10.75, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT72",
+   "kg": 2.3,
+   "grid": "10.75/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      10.75,
+      4.15,
+      7.19
+     ],
+     "b": [
+      10.75,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 167,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    11.65,
+    4.15,
+    7.19
+   ],
+   "b": [
+    11.65,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 11.65, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT73",
+   "kg": 2.3,
+   "grid": "6/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      11.65,
+      4.15,
+      7.19
+     ],
+     "b": [
+      11.65,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 168,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    13.1,
+    4.15,
+    7.19
+   ],
+   "b": [
+    13.1,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 13.10, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT74",
+   "kg": 2.3,
+   "grid": "13.10/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      13.1,
+      4.15,
+      7.19
+     ],
+     "b": [
+      13.1,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 169,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    14.55,
+    4.15,
+    7.19
+   ],
+   "b": [
+    14.55,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 14.55, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT75",
+   "kg": 2.3,
+   "grid": "7/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      14.55,
+      4.15,
+      7.19
+     ],
+     "b": [
+      14.55,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 170,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    16.0,
+    4.15,
+    7.19
+   ],
+   "b": [
+    16.0,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 16.00, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT76",
+   "kg": 2.3,
+   "grid": "16.00/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      16.0,
+      4.15,
+      7.19
+     ],
+     "b": [
+      16.0,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 171,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    17.45,
+    4.15,
+    7.19
+   ],
+   "b": [
+    17.45,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 17.45, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT77",
+   "kg": 2.3,
+   "grid": "8/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      17.45,
+      4.15,
+      7.19
+     ],
+     "b": [
+      17.45,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 172,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    18.9,
+    4.15,
+    7.19
+   ],
+   "b": [
+    18.9,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 18.90, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT78",
+   "kg": 2.3,
+   "grid": "18.90/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      18.9,
+      4.15,
+      7.19
+     ],
+     "b": [
+      18.9,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 173,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    20.35,
+    4.15,
+    7.19
+   ],
+   "b": [
+    20.35,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 20.35, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT79",
+   "kg": 2.3,
+   "grid": "9/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      20.35,
+      4.15,
+      7.19
+     ],
+     "b": [
+      20.35,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 174,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    21.8,
+    4.15,
+    7.19
+   ],
+   "b": [
+    21.8,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 21.80, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT80",
+   "kg": 2.3,
+   "grid": "21.80/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      21.8,
+      4.15,
+      7.19
+     ],
+     "b": [
+      21.8,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 175,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    23.25,
+    4.15,
+    7.19
+   ],
+   "b": [
+    23.25,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 23.25, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT81",
+   "kg": 2.3,
+   "grid": "10/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      23.25,
+      4.15,
+      7.19
+     ],
+     "b": [
+      23.25,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 176,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    24.7,
+    4.15,
+    7.19
+   ],
+   "b": [
+    24.7,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 24.70, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT82",
+   "kg": 2.3,
+   "grid": "24.70/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      24.7,
+      4.15,
+      7.19
+     ],
+     "b": [
+      24.7,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 177,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    26.15,
+    4.15,
+    7.19
+   ],
+   "b": [
+    26.15,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 26.15, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT83",
+   "kg": 2.3,
+   "grid": "11/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      26.15,
+      4.15,
+      7.19
+     ],
+     "b": [
+      26.15,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 178,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    27.6,
+    4.15,
+    7.19
+   ],
+   "b": [
+    27.6,
+    4.15,
+    7.513
+   ],
+   "L": 0.323,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 27.60, h 0.32",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT84",
+   "kg": 2.3,
+   "grid": "27.60/4.15",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      27.6,
+      4.15,
+      7.19
+     ],
+     "b": [
+      27.6,
+      4.15,
+      7.513
+     ],
+     "cutL": 0.323,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt4",
+     "assembly_mark": "RT4"
+    }
+   ]
+  },
+  {
+   "id": 179,
+   "mark": "RU",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "purlin",
+   "a": [
+    -1.6,
+    5.35,
+    7.458
+   ],
+   "b": [
+    28.9,
+    5.35,
+    7.458
+   ],
+   "L": 30.5,
+   "profile": "C-100x50x20x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "bar roof purlin y 5.35 on stools (sheet lifted onto the joists)",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RU5",
+   "kg": 183.9,
+   "grid": "1/5.35",
+   "util": 0.104,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr+L",
+   "dgroup": "RU",
+   "pieces": [
+    {
+     "a": [
+      -1.6,
+      5.35,
+      7.458
+     ],
+     "b": [
+      28.9,
+      5.35,
+      7.458
+     ],
+     "cutL": 30.5,
+     "shop_splices": 2,
+     "ends": "square; 2 shop CJP butt splice(s), stock 12 m",
+     "part": "ru1",
+     "assembly_mark": "RU1"
+    }
+   ]
+  },
+  {
+   "id": 180,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    -0.3,
+    5.35,
+    7.19
+   ],
+   "b": [
+    -0.3,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x -0.30, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT85",
+   "kg": 1.6,
+   "grid": "-0.30/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      -0.3,
+      5.35,
+      7.19
+     ],
+     "b": [
+      -0.3,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 181,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    1.15,
+    5.35,
+    7.19
+   ],
+   "b": [
+    1.15,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 1.15, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT86",
+   "kg": 1.6,
+   "grid": "2/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      1.15,
+      5.35,
+      7.19
+     ],
+     "b": [
+      1.15,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 182,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    2.6,
+    5.35,
+    7.19
+   ],
+   "b": [
+    2.6,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 2.60, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT87",
+   "kg": 1.6,
+   "grid": "2.60/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      2.6,
+      5.35,
+      7.19
+     ],
+     "b": [
+      2.6,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 183,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    4.05,
+    5.35,
+    7.19
+   ],
+   "b": [
+    4.05,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 4.05, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT88",
+   "kg": 1.6,
+   "grid": "3/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      4.05,
+      5.35,
+      7.19
+     ],
+     "b": [
+      4.05,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 184,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    5.5,
+    5.35,
+    7.19
+   ],
+   "b": [
+    5.5,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 5.50, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT89",
+   "kg": 1.6,
+   "grid": "5.50/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      5.5,
+      5.35,
+      7.19
+     ],
+     "b": [
+      5.5,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 185,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    6.95,
+    5.35,
+    7.19
+   ],
+   "b": [
+    6.95,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 6.95, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT90",
+   "kg": 1.6,
+   "grid": "4/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      6.95,
+      5.35,
+      7.19
+     ],
+     "b": [
+      6.95,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 186,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    8.4,
+    5.35,
+    7.19
+   ],
+   "b": [
+    8.4,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 8.40, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT91",
+   "kg": 1.6,
+   "grid": "8.40/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      8.4,
+      5.35,
+      7.19
+     ],
+     "b": [
+      8.4,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 187,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    9.85,
+    5.35,
+    7.19
+   ],
+   "b": [
+    9.85,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 9.85, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT92",
+   "kg": 1.6,
+   "grid": "5/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      9.85,
+      5.35,
+      7.19
+     ],
+     "b": [
+      9.85,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 188,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    10.75,
+    5.35,
+    7.19
+   ],
+   "b": [
+    10.75,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 10.75, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT93",
+   "kg": 1.6,
+   "grid": "10.75/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      10.75,
+      5.35,
+      7.19
+     ],
+     "b": [
+      10.75,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 189,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    11.65,
+    5.35,
+    7.19
+   ],
+   "b": [
+    11.65,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 11.65, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT94",
+   "kg": 1.6,
+   "grid": "6/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      11.65,
+      5.35,
+      7.19
+     ],
+     "b": [
+      11.65,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 190,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    13.1,
+    5.35,
+    7.19
+   ],
+   "b": [
+    13.1,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 13.10, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT95",
+   "kg": 1.6,
+   "grid": "13.10/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      13.1,
+      5.35,
+      7.19
+     ],
+     "b": [
+      13.1,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 191,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    14.55,
+    5.35,
+    7.19
+   ],
+   "b": [
+    14.55,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 14.55, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT96",
+   "kg": 1.6,
+   "grid": "7/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      14.55,
+      5.35,
+      7.19
+     ],
+     "b": [
+      14.55,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 192,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    16.0,
+    5.35,
+    7.19
+   ],
+   "b": [
+    16.0,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 16.00, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT97",
+   "kg": 1.6,
+   "grid": "16.00/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      16.0,
+      5.35,
+      7.19
+     ],
+     "b": [
+      16.0,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 193,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    17.45,
+    5.35,
+    7.19
+   ],
+   "b": [
+    17.45,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 17.45, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT98",
+   "kg": 1.6,
+   "grid": "8/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      17.45,
+      5.35,
+      7.19
+     ],
+     "b": [
+      17.45,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 194,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    18.9,
+    5.35,
+    7.19
+   ],
+   "b": [
+    18.9,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 18.90, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT99",
+   "kg": 1.6,
+   "grid": "18.90/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      18.9,
+      5.35,
+      7.19
+     ],
+     "b": [
+      18.9,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 195,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    20.35,
+    5.35,
+    7.19
+   ],
+   "b": [
+    20.35,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 20.35, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT100",
+   "kg": 1.6,
+   "grid": "9/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      20.35,
+      5.35,
+      7.19
+     ],
+     "b": [
+      20.35,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 196,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    21.8,
+    5.35,
+    7.19
+   ],
+   "b": [
+    21.8,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 21.80, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT101",
+   "kg": 1.6,
+   "grid": "21.80/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      21.8,
+      5.35,
+      7.19
+     ],
+     "b": [
+      21.8,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 197,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    23.25,
+    5.35,
+    7.19
+   ],
+   "b": [
+    23.25,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 23.25, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT102",
+   "kg": 1.6,
+   "grid": "10/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      23.25,
+      5.35,
+      7.19
+     ],
+     "b": [
+      23.25,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 198,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    24.7,
+    5.35,
+    7.19
+   ],
+   "b": [
+    24.7,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 24.70, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT103",
+   "kg": 1.6,
+   "grid": "24.70/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      24.7,
+      5.35,
+      7.19
+     ],
+     "b": [
+      24.7,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 199,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    26.15,
+    5.35,
+    7.19
+   ],
+   "b": [
+    26.15,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 26.15, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT104",
+   "kg": 1.6,
+   "grid": "11/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      26.15,
+      5.35,
+      7.19
+     ],
+     "b": [
+      26.15,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 200,
+   "mark": "RT",
+   "assembly": "BAR-ROOF",
+   "group": "BAR",
+   "role": "stool",
+   "a": [
+    27.6,
+    5.35,
+    7.19
+   ],
+   "b": [
+    27.6,
+    5.35,
+    7.408
+   ],
+   "L": 0.218,
+   "profile": "RHS-75x75x3.2",
+   "measured": "",
+   "source": "ASSUMED",
+   "note": "roof stool on joist x 27.60, h 0.22",
+   "roll": 0,
+   "assumed": true,
+   "pos": "RT105",
+   "kg": 1.6,
+   "grid": "27.60/5.35",
+   "util": 0.007,
+   "gov": "H1-1b (C)",
+   "combo": "1.2D+1.6Lr",
+   "dgroup": "RT",
+   "pieces": [
+    {
+     "a": [
+      27.6,
+      5.35,
+      7.19
+     ],
+     "b": [
+      27.6,
+      5.35,
+      7.408
+     ],
+     "cutL": 0.218,
+     "shop_splices": 0,
+     "ends": "square",
+     "part": "rt5",
+     "assembly_mark": "RT5"
+    }
+   ]
+  },
+  {
+   "id": 201,
    "mark": "EV",
    "assembly": "BAR-CROSS",
    "group": "BAR",
@@ -5555,7 +11055,7 @@
    ]
   },
   {
-   "id": 92,
+   "id": 202,
    "mark": "EV",
    "assembly": "BAR-CROSS",
    "group": "BAR",
@@ -5605,7 +11105,7 @@
    ]
   },
   {
-   "id": 93,
+   "id": 203,
    "mark": "EV",
    "assembly": "BAR-CROSS",
    "group": "BAR",
@@ -5655,7 +11155,7 @@
    ]
   },
   {
-   "id": 94,
+   "id": 204,
    "mark": "EV",
    "assembly": "BAR-CROSS",
    "group": "BAR",
@@ -5705,7 +11205,7 @@
    ]
   },
   {
-   "id": 95,
+   "id": 205,
    "mark": "DK1",
    "assembly": "BAR-FLOOR",
    "group": "BAR",
@@ -5753,7 +11253,7 @@
    ]
   },
   {
-   "id": 96,
+   "id": 206,
    "mark": "AB",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -5803,7 +11303,7 @@
    ]
   },
   {
-   "id": 97,
+   "id": 207,
    "mark": "AB",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -5853,7 +11353,7 @@
    ]
   },
   {
-   "id": 98,
+   "id": 208,
    "mark": "AD",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -5903,7 +11403,7 @@
    ]
   },
   {
-   "id": 99,
+   "id": 209,
    "mark": "AB",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -5953,7 +11453,7 @@
    ]
   },
   {
-   "id": 100,
+   "id": 210,
    "mark": "AB",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6003,7 +11503,7 @@
    ]
   },
   {
-   "id": 101,
+   "id": 211,
    "mark": "AD",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6053,7 +11553,7 @@
    ]
   },
   {
-   "id": 102,
+   "id": 212,
    "mark": "AB",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6103,7 +11603,7 @@
    ]
   },
   {
-   "id": 103,
+   "id": 213,
    "mark": "AB",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6153,7 +11653,7 @@
    ]
   },
   {
-   "id": 104,
+   "id": 214,
    "mark": "AD",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6203,7 +11703,7 @@
    ]
   },
   {
-   "id": 105,
+   "id": 215,
    "mark": "AB",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6253,7 +11753,7 @@
    ]
   },
   {
-   "id": 106,
+   "id": 216,
    "mark": "AB",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6303,7 +11803,7 @@
    ]
   },
   {
-   "id": 107,
+   "id": 217,
    "mark": "AD",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6353,7 +11853,7 @@
    ]
   },
   {
-   "id": 108,
+   "id": 218,
    "mark": "AP",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6403,7 +11903,7 @@
    ]
   },
   {
-   "id": 109,
+   "id": 219,
    "mark": "AP",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6453,7 +11953,7 @@
    ]
   },
   {
-   "id": 110,
+   "id": 220,
    "mark": "AP",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6503,7 +12003,7 @@
    ]
   },
   {
-   "id": 111,
+   "id": 221,
    "mark": "AP",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6553,7 +12053,7 @@
    ]
   },
   {
-   "id": 112,
+   "id": 222,
    "mark": "RB",
    "assembly": "BAR-ROOF",
    "group": "BAR",
@@ -6603,7 +12103,7 @@
    ]
   },
   {
-   "id": 113,
+   "id": 223,
    "mark": "RB",
    "assembly": "BAR-ROOF",
    "group": "BAR",
@@ -6653,7 +12153,7 @@
    ]
   },
   {
-   "id": 114,
+   "id": 224,
    "mark": "RB",
    "assembly": "BAR-ROOF",
    "group": "BAR",
@@ -6703,7 +12203,7 @@
    ]
   },
   {
-   "id": 115,
+   "id": 225,
    "mark": "RB",
    "assembly": "BAR-ROOF",
    "group": "BAR",
@@ -6753,7 +12253,7 @@
    ]
   },
   {
-   "id": 116,
+   "id": 226,
    "mark": "RB",
    "assembly": "BAR-ROOF",
    "group": "BAR",
@@ -6803,7 +12303,7 @@
    ]
   },
   {
-   "id": 117,
+   "id": 227,
    "mark": "RB",
    "assembly": "BAR-ROOF",
    "group": "BAR",
@@ -6853,7 +12353,7 @@
    ]
   },
   {
-   "id": 118,
+   "id": 228,
    "mark": "AE",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6903,7 +12403,7 @@
    ]
   },
   {
-   "id": 119,
+   "id": 229,
    "mark": "AE",
    "assembly": "BAR-ANNEX",
    "group": "BAR",
@@ -6953,7 +12453,7 @@
    ]
   },
   {
-   "id": 120,
+   "id": 230,
    "mark": "C2",
    "assembly": "COLUMNS",
    "group": "CR",
@@ -7003,7 +12503,7 @@
    ]
   },
   {
-   "id": 121,
+   "id": 231,
    "mark": "C2",
    "assembly": "COLUMNS",
    "group": "CR",
@@ -7053,7 +12553,7 @@
    ]
   },
   {
-   "id": 122,
+   "id": 232,
    "mark": "C1",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -7103,7 +12603,7 @@
    ]
   },
   {
-   "id": 123,
+   "id": 233,
    "mark": "C1",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -7153,7 +12653,7 @@
    ]
   },
   {
-   "id": 124,
+   "id": 234,
    "mark": "C4",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -7203,7 +12703,7 @@
    ]
   },
   {
-   "id": 125,
+   "id": 235,
    "mark": "C4",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -7253,7 +12753,7 @@
    ]
   },
   {
-   "id": 126,
+   "id": 236,
    "mark": "C4",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -7303,7 +12803,7 @@
    ]
   },
   {
-   "id": 127,
+   "id": 237,
    "mark": "C4",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -7353,7 +12853,7 @@
    ]
   },
   {
-   "id": 128,
+   "id": 238,
    "mark": "C4",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -7403,7 +12903,7 @@
    ]
   },
   {
-   "id": 129,
+   "id": 239,
    "mark": "C4",
    "assembly": "COLUMNS",
    "group": "BAR",
@@ -7453,7 +12953,7 @@
    ]
   },
   {
-   "id": 130,
+   "id": 240,
    "mark": "C3",
    "assembly": "COLUMNS",
    "group": "CR",
@@ -7503,7 +13003,7 @@
    ]
   },
   {
-   "id": 131,
+   "id": 241,
    "mark": "C3",
    "assembly": "COLUMNS",
    "group": "CR",
@@ -7553,7 +13053,7 @@
    ]
   },
   {
-   "id": 132,
+   "id": 242,
    "mark": "G1",
    "assembly": "CR-GIRDER",
    "group": "CR",
@@ -7603,7 +13103,7 @@
    ]
   },
   {
-   "id": 133,
+   "id": 243,
    "mark": "G1",
    "assembly": "CR-GIRDER",
    "group": "CR",
@@ -7653,7 +13153,7 @@
    ]
   },
   {
-   "id": 134,
+   "id": 244,
    "mark": "B4",
    "assembly": "CR-GIRDER",
    "group": "CR",
@@ -7703,7 +13203,7 @@
    ]
   },
   {
-   "id": 135,
+   "id": 245,
    "mark": "SB",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -7753,7 +13253,7 @@
    ]
   },
   {
-   "id": 136,
+   "id": 246,
    "mark": "SB",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -7803,7 +13303,7 @@
    ]
   },
   {
-   "id": 137,
+   "id": 247,
    "mark": "SB",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -7853,7 +13353,7 @@
    ]
   },
   {
-   "id": 138,
+   "id": 248,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -7903,7 +13403,7 @@
    ]
   },
   {
-   "id": 139,
+   "id": 249,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -7953,7 +13453,7 @@
    ]
   },
   {
-   "id": 140,
+   "id": 250,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -8003,7 +13503,7 @@
    ]
   },
   {
-   "id": 141,
+   "id": 251,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -8053,7 +13553,7 @@
    ]
   },
   {
-   "id": 142,
+   "id": 252,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -8103,7 +13603,7 @@
    ]
   },
   {
-   "id": 143,
+   "id": 253,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -8153,7 +13653,7 @@
    ]
   },
   {
-   "id": 144,
+   "id": 254,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -8203,7 +13703,7 @@
    ]
   },
   {
-   "id": 145,
+   "id": 255,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -8253,7 +13753,7 @@
    ]
   },
   {
-   "id": 146,
+   "id": 256,
    "mark": "CP",
    "assembly": "CR-CLERESTORY",
    "group": "CR",
@@ -8303,7 +13803,7 @@
    ]
   },
   {
-   "id": 147,
+   "id": 257,
    "mark": "EC",
    "assembly": "CR-COLUMNS",
    "group": "CR",
@@ -8353,7 +13853,7 @@
    ]
   },
   {
-   "id": 148,
+   "id": 258,
    "mark": "EC",
    "assembly": "CR-COLUMNS",
    "group": "CR",
@@ -8403,7 +13903,7 @@
    ]
   },
   {
-   "id": 149,
+   "id": 259,
    "mark": "EB",
    "assembly": "CR-EAVE",
    "group": "CR",
@@ -8453,7 +13953,7 @@
    ]
   },
   {
-   "id": 150,
+   "id": 260,
    "mark": "EB",
    "assembly": "CR-EAVE",
    "group": "CR",
@@ -8503,7 +14003,7 @@
    ]
   },
   {
-   "id": 151,
+   "id": 261,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8580,7 +14080,7 @@
    ]
   },
   {
-   "id": 152,
+   "id": 262,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8657,7 +14157,7 @@
    ]
   },
   {
-   "id": 153,
+   "id": 263,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8734,7 +14234,7 @@
    ]
   },
   {
-   "id": 154,
+   "id": 264,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8811,7 +14311,7 @@
    ]
   },
   {
-   "id": 155,
+   "id": 265,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8888,7 +14388,7 @@
    ]
   },
   {
-   "id": 156,
+   "id": 266,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -8965,7 +14465,7 @@
    ]
   },
   {
-   "id": 157,
+   "id": 267,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9042,7 +14542,7 @@
    ]
   },
   {
-   "id": 158,
+   "id": 268,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9119,7 +14619,7 @@
    ]
   },
   {
-   "id": 159,
+   "id": 269,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9196,7 +14696,7 @@
    ]
   },
   {
-   "id": 160,
+   "id": 270,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9273,7 +14773,7 @@
    ]
   },
   {
-   "id": 161,
+   "id": 271,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9350,7 +14850,7 @@
    ]
   },
   {
-   "id": 162,
+   "id": 272,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9427,7 +14927,7 @@
    ]
   },
   {
-   "id": 163,
+   "id": 273,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9504,7 +15004,7 @@
    ]
   },
   {
-   "id": 164,
+   "id": 274,
    "mark": "RF",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9581,7 +15081,7 @@
    ]
   },
   {
-   "id": 165,
+   "id": 275,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9631,7 +15131,7 @@
    ]
   },
   {
-   "id": 166,
+   "id": 276,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9681,7 +15181,7 @@
    ]
   },
   {
-   "id": 167,
+   "id": 277,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9731,7 +15231,7 @@
    ]
   },
   {
-   "id": 168,
+   "id": 278,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9781,7 +15281,7 @@
    ]
   },
   {
-   "id": 169,
+   "id": 279,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9831,7 +15331,7 @@
    ]
   },
   {
-   "id": 170,
+   "id": 280,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9881,7 +15381,7 @@
    ]
   },
   {
-   "id": 171,
+   "id": 281,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9931,7 +15431,7 @@
    ]
   },
   {
-   "id": 172,
+   "id": 282,
    "mark": "KN",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -9981,7 +15481,7 @@
    ]
   },
   {
-   "id": 173,
+   "id": 283,
    "mark": "TR",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -10031,7 +15531,7 @@
    ]
   },
   {
-   "id": 174,
+   "id": 284,
    "mark": "TR",
    "assembly": "CR-FRAME",
    "group": "CR",
@@ -10081,7 +15581,7 @@
    ]
   },
   {
-   "id": 175,
+   "id": 285,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10131,7 +15631,7 @@
    ]
   },
   {
-   "id": 176,
+   "id": 286,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10179,7 +15679,7 @@
    ]
   },
   {
-   "id": 177,
+   "id": 287,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10229,7 +15729,7 @@
    ]
   },
   {
-   "id": 178,
+   "id": 288,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10277,7 +15777,7 @@
    ]
   },
   {
-   "id": 179,
+   "id": 289,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10327,7 +15827,7 @@
    ]
   },
   {
-   "id": 180,
+   "id": 290,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10375,7 +15875,7 @@
    ]
   },
   {
-   "id": 181,
+   "id": 291,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10425,7 +15925,7 @@
    ]
   },
   {
-   "id": 182,
+   "id": 292,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10473,7 +15973,7 @@
    ]
   },
   {
-   "id": 183,
+   "id": 293,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10523,7 +16023,7 @@
    ]
   },
   {
-   "id": 184,
+   "id": 294,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10571,7 +16071,7 @@
    ]
   },
   {
-   "id": 185,
+   "id": 295,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10621,7 +16121,7 @@
    ]
   },
   {
-   "id": 186,
+   "id": 296,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10669,7 +16169,7 @@
    ]
   },
   {
-   "id": 187,
+   "id": 297,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10719,7 +16219,7 @@
    ]
   },
   {
-   "id": 188,
+   "id": 298,
    "mark": "BT",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10767,7 +16267,7 @@
    ]
   },
   {
-   "id": 189,
+   "id": 299,
    "mark": "PU",
    "assembly": "CR-PURLIN",
    "group": "CR",
@@ -10817,7 +16317,7 @@
    ]
   },
   {
-   "id": 190,
+   "id": 300,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10867,7 +16367,7 @@
    ]
   },
   {
-   "id": 191,
+   "id": 301,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10917,7 +16417,7 @@
    ]
   },
   {
-   "id": 192,
+   "id": 302,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -10967,7 +16467,7 @@
    ]
   },
   {
-   "id": 193,
+   "id": 303,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11017,7 +16517,7 @@
    ]
   },
   {
-   "id": 194,
+   "id": 304,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11067,7 +16567,7 @@
    ]
   },
   {
-   "id": 195,
+   "id": 305,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11117,7 +16617,7 @@
    ]
   },
   {
-   "id": 196,
+   "id": 306,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11167,7 +16667,7 @@
    ]
   },
   {
-   "id": 197,
+   "id": 307,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11217,7 +16717,7 @@
    ]
   },
   {
-   "id": 198,
+   "id": 308,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11267,7 +16767,7 @@
    ]
   },
   {
-   "id": 199,
+   "id": 309,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11317,7 +16817,7 @@
    ]
   },
   {
-   "id": 200,
+   "id": 310,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11367,7 +16867,7 @@
    ]
   },
   {
-   "id": 201,
+   "id": 311,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11417,7 +16917,7 @@
    ]
   },
   {
-   "id": 202,
+   "id": 312,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11467,7 +16967,7 @@
    ]
   },
   {
-   "id": 203,
+   "id": 313,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11517,7 +17017,7 @@
    ]
   },
   {
-   "id": 204,
+   "id": 314,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11567,7 +17067,7 @@
    ]
   },
   {
-   "id": 205,
+   "id": 315,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11617,7 +17117,7 @@
    ]
   },
   {
-   "id": 206,
+   "id": 316,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11667,7 +17167,7 @@
    ]
   },
   {
-   "id": 207,
+   "id": 317,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11717,7 +17217,7 @@
    ]
   },
   {
-   "id": 208,
+   "id": 318,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11767,7 +17267,7 @@
    ]
   },
   {
-   "id": 209,
+   "id": 319,
    "mark": "XW",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11817,7 +17317,7 @@
    ]
   },
   {
-   "id": 210,
+   "id": 320,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11867,7 +17367,7 @@
    ]
   },
   {
-   "id": 211,
+   "id": 321,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11917,7 +17417,7 @@
    ]
   },
   {
-   "id": 212,
+   "id": 322,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -11967,7 +17467,7 @@
    ]
   },
   {
-   "id": 213,
+   "id": 323,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12017,7 +17517,7 @@
    ]
   },
   {
-   "id": 214,
+   "id": 324,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12067,7 +17567,7 @@
    ]
   },
   {
-   "id": 215,
+   "id": 325,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12117,7 +17617,7 @@
    ]
   },
   {
-   "id": 216,
+   "id": 326,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12167,7 +17667,7 @@
    ]
   },
   {
-   "id": 217,
+   "id": 327,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12217,7 +17717,7 @@
    ]
   },
   {
-   "id": 218,
+   "id": 328,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12267,7 +17767,7 @@
    ]
   },
   {
-   "id": 219,
+   "id": 329,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12317,7 +17817,7 @@
    ]
   },
   {
-   "id": 220,
+   "id": 330,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12367,7 +17867,7 @@
    ]
   },
   {
-   "id": 221,
+   "id": 331,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12417,7 +17917,7 @@
    ]
   },
   {
-   "id": 222,
+   "id": 332,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12467,7 +17967,7 @@
    ]
   },
   {
-   "id": 223,
+   "id": 333,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12517,7 +18017,7 @@
    ]
   },
   {
-   "id": 224,
+   "id": 334,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12567,7 +18067,7 @@
    ]
   },
   {
-   "id": 225,
+   "id": 335,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12617,7 +18117,7 @@
    ]
   },
   {
-   "id": 226,
+   "id": 336,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12667,7 +18167,7 @@
    ]
   },
   {
-   "id": 227,
+   "id": 337,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12717,7 +18217,7 @@
    ]
   },
   {
-   "id": 228,
+   "id": 338,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12767,7 +18267,7 @@
    ]
   },
   {
-   "id": 229,
+   "id": 339,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12817,7 +18317,7 @@
    ]
   },
   {
-   "id": 230,
+   "id": 340,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12867,7 +18367,7 @@
    ]
   },
   {
-   "id": 231,
+   "id": 341,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12917,7 +18417,7 @@
    ]
   },
   {
-   "id": 232,
+   "id": 342,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -12967,7 +18467,7 @@
    ]
   },
   {
-   "id": 233,
+   "id": 343,
    "mark": "XR",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13017,7 +18517,7 @@
    ]
   },
   {
-   "id": 234,
+   "id": 344,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13070,7 +18570,7 @@
    ]
   },
   {
-   "id": 235,
+   "id": 345,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13123,7 +18623,7 @@
    ]
   },
   {
-   "id": 236,
+   "id": 346,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13176,7 +18676,7 @@
    ]
   },
   {
-   "id": 237,
+   "id": 347,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13229,7 +18729,7 @@
    ]
   },
   {
-   "id": 238,
+   "id": 348,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13282,7 +18782,7 @@
    ]
   },
   {
-   "id": 239,
+   "id": 349,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13335,7 +18835,7 @@
    ]
   },
   {
-   "id": 240,
+   "id": 350,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13388,7 +18888,7 @@
    ]
   },
   {
-   "id": 241,
+   "id": 351,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13441,7 +18941,7 @@
    ]
   },
   {
-   "id": 242,
+   "id": 352,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13494,7 +18994,7 @@
    ]
   },
   {
-   "id": 243,
+   "id": 353,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13547,7 +19047,7 @@
    ]
   },
   {
-   "id": 244,
+   "id": 354,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13600,7 +19100,7 @@
    ]
   },
   {
-   "id": 245,
+   "id": 355,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13653,7 +19153,7 @@
    ]
   },
   {
-   "id": 246,
+   "id": 356,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13706,7 +19206,7 @@
    ]
   },
   {
-   "id": 247,
+   "id": 357,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13759,7 +19259,7 @@
    ]
   },
   {
-   "id": 248,
+   "id": 358,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13812,7 +19312,7 @@
    ]
   },
   {
-   "id": 249,
+   "id": 359,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13865,7 +19365,7 @@
    ]
   },
   {
-   "id": 250,
+   "id": 360,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13918,7 +19418,7 @@
    ]
   },
   {
-   "id": 251,
+   "id": 361,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -13971,7 +19471,7 @@
    ]
   },
   {
-   "id": 252,
+   "id": 362,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14024,7 +19524,7 @@
    ]
   },
   {
-   "id": 253,
+   "id": 363,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14077,7 +19577,7 @@
    ]
   },
   {
-   "id": 254,
+   "id": 364,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14130,7 +19630,7 @@
    ]
   },
   {
-   "id": 255,
+   "id": 365,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14183,7 +19683,7 @@
    ]
   },
   {
-   "id": 256,
+   "id": 366,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14236,7 +19736,7 @@
    ]
   },
   {
-   "id": 257,
+   "id": 367,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14289,7 +19789,7 @@
    ]
   },
   {
-   "id": 258,
+   "id": 368,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14342,7 +19842,7 @@
    ]
   },
   {
-   "id": 259,
+   "id": 369,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14395,7 +19895,7 @@
    ]
   },
   {
-   "id": 260,
+   "id": 370,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14448,7 +19948,7 @@
    ]
   },
   {
-   "id": 261,
+   "id": 371,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14501,7 +20001,7 @@
    ]
   },
   {
-   "id": 262,
+   "id": 372,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14554,7 +20054,7 @@
    ]
   },
   {
-   "id": 263,
+   "id": 373,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14607,7 +20107,7 @@
    ]
   },
   {
-   "id": 264,
+   "id": 374,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14660,7 +20160,7 @@
    ]
   },
   {
-   "id": 265,
+   "id": 375,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14713,7 +20213,7 @@
    ]
   },
   {
-   "id": 266,
+   "id": 376,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14766,7 +20266,7 @@
    ]
   },
   {
-   "id": 267,
+   "id": 377,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14819,7 +20319,7 @@
    ]
   },
   {
-   "id": 268,
+   "id": 378,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14872,7 +20372,7 @@
    ]
   },
   {
-   "id": 269,
+   "id": 379,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14925,7 +20425,7 @@
    ]
   },
   {
-   "id": 270,
+   "id": 380,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -14978,7 +20478,7 @@
    ]
   },
   {
-   "id": 271,
+   "id": 381,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15031,7 +20531,7 @@
    ]
   },
   {
-   "id": 272,
+   "id": 382,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15084,7 +20584,7 @@
    ]
   },
   {
-   "id": 273,
+   "id": 383,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15137,7 +20637,7 @@
    ]
   },
   {
-   "id": 274,
+   "id": 384,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15190,7 +20690,7 @@
    ]
   },
   {
-   "id": 275,
+   "id": 385,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15243,7 +20743,7 @@
    ]
   },
   {
-   "id": 276,
+   "id": 386,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15296,7 +20796,7 @@
    ]
   },
   {
-   "id": 277,
+   "id": 387,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15349,7 +20849,7 @@
    ]
   },
   {
-   "id": 278,
+   "id": 388,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15402,7 +20902,7 @@
    ]
   },
   {
-   "id": 279,
+   "id": 389,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15455,7 +20955,7 @@
    ]
   },
   {
-   "id": 280,
+   "id": 390,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15508,7 +21008,7 @@
    ]
   },
   {
-   "id": 281,
+   "id": 391,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15561,7 +21061,7 @@
    ]
   },
   {
-   "id": 282,
+   "id": 392,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15614,7 +21114,7 @@
    ]
   },
   {
-   "id": 283,
+   "id": 393,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15667,7 +21167,7 @@
    ]
   },
   {
-   "id": 284,
+   "id": 394,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15720,7 +21220,7 @@
    ]
   },
   {
-   "id": 285,
+   "id": 395,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15773,7 +21273,7 @@
    ]
   },
   {
-   "id": 286,
+   "id": 396,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15826,7 +21326,7 @@
    ]
   },
   {
-   "id": 287,
+   "id": 397,
    "mark": "GP",
    "assembly": "CR-BRACING",
    "group": "CR",
@@ -15879,7 +21379,7 @@
    ]
   },
   {
-   "id": 288,
+   "id": 398,
    "mark": "KG",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -15932,7 +21432,7 @@
    ]
   },
   {
-   "id": 289,
+   "id": 399,
    "mark": "KG",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -15985,7 +21485,7 @@
    ]
   },
   {
-   "id": 290,
+   "id": 400,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16035,7 +21535,7 @@
    ]
   },
   {
-   "id": 291,
+   "id": 401,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16085,7 +21585,7 @@
    ]
   },
   {
-   "id": 292,
+   "id": 402,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16135,7 +21635,7 @@
    ]
   },
   {
-   "id": 293,
+   "id": 403,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16185,7 +21685,7 @@
    ]
   },
   {
-   "id": 294,
+   "id": 404,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16235,7 +21735,7 @@
    ]
   },
   {
-   "id": 295,
+   "id": 405,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16285,7 +21785,7 @@
    ]
   },
   {
-   "id": 296,
+   "id": 406,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16335,7 +21835,7 @@
    ]
   },
   {
-   "id": 297,
+   "id": 407,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16385,7 +21885,7 @@
    ]
   },
   {
-   "id": 298,
+   "id": 408,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16435,7 +21935,7 @@
    ]
   },
   {
-   "id": 299,
+   "id": 409,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16485,7 +21985,7 @@
    ]
   },
   {
-   "id": 300,
+   "id": 410,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16535,7 +22035,7 @@
    ]
   },
   {
-   "id": 301,
+   "id": 411,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16585,7 +22085,7 @@
    ]
   },
   {
-   "id": 302,
+   "id": 412,
    "mark": "KC",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16635,7 +22135,7 @@
    ]
   },
   {
-   "id": 303,
+   "id": 413,
    "mark": "KF",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16685,7 +22185,7 @@
    ]
   },
   {
-   "id": 304,
+   "id": 414,
    "mark": "KK",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16735,7 +22235,7 @@
    ]
   },
   {
-   "id": 305,
+   "id": 415,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16785,7 +22285,7 @@
    ]
   },
   {
-   "id": 306,
+   "id": 416,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16835,7 +22335,7 @@
    ]
   },
   {
-   "id": 307,
+   "id": 417,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16885,7 +22385,7 @@
    ]
   },
   {
-   "id": 308,
+   "id": 418,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16935,7 +22435,7 @@
    ]
   },
   {
-   "id": 309,
+   "id": 419,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -16985,7 +22485,7 @@
    ]
   },
   {
-   "id": 310,
+   "id": 420,
    "mark": "KP",
    "assembly": "CARPORT-L",
    "group": "CP",
@@ -17035,7 +22535,7 @@
    ]
   },
   {
-   "id": 311,
+   "id": 421,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17085,7 +22585,7 @@
    ]
   },
   {
-   "id": 312,
+   "id": 422,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17135,7 +22635,7 @@
    ]
   },
   {
-   "id": 313,
+   "id": 423,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17185,7 +22685,7 @@
    ]
   },
   {
-   "id": 314,
+   "id": 424,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17235,7 +22735,7 @@
    ]
   },
   {
-   "id": 315,
+   "id": 425,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17285,7 +22785,7 @@
    ]
   },
   {
-   "id": 316,
+   "id": 426,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17335,7 +22835,7 @@
    ]
   },
   {
-   "id": 317,
+   "id": 427,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17385,7 +22885,7 @@
    ]
   },
   {
-   "id": 318,
+   "id": 428,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17435,7 +22935,7 @@
    ]
   },
   {
-   "id": 319,
+   "id": 429,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17485,7 +22985,7 @@
    ]
   },
   {
-   "id": 320,
+   "id": 430,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17535,7 +23035,7 @@
    ]
   },
   {
-   "id": 321,
+   "id": 431,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17585,7 +23085,7 @@
    ]
   },
   {
-   "id": 322,
+   "id": 432,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17635,7 +23135,7 @@
    ]
   },
   {
-   "id": 323,
+   "id": 433,
    "mark": "KC",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17685,7 +23185,7 @@
    ]
   },
   {
-   "id": 324,
+   "id": 434,
    "mark": "KF",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17735,7 +23235,7 @@
    ]
   },
   {
-   "id": 325,
+   "id": 435,
    "mark": "KK",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17785,7 +23285,7 @@
    ]
   },
   {
-   "id": 326,
+   "id": 436,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17835,7 +23335,7 @@
    ]
   },
   {
-   "id": 327,
+   "id": 437,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17885,7 +23385,7 @@
    ]
   },
   {
-   "id": 328,
+   "id": 438,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17935,7 +23435,7 @@
    ]
   },
   {
-   "id": 329,
+   "id": 439,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -17985,7 +23485,7 @@
    ]
   },
   {
-   "id": 330,
+   "id": 440,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -18035,7 +23535,7 @@
    ]
   },
   {
-   "id": 331,
+   "id": 441,
    "mark": "KP",
    "assembly": "CARPORT-R",
    "group": "CP",
@@ -18085,7 +23585,7 @@
    ]
   },
   {
-   "id": 332,
+   "id": 442,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18142,7 +23642,7 @@
    ]
   },
   {
-   "id": 333,
+   "id": 443,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18199,7 +23699,7 @@
    ]
   },
   {
-   "id": 334,
+   "id": 444,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18256,7 +23756,7 @@
    ]
   },
   {
-   "id": 335,
+   "id": 445,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18313,7 +23813,7 @@
    ]
   },
   {
-   "id": 336,
+   "id": 446,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18370,7 +23870,7 @@
    ]
   },
   {
-   "id": 337,
+   "id": 447,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18427,7 +23927,7 @@
    ]
   },
   {
-   "id": 338,
+   "id": 448,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18484,7 +23984,7 @@
    ]
   },
   {
-   "id": 339,
+   "id": 449,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18541,7 +24041,7 @@
    ]
   },
   {
-   "id": 340,
+   "id": 450,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18598,7 +24098,7 @@
    ]
   },
   {
-   "id": 341,
+   "id": 451,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18655,7 +24155,7 @@
    ]
   },
   {
-   "id": 342,
+   "id": 452,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18712,7 +24212,7 @@
    ]
   },
   {
-   "id": 343,
+   "id": 453,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18769,7 +24269,7 @@
    ]
   },
   {
-   "id": 344,
+   "id": 454,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18826,7 +24326,7 @@
    ]
   },
   {
-   "id": 345,
+   "id": 455,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18883,7 +24383,7 @@
    ]
   },
   {
-   "id": 346,
+   "id": 456,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18940,7 +24440,7 @@
    ]
   },
   {
-   "id": 347,
+   "id": 457,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -18997,7 +24497,7 @@
    ]
   },
   {
-   "id": 348,
+   "id": 458,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19054,7 +24554,7 @@
    ]
   },
   {
-   "id": 349,
+   "id": 459,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19111,7 +24611,7 @@
    ]
   },
   {
-   "id": 350,
+   "id": 460,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19168,7 +24668,7 @@
    ]
   },
   {
-   "id": 351,
+   "id": 461,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19225,7 +24725,7 @@
    ]
   },
   {
-   "id": 352,
+   "id": 462,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19282,7 +24782,7 @@
    ]
   },
   {
-   "id": 353,
+   "id": 463,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19339,7 +24839,7 @@
    ]
   },
   {
-   "id": 354,
+   "id": 464,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19396,7 +24896,7 @@
    ]
   },
   {
-   "id": 355,
+   "id": 465,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19453,7 +24953,7 @@
    ]
   },
   {
-   "id": 356,
+   "id": 466,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19510,7 +25010,7 @@
    ]
   },
   {
-   "id": 357,
+   "id": 467,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19567,7 +25067,7 @@
    ]
   },
   {
-   "id": 358,
+   "id": 468,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19624,7 +25124,7 @@
    ]
   },
   {
-   "id": 359,
+   "id": 469,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19681,7 +25181,7 @@
    ]
   },
   {
-   "id": 360,
+   "id": 470,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19738,7 +25238,7 @@
    ]
   },
   {
-   "id": 361,
+   "id": 471,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19795,7 +25295,7 @@
    ]
   },
   {
-   "id": 362,
+   "id": 472,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19852,7 +25352,7 @@
    ]
   },
   {
-   "id": 363,
+   "id": 473,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19909,7 +25409,7 @@
    ]
   },
   {
-   "id": 364,
+   "id": 474,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -19966,7 +25466,7 @@
    ]
   },
   {
-   "id": 365,
+   "id": 475,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20023,7 +25523,7 @@
    ]
   },
   {
-   "id": 366,
+   "id": 476,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20080,7 +25580,7 @@
    ]
   },
   {
-   "id": 367,
+   "id": 477,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20137,7 +25637,7 @@
    ]
   },
   {
-   "id": 368,
+   "id": 478,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20194,7 +25694,7 @@
    ]
   },
   {
-   "id": 369,
+   "id": 479,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20251,7 +25751,7 @@
    ]
   },
   {
-   "id": 370,
+   "id": 480,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20308,7 +25808,7 @@
    ]
   },
   {
-   "id": 371,
+   "id": 481,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20365,7 +25865,7 @@
    ]
   },
   {
-   "id": 372,
+   "id": 482,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20422,7 +25922,7 @@
    ]
   },
   {
-   "id": 373,
+   "id": 483,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20479,7 +25979,7 @@
    ]
   },
   {
-   "id": 374,
+   "id": 484,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20536,7 +26036,7 @@
    ]
   },
   {
-   "id": 375,
+   "id": 485,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20593,7 +26093,7 @@
    ]
   },
   {
-   "id": 376,
+   "id": 486,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20650,7 +26150,7 @@
    ]
   },
   {
-   "id": 377,
+   "id": 487,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20707,7 +26207,7 @@
    ]
   },
   {
-   "id": 378,
+   "id": 488,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20764,7 +26264,7 @@
    ]
   },
   {
-   "id": 379,
+   "id": 489,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20821,7 +26321,7 @@
    ]
   },
   {
-   "id": 380,
+   "id": 490,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20878,7 +26378,7 @@
    ]
   },
   {
-   "id": 381,
+   "id": 491,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20935,7 +26435,7 @@
    ]
   },
   {
-   "id": 382,
+   "id": 492,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -20992,7 +26492,7 @@
    ]
   },
   {
-   "id": 383,
+   "id": 493,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21049,7 +26549,7 @@
    ]
   },
   {
-   "id": 384,
+   "id": 494,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21106,7 +26606,7 @@
    ]
   },
   {
-   "id": 385,
+   "id": 495,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21163,7 +26663,7 @@
    ]
   },
   {
-   "id": 386,
+   "id": 496,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21220,7 +26720,7 @@
    ]
   },
   {
-   "id": 387,
+   "id": 497,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21277,7 +26777,7 @@
    ]
   },
   {
-   "id": 388,
+   "id": 498,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21334,7 +26834,7 @@
    ]
   },
   {
-   "id": 389,
+   "id": 499,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21391,7 +26891,7 @@
    ]
   },
   {
-   "id": 390,
+   "id": 500,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21448,7 +26948,7 @@
    ]
   },
   {
-   "id": 391,
+   "id": 501,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21505,7 +27005,7 @@
    ]
   },
   {
-   "id": 392,
+   "id": 502,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21562,7 +27062,7 @@
    ]
   },
   {
-   "id": 393,
+   "id": 503,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21619,7 +27119,7 @@
    ]
   },
   {
-   "id": 394,
+   "id": 504,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21676,7 +27176,7 @@
    ]
   },
   {
-   "id": 395,
+   "id": 505,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21733,7 +27233,7 @@
    ]
   },
   {
-   "id": 396,
+   "id": 506,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21790,7 +27290,7 @@
    ]
   },
   {
-   "id": 397,
+   "id": 507,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21847,7 +27347,7 @@
    ]
   },
   {
-   "id": 398,
+   "id": 508,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21904,7 +27404,7 @@
    ]
   },
   {
-   "id": 399,
+   "id": 509,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -21961,7 +27461,7 @@
    ]
   },
   {
-   "id": 400,
+   "id": 510,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22018,7 +27518,7 @@
    ]
   },
   {
-   "id": 401,
+   "id": 511,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22075,7 +27575,7 @@
    ]
   },
   {
-   "id": 402,
+   "id": 512,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22132,7 +27632,7 @@
    ]
   },
   {
-   "id": 403,
+   "id": 513,
    "mark": "ST",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22189,7 +27689,7 @@
    ]
   },
   {
-   "id": 404,
+   "id": 514,
    "mark": "SR",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22246,7 +27746,7 @@
    ]
   },
   {
-   "id": 405,
+   "id": 515,
    "mark": "SO",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22303,7 +27803,7 @@
    ]
   },
   {
-   "id": 406,
+   "id": 516,
    "mark": "SI",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22360,7 +27860,7 @@
    ]
   },
   {
-   "id": 407,
+   "id": 517,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22417,7 +27917,7 @@
    ]
   },
   {
-   "id": 408,
+   "id": 518,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22474,7 +27974,7 @@
    ]
   },
   {
-   "id": 409,
+   "id": 519,
    "mark": "SL",
    "assembly": "SPIRAL",
    "group": "SS",
@@ -22531,7 +28031,7 @@
    ]
   },
   {
-   "id": 410,
+   "id": 520,
    "mark": "MS",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -22581,7 +28081,7 @@
    ]
   },
   {
-   "id": 411,
+   "id": 521,
    "mark": "MS",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -22631,7 +28131,7 @@
    ]
   },
   {
-   "id": 412,
+   "id": 522,
    "mark": "MS",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -22681,7 +28181,7 @@
    ]
   },
   {
-   "id": 413,
+   "id": 523,
    "mark": "MP",
    "assembly": "MAIN-STAIR",
    "group": "MS",
@@ -22731,7 +28231,7 @@
    ]
   },
   {
-   "id": 414,
+   "id": 524,
    "mark": "ML",
    "assembly": "MAIN-STAIR",
    "group": "MS",

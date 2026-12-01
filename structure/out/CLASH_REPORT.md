@@ -1,22 +1,14 @@
 # Clash report: steel BIM vs architecture (SketchUp DAE)
 
-Steel: 275 member pieces (profile envelope, shrunk 5 mm) + 505 connection plates. Architecture: 237,646 triangles (walls, glass, floors, ceilings, roofs of the DAE; steel-coloured items and the existing factory excluded). Test: separating axis, triangle vs oriented box.
+Steel: 385 member pieces (profile envelope, shrunk 5 mm) + 610 connection plates. Architecture: 237,646 triangles (walls, glass, floors, ceilings, roofs of the DAE; steel-coloured items and the existing factory excluded). Test: separating axis, triangle vs oriented box.
 
-**Result: 337 hard, 15 soft (< 20 mm), 125 expected (designed embedment).**
+**Result: 121 hard, 15 soft (< 20 mm), 275 expected (designed embedment).**
 
 | Status | Arch type | Steel mark | Clashes |
 |---|---|---|---|
-| hard | wall | FP2 | 84 |
-| hard | wall | RJ | 42 |
-| hard | wall | RB1 | 24 |
-| hard | ceiling | RJ | 21 |
-| hard | slab | RJ | 21 |
 | hard | wall | RF | 13 |
-| hard | wall | RB | 12 |
 | hard | wall | FJ | 8 |
 | hard | wall | CR5 | 8 |
-| hard | ceiling | RB | 6 |
-| hard | slab | RB | 6 |
 | hard | slab | CR2 | 6 |
 | hard | ceiling | CR2 | 6 |
 | hard | wall | CR2 | 6 |
@@ -64,6 +56,9 @@ Steel: 275 member pieces (profile envelope, shrunk 5 mm) + 505 connection plates
 | soft | wall | PS | 1 |
 | soft | wall | CR6 | 1 |
 | soft | wall | CR3 | 1 |
+| expected | wall | FP2 | 84 |
+| expected | wall | RJ | 42 |
+| expected | wall | RB1 | 24 |
 | expected | wall | FP3 | 16 |
 | expected | wall | AB | 13 |
 | expected | slab | AD | 7 |
@@ -153,8 +148,8 @@ Steel: 275 member pieces (profile envelope, shrunk 5 mm) + 505 connection plates
 | 55 | MS1 (MS1/ms1) RHS-250x150x4.5 | ceiling: group_211/group_212 [Concrete_Reflective_A01_2m_1] | 9.23, 13.87, 0.59 | 253 | drop ceiling below steel or box out around the member |
 | 56 | DG18 (TB2/dg2) H-125x125x6.5x9 | slab: Component_368/group_549 [Aluminum_Anodized_Clear_4] | 28.43, 5.97, 3.82 | 228 | set slab / deck level to steel top or notch the finish |
 | 57 | DG18 (TB2/dg2) H-125x125x6.5x9 | ceiling: Component_368/group_549 [Aluminum_Anodized_Clear_4] | 28.43, 5.97, 3.82 | 228 | drop ceiling below steel or box out around the member |
-| 58 | RB1 (RB1/rb1) L-40x40x4 | ceiling: SketchUp/group_644 [material] | 8.57, 3.8, 6.89 | 216 | bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation) |
-| 59 | RB1 (RB1/rb1) L-40x40x4 | slab: SketchUp/group_644 [material_32] | 8.57, 3.8, 6.89 | 216 | bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation) |
-| 60 | RB2 (RB1/rb1) L-40x40x4 | ceiling: SketchUp/group_644 [material] | 8.57, 3.8, 6.89 | 216 | bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation) |
+| 58 | RF9 (RF3/rf3) RHS-250x150x6 | wall: group_426/group_529 [Aluminum_Brushed_5cm_4] | 17.35, 6.76, 7.06 | 216 | adjust architectural element or member position |
+| 59 | RF1 (RF1/rf1) RHS-150x100x3.2 | slab: instance_2104/Component_293 [Metal1] | 15.9, 14.83, 7.22 | 197 | light fitting / cable tray: hang below the steel (MEP coordination) |
+| 60 | RF1 (RF1/rf1) RHS-150x100x3.2 | ceiling: instance_2104/Component_293 [Metal1] | 15.9, 14.83, 7.22 | 197 | light fitting / cable tray: hang below the steel (MEP coordination) |
 
 Full list: `structure/out/clash.json`. Image: `structure/out/clash.png` (plan, red = hard, orange = soft).
