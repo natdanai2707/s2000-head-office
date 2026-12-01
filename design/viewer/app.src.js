@@ -66,7 +66,7 @@ async function load() {
     mats[k] = new THREE.MeshStandardMaterial({
       color: new THREE.Color(...m.color), roughness: m.rough, metalness: m.metal,
       transparent: glass || mesh, opacity: glass ? 0.32 : mesh ? 0.55 : 1, depthWrite: !(glass || mesh),
-      side: THREE.DoubleSide, clippingPlanes: [clip],
+      side: geo.doublesided ? THREE.FrontSide : THREE.DoubleSide, clippingPlanes: [clip],
       emissive: m.emit ? new THREE.Color(...m.color).multiplyScalar(m.emit) : new THREE.Color(0),
     });
   }

@@ -47,7 +47,7 @@ async function load() {
   for (const [k, m] of Object.entries(geo.mats)) {
     const glass = m.glass >= 1, mesh = m.glass > 0 && m.glass < 1;
     mats[k] = new THREE.MeshStandardMaterial({ color: new THREE.Color(...m.color), roughness: m.rough, metalness: m.metal,
-      transparent: glass || mesh, opacity: glass ? 0.3 : mesh ? 0.55 : 1, depthWrite: !(glass || mesh), side: THREE.DoubleSide,
+      transparent: glass || mesh, opacity: glass ? 0.3 : mesh ? 0.55 : 1, depthWrite: !(glass || mesh), side: geo.doublesided ? THREE.FrontSide : THREE.DoubleSide,
       emissive: m.emit ? new THREE.Color(...m.color).multiplyScalar(m.emit) : new THREE.Color(0) });
   }
   const wg = [], bg = [];

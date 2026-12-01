@@ -8,7 +8,7 @@ Deterministic: same DAE -> byte-identical output.
 import os, sys, json, re, collections
 import numpy as np, collada
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SRC = os.path.join(ROOT, 'design', 'source', 'S2000_HQ_lite.dae')
+SRC = os.path.join(ROOT, 'design', 'source', 'S2000_HQ_lite3.dae')   # stripped, group colours baked onto faces, double-sided
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'model')
 sys.path.insert(0, os.path.dirname(__file__))
 # anchors measured on the DAE (inches -> m): bar ring beams x 240.157..246.357, y 117.886..148.986, road level z 18.80
@@ -120,7 +120,6 @@ for oi, (key, parts) in enumerate(objs.items()):
     for mid, V in parts:
         tt = tri_type(V, mid, otype, key)
         mk_ = mkey.get(mid, DEF)
-        if MINFO.get(mid, {}).get('name') == 'material' and key.split('/')[1] in FLAT_SITE: mk_ = GROUND
         for ty in sorted(set(tt)):
             groups[(mk_, ty)].append((oi, V[tt == ty]))
     if not otype:
@@ -144,7 +143,7 @@ for ci, (mk, ty) in enumerate(sorted(groups)):
     buf += f.astype(np.uint32 if big else np.uint16).tobytes(); pad()
     e['mn'] = [round(float(x), 5) for x in mn]; e['ex'] = [round(float(x), 6) for x in ex]; js.append(e)
 open(os.path.join(OUT, 'geo.bin'), 'wb').write(bytes(buf))
-json.dump(dict(mats=MATS, chunks=js, source='SketchUp S-2000_HEAD-OFFICE_OPA_25691125 (lite DAE)',
+json.dump(dict(mats=MATS, chunks=js, doublesided=True, source='SketchUp S-2000_HEAD-OFFICE_OPA_25691125 (lite DAE)',
                frame=dict(x='along road, +x = true north (Hat Yai)', y='+y = away from road = true west (factory)', z='up, 0 = road')),
           open(os.path.join(OUT, 'geo.json'), 'w'), separators=(',', ':'))
 json.dump(dict(objects=meta, rooms=[]), open(os.path.join(OUT, 'objects.json'), 'w'), separators=(',', ':'))
