@@ -1,0 +1,101 @@
+"""Fabrication data: cut lengths, chord field splices, shop butt splices (stock 12 m), part marks and assembly marks.
+Reads members.json + connections.json, writes members.json (fields: pieces, part, assembly_mark) and model/assemblies.json.
+Run after connections.py."""
+import os, sys, json, math, collections
+import numpy as np
+sys.path.insert(0, os.path.dirname(__file__))
+from sections import sec
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+MJ = os.path.join(ROOT, 'structure', 'model', 'members.json')
+D = json.load(open(MJ)); M = D['members']
+C = json.load(open(os.path.join(ROOT, 'structure', 'model', 'connections.json')))
+STOCK = 12.0; XSPLICE = 10.30; GAP = 0.010
+hc = sec(next(m for m in M if m['mark'] == 'BC1')['profile'])['H'] / 1000      # chord depth
+ep = {t: 0.02 for t in C['types']}
+def cut(m):
+    a, b = np.array(m['a']), np.array(m['b']); L = m['L']; d = (b - a) / max(L, 1e-9)
+    r = m['role']; mk = m['mark']
+    if m['group'] == 'BAR':
+        if mk in ('PM', 'PS'): return a + d * hc / 2, b - d * hc / 2, 'square both ends, milled'
+        if mk == 'DG':
+            s = abs(d[2]); t = hc / 2 / max(s, 0.3) + GAP
+            return a + d * t, b - d * t, f'mitre {math.degrees(math.asin(s)):.1f} deg both ends'
+        if r in ('cross beam', 'bracket'):
+            off = 0.15 + 0.02 + 0.02          # half chord flange + face plate + end plate
+            if r == 'bracket': return a + d * off, b, 'end plate one end'
+            return a + d * off, b - d * off, 'end plates both ends'
+        if mk in ('FJ', 'RJ'): return a + d * 0.015, b - d * 0.015, 'square, notched top flange'
+        if mk == 'AP': return a + d * 0.075, b - d * 0.075, 'square'
+        if mk == 'AE': return a, b, 'square'
+        if mk == 'RB': return a + d * 0.25, b - d * 0.25, 'to gusset'
+    if mk in ('C1', 'C2', 'C3'): return a, b - d * 0.02, 'milled base, cap plate'
+    if mk == 'KC': return a + d * 0.02, b, 'base plate'
+    if mk in ('PU', 'BT', 'KB', 'EB', 'SB', 'G1'): return a, b, 'square'
+    if mk in ('XR', 'XW'): return a + d * 0.05, b - d * 0.05, '1 hole each end'
+    return a, b, 'square'
+
+for m in M:
+    if m['group'] == 'SS' or m['role'] in ('deck', 'gusset') or m.get('nonstructural'):
+        m['pieces'] = [dict(a=m['a'], b=m['b'], L=m['L'], cutL=round(m['L'], 3), ends='as DAE mesh' if m['group'] == 'SS' else '')]; continue
+    a, b, ends = cut(m)
+    segs = [(a, b)]
+    if m['role'] == 'chord':          # field splice at x 10.30
+        p = np.array([XSPLICE, a[1], a[2]]); segs = [(a, p - [GAP / 2, 0, 0]), (p + [GAP / 2, 0, 0], b)]
+    pcs = []
+    for s0, s1 in segs:
+        Lc = float(np.linalg.norm(s1 - s0)); nsp = max(0, math.ceil(Lc / STOCK - 1e-6) - 1)
+        pcs.append(dict(a=[round(float(x), 3) for x in s0], b=[round(float(x), 3) for x in s1], cutL=round(Lc, 3), shop_splices=nsp,
+                        ends=ends + (f'; {nsp} shop CJP butt splice(s), stock {STOCK:.0f} m' if nsp else '')))
+    m['pieces'] = pcs
+    if not m['profile'].startswith(('PL', 'DECK')):
+        m['kg'] = round(sum(p['cutL'] for p in pcs) * sec(m['profile'])['kgm'], 1)
+
+# part marks: same profile + cut length (mm) + ends -> same part
+parts = collections.OrderedDict(); pcount = collections.Counter()
+for m in M:
+    for p in m['pieces']:
+        k = (m['profile'], round(p['cutL'] * 1000), p['ends'], m['mark'])
+        if k not in parts:
+            pcount[m['mark']] += 1; parts[k] = f"{m['mark'].lower()}{'-' if m['mark'][-1].isdigit() else ''}{pcount[m['mark']]}"
+        p['part'] = parts[k]
+# assembly marks
+def asm_of(m, p):
+    g, mk = m['group'], m['mark']
+    if g == 'BAR' and (m['role'] in ('chord', 'post', 'diagonal') and mk != 'AP'):
+        y = m['a'][1]; x = (p['a'][0] + p['b'][0]) / 2
+        return ('TF' if y < 3 else 'TB') + ('1' if x < XSPLICE else '2')
+    if mk in ('AB', 'AP', 'AE'): return 'AN1'
+    return None
+amarks = collections.OrderedDict(); acount = collections.Counter()
+for m in M:
+    for p in m['pieces']:
+        a = asm_of(m, p)
+        if a is None:
+            k = (m['mark'], m['profile'], round(p['cutL'] * 1000), p['ends'])
+            if k not in amarks: acount[m['mark']] += 1; amarks[k] = f"{m['mark']}{'-' if m['mark'][-1].isdigit() else ''}{acount[m['mark']]}"
+            a = amarks[k]
+        p['assembly_mark'] = a
+ASM = collections.OrderedDict()
+for m in M:
+    if m.get('nonstructural') or m['role'] == 'deck': continue
+    for p in m['pieces']:
+        A = ASM.setdefault(p['assembly_mark'], dict(mark=p['assembly_mark'], members=[], parts=collections.Counter(), kg=0.0, group=m['group'], qty_instances=set()))
+        A['members'].append(m['id']); A['parts'][p['part']] += 1
+        A['kg'] += m['kg'] * (p['cutL'] / max(sum(q['cutL'] for q in m['pieces']), 1e-9))
+# connection plates welded in the shop count with the assembly of the first member
+for i in C['instances']:
+    mid = i['members'][0]; m = next(x for x in M if x['id'] == mid)
+    am = m['pieces'][0]['assembly_mark']
+    if am in ASM: ASM[am]['kg'] += i['kg_plates'] * 0.5   # half the plates are shop-welded to this side
+for A in ASM.values(): A['kg'] = round(A['kg'], 1); A['parts'] = dict(A['parts']); A.pop('qty_instances')
+# instance count of identical assemblies (non-truss): number of pieces carrying the mark
+cnt = collections.Counter(p['assembly_mark'] for m in M for p in m['pieces'])
+for k, A in ASM.items():
+    A['qty'] = 1 if k.startswith(('TF', 'TB', 'AN')) else cnt[k]
+    A['kg_each'] = round(A['kg'] / A['qty'], 1)
+json.dump(D, open(MJ, 'w'), indent=1)
+json.dump(dict(assemblies=list(ASM.values()), parts={v: dict(profile=k[0], cut_mm=k[1], ends=k[2], mark=k[3]) for k, v in parts.items()}, stock_m=STOCK, field_splice_x=XSPLICE),
+          open(os.path.join(ROOT, 'structure', 'model', 'assemblies.json'), 'w'), indent=1)
+print('parts', len(parts), 'assemblies', len(ASM), 'steel kg (members, cut)', round(sum(m['kg'] for m in M)))
+for k in ('TF1', 'TF2', 'TB1', 'TB2', 'AN1'): print(k, ASM[k]['kg'], 't', len(ASM[k]['members']), 'members')
+print('shop CJP splices', sum(p.get('shop_splices', 0) for m in M for p in m['pieces']))

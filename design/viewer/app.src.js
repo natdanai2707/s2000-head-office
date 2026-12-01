@@ -97,6 +97,64 @@ async function load() {
   return { meta, faceObj, groups };
 }
 
+
+// ---------------- Phase 3 steel BIM layer (model/steel.json from structure/tools/web_export.py)
+const STEEL_RGB = [108 / 255, 140 / 255, 174 / 255];
+const utilColor = (u) => u == null ? 0x9ca3af : u < 0.5 ? 0x16a34a : u < 0.75 ? 0xeab308 : u <= 0.9 ? 0xf97316 : 0xdc2626;
+function profileShape(p) {
+  const k = 0.001, H = p.H * k, B = p.B * k, tw = p.tw * k, tf = p.tf * k, sh = new THREE.Shape();
+  const poly = (pts) => { sh.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach(q => sh.lineTo(q[0], q[1])); sh.closePath(); };
+  if (p.shape === 'H') poly([[-B / 2, -H / 2], [B / 2, -H / 2], [B / 2, -H / 2 + tf], [tw / 2, -H / 2 + tf], [tw / 2, H / 2 - tf], [B / 2, H / 2 - tf], [B / 2, H / 2], [-B / 2, H / 2], [-B / 2, H / 2 - tf], [-tw / 2, H / 2 - tf], [-tw / 2, -H / 2 + tf], [-B / 2, -H / 2 + tf]]);
+  else if (p.shape === 'RHS') { poly([[-B / 2, -H / 2], [B / 2, -H / 2], [B / 2, H / 2], [-B / 2, H / 2]]); const h = new THREE.Path(); h.moveTo(-B / 2 + tw, -H / 2 + tw); h.lineTo(-B / 2 + tw, H / 2 - tw); h.lineTo(B / 2 - tw, H / 2 - tw); h.lineTo(B / 2 - tw, -H / 2 + tw); h.closePath(); sh.holes.push(h); }
+  else if (p.shape === 'PIPE') { sh.absarc(0, 0, H / 2, 0, Math.PI * 2, false); const h = new THREE.Path(); h.absarc(0, 0, H / 2 - tw, 0, Math.PI * 2, true); sh.holes.push(h); }
+  else if (p.shape === 'C') { const C = p.C * k; poly([[0, -H / 2], [B, -H / 2], [B, -H / 2 + C], [B - tw, -H / 2 + C], [B - tw, -H / 2 + tw], [tw, -H / 2 + tw], [tw, H / 2 - tw], [B - tw, H / 2 - tw], [B - tw, H / 2 - C], [B, H / 2 - C], [B, H / 2], [0, H / 2]]); }
+  else if (p.shape === 'L') poly([[0, 0], [B, 0], [B, tw], [tw, tw], [tw, H], [0, H]]);
+  else poly([[-B / 2, -H / 2], [B / 2, -H / 2], [B / 2, H / 2], [-B / 2, H / 2]]);
+  return sh;
+}
+let STEEL = null;
+async function loadSteel() {
+  if (STEEL) return STEEL;
+  const d = await fetch(`steel.json?v=${V}`).then(r => r.json());
+  const root = new THREE.Group(); root.visible = false; scene.add(root);
+  const mats = new Map(); const base = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(...STEEL_RGB, THREE.SRGBColorSpace), roughness: 0.5, metalness: 0.3, clippingPlanes: [clip], side: THREE.DoubleSide });
+  const meshes = [];
+  const shapes = {}; for (const [k, p] of Object.entries(d.profiles)) shapes[k] = profileShape(p);
+  for (const m of d.members) {
+    if (m.mesh) {
+      const pos = new Float32Array(m.mesh.length);
+      for (let i = 0; i < m.mesh.length; i += 3) { pos[i] = m.mesh[i]; pos[i + 1] = m.mesh[i + 2]; pos[i + 2] = -m.mesh[i + 1]; }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.computeVertexNormals();
+      const me = new THREE.Mesh(g, base); me.userData.steel = m; me.castShadow = true; root.add(me); meshes.push(me); continue;
+    }
+    for (const pc of m.pc) {
+      const a = new THREE.Vector3(...pc.a), b = new THREE.Vector3(...pc.b), L = a.distanceTo(b); if (L < 1e-3) continue;
+      const dz = b.clone().sub(a).normalize(), w = new THREE.Vector3(...pc.w), xr = w.clone().cross(dz).normalize();
+      const g = new THREE.ExtrudeGeometry(shapes[m.prof], { depth: L, bevelEnabled: false, curveSegments: 10 });
+      const me = new THREE.Mesh(g, base);
+      const mtx = new THREE.Matrix4().makeBasis(T(xr.x, xr.y, xr.z), T(w.x, w.y, w.z), T(dz.x, dz.y, dz.z)); mtx.setPosition(T(a.x, a.y, a.z));
+      me.applyMatrix4(mtx); me.userData.steel = Object.assign({ part: pc.part, asm: pc.asm, cut: pc.cut }, m); me.castShadow = true; root.add(me); meshes.push(me);
+    }
+  }
+  const pmat = new THREE.MeshStandardMaterial({ color: 0x8aa0b8, roughness: 0.5, metalness: 0.3, clippingPlanes: [clip] });
+  for (const p of d.plates) {
+    const g = new THREE.BoxGeometry(p.s[0] / 1000, p.s[1] / 1000, p.s[2] / 1000); const me = new THREE.Mesh(g, pmat);
+    const u = new THREE.Vector3(...p.u), v = new THREE.Vector3(...p.v), n = u.clone().cross(v);
+    const mtx = new THREE.Matrix4().makeBasis(T(u.x, u.y, u.z), T(v.x, v.y, v.z), T(n.x, n.y, n.z)); mtx.setPosition(T(...p.c));
+    me.applyMatrix4(mtx); me.userData.plate = Object.assign({ title: (d.conn[p.t] || {}).title, util: (d.conn[p.t] || {}).util }, p); root.add(me); meshes.push(me);
+  }
+  STEEL = { root, meshes, base, d, utilMode: false,
+    setUtil(on) { this.utilMode = on; for (const me of meshes) { const s = me.userData.steel; if (!s) continue;
+      if (!on) { me.material = base; continue; } const c = utilColor(s.u); if (!mats.has(c)) mats.set(c, new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, clippingPlanes: [clip], side: THREE.DoubleSide })); me.material = mats.get(c); } } };
+  return STEEL;
+}
+function steelInfo(s) {
+  const u = s.u == null ? '-' : s.u.toFixed(2);
+  return `<b>${s.pos}${s.part ? ' · part ' + s.part : ''}${s.asm ? ' · assembly ' + s.asm : ''}</b><br>${s.g} · ${s.role}<br>หน้าตัด <b>${s.prof}</b><br>` +
+    `ความยาว ${s.cut ? 'ตัด ' + s.cut.toFixed(3) + ' ม. (c/l ' + s.L.toFixed(2) + ')' : s.L.toFixed(2) + ' ม.'} · น้ำหนัก ${s.kg.toFixed(0)} กก.<br>` +
+    `utilization <b style="color:#${utilColor(s.u).toString(16).padStart(6, '0')}">${u}</b>${s.gov ? ' · ' + s.gov : ''}${s.combo ? '<br>' + s.combo : ''}<br>grid ${s.grid} · ที่มา ${s.src}`;
+}
+
 function setView(k) {
   const v = VIEWS[k]; if (!v) return;
   cam.fov = v.fov; cam.updateProjectionMatrix();
@@ -119,6 +177,17 @@ load().then(({ meta, faceObj, groups }) => {
     b.onclick = () => { hidden.has(ty) ? hidden.delete(ty) : hidden.add(ty); b.className = hidden.has(ty) ? '' : 'on'; apply(); };
     apply(); lbox.appendChild(b);
   }
+  // steel BIM layer
+  const sb = document.createElement('button'); sb.textContent = 'เหล็ก BIM'; lbox.appendChild(sb);
+  const ub = document.createElement('button'); ub.textContent = 'สี utilization'; ub.style.display = 'none'; lbox.appendChild(ub);
+  const showSteel = async (on) => {
+    const st = await loadSteel(); st.root.visible = on; sb.className = on ? 'on' : ''; ub.style.display = on ? '' : 'none';
+    if (on) info.innerHTML = `<b>เหล็ก BIM (Phase 3)</b><br>${st.d.members.length} ชิ้น + ${st.d.plates.length} เพลท · ${(st.d.total_kg / 1000).toFixed(1)} ตัน<br>คลิกชิ้นเหล็กดูหน้าตัด ความยาว น้ำหนัก utilization`;
+  };
+  sb.onclick = () => showSteel(!(STEEL && STEEL.root.visible));
+  ub.onclick = () => { STEEL.setUtil(!STEEL.utilMode); ub.className = STEEL.utilMode ? 'on' : '';
+    if (STEEL.utilMode) info.innerHTML = 'utilization: <span style="color:#16a34a">■</span> &lt;0.50 <span style="color:#eab308">■</span> 0.50-0.75 <span style="color:#f97316">■</span> 0.75-0.90 <span style="color:#dc2626">■</span> &gt;0.90'; };
+  if (qs.has('steel')) showSteel(true).then(() => { if (qs.get('steel') === 'util') ub.onclick(); });
   // level cut
   const cut = ui('cut'), cutv = ui('cutv');
   const setCut = (h) => { clip.constant = h >= 9.9 ? 1000 : h; cutv.textContent = h >= 9.9 ? 'ไม่ตัด' : `+${(+h).toFixed(2)}`; };
@@ -135,9 +204,13 @@ load().then(({ meta, faceObj, groups }) => {
   renderer.domElement.addEventListener('pointerup', e => {
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
     ndc.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ndc, cam);
-    const hits = ray.intersectObjects(scene.children.filter(o => o.isMesh && o.visible)).filter(h => h.point.y <= clip.constant + 1e-3);
+    const hits = ray.intersectObjects(scene.children.filter(o => (o.isMesh || o.isGroup) && o.visible), true).filter(h => h.point.y <= clip.constant + 1e-3);
     if (!hits.length) return;
-    const h = hits[0]; const p = h.point; const loc = [p.x, -p.z, p.y];
+    const visHits = hits.filter(x => { let o = x.object; while (o) { if (!o.visible) return false; o = o.parent; } return true; });
+    if (!visHits.length) return;
+    const h = visHits[0]; const p = h.point; const loc = [p.x, -p.z, p.y];
+    if (!measuring && h.object.userData.steel) { info.innerHTML = steelInfo(h.object.userData.steel); return; }
+    if (!measuring && h.object.userData.plate) { const q = h.object.userData.plate; info.innerHTML = `<b>${q.k}</b> · PL${q.s[2]}x${q.s[0]}x${q.s[1]}<br>${q.title}<br>utilization ${q.util}`; return; }
     if (measuring) {
       pts.push(p.clone());
       if (pts.length === 2) {

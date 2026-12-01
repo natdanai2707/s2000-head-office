@@ -1,0 +1,38 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S-2000 HQ Steel BIM</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#111827;--mut:#6b7280;--card:#fff;--line:#e5e7eb;--acc:#1f3f75}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141c;--fg:#e5e7eb;--mut:#9ca3af;--card:#171e29;--line:#2a3443;--acc:#8fb3e8}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,"Noto Sans Thai",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px}
+h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:28px 0 10px} p{margin:4px 0;color:var(--mut)}
+a{color:var(--acc)} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px} .big{font-size:26px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+.sheets img{width:100%;border:1px solid var(--line);border-radius:4px;background:#fff} .sheets a{text-decoration:none;font-size:13px}
+</style></head><body><main>
+<h1>S-2000 Head Office · Steel BIM LOD 400 (Phase 3)</h1>
+<p>Generated from the architect's SketchUp model (S2000_HQ_lite3.dae). Preliminary: licensed engineer review required before construction.</p>
+<div class="grid" style="margin-top:16px">
+<div class="card"><div class="big">62.2 t</div><p>total steel (members 57.8 t + plates 4.3 t)</p></div>
+<div class="card"><div class="big">0.78</div><p>max utilisation (target ≤ 0.90)</p></div>
+<div class="card"><div class="big">1084</div><p>bolts and anchors · welds 370 m · paint 1752 m²</p></div>
+<div class="card"><div class="big"><a href="../model/?steel">3D ▸</a></div><p>viewer layer "เหล็ก BIM" + "สี utilization", click a member</p></div>
+</div>
+<h2>Downloads</h2>
+<table>
+<tr><td><a href="drawings/S2000_HQ_steel_shop_drawings.pdf">Shop drawings PDF</a></td><td>23 A3 sheets</td></tr>
+<tr><td><a href="calc/CALC_REPORT.pdf">Calculation report PDF</a></td><td>loads, models, every member, connections, reactions</td></tr>
+<tr><td><a href="out/S2000_HQ_steel.ifc">IFC4 model</a></td><td>LOD 400, profiles, plates, bolts, psets · <a href="out/IFC_CHECK.md">check</a></td></tr>
+<tr><td><a href="out/S2000_HQ_steel_BOM.xlsx">BOM Excel</a></td><td>sections, assemblies, parts, plates, bolts, welds, paint</td></tr>
+<tr><td><a href="out/S2000_HQ_steel_GA.dxf">DXF GA</a> · <a href="out/S2000_HQ_steel_3D.dxf">DXF 3D</a></td><td>layers per member type</td></tr>
+<tr><td><a href="out/CLASH_REPORT.md">Clash report</a> · <a href="out/clash.png">image</a></td><td>steel vs architecture</td></tr>
+<tr><td><a href="ASSUMPTIONS.md">Assumptions</a> · <a href="STOP1.md">STOP 1</a></td><td>all [ASSUMED] values</td></tr>
+</table>
+<h2>Highest utilisation</h2>
+<table><tr><th>Member</th><th>Section</th><th>Grid</th><th>u</th><th>Check</th></tr>
+<tr><td>XB2</td><td>H-400x200x8x13</td><td>3/A</td><td>0.78</td><td>H1-1b (T) · U2 1.2D+1.6L+0.5Lr (ends)</td></tr><tr><td>BC2-1</td><td>H-390x300x10x16</td><td>1/B</td><td>0.77</td><td>H1-1a (C) · U2 1.2D+1.6L+0.5Lr (all)</td></tr><tr><td>AB5</td><td>H-300x150x6.5x9</td><td>10/B</td><td>0.75</td><td>H1-1b (T) · U2 1.2D+1.6L+0.5Lr (all)</td></tr><tr><td>C1-2</td><td>H-300x300x10x15</td><td>8/B</td><td>0.74</td><td>H1-1a (C) · U2 1.2D+1.6L+0.5Lr (all)</td></tr><tr><td>KB1</td><td>RHS-200x100x3.2</td><td>-1.40/A</td><td>0.69</td><td>H1-1b (C) · 1.2D+1.6L+0.5Lr</td></tr>
+</table>
+<h2>Sheets</h2>
+<div class="grid sheets"><a href="drawings/S-000.png"><img loading="lazy" src="drawings/S-000.png" alt="S-000">S-000</a><a href="drawings/S-101.png"><img loading="lazy" src="drawings/S-101.png" alt="S-101">S-101</a><a href="drawings/S-102.png"><img loading="lazy" src="drawings/S-102.png" alt="S-102">S-102</a><a href="drawings/S-103.png"><img loading="lazy" src="drawings/S-103.png" alt="S-103">S-103</a><a href="drawings/S-201.png"><img loading="lazy" src="drawings/S-201.png" alt="S-201">S-201</a><a href="drawings/S-202.png"><img loading="lazy" src="drawings/S-202.png" alt="S-202">S-202</a><a href="drawings/S-203.png"><img loading="lazy" src="drawings/S-203.png" alt="S-203">S-203</a><a href="drawings/S-204.png"><img loading="lazy" src="drawings/S-204.png" alt="S-204">S-204</a><a href="drawings/S-301.png"><img loading="lazy" src="drawings/S-301.png" alt="S-301">S-301</a><a href="drawings/S-302.png"><img loading="lazy" src="drawings/S-302.png" alt="S-302">S-302</a><a href="drawings/S-303.png"><img loading="lazy" src="drawings/S-303.png" alt="S-303">S-303</a><a href="drawings/S-304.png"><img loading="lazy" src="drawings/S-304.png" alt="S-304">S-304</a><a href="drawings/S-401.png"><img loading="lazy" src="drawings/S-401.png" alt="S-401">S-401</a><a href="drawings/S-402.png"><img loading="lazy" src="drawings/S-402.png" alt="S-402">S-402</a><a href="drawings/S-501.png"><img loading="lazy" src="drawings/S-501.png" alt="S-501">S-501</a><a href="drawings/S-502.png"><img loading="lazy" src="drawings/S-502.png" alt="S-502">S-502</a><a href="drawings/S-601.png"><img loading="lazy" src="drawings/S-601.png" alt="S-601">S-601</a><a href="drawings/S-602.png"><img loading="lazy" src="drawings/S-602.png" alt="S-602">S-602</a><a href="drawings/S-603.png"><img loading="lazy" src="drawings/S-603.png" alt="S-603">S-603</a><a href="drawings/S-604.png"><img loading="lazy" src="drawings/S-604.png" alt="S-604">S-604</a><a href="drawings/S-701.png"><img loading="lazy" src="drawings/S-701.png" alt="S-701">S-701</a><a href="drawings/S-702.png"><img loading="lazy" src="drawings/S-702.png" alt="S-702">S-702</a><a href="drawings/S-801.png"><img loading="lazy" src="drawings/S-801.png" alt="S-801">S-801</a></div>
+</main></body></html>

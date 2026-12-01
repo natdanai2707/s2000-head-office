@@ -1,0 +1,8038 @@
+[
+ {
+  "steel": "TC2-1 (TB2/tc2-2) H-390x300x10x16",
+  "kind": "member",
+  "mark": "TC2",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.35,
+   6.42,
+   7.0
+  ],
+  "pen_mm": 6990,
+  "ntri": 6,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "BC2-1 (TB1/bc2-1) H-390x300x10x16",
+  "kind": "member",
+  "mark": "BC2",
+  "arch": "wall: Component_181/group_392 [material_27]",
+  "type": "wall",
+  "loc": [
+   5.97,
+   6.13,
+   3.19
+  ],
+  "pen_mm": 5945,
+  "ntri": 12,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "BC2-1 (TB1/bc2-1) H-390x300x10x16",
+  "kind": "member",
+  "mark": "BC2",
+  "arch": "wall: Component_1460/group_386 [material_27]",
+  "type": "wall",
+  "loc": [
+   2.02,
+   6.13,
+   3.19
+  ],
+  "pen_mm": 5845,
+  "ntri": 12,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "XB2 (XB2/xb2) H-400x200x8x13",
+  "kind": "member",
+  "mark": "XB",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.89,
+   4.01,
+   2.59
+  ],
+  "pen_mm": 2247,
+  "ntri": 6,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "G1-2 (G1-1/g1-1) H-250x125x6x9",
+  "kind": "member",
+  "mark": "G1",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   18.77,
+   8.04,
+   5.23
+  ],
+  "pen_mm": 2046,
+  "ntri": 5,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "AE1 (AN1/ae1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "AE",
+  "arch": "wall: group_211/group_216 [material_27]",
+  "type": "wall",
+  "loc": [
+   19.37,
+   9.88,
+   3.22
+  ],
+  "pen_mm": 2045,
+  "ntri": 6,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "FJ6 (FJ1/fj1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "FJ",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   7.9,
+   4.94,
+   2.59
+  ],
+  "pen_mm": 2030,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "SB3 (SB1/sb1) RHS-100x100x3.2",
+  "kind": "member",
+  "mark": "SB",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   19.12,
+   8.05,
+   5.09
+  ],
+  "pen_mm": 1896,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "PU8 (PU1/pu1) C-125x50x20x3.2",
+  "kind": "member",
+  "mark": "PU",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.38,
+   7.34,
+   6.11
+  ],
+  "pen_mm": 1896,
+  "ntri": 6,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "BC2-1 (TB1/bc2-1) H-390x300x10x16",
+  "kind": "member",
+  "mark": "BC2",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   3.31,
+   5.24,
+   2.23
+  ],
+  "pen_mm": 1895,
+  "ntri": 22,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "XW18 (XW4/xw4) L-50x50x5",
+  "kind": "member",
+  "mark": "XW",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.33,
+   8.1,
+   6.19
+  ],
+  "pen_mm": 1859,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "XW17 (XW4/xw4) L-50x50x5",
+  "kind": "member",
+  "mark": "XW",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.35,
+   8.1,
+   5.69
+  ],
+  "pen_mm": 1856,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "FJ3 (FJ1/fj1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "FJ",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   1.38,
+   5.05,
+   2.59
+  ],
+  "pen_mm": 1730,
+  "ntri": 6,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "RF1 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2104/Component_293 [cable]",
+  "type": "wall",
+  "loc": [
+   15.9,
+   14.83,
+   6.75
+  ],
+  "pen_mm": 1567,
+  "ntri": 100,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF5 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2039/Component_293 [cable]",
+  "type": "wall",
+  "loc": [
+   15.9,
+   19.18,
+   6.75
+  ],
+  "pen_mm": 1567,
+  "ntri": 100,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF7 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2105/Component_293 [cable]",
+  "type": "wall",
+  "loc": [
+   15.9,
+   10.48,
+   6.75
+  ],
+  "pen_mm": 1561,
+  "ntri": 100,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF7 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2105/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   15.9,
+   10.48,
+   7.16
+  ],
+  "pen_mm": 1495,
+  "ntri": 700,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF1 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2104/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   15.9,
+   14.83,
+   7.16
+  ],
+  "pen_mm": 1480,
+  "ntri": 700,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF5 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2039/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   15.9,
+   19.18,
+   7.16
+  ],
+  "pen_mm": 1480,
+  "ntri": 700,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF2 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2035/Component_293 [cable]",
+  "type": "wall",
+  "loc": [
+   10.9,
+   14.83,
+   6.75
+  ],
+  "pen_mm": 1078,
+  "ntri": 100,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF6 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2038/Component_293 [cable]",
+  "type": "wall",
+  "loc": [
+   10.9,
+   19.18,
+   6.75
+  ],
+  "pen_mm": 1078,
+  "ntri": 100,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF8 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2020/Component_293 [cable]",
+  "type": "wall",
+  "loc": [
+   10.9,
+   10.48,
+   6.75
+  ],
+  "pen_mm": 1078,
+  "ntri": 100,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF8 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2020/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   10.9,
+   10.48,
+   7.16
+  ],
+  "pen_mm": 1027,
+  "ntri": 700,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF2 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2035/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   10.9,
+   14.83,
+   7.16
+  ],
+  "pen_mm": 1026,
+  "ntri": 700,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF6 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2038/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   10.9,
+   19.18,
+   7.16
+  ],
+  "pen_mm": 1026,
+  "ntri": 700,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "DG18 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "glass: Component_368/group_550 [Glass_Window_Neutral]",
+  "type": "glass",
+  "loc": [
+   28.28,
+   5.95,
+   4.81
+  ],
+  "pen_mm": 978,
+  "ntri": 14,
+  "status": "hard",
+  "note": "",
+  "fix": "move glass line / mullion or cope member: glass must clear steel by 25 mm"
+ },
+ {
+  "steel": "DG18 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "wall: instance_1752/Component_1584 [Aluminum_Anodized_Clear_4]",
+  "type": "wall",
+  "loc": [
+   27.97,
+   5.97,
+   5.29
+  ],
+  "pen_mm": 978,
+  "ntri": 12,
+  "status": "hard",
+  "note": "",
+  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+ },
+ {
+  "steel": "DG15 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "slab: Component_1583/group_542 [__Color_M07_1]",
+  "type": "slab",
+  "loc": [
+   19.9,
+   6.13,
+   5.89
+  ],
+  "pen_mm": 964,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "DG15 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "ceiling: Component_1583/group_542 [__Color_M07_1]",
+  "type": "ceiling",
+  "loc": [
+   19.9,
+   6.13,
+   5.89
+  ],
+  "pen_mm": 964,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "PS8 (TB2/ps1) H-200x200x8x12",
+  "kind": "member",
+  "mark": "PS",
+  "arch": "slab: Component_1583/group_542 [__Color_M07_1]",
+  "type": "slab",
+  "loc": [
+   20.09,
+   6.14,
+   5.88
+  ],
+  "pen_mm": 896,
+  "ntri": 3,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "PS8 (TB2/ps1) H-200x200x8x12",
+  "kind": "member",
+  "mark": "PS",
+  "arch": "ceiling: Component_1583/group_542 [__Color_M07_1]",
+  "type": "ceiling",
+  "loc": [
+   20.09,
+   6.14,
+   5.88
+  ],
+  "pen_mm": 896,
+  "ntri": 3,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "TR2 (TR1/tr1) C-150x50x20x3.2",
+  "kind": "member",
+  "mark": "TR",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.35,
+   6.76,
+   7.06
+  ],
+  "pen_mm": 423,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "XT3 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   2.93,
+   6.96
+  ],
+  "pen_mm": 369,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT3 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   2.93,
+   6.96
+  ],
+  "pen_mm": 369,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT4 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   2.93,
+   6.96
+  ],
+  "pen_mm": 369,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT4 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   2.93,
+   6.96
+  ],
+  "pen_mm": 369,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT5 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   2.93,
+   6.96
+  ],
+  "pen_mm": 369,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT5 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   2.93,
+   6.96
+  ],
+  "pen_mm": 369,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT6 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   2.93,
+   6.96
+  ],
+  "pen_mm": 369,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT6 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   2.93,
+   6.96
+  ],
+  "pen_mm": 369,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT7 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   2.93,
+   6.96
+  ],
+  "pen_mm": 369,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT7 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   2.93,
+   6.96
+  ],
+  "pen_mm": 369,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "C1-2 (C1-1/c1-1) H-300x300x10x15",
+  "kind": "member",
+  "mark": "C1",
+  "arch": "slab: SketchUp/group_648 [Concrete_Reflective_A01_2m_1]",
+  "type": "slab",
+  "loc": [
+   16.85,
+   6.01,
+   0.94
+  ],
+  "pen_mm": 349,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "C1-2 (C1-1/c1-1) H-300x300x10x15",
+  "kind": "member",
+  "mark": "C1",
+  "arch": "ceiling: SketchUp/group_648 [material]",
+  "type": "ceiling",
+  "loc": [
+   16.85,
+   6.01,
+   0.94
+  ],
+  "pen_mm": 349,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "DG18 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "slab: instance_1755/Component_334 [Aluminum_Anodized_Clear_4]",
+  "type": "slab",
+  "loc": [
+   28.42,
+   5.95,
+   3.87
+  ],
+  "pen_mm": 322,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "DG18 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "ceiling: instance_1755/Component_334 [Aluminum_Anodized_Clear_4]",
+  "type": "ceiling",
+  "loc": [
+   28.42,
+   5.95,
+   3.87
+  ],
+  "pen_mm": 322,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "MS1 (MS1/ms1) RHS-300x100x9",
+  "kind": "member",
+  "mark": "MS",
+  "arch": "slab: group_211/group_212 [material_28]",
+  "type": "slab",
+  "loc": [
+   9.23,
+   13.87,
+   0.59
+  ],
+  "pen_mm": 275,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "MS1 (MS1/ms1) RHS-300x100x9",
+  "kind": "member",
+  "mark": "MS",
+  "arch": "ceiling: group_211/group_212 [Concrete_Reflective_A01_2m_1]",
+  "type": "ceiling",
+  "loc": [
+   9.23,
+   13.87,
+   0.59
+  ],
+  "pen_mm": 275,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "DG18 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "slab: Component_368/group_549 [Aluminum_Anodized_Clear_4]",
+  "type": "slab",
+  "loc": [
+   28.42,
+   5.95,
+   3.82
+  ],
+  "pen_mm": 272,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "DG18 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "ceiling: Component_368/group_549 [Aluminum_Anodized_Clear_4]",
+  "type": "ceiling",
+  "loc": [
+   28.42,
+   5.95,
+   3.82
+  ],
+  "pen_mm": 272,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "RF1 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "slab: instance_2104/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   15.9,
+   14.83,
+   7.22
+  ],
+  "pen_mm": 247,
+  "ntri": 548,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF1 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "ceiling: instance_2104/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   15.9,
+   14.83,
+   7.22
+  ],
+  "pen_mm": 247,
+  "ntri": 548,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF2 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "slab: instance_2035/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   10.9,
+   14.83,
+   7.22
+  ],
+  "pen_mm": 247,
+  "ntri": 548,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF2 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "ceiling: instance_2035/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   10.9,
+   14.83,
+   7.22
+  ],
+  "pen_mm": 247,
+  "ntri": 548,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF5 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "slab: instance_2039/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   15.9,
+   19.18,
+   7.22
+  ],
+  "pen_mm": 247,
+  "ntri": 548,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF5 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "ceiling: instance_2039/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   15.9,
+   19.18,
+   7.22
+  ],
+  "pen_mm": 247,
+  "ntri": 548,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF6 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "slab: instance_2038/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   10.9,
+   19.18,
+   7.22
+  ],
+  "pen_mm": 247,
+  "ntri": 548,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF6 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "ceiling: instance_2038/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   10.9,
+   19.18,
+   7.22
+  ],
+  "pen_mm": 247,
+  "ntri": 548,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF7 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "slab: instance_2105/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   15.9,
+   10.48,
+   7.22
+  ],
+  "pen_mm": 247,
+  "ntri": 548,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF7 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "ceiling: instance_2105/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   15.9,
+   10.48,
+   7.22
+  ],
+  "pen_mm": 247,
+  "ntri": 548,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF8 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "slab: instance_2020/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   10.9,
+   10.48,
+   7.22
+  ],
+  "pen_mm": 247,
+  "ntri": 548,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF8 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "ceiling: instance_2020/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   10.9,
+   10.48,
+   7.22
+  ],
+  "pen_mm": 247,
+  "ntri": 548,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RB1 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 222,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB1 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 222,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB2 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 222,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB2 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 222,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB3 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 222,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB3 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 222,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB4 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 222,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB4 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 222,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RF9 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.35,
+   6.76,
+   7.06
+  ],
+  "pen_mm": 216,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "RF1 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "slab: instance_2036/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   14.83,
+   7.28
+  ],
+  "pen_mm": 196,
+  "ntri": 428,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF1 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "ceiling: instance_2036/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   14.83,
+   7.28
+  ],
+  "pen_mm": 196,
+  "ntri": 428,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF2 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "slab: instance_2036/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   13.64,
+   14.83,
+   7.28
+  ],
+  "pen_mm": 196,
+  "ntri": 464,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF2 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "ceiling: instance_2036/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   13.64,
+   14.83,
+   7.28
+  ],
+  "pen_mm": 196,
+  "ntri": 464,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF5 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "slab: instance_2037/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   19.18,
+   7.28
+  ],
+  "pen_mm": 196,
+  "ntri": 428,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF5 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "ceiling: instance_2037/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   19.18,
+   7.28
+  ],
+  "pen_mm": 196,
+  "ntri": 428,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF6 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "slab: instance_2037/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   13.64,
+   19.18,
+   7.28
+  ],
+  "pen_mm": 196,
+  "ntri": 464,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF6 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "ceiling: instance_2037/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   13.64,
+   19.18,
+   7.28
+  ],
+  "pen_mm": 196,
+  "ntri": 464,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF7 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "slab: instance_2021/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   10.48,
+   7.28
+  ],
+  "pen_mm": 196,
+  "ntri": 428,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF7 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "ceiling: instance_2021/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   10.48,
+   7.28
+  ],
+  "pen_mm": 196,
+  "ntri": 428,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF8 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "slab: instance_2021/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   13.64,
+   10.48,
+   7.28
+  ],
+  "pen_mm": 196,
+  "ntri": 464,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF8 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "ceiling: instance_2021/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   13.64,
+   10.48,
+   7.28
+  ],
+  "pen_mm": 196,
+  "ntri": 464,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "BC2-1 (TB1/bc2-1) H-390x300x10x16",
+  "kind": "member",
+  "mark": "BC2",
+  "arch": "slab: Component_1460/group_386 [material_27]",
+  "type": "slab",
+  "loc": [
+   2.02,
+   6.15,
+   3.39
+  ],
+  "pen_mm": 186,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "BC2-1 (TB1/bc2-1) H-390x300x10x16",
+  "kind": "member",
+  "mark": "BC2",
+  "arch": "ceiling: Component_1460/group_386 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   2.02,
+   6.15,
+   3.39
+  ],
+  "pen_mm": 186,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "BC2-1 (TB1/bc2-1) H-390x300x10x16",
+  "kind": "member",
+  "mark": "BC2",
+  "arch": "slab: Component_181/group_392 [material_27]",
+  "type": "slab",
+  "loc": [
+   5.97,
+   6.15,
+   3.39
+  ],
+  "pen_mm": 186,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "BC2-1 (TB1/bc2-1) H-390x300x10x16",
+  "kind": "member",
+  "mark": "BC2",
+  "arch": "ceiling: Component_181/group_392 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   5.97,
+   6.15,
+   3.39
+  ],
+  "pen_mm": 186,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "DG15 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "slab: Component_1582/group_539 [__Color_M07_1]",
+  "type": "slab",
+  "loc": [
+   18.05,
+   6.14,
+   3.69
+  ],
+  "pen_mm": 172,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "DG15 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "ceiling: Component_1582/group_539 [__Color_M07_1]",
+  "type": "ceiling",
+  "loc": [
+   18.05,
+   6.14,
+   3.69
+  ],
+  "pen_mm": 172,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "DG15 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "slab: Component_1582/group_540 [__Color_M07_1]",
+  "type": "slab",
+  "loc": [
+   17.62,
+   6.15,
+   3.69
+  ],
+  "pen_mm": 172,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "DG15 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "ceiling: Component_1582/group_540 [__Color_M07_1]",
+  "type": "ceiling",
+  "loc": [
+   17.62,
+   6.15,
+   3.69
+  ],
+  "pen_mm": 172,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "DG16 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "slab: Component_218/group_543 [__Color_M07_1]",
+  "type": "slab",
+  "loc": [
+   22.65,
+   6.14,
+   3.69
+  ],
+  "pen_mm": 172,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "DG16 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "ceiling: Component_218/group_543 [__Color_M07_1]",
+  "type": "ceiling",
+  "loc": [
+   22.65,
+   6.14,
+   3.69
+  ],
+  "pen_mm": 172,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "DG16 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "slab: Component_218/group_544 [__Color_M07_1]",
+  "type": "slab",
+  "loc": [
+   23.07,
+   6.15,
+   3.69
+  ],
+  "pen_mm": 172,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "DG16 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "ceiling: Component_218/group_544 [__Color_M07_1]",
+  "type": "ceiling",
+  "loc": [
+   23.07,
+   6.15,
+   3.69
+  ],
+  "pen_mm": 172,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "DG18 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "slab: Component_368/group_548 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   28.48,
+   5.96,
+   3.76
+  ],
+  "pen_mm": 172,
+  "ntri": 3,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "DG18 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "ceiling: Component_368/group_548 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   28.48,
+   5.96,
+   3.76
+  ],
+  "pen_mm": 172,
+  "ntri": 3,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "TN1-13 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "slab: Component_181/group_392 [material_27]",
+  "type": "slab",
+  "loc": [
+   5.33,
+   6.13,
+   3.39
+  ],
+  "pen_mm": 172,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-13 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "ceiling: Component_181/group_392 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   5.33,
+   6.13,
+   3.39
+  ],
+  "pen_mm": 172,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-57 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "slab: Component_1460/group_386 [material_27]",
+  "type": "slab",
+  "loc": [
+   2.02,
+   6.15,
+   3.39
+  ],
+  "pen_mm": 172,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "TN1-57 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "ceiling: Component_1460/group_386 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   2.02,
+   6.15,
+   3.39
+  ],
+  "pen_mm": 172,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "TN1-62 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "slab: Component_181/group_392 [material_27]",
+  "type": "slab",
+  "loc": [
+   5.33,
+   6.13,
+   3.39
+  ],
+  "pen_mm": 172,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-62 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "ceiling: Component_181/group_392 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   5.33,
+   6.13,
+   3.39
+  ],
+  "pen_mm": 172,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-63 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "slab: Component_181/group_392 [material_27]",
+  "type": "slab",
+  "loc": [
+   5.97,
+   6.15,
+   3.39
+  ],
+  "pen_mm": 172,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-63 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "ceiling: Component_181/group_392 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   5.97,
+   6.15,
+   3.39
+  ],
+  "pen_mm": 172,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-65 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "slab: Component_181/group_392 [material_27]",
+  "type": "slab",
+  "loc": [
+   5.33,
+   6.13,
+   3.39
+  ],
+  "pen_mm": 172,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-65 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "ceiling: Component_181/group_392 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   5.33,
+   6.13,
+   3.39
+  ],
+  "pen_mm": 172,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "RJ1 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   -1.6,
+   2.32,
+   6.91
+  ],
+  "pen_mm": 130,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ1 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   -1.6,
+   2.32,
+   6.91
+  ],
+  "pen_mm": 130,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ16 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   28.9,
+   2.32,
+   6.91
+  ],
+  "pen_mm": 130,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ16 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   28.9,
+   2.32,
+   6.91
+  ],
+  "pen_mm": 130,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "TR2 (TR1/tr1) C-150x50x20x3.2",
+  "kind": "member",
+  "mark": "TR",
+  "arch": "ceiling: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "ceiling",
+  "loc": [
+   17.35,
+   7.08,
+   7.19
+  ],
+  "pen_mm": 110,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "PS8 (TB2/ps1) H-200x200x8x12",
+  "kind": "member",
+  "mark": "PS",
+  "arch": "slab: Component_1583/group_541 [__Color_M07_1]",
+  "type": "slab",
+  "loc": [
+   20.09,
+   6.14,
+   5.13
+  ],
+  "pen_mm": 104,
+  "ntri": 3,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "PS8 (TB2/ps1) H-200x200x8x12",
+  "kind": "member",
+  "mark": "PS",
+  "arch": "ceiling: Component_1583/group_541 [__Color_M07_1]",
+  "type": "ceiling",
+  "loc": [
+   20.09,
+   6.14,
+   5.13
+  ],
+  "pen_mm": 104,
+  "ntri": 3,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "CR6-3 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "wall: group_211/group_265 [material_27]",
+  "type": "wall",
+  "loc": [
+   9.52,
+   23.51,
+   2.43
+  ],
+  "pen_mm": 97,
+  "ntri": 8,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "CR6-3 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "wall: group_211/group_272 [material_27]",
+  "type": "wall",
+  "loc": [
+   9.9,
+   23.27,
+   2.33
+  ],
+  "pen_mm": 97,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "CR2-1 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "slab: instance_2036/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   14.83,
+   7.28
+  ],
+  "pen_mm": 85,
+  "ntri": 233,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-1 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "ceiling: instance_2036/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   14.83,
+   7.28
+  ],
+  "pen_mm": 85,
+  "ntri": 233,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-1 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "slab: instance_2036/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   13.66,
+   14.83,
+   7.28
+  ],
+  "pen_mm": 85,
+  "ntri": 135,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-1 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "ceiling: instance_2036/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   13.66,
+   14.83,
+   7.28
+  ],
+  "pen_mm": 85,
+  "ntri": 135,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-3 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "slab: instance_2037/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   19.18,
+   7.28
+  ],
+  "pen_mm": 85,
+  "ntri": 233,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-3 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "ceiling: instance_2037/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   19.18,
+   7.28
+  ],
+  "pen_mm": 85,
+  "ntri": 233,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-3 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "slab: instance_2037/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   13.66,
+   19.18,
+   7.28
+  ],
+  "pen_mm": 85,
+  "ntri": 135,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-3 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "ceiling: instance_2037/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   13.66,
+   19.18,
+   7.28
+  ],
+  "pen_mm": 85,
+  "ntri": 135,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-4 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "slab: instance_2021/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   10.48,
+   7.28
+  ],
+  "pen_mm": 85,
+  "ntri": 233,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-4 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "ceiling: instance_2021/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   10.48,
+   7.28
+  ],
+  "pen_mm": 85,
+  "ntri": 233,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-4 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "slab: instance_2021/Component_293 [Metal1]",
+  "type": "slab",
+  "loc": [
+   13.66,
+   10.48,
+   7.28
+  ],
+  "pen_mm": 85,
+  "ntri": 135,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-4 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "ceiling: instance_2021/Component_293 [Metal1]",
+  "type": "ceiling",
+  "loc": [
+   13.66,
+   10.48,
+   7.28
+  ],
+  "pen_mm": 85,
+  "ntri": 135,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "DG18 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "wall: Component_368/group_548 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   28.66,
+   5.98,
+   3.74
+  ],
+  "pen_mm": 78,
+  "ntri": 8,
+  "status": "hard",
+  "note": "",
+  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+ },
+ {
+  "steel": "CR5-60 PL8x150x150",
+  "kind": "plate",
+  "mark": "CR5",
+  "arch": "wall: instance_2021/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   10.49,
+   7.28
+  ],
+  "pen_mm": 77,
+  "ntri": 76,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR5-64 PL8x150x150",
+  "kind": "plate",
+  "mark": "CR5",
+  "arch": "wall: instance_2037/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   19.19,
+   7.28
+  ],
+  "pen_mm": 77,
+  "ntri": 76,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR5-62 PL8x150x150",
+  "kind": "plate",
+  "mark": "CR5",
+  "arch": "wall: instance_2036/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   14.84,
+   7.28
+  ],
+  "pen_mm": 76,
+  "ntri": 76,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "DG18 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "wall: Component_368/group_549 [Aluminum_Anodized_Clear_4]",
+  "type": "wall",
+  "loc": [
+   28.09,
+   5.98,
+   4.92
+  ],
+  "pen_mm": 70,
+  "ntri": 16,
+  "status": "hard",
+  "note": "",
+  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+ },
+ {
+  "steel": "DG15 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "wall: Component_1582/group_540 [__Color_M07_1]",
+  "type": "wall",
+  "loc": [
+   18.09,
+   6.13,
+   4.75
+  ],
+  "pen_mm": 69,
+  "ntri": 22,
+  "status": "hard",
+  "note": "",
+  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+ },
+ {
+  "steel": "DG15 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "wall: Component_1583/group_542 [__Color_M07_1]",
+  "type": "wall",
+  "loc": [
+   19.79,
+   6.11,
+   5.29
+  ],
+  "pen_mm": 69,
+  "ntri": 10,
+  "status": "hard",
+  "note": "",
+  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+ },
+ {
+  "steel": "DG16 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "wall: Component_218/group_544 [__Color_M07_1]",
+  "type": "wall",
+  "loc": [
+   22.61,
+   6.13,
+   4.75
+  ],
+  "pen_mm": 69,
+  "ntri": 22,
+  "status": "hard",
+  "note": "",
+  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+ },
+ {
+  "steel": "EP1-4 PL34x340x410",
+  "kind": "plate",
+  "mark": "EP1",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.02,
+   5.14,
+   2.26
+  ],
+  "pen_mm": 67,
+  "ntri": 6,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "AE1 (AN1/ae1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "AE",
+  "arch": "slab: group_211/group_216 [material_27]",
+  "type": "slab",
+  "loc": [
+   19.4,
+   10.26,
+   3.39
+  ],
+  "pen_mm": 66,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "AE1 (AN1/ae1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "AE",
+  "arch": "ceiling: group_211/group_216 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   19.4,
+   10.26,
+   3.39
+  ],
+  "pen_mm": 66,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "CR5-53 PL8x150x150",
+  "kind": "plate",
+  "mark": "CR5",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.3,
+   6.45,
+   7.0
+  ],
+  "pen_mm": 63,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "CR5-54 PL8x150x150",
+  "kind": "plate",
+  "mark": "CR5",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.32,
+   6.52,
+   5.06
+  ],
+  "pen_mm": 63,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "FP2-1 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-1 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-2 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-2 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-7 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-7 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-8 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-8 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-13 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-13 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-14 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-14 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-19 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-19 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-20 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-20 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-25 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-25 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-26 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-26 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-31 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-31 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-32 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-32 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 60,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "CR2-4 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "wall: instance_2021/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.66,
+   10.48,
+   7.28
+  ],
+  "pen_mm": 53,
+  "ntri": 112,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-1 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "wall: instance_2036/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.66,
+   14.83,
+   7.28
+  ],
+  "pen_mm": 52,
+  "ntri": 112,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-3 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "wall: instance_2037/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.66,
+   19.18,
+   7.28
+  ],
+  "pen_mm": 52,
+  "ntri": 112,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF2 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2036/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.64,
+   14.83,
+   7.19
+  ],
+  "pen_mm": 48,
+  "ntri": 586,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF6 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2037/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.64,
+   19.18,
+   7.19
+  ],
+  "pen_mm": 48,
+  "ntri": 586,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF8 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2021/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.64,
+   10.48,
+   7.19
+  ],
+  "pen_mm": 47,
+  "ntri": 586,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "EP1-4 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP1",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.02,
+   5.14,
+   2.26
+  ],
+  "pen_mm": 47,
+  "ntri": 6,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "CR7-5 PL10x200x250",
+  "kind": "plate",
+  "mark": "CR7",
+  "arch": "wall: group_211/group_273 [material_27]",
+  "type": "wall",
+  "loc": [
+   17.4,
+   23.71,
+   3.86
+  ],
+  "pen_mm": 46,
+  "ntri": 6,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "PM7 (TB1/pm1) H-300x300x10x15",
+  "kind": "member",
+  "mark": "PM",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.0,
+   5.0,
+   2.59
+  ],
+  "pen_mm": 45,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "PS8 (TB2/ps1) H-200x200x8x12",
+  "kind": "member",
+  "mark": "PS",
+  "arch": "wall: Component_1583/group_542 [__Color_M07_1]",
+  "type": "wall",
+  "loc": [
+   20.04,
+   6.1,
+   5.87
+  ],
+  "pen_mm": 44,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+ },
+ {
+  "steel": "DG15 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "wall: Component_1582/group_539 [__Color_M07_1]",
+  "type": "wall",
+  "loc": [
+   18.05,
+   6.14,
+   4.77
+  ],
+  "pen_mm": 44,
+  "ntri": 16,
+  "status": "hard",
+  "note": "",
+  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+ },
+ {
+  "steel": "DG16 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "wall: Component_218/group_543 [__Color_M07_1]",
+  "type": "wall",
+  "loc": [
+   22.65,
+   6.14,
+   4.77
+  ],
+  "pen_mm": 44,
+  "ntri": 16,
+  "status": "hard",
+  "note": "",
+  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+ },
+ {
+  "steel": "SB2 (SB2/sb2) RHS-100x100x3.2",
+  "kind": "member",
+  "mark": "SB",
+  "arch": "wall: group_211/group_273 [material_27]",
+  "type": "wall",
+  "loc": [
+   17.4,
+   23.71,
+   3.86
+  ],
+  "pen_mm": 44,
+  "ntri": 6,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "SP1-3 PL16x690x300",
+  "kind": "plate",
+  "mark": "SP1",
+  "arch": "wall: SketchUp/group_646 [Metal_Pattern_B_bmp_5cm]",
+  "type": "wall",
+  "loc": [
+   11.22,
+   5.91,
+   6.62
+  ],
+  "pen_mm": 42,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "FJ3 (FJ1/fj1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "FJ",
+  "arch": "slab: group_211/group_230 [material_27]",
+  "type": "slab",
+  "loc": [
+   2.05,
+   4.92,
+   3.59
+  ],
+  "pen_mm": 41,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "FJ3 (FJ1/fj1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "FJ",
+  "arch": "ceiling: group_211/group_230 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   2.05,
+   4.92,
+   3.59
+  ],
+  "pen_mm": 41,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "FJ6 (FJ1/fj1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "FJ",
+  "arch": "slab: group_211/group_230 [material_27]",
+  "type": "slab",
+  "loc": [
+   7.9,
+   4.97,
+   3.59
+  ],
+  "pen_mm": 41,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "FJ6 (FJ1/fj1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "FJ",
+  "arch": "ceiling: group_211/group_230 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   7.9,
+   4.97,
+   3.59
+  ],
+  "pen_mm": 41,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "RF7 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2021/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   10.48,
+   7.19
+  ],
+  "pen_mm": 37,
+  "ntri": 540,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "TN1-57 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "wall: Component_1460/group_386 [material_27]",
+  "type": "wall",
+  "loc": [
+   2.02,
+   6.1,
+   3.19
+  ],
+  "pen_mm": 37,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "TN1-63 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "wall: Component_181/group_392 [material_27]",
+  "type": "wall",
+  "loc": [
+   5.97,
+   6.1,
+   3.19
+  ],
+  "pen_mm": 37,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "RJ1 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 36,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ1 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 36,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ4 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   2.93,
+   6.96
+  ],
+  "pen_mm": 36,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ4 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   2.93,
+   6.96
+  ],
+  "pen_mm": 36,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ7 (RJ2/rj2) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 36,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ7 (RJ2/rj2) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 36,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ10 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 36,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ10 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 36,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ13 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 36,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ13 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 36,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ16 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 36,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RJ16 (RJ1/rj1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 36,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RF1 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2036/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   14.83,
+   7.19
+  ],
+  "pen_mm": 36,
+  "ntri": 540,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF5 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2037/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   19.18,
+   7.19
+  ],
+  "pen_mm": 36,
+  "ntri": 540,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-1 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "wall: instance_2036/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.67,
+   14.83,
+   7.28
+  ],
+  "pen_mm": 34,
+  "ntri": 80,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-3 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "wall: instance_2037/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.67,
+   19.18,
+   7.28
+  ],
+  "pen_mm": 34,
+  "ntri": 80,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR2-4 PL16x200x330",
+  "kind": "plate",
+  "mark": "CR2",
+  "arch": "wall: instance_2021/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.67,
+   10.48,
+   7.28
+  ],
+  "pen_mm": 34,
+  "ntri": 80,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR5-59 PL8x150x150",
+  "kind": "plate",
+  "mark": "CR5",
+  "arch": "wall: instance_2036/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   14.82,
+   7.28
+  ],
+  "pen_mm": 34,
+  "ntri": 196,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR5-61 PL8x150x150",
+  "kind": "plate",
+  "mark": "CR5",
+  "arch": "wall: instance_2037/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   19.17,
+   7.28
+  ],
+  "pen_mm": 34,
+  "ntri": 200,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "CR5-65 PL8x150x150",
+  "kind": "plate",
+  "mark": "CR5",
+  "arch": "wall: instance_2021/Component_293 [Metal1]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   10.47,
+   7.28
+  ],
+  "pen_mm": 34,
+  "ntri": 192,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "DG18 (TB2/dg2) H-250x250x9x14",
+  "kind": "member",
+  "mark": "DG",
+  "arch": "wall: instance_1755/Component_334 [Aluminum_Anodized_Clear_4]",
+  "type": "wall",
+  "loc": [
+   28.16,
+   5.95,
+   4.53
+  ],
+  "pen_mm": 33,
+  "ntri": 24,
+  "status": "hard",
+  "note": "",
+  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+ },
+ {
+  "steel": "RF2 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2036/Component_293 [cable]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   14.83,
+   6.8
+  ],
+  "pen_mm": 33,
+  "ntri": 100,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF6 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2037/Component_293 [cable]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   19.18,
+   6.8
+  ],
+  "pen_mm": 33,
+  "ntri": 100,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF8 (RF2/rf2) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2021/Component_293 [cable]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   10.48,
+   6.8
+  ],
+  "pen_mm": 33,
+  "ntri": 100,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RB1 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.85,
+   6.69
+  ],
+  "pen_mm": 32,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB1 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.85,
+   6.69
+  ],
+  "pen_mm": 32,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB2 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.85,
+   6.69
+  ],
+  "pen_mm": 32,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB2 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.85,
+   6.69
+  ],
+  "pen_mm": 32,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB3 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.85,
+   6.94
+  ],
+  "pen_mm": 32,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB3 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.85,
+   6.94
+  ],
+  "pen_mm": 32,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB4 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.85,
+   6.94
+  ],
+  "pen_mm": 32,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RB4 (RB1/rb1) L-50x50x5",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.85,
+   6.94
+  ],
+  "pen_mm": 32,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "RF1 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2036/Component_293 [cable]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   14.83,
+   6.8
+  ],
+  "pen_mm": 31,
+  "ntri": 100,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF5 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2037/Component_293 [cable]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   19.18,
+   6.8
+  ],
+  "pen_mm": 31,
+  "ntri": 100,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RF7 (RF1/rf1) RHS-250x150x6",
+  "kind": "member",
+  "mark": "RF",
+  "arch": "wall: instance_2021/Component_293 [cable]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   10.48,
+   6.8
+  ],
+  "pen_mm": 30,
+  "ntri": 100,
+  "status": "hard",
+  "note": "",
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "FP1-6 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP1",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   3.95,
+   5.4,
+   2.59
+  ],
+  "pen_mm": 22,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "PS8 (TB2/ps1) H-200x200x8x12",
+  "kind": "member",
+  "mark": "PS",
+  "arch": "wall: Component_1583/group_541 [__Color_M07_1]",
+  "type": "wall",
+  "loc": [
+   20.05,
+   6.13,
+   4.77
+  ],
+  "pen_mm": 19,
+  "ntri": 4,
+  "status": "soft",
+  "note": "",
+  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+ },
+ {
+  "steel": "EP1-3 PL34x340x410",
+  "kind": "plate",
+  "mark": "EP1",
+  "arch": "wall: SketchUp/group_641 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.05,
+   1.05,
+   2.13
+  ],
+  "pen_mm": 17,
+  "ntri": 4,
+  "status": "soft",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "EP1-11 PL34x340x410",
+  "kind": "plate",
+  "mark": "EP1",
+  "arch": "wall: SketchUp/group_642 [material_27]",
+  "type": "wall",
+  "loc": [
+   23.25,
+   1.05,
+   2.13
+  ],
+  "pen_mm": 17,
+  "ntri": 4,
+  "status": "soft",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "EP2-1 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   -1.6,
+   1.44,
+   6.92
+  ],
+  "pen_mm": 17,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-1 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   -1.6,
+   1.44,
+   6.92
+  ],
+  "pen_mm": 17,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-2 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   -1.6,
+   5.88,
+   6.94
+  ],
+  "pen_mm": 17,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-2 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   -1.6,
+   5.88,
+   6.94
+  ],
+  "pen_mm": 17,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-3 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   28.9,
+   1.44,
+   6.92
+  ],
+  "pen_mm": 17,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-3 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   28.9,
+   1.44,
+   6.92
+  ],
+  "pen_mm": 17,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-4 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   28.9,
+   5.88,
+   6.94
+  ],
+  "pen_mm": 17,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-4 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   28.9,
+   5.88,
+   6.94
+  ],
+  "pen_mm": 17,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-1 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   -1.6,
+   2.32,
+   6.91
+  ],
+  "pen_mm": 12,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-1 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   -1.6,
+   2.32,
+   6.91
+  ],
+  "pen_mm": 12,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-32 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   28.9,
+   2.32,
+   6.91
+  ],
+  "pen_mm": 12,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "FP2-32 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   28.9,
+   2.32,
+   6.91
+  ],
+  "pen_mm": 12,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-5 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 9,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-5 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 9,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-7 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 9,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-7 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 9,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-9 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 9,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-9 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 9,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-11 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 9,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-11 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 9,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-13 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 9,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-13 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 9,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-6 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.99
+  ],
+  "pen_mm": 8,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-6 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.99
+  ],
+  "pen_mm": 8,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-8 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.99
+  ],
+  "pen_mm": 8,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-8 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.99
+  ],
+  "pen_mm": 8,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-10 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.99
+  ],
+  "pen_mm": 8,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-10 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.99
+  ],
+  "pen_mm": 8,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-12 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.99
+  ],
+  "pen_mm": 8,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-12 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.99
+  ],
+  "pen_mm": 8,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-14 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.99
+  ],
+  "pen_mm": 8,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-14 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.99
+  ],
+  "pen_mm": 8,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "CR6-4 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "wall: group_211/group_263 [material_27]",
+  "type": "wall",
+  "loc": [
+   17.59,
+   12.93,
+   3.59
+  ],
+  "pen_mm": 7,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "CR6-4 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "wall: SketchUp/group_649 [material_27]",
+  "type": "wall",
+  "loc": [
+   17.31,
+   16.52,
+   2.33
+  ],
+  "pen_mm": 7,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "EP1-3 PL34x340x410",
+  "kind": "plate",
+  "mark": "EP1",
+  "arch": "slab: SketchUp/group_641 [material_27]",
+  "type": "slab",
+  "loc": [
+   4.05,
+   1.05,
+   3.19
+  ],
+  "pen_mm": 6,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "EP1-3 PL34x340x410",
+  "kind": "plate",
+  "mark": "EP1",
+  "arch": "ceiling: SketchUp/group_641 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   4.05,
+   1.05,
+   3.19
+  ],
+  "pen_mm": 6,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "EP1-11 PL34x340x410",
+  "kind": "plate",
+  "mark": "EP1",
+  "arch": "slab: SketchUp/group_642 [material_27]",
+  "type": "slab",
+  "loc": [
+   23.25,
+   1.05,
+   3.19
+  ],
+  "pen_mm": 6,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "EP1-11 PL34x340x410",
+  "kind": "plate",
+  "mark": "EP1",
+  "arch": "ceiling: SketchUp/group_642 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   23.25,
+   1.05,
+   3.19
+  ],
+  "pen_mm": 6,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "EP2-1 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   0.57,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-1 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   0.57,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-3 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   0.83,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-3 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   0.83,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-5 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   0.57,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-5 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   0.57,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-7 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   0.57,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-7 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   0.57,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-9 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   0.57,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-9 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   0.57,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-11 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   0.57,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-11 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   0.57,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-13 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   0.57,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-13 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   0.57,
+   6.79
+  ],
+  "pen_mm": 6,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "TN1-13 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.05,
+   5.0,
+   2.09
+  ],
+  "pen_mm": 5,
+  "ntri": 4,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-13 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.05,
+   5.0,
+   2.09
+  ],
+  "pen_mm": 5,
+  "ntri": 4,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-13 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "wall: Component_181/group_392 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.48,
+   6.13,
+   3.22
+  ],
+  "pen_mm": 5,
+  "ntri": 6,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-62 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.05,
+   5.0,
+   2.09
+  ],
+  "pen_mm": 5,
+  "ntri": 4,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-62 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.05,
+   5.0,
+   2.09
+  ],
+  "pen_mm": 5,
+  "ntri": 4,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-62 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "wall: Component_181/group_392 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.48,
+   6.13,
+   3.22
+  ],
+  "pen_mm": 5,
+  "ntri": 6,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-65 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.05,
+   5.0,
+   2.09
+  ],
+  "pen_mm": 5,
+  "ntri": 4,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-65 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "wall: group_211/group_230 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.05,
+   5.0,
+   2.09
+  ],
+  "pen_mm": 5,
+  "ntri": 4,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TN1-65 PL12x140x358",
+  "kind": "plate",
+  "mark": "TN1",
+  "arch": "wall: Component_181/group_392 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.48,
+   6.13,
+   3.22
+  ],
+  "pen_mm": 5,
+  "ntri": 6,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "TC2-1 (TB2/tc2-2) H-390x300x10x16",
+  "kind": "member",
+  "mark": "TC2",
+  "arch": "slab: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "slab",
+  "loc": [
+   17.35,
+   6.13,
+   6.8
+  ],
+  "pen_mm": 4,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "PM7 (TB1/pm1) H-300x300x10x15",
+  "kind": "member",
+  "mark": "PM",
+  "arch": "slab: group_211/group_230 [material_27]",
+  "type": "slab",
+  "loc": [
+   4.0,
+   5.0,
+   3.59
+  ],
+  "pen_mm": 4,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "PM7 (TB1/pm1) H-300x300x10x15",
+  "kind": "member",
+  "mark": "PM",
+  "arch": "ceiling: group_211/group_230 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   4.0,
+   5.0,
+   3.59
+  ],
+  "pen_mm": 4,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "XT3 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.85,
+   6.82
+  ],
+  "pen_mm": 4,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT3 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.85,
+   6.82
+  ],
+  "pen_mm": 4,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT4 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.85,
+   6.82
+  ],
+  "pen_mm": 4,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT4 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.85,
+   6.82
+  ],
+  "pen_mm": 4,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT5 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.85,
+   6.82
+  ],
+  "pen_mm": 4,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT5 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.85,
+   6.82
+  ],
+  "pen_mm": 4,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT6 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.85,
+   6.94
+  ],
+  "pen_mm": 4,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT6 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.85,
+   6.94
+  ],
+  "pen_mm": 4,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT7 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.85,
+   6.94
+  ],
+  "pen_mm": 4,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "XT7 (XT2/xt2) H-350x175x7x11",
+  "kind": "member",
+  "mark": "XT",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.85,
+   6.94
+  ],
+  "pen_mm": 4,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "CR6-3 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "slab: group_211/group_265 [material_27]",
+  "type": "slab",
+  "loc": [
+   8.95,
+   23.55,
+   3.19
+  ],
+  "pen_mm": 3,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "CR6-3 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "ceiling: group_211/group_265 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   8.95,
+   23.55,
+   3.19
+  ],
+  "pen_mm": 3,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "CR6-3 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "slab: group_211/group_272 [material_27]",
+  "type": "slab",
+  "loc": [
+   9.95,
+   23.1,
+   3.19
+  ],
+  "pen_mm": 3,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "CR6-3 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "ceiling: group_211/group_272 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   9.95,
+   23.1,
+   3.19
+  ],
+  "pen_mm": 3,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "CR6-4 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "ceiling: group_211/group_263 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   20.83,
+   12.93,
+   3.19
+  ],
+  "pen_mm": 3,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "CR6-4 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "slab: group_211/group_263 [material_27]",
+  "type": "slab",
+  "loc": [
+   20.83,
+   12.93,
+   3.19
+  ],
+  "pen_mm": 3,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "CR6-4 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "slab: SketchUp/group_649 [material_27]",
+  "type": "slab",
+  "loc": [
+   17.97,
+   16.52,
+   3.19
+  ],
+  "pen_mm": 3,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "CR6-4 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "ceiling: SketchUp/group_649 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   17.97,
+   16.52,
+   3.19
+  ],
+  "pen_mm": 3,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
+ },
+ {
+  "steel": "CR6-6 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "slab: group_211/group_273 [material_27]",
+  "type": "slab",
+  "loc": [
+   17.45,
+   23.1,
+   3.19
+  ],
+  "pen_mm": 3,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "set slab / deck level to steel top or notch the finish"
+ },
+ {
+  "steel": "CR6-6 PL20x300x300",
+  "kind": "plate",
+  "mark": "CR6",
+  "arch": "ceiling: group_211/group_273 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   17.45,
+   23.1,
+   3.19
+  ],
+  "pen_mm": 3,
+  "ntri": 2,
+  "status": "soft",
+  "note": "",
+  "fix": "drop ceiling below steel or box out around the member"
+ },
+ {
+  "steel": "EP2-1 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-1 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   8.57,
+   3.8,
+   6.89
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-3 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-3 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-5 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-5 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-7 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-7 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-9 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-9 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-11 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-11 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-13 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "ceiling: SketchUp/group_644 [material]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "EP2-13 PL18x340x410",
+  "kind": "plate",
+  "mark": "EP2",
+  "arch": "slab: SketchUp/group_644 [material_32]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   2.05,
+   7.04
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "bar roof slopes +6.29..+7.19 inside the ring: architect to confirm roof build-up; set RJ on sloping seats (or flat roof at +7.19 with tapered insulation)"
+ },
+ {
+  "steel": "CR3-54 PL6x120x75",
+  "kind": "plate",
+  "mark": "CR3",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.4,
+   6.74,
+   7.06
+  ],
+  "pen_mm": 0,
+  "ntri": 1,
+  "status": "soft",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "RC1 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "slab: group_211/group_262 [material_27]",
+  "type": "slab",
+  "loc": [
+   9.63,
+   12.0,
+   4.39
+  ],
+  "pen_mm": 245,
+  "ntri": 1,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC1 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "ceiling: group_211/group_262 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   9.63,
+   12.0,
+   4.39
+  ],
+  "pen_mm": 245,
+  "ntri": 1,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC2 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "slab: group_211/group_262 [material_27]",
+  "type": "slab",
+  "loc": [
+   9.63,
+   12.0,
+   4.39
+  ],
+  "pen_mm": 245,
+  "ntri": 1,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC2 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "ceiling: group_211/group_262 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   9.63,
+   12.0,
+   4.39
+  ],
+  "pen_mm": 245,
+  "ntri": 1,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC3 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "slab: group_211/group_262 [material_27]",
+  "type": "slab",
+  "loc": [
+   9.65,
+   14.88,
+   4.39
+  ],
+  "pen_mm": 245,
+  "ntri": 2,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC3 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "ceiling: group_211/group_262 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   9.65,
+   14.88,
+   4.39
+  ],
+  "pen_mm": 245,
+  "ntri": 2,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC6 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "slab: group_211/group_263 [material_27]",
+  "type": "slab",
+  "loc": [
+   17.64,
+   15.33,
+   4.39
+  ],
+  "pen_mm": 245,
+  "ntri": 2,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC6 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "ceiling: group_211/group_263 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   17.64,
+   15.33,
+   4.39
+  ],
+  "pen_mm": 245,
+  "ntri": 2,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "AP2 (AN1/ap1) RHS-100x100x3.2",
+  "kind": "member",
+  "mark": "AP",
+  "arch": "slab: group_426/group_522 [material_27]",
+  "type": "slab",
+  "loc": [
+   20.79,
+   7.47,
+   3.69
+  ],
+  "pen_mm": 224,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AP2 (AN1/ap1) RHS-100x100x3.2",
+  "kind": "member",
+  "mark": "AP",
+  "arch": "ceiling: group_426/group_522 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   20.79,
+   7.47,
+   3.69
+  ],
+  "pen_mm": 224,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AP3 (AN1/ap1) RHS-100x100x3.2",
+  "kind": "member",
+  "mark": "AP",
+  "arch": "slab: group_426/group_522 [material_27]",
+  "type": "slab",
+  "loc": [
+   20.79,
+   7.47,
+   3.69
+  ],
+  "pen_mm": 224,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AP3 (AN1/ap1) RHS-100x100x3.2",
+  "kind": "member",
+  "mark": "AP",
+  "arch": "ceiling: group_426/group_522 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   20.79,
+   7.47,
+   3.69
+  ],
+  "pen_mm": 224,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AP4 (AN1/ap1) RHS-100x100x3.2",
+  "kind": "member",
+  "mark": "AP",
+  "arch": "slab: group_426/group_522 [material_27]",
+  "type": "slab",
+  "loc": [
+   20.79,
+   7.47,
+   3.69
+  ],
+  "pen_mm": 224,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AP4 (AN1/ap1) RHS-100x100x3.2",
+  "kind": "member",
+  "mark": "AP",
+  "arch": "ceiling: group_426/group_522 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   20.79,
+   7.47,
+   3.69
+  ],
+  "pen_mm": 224,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB4 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "slab: SketchUp/group_643 [material_32]",
+  "type": "slab",
+  "loc": [
+   22.56,
+   7.3,
+   7.09
+  ],
+  "pen_mm": 190,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB6 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "slab: SketchUp/group_643 [material_32]",
+  "type": "slab",
+  "loc": [
+   22.56,
+   7.3,
+   7.09
+  ],
+  "pen_mm": 190,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB8 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "slab: SketchUp/group_643 [material_32]",
+  "type": "slab",
+  "loc": [
+   24.1,
+   7.07,
+   7.06
+  ],
+  "pen_mm": 190,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB1 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "slab: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "slab",
+  "loc": [
+   22.3,
+   8.05,
+   3.39
+  ],
+  "pen_mm": 141,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB3 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "slab: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "slab",
+  "loc": [
+   22.3,
+   8.05,
+   3.39
+  ],
+  "pen_mm": 141,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB5 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "slab: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "slab",
+  "loc": [
+   23.93,
+   8.03,
+   3.39
+  ],
+  "pen_mm": 141,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB7 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "slab: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "slab",
+  "loc": [
+   23.93,
+   8.03,
+   3.39
+  ],
+  "pen_mm": 141,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "BP3-6 PL20x300x300",
+  "kind": "plate",
+  "mark": "BP3",
+  "arch": "wall: group_211/group_263 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   17.69,
+   12.97,
+   4.06
+  ],
+  "pen_mm": 138,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "KC1 (KC1/kc1) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_269 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   -3.28,
+   23.74,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC1 (KC1/kc1) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_269 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   -3.28,
+   23.74,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC5 (KC1/kc1) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_355 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   -4.68,
+   0.17,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 30,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC5 (KC1/kc1) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_355 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   -4.68,
+   0.17,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 30,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC6 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   4.2,
+   0.7,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC6 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_267 [material_28]",
+  "type": "ceiling",
+  "loc": [
+   4.2,
+   0.7,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC7 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   -1.0,
+   16.77,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC7 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_267 [material_28]",
+  "type": "ceiling",
+  "loc": [
+   -1.0,
+   16.77,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC8 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   -1.0,
+   16.77,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC8 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_267 [material_28]",
+  "type": "ceiling",
+  "loc": [
+   -1.0,
+   16.77,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC9 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   -1.0,
+   16.77,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC9 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_267 [material_28]",
+  "type": "ceiling",
+  "loc": [
+   -1.0,
+   16.77,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC10 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   -1.0,
+   16.77,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC10 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_267 [material_28]",
+  "type": "ceiling",
+  "loc": [
+   -1.0,
+   16.77,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC11 (KC1/kc1) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_354 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   33.01,
+   23.38,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 61,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC11 (KC1/kc1) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_354 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   33.01,
+   23.38,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 61,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC13 (KC1/kc1) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_354 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   32.71,
+   11.79,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 10,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC13 (KC1/kc1) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_354 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   32.71,
+   11.79,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 10,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC15 (KC1/kc1) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_356 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   31.92,
+   0.16,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 32,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC15 (KC1/kc1) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_356 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   31.92,
+   0.16,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 32,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC16 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_356 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   29.45,
+   0.89,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 2,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC16 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_356 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   29.45,
+   0.89,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 2,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC17 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   28.3,
+   11.63,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC17 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   28.3,
+   11.63,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC18 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   28.3,
+   11.63,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC18 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   28.3,
+   11.63,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC19 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   28.3,
+   11.63,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC19 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   28.3,
+   11.63,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 1,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC20 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "slab: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   28.05,
+   15.0,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 2,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "KC20 (KC2/kc2) RHS-200x200x6",
+  "kind": "member",
+  "mark": "KC",
+  "arch": "ceiling: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   28.05,
+   15.0,
+   0.14
+  ],
+  "pen_mm": 120,
+  "ntri": 2,
+  "status": "expected",
+  "note": "column through paving to footing"
+ },
+ {
+  "steel": "AP1 (AN1/ap1) RHS-100x100x3.2",
+  "kind": "member",
+  "mark": "AP",
+  "arch": "ceiling: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "ceiling",
+  "loc": [
+   17.66,
+   8.05,
+   6.79
+  ],
+  "pen_mm": 116,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "BP3-1 PL20x300x300",
+  "kind": "plate",
+  "mark": "BP3",
+  "arch": "wall: group_211/group_262 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   9.6,
+   12.03,
+   4.06
+  ],
+  "pen_mm": 116,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP3-2 PL20x300x300",
+  "kind": "plate",
+  "mark": "BP3",
+  "arch": "wall: group_211/group_262 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   9.6,
+   12.03,
+   4.06
+  ],
+  "pen_mm": 116,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP3-3 PL20x300x300",
+  "kind": "plate",
+  "mark": "BP3",
+  "arch": "wall: group_211/group_262 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   9.6,
+   17.77,
+   3.73
+  ],
+  "pen_mm": 116,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "PB1-1 PL30x300x500",
+  "kind": "plate",
+  "mark": "PB1",
+  "arch": "wall: SketchUp/group_641 [material_27]",
+  "type": "wall",
+  "loc": [
+   4.1,
+   0.0,
+   2.13
+  ],
+  "pen_mm": 97,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bearing on the RC pier"
+ },
+ {
+  "steel": "PB1-2 PL30x300x500",
+  "kind": "plate",
+  "mark": "PB1",
+  "arch": "wall: SketchUp/group_642 [material_27]",
+  "type": "wall",
+  "loc": [
+   23.3,
+   0.0,
+   2.13
+  ],
+  "pen_mm": 97,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bearing on the RC pier"
+ },
+ {
+  "steel": "SS1-2 PL20x300x250",
+  "kind": "plate",
+  "mark": "SS1",
+  "arch": "wall: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   15.6,
+   1.4,
+   0.09
+  ],
+  "pen_mm": 97,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "SS1-2 PL20x300x250",
+  "kind": "plate",
+  "mark": "SS1",
+  "arch": "wall: group_211/group_267 [material_27]",
+  "type": "wall",
+  "loc": [
+   15.6,
+   1.4,
+   0.09
+  ],
+  "pen_mm": 97,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "FP3-1 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP3",
+  "arch": "slab: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "slab",
+  "loc": [
+   20.67,
+   8.07,
+   3.39
+  ],
+  "pen_mm": 93,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "FP3-2 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP3",
+  "arch": "slab: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "slab",
+  "loc": [
+   23.93,
+   8.03,
+   3.39
+  ],
+  "pen_mm": 93,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "BP1-5 PL25x450x450",
+  "kind": "plate",
+  "mark": "BP1",
+  "arch": "wall: group_211/group_212 [material_27]",
+  "type": "wall",
+  "loc": [
+   9.23,
+   23.4,
+   0.27
+  ],
+  "pen_mm": 72,
+  "ntri": 10,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP1-6 PL25x450x450",
+  "kind": "plate",
+  "mark": "BP1",
+  "arch": "wall: group_211/group_273 [material_27]",
+  "type": "wall",
+  "loc": [
+   17.42,
+   23.46,
+   1.57
+  ],
+  "pen_mm": 72,
+  "ntri": 10,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-1 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_269 [material_27]",
+  "type": "wall",
+  "loc": [
+   -3.8,
+   23.3,
+   0.02
+  ],
+  "pen_mm": 72,
+  "ntri": 4,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-5 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_355 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   -3.0,
+   0.3,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 2,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-6 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   -1.5,
+   0.7,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-6 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_267 [material_27]",
+  "type": "wall",
+  "loc": [
+   -1.5,
+   0.7,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-6 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_355 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   -2.25,
+   0.25,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 4,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-7 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   -1.5,
+   9.61,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-7 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_267 [material_27]",
+  "type": "wall",
+  "loc": [
+   -1.5,
+   9.61,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-8 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   -1.5,
+   9.61,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-8 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_267 [material_27]",
+  "type": "wall",
+  "loc": [
+   -1.5,
+   9.61,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-9 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   -1.5,
+   9.61,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-9 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_267 [material_27]",
+  "type": "wall",
+  "loc": [
+   -1.5,
+   9.61,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-10 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   -1.5,
+   9.61,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-10 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_267 [material_27]",
+  "type": "wall",
+  "loc": [
+   -1.5,
+   9.61,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-10 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_269 [material_27]",
+  "type": "wall",
+  "loc": [
+   -2.65,
+   23.63,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 8,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-11 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_354 [material_27]",
+  "type": "wall",
+  "loc": [
+   32.75,
+   23.3,
+   0.02
+  ],
+  "pen_mm": 72,
+  "ntri": 4,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-11 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_354 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   32.56,
+   23.3,
+   0.07
+  ],
+  "pen_mm": 72,
+  "ntri": 38,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-13 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_354 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   32.53,
+   11.7,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 2,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-15 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_356 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   30.3,
+   0.3,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 2,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-16 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_356 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   29.07,
+   1.59,
+   0.06
+  ],
+  "pen_mm": 72,
+  "ntri": 8,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-17 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   28.8,
+   17.87,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 2,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-18 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   28.8,
+   17.87,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 2,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-18 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_354 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   30.2,
+   11.8,
+   0.07
+  ],
+  "pen_mm": 72,
+  "ntri": 8,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-19 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   28.8,
+   17.87,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 2,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-20 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "wall",
+  "loc": [
+   28.8,
+   17.87,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 2,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-20 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "wall: group_211/group_358 [material_27]",
+  "type": "wall",
+  "loc": [
+   28.95,
+   23.63,
+   0.04
+  ],
+  "pen_mm": 72,
+  "ntri": 8,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "RC6 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "wall: group_211/group_263 [material_27]",
+  "type": "wall",
+  "loc": [
+   17.69,
+   12.97,
+   4.06
+  ],
+  "pen_mm": 69,
+  "ntri": 1,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC6 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "wall: group_211/group_263 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   17.69,
+   12.97,
+   4.06
+  ],
+  "pen_mm": 69,
+  "ntri": 1,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "AE1 (AN1/ae1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "AE",
+  "arch": "slab: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "slab",
+  "loc": [
+   22.3,
+   8.05,
+   3.39
+  ],
+  "pen_mm": 66,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "BP3-6 PL20x300x300",
+  "kind": "plate",
+  "mark": "BP3",
+  "arch": "wall: group_211/group_263 [material_27]",
+  "type": "wall",
+  "loc": [
+   17.62,
+   16.17,
+   4.02
+  ],
+  "pen_mm": 56,
+  "ntri": 3,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "AB4 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "wall: SketchUp/group_643 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   22.56,
+   6.45,
+   6.94
+  ],
+  "pen_mm": 55,
+  "ntri": 4,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB6 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "wall: SketchUp/group_643 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   22.56,
+   6.45,
+   6.94
+  ],
+  "pen_mm": 55,
+  "ntri": 4,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB8 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "wall: SketchUp/group_643 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   24.1,
+   6.45,
+   6.93
+  ],
+  "pen_mm": 55,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "RC1 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "wall: group_211/group_262 [material_27]",
+  "type": "wall",
+  "loc": [
+   9.6,
+   12.03,
+   4.06
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC1 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "wall: group_211/group_262 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   9.6,
+   12.03,
+   4.06
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC2 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "wall: group_211/group_262 [material_27]",
+  "type": "wall",
+  "loc": [
+   9.6,
+   12.03,
+   4.06
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC2 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "wall: group_211/group_262 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   9.6,
+   12.03,
+   4.06
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC3 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "wall: group_211/group_262 [material_27]",
+  "type": "wall",
+  "loc": [
+   9.6,
+   14.9,
+   3.89
+  ],
+  "pen_mm": 47,
+  "ntri": 2,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "RC3 (RC1/rc1) PIPE-165.2x5",
+  "kind": "member",
+  "mark": "RC",
+  "arch": "wall: group_211/group_262 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   9.6,
+   14.9,
+   3.89
+  ],
+  "pen_mm": 47,
+  "ntri": 2,
+  "status": "expected",
+  "note": "round column on the wing roof slab (F3)"
+ },
+ {
+  "steel": "AE1 (AN1/ae1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "AE",
+  "arch": "wall: group_426/group_522 [material_27]",
+  "type": "wall",
+  "loc": [
+   22.39,
+   7.47,
+   3.44
+  ],
+  "pen_mm": 45,
+  "ntri": 4,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AE1 (AN1/ae1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "AE",
+  "arch": "wall: group_426/group_523 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   27.2,
+   7.47,
+   3.99
+  ],
+  "pen_mm": 45,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AE1 (AN1/ae1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "AE",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   27.2,
+   8.03,
+   4.66
+  ],
+  "pen_mm": 45,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AE2 (AN1/ae1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "AE",
+  "arch": "wall: group_426/group_523 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   27.2,
+   7.47,
+   6.26
+  ],
+  "pen_mm": 45,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AE2 (AN1/ae1) H-150x75x5x7",
+  "kind": "member",
+  "mark": "AE",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   21.01,
+   8.06,
+   6.64
+  ],
+  "pen_mm": 45,
+  "ntri": 3,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "C3-1 (C3-1/c3-1) H-200x200x8x12",
+  "kind": "member",
+  "mark": "C3",
+  "arch": "wall: group_211/group_265 [material_27]",
+  "type": "wall",
+  "loc": [
+   9.52,
+   23.51,
+   1.84
+  ],
+  "pen_mm": 45,
+  "ntri": 16,
+  "status": "expected",
+  "note": "column inside wall / column cladding"
+ },
+ {
+  "steel": "C3-1 (C3-1/c3-1) H-200x200x8x12",
+  "kind": "member",
+  "mark": "C3",
+  "arch": "wall: group_211/group_272 [material_27]",
+  "type": "wall",
+  "loc": [
+   9.9,
+   23.1,
+   1.89
+  ],
+  "pen_mm": 45,
+  "ntri": 4,
+  "status": "expected",
+  "note": "column inside wall / column cladding"
+ },
+ {
+  "steel": "AB3 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   23.93,
+   8.0,
+   4.66
+  ],
+  "pen_mm": 44,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB4 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   20.92,
+   8.0,
+   6.43
+  ],
+  "pen_mm": 44,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB5 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   23.93,
+   8.0,
+   4.66
+  ],
+  "pen_mm": 44,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB6 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   20.92,
+   8.0,
+   6.43
+  ],
+  "pen_mm": 44,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB7 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   23.93,
+   8.0,
+   4.66
+  ],
+  "pen_mm": 44,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB8 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   20.84,
+   8.0,
+   5.79
+  ],
+  "pen_mm": 44,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "EP3-2 PL26x190x320",
+  "kind": "plate",
+  "mark": "EP3",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.4,
+   6.76,
+   7.0
+  ],
+  "pen_mm": 42,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "FP3-1 PL8x90x200",
+  "kind": "plate",
+  "mark": "FP3",
+  "arch": "wall: group_426/group_522 [material_27]",
+  "type": "wall",
+  "loc": [
+   17.59,
+   7.47,
+   3.53
+  ],
+  "pen_mm": 22,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB1 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   19.43,
+   8.02,
+   5.26
+  ],
+  "pen_mm": 20,
+  "ntri": 5,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AB2 (AN1/ab1) H-300x150x6.5x9",
+  "kind": "member",
+  "mark": "AB",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.4,
+   6.96,
+   6.31
+  ],
+  "pen_mm": 20,
+  "ntri": 4,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "BP3-1 PL20x300x300",
+  "kind": "plate",
+  "mark": "BP3",
+  "arch": "wall: group_211/group_262 [material_27]",
+  "type": "wall",
+  "loc": [
+   9.67,
+   12.01,
+   4.02
+  ],
+  "pen_mm": 16,
+  "ntri": 3,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP3-2 PL20x300x300",
+  "kind": "plate",
+  "mark": "BP3",
+  "arch": "wall: group_211/group_262 [material_27]",
+  "type": "wall",
+  "loc": [
+   9.67,
+   12.01,
+   4.02
+  ],
+  "pen_mm": 16,
+  "ntri": 3,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP3-3 PL20x300x300",
+  "kind": "plate",
+  "mark": "BP3",
+  "arch": "wall: group_211/group_262 [material_27]",
+  "type": "wall",
+  "loc": [
+   9.67,
+   17.79,
+   3.64
+  ],
+  "pen_mm": 16,
+  "ntri": 3,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "EP3-2 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP3",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.39,
+   6.64,
+   6.5
+  ],
+  "pen_mm": 9,
+  "ntri": 4,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "EP3-3 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP3",
+  "arch": "wall: group_426/group_522 [material_27]",
+  "type": "wall",
+  "loc": [
+   22.39,
+   6.2,
+   3.44
+  ],
+  "pen_mm": 8,
+  "ntri": 4,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "EP3-5 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP3",
+  "arch": "wall: group_426/group_522 [material_27]",
+  "type": "wall",
+  "loc": [
+   22.39,
+   6.2,
+   3.44
+  ],
+  "pen_mm": 8,
+  "ntri": 4,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "EP3-7 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP3",
+  "arch": "wall: group_426/group_522 [material_27]",
+  "type": "wall",
+  "loc": [
+   22.39,
+   6.2,
+   3.44
+  ],
+  "pen_mm": 8,
+  "ntri": 4,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "EP3-1 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP3",
+  "arch": "wall: group_426/group_522 [material_27]",
+  "type": "wall",
+  "loc": [
+   19.19,
+   6.52,
+   3.36
+  ],
+  "pen_mm": 7,
+  "ntri": 4,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "EP3-2 PL20x300x390",
+  "kind": "plate",
+  "mark": "EP3",
+  "arch": "slab: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "slab",
+  "loc": [
+   17.35,
+   6.13,
+   6.8
+  ],
+  "pen_mm": 6,
+  "ntri": 2,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "C2-1 (C2-1/c2-1) H-300x300x10x15",
+  "kind": "member",
+  "mark": "C2",
+  "arch": "wall: SketchUp/group_649 [material_27]",
+  "type": "wall",
+  "loc": [
+   17.31,
+   15.83,
+   1.89
+  ],
+  "pen_mm": 5,
+  "ntri": 4,
+  "status": "expected",
+  "note": "column inside wall / column cladding"
+ },
+ {
+  "steel": "BP2-1 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_269 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   -4.57,
+   23.74,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-5 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "slab: group_211/group_355 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   -4.75,
+   0.14,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 40,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-5 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_355 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   -4.75,
+   0.14,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 40,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-6 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   4.2,
+   0.7,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-6 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "slab: group_211/group_355 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   -3.0,
+   0.2,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-6 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_355 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   -3.0,
+   0.2,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-7 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   -0.75,
+   13.37,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 2,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-8 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   -1.0,
+   16.77,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-9 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   -1.0,
+   16.77,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-10 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_267 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   -1.0,
+   16.77,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-10 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_269 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   -3.8,
+   23.95,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 2,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-11 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_354 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   32.49,
+   23.74,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 201,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-13 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "slab: group_211/group_354 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   32.55,
+   11.82,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 14,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-13 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_354 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   32.55,
+   11.82,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 14,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-15 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "slab: group_211/group_356 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   31.98,
+   0.14,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 40,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-15 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_356 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   31.98,
+   0.14,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 40,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-16 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "slab: group_211/group_356 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   29.21,
+   1.6,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 3,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-16 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_356 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   29.21,
+   1.6,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 3,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-17 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "slab: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   28.05,
+   14.75,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 2,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-17 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   28.05,
+   14.75,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 2,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-18 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "slab: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   28.3,
+   17.87,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-18 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   28.3,
+   17.87,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-18 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "slab: group_211/group_354 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   32.55,
+   11.82,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 14,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-18 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_354 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   32.55,
+   11.82,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 14,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-19 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "slab: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   28.3,
+   17.87,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-19 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   28.3,
+   17.87,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-20 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "slab: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "slab",
+  "loc": [
+   28.3,
+   17.87,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-20 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_268 [Concrete_Reflective_A01_2m]",
+  "type": "ceiling",
+  "loc": [
+   28.3,
+   17.87,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 1,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ },
+ {
+  "steel": "BP2-20 PL20x350x350",
+  "kind": "plate",
+  "mark": "BP2",
+  "arch": "ceiling: group_211/group_358 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   29.1,
+   23.95,
+   -0.01
+  ],
+  "pen_mm": 5,
+  "ntri": 2,
+  "status": "expected",
+  "note": "base plate on / anchored into the slab or footing"
+ }
+]

@@ -14,10 +14,19 @@ Drawings: Studio US Architects PRELIM 3 (30/11/2569), 37 pages. Brief: `S2000-HQ
 - Walk bot test on this model (design/walk-tools/BOT_REPORT.md): stairs and spiral reach 2F +3.69, spiral guard holds, 16 doors pass; 8 exterior doors fail because the SketchUp model has no step between the 1F floor +0.59 and the outside (0.44-0.59 m drop): wing end doors, the 2 doors under the bar front, the factory-side door.
 
 ## Status
-- Phase 1 (architectural model, viewer, checks): done. Waiting for Surf to confirm the structural [ASSUMED] table below.
-- Phase 2 (walk mode): first cut live at https://s2000-hq.vercel.app/ (collision from metadata, bot test 27/27). Lightmap + 360° still to do. See design/walk-tools/README.md.
-- Phase 3 (steel BIM) waits for the [ASSUMED] confirmation.
-- All steel in the model is a placeholder (type `steel_placeholder`). Phase 3 replaces it.
+- Phase 1 (architectural model, viewer, checks): done.
+- Phase 2 (walk mode): first cut live at https://s2000-hq.vercel.app/. Bot test 20/28 on the SketchUp model (the 8 failures are exterior doors with no step, known). Lightmap + 360° still to do. See design/walk-tools/README.md.
+- Phase 3 (steel BIM LOD 400): done 1 Dec 2026, see below and `structure/README.md`. Live: https://s2000-hq.vercel.app/structure/ and /model/?steel.
+- Phase 4 (BOQ + real steel in walk mode): next.
+
+## Phase 3: steel BIM (1 Dec 2026)
+- Source: every steel member measured on the DAE (`structure/tools/extract_steel.py`, `layout.py`), STOP 1 confirmed by Surf. Single source of truth `structure/model/members.json` (412 members, 78 [ASSUMED]) + `connections.json` (25 types, 507 instances) + `assemblies.json`.
+- Structural grid: x 1..12 = bar truss nodes -1.75, 1.15, 4.05, 6.95, 9.85, 11.65, 14.55, 17.45, 20.35, 23.25, 26.15, 29.05; y A 0.15, B 6.05, C 10.48, D 15.00, E 19.18, F 23.45, G 28.33, H 33.00. Chords +3.39 / +6.99 (truss depth 3.60).
+- Bar: front truss on RC piers 4.05/23.25 (span 19.2 + 2 x 5.8), back truss on C1 9.85/17.45 (span 7.6 + 2 x 11.6). Chords H-390x300, posts H-300x300 / H-200x200, front diagonals H-200x200, back H-250x250 (hidden), XB H-400x200, FJ H-300x150 @ 1.475, XT H-350x175, RJ H-150x75.
+- Common roof: rafters RHS-250x150x6 (DAE 100x150), purlins C-125x50, eave beams H-300x150, round columns PIPE-165 (+2 new at y 33.00), G1 H-250x125 in the plaster band, bracing L50.
+- Carports: KC RHS-200x200x6, KB / KR RHS-200x100x3.2. Spiral: folded plate PL12 / PL10 / PL8. Main stair: spine RHS-300x100x9 + landing post PIPE-114.
+- Total steel 62.2 t (members 57.8 + plates 4.3), max utilisation 0.78, all deflections pass. Outputs: calc PDF, IFC4 (0 errors), DXF, 23 A3 shop drawings, BOM xlsx, clash report (222 hard / 102 soft, mostly bar roof slope and wing wall tops), web layer.
+- Rebuild: `sh structure/tools/run_all.sh` (80 s). `params.yaml` / `build_model.py` are not used by Phase 3.
 
 ## Rev 2 changes (Surf review 30/11/2569)
 - No glass in openings: main entrance (y 5.85) and factory entrance (y 23.60) are open; Landing 2F (x 10.00-11.50) is an open slot through the bar curtain wall to the spiral (p19, p20, p22, p23, p26). Offices facing the common space keep glass (p23).
@@ -143,6 +152,6 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 ## Known gaps for later phases
 - Mesh screen around the main stair (p24) not modelled. Bar end wall sign plates are plain white panels, no logo.
 - Viewer lighting: NeutralToneMapping exposure 1.2, hemisphere 2.0, ambient 0.6, sun from the factory side. Phase 2 lightmap should match the PDF brightness.
-- Steel is placeholder only. Bar truss: see rev 5 (12 posts, alternating diagonals).
+- Steel BIM done in Phase 3 (`structure/`). The DAE steel stays in the architectural model; the BIM layer is a separate toggle in /model/.
 - Pantry (9 m²) placed behind the meeting room [A15]; EE/Security room = water system strip.
 - Walk mode (Phase 2): use `model/geo.glb` only, collisions from `objects.json` metadata.

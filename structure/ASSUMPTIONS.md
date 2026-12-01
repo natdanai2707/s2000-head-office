@@ -21,13 +21,16 @@ Every value below is [ASSUMED] until Surf confirms (STOP 1). Geometry comes from
 | D1 | Deflection limits | floor beams/truss L/360 live, L/240 total; cantilevers 2L/360 live, 2L/240 total; roof L/240; purlins/carport L/180; storey drift H/300 | |
 | F1 | Bar supports | front chord BC1 seats on the two RC blade piers (300x2110, x 4.05 and 23.25, top +3.19, by RC contractor); back chord BC2 on steel columns C1 at 9.85/B and 17.45/B | DAE group_641/642 (piers), instance_2689/2690 (C1) |
 | F2 | Column bases | C1, C2, C3 base plates on RC pedestals at +0.59, pinned (4 x M24); carport columns fixed base on footing at 0.00 (cantilever columns) | foundations and soil by others |
-| F3 | Round columns of the common roof | pinned on the wing RC roof edge at +4.14 (wing structure RC by others, able to take 20 kN per column) | DAE shows the columns standing on the wing roofs |
+| F3 | Round columns of the common roof | fixed base plate on the wing RC roof edge beam at +4.14 (wing structure RC by others, takes about 30 kN + 20 kNm per column); new end columns fixed on footings at +0.15 | DAE shows the columns standing on the wing roofs |
 | G1 | Back truss diagonals | Lambda pattern like the front, hidden inside the 300 mm steel-colour wall panels on grid B (bays 1-5 and 8-12) | needed for the 11.6 m back cantilevers; DAE shows only panels |
 | G2 | Girder G1 on grids 5 and 8 | H-500x200 inside the 300x1000 plaster band (+3.19..+4.19), on C1 (y 6.05), C2 (y 15.00), C3 (y 23.45) | DAE band is plaster (group_551) |
 | G3 | Column C3 at 5/F and 8/F | H-300x300 inside the back wall | DAE has no support for the girder end |
 | G4 | Common roof end columns | 2 x PIPE-165 at y 33.00 (x 9.57 / 17.68) from +0.15 | DAE eave beam cantilevers 9.96 m past y 23.22 |
 | G5 | Floor and roof secondary framing | floor joists FJ H-200x100 and roof joists RJ H-150x75 at 1.475 m, roof cross beams XT H-300x150 on every main post line | DAE shows only the 100 mm deck and the end frames |
 | G6 | Back annex | cantilever brackets AB H-200x100 (floor and roof) at x 17.45/20.35/23.25/27.25 | DAE box x 17.4..27.3, y 6.2..8.1 shows cladding only |
+| G8 | Bar roof bracing | L-65x65x6 X-bracing in the roof plane, modules 1-3 and 10-12 | metal roof is no diaphragm |
+| G9 | Main stair landing post | PIPE-114.3x4.5 under the landing at y 10.22 | spine alone 9 m span deflects L/155 |
+| L11 | Back annex use | AC ledge / plant: DL 1.0 kPa + equipment 3.0 kPa, walls 0.5 kPa | function not shown in DAE |
 | G7 | Purlins | C-100x50x20x2.3 on every 2nd DAE rib line (~1.1 m); other rib lines = sheet battens | DAE ribs are 30x52 |
 | C1 | Paint system | blast Sa 2.5; zinc-rich epoxy 75 um + epoxy MIO 100 um + PU top 50 um (DFT 225 um); colour SketchUp steel 108/140/174 (bar, common roof, stairs); carports white | |
 | C2 | Fire protection | none (2-storey office, steel exposed) | |

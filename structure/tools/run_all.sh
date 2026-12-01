@@ -1,0 +1,17 @@
+#!/bin/sh
+# Phase 3 steel BIM: full rebuild from the DAE. Run from the repo root: sh structure/tools/run_all.sh
+set -e
+cd "$(dirname "$0")"
+python3 extract_steel.py     # DAE -> work/*.pkl
+python3 layout.py            # members.json (measured + ASSUMED)
+python3 analysis.py          # analysis, sizing, utilisation -> members.json, calc/results.json
+python3 connections.py       # connection design -> model/connections.json
+python3 fab.py               # cut lengths, splices, part / assembly marks
+python3 ifc_export.py        # out/S2000_HQ_steel.ifc
+python3 ifc_check.py         # out/IFC_CHECK.md
+python3 bom.py               # out/S2000_HQ_steel_BOM.xlsx
+python3 web_export.py        # ../../model/steel.json (viewer layer)
+python3 clash.py             # out/CLASH_REPORT.md
+python3 dxf_export.py        # out/*.dxf
+python3 drawings.py          # drawings/*.pdf, S-xxx.png
+python3 calc.py              # calc/CALC_REPORT.pdf

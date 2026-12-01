@@ -59,12 +59,12 @@ def gy(y): k = min(GY, key=lambda g: abs(GY[g] - y)); return k if abs(GY[k] - y)
 inbar = lambda o: 'group_426' in o['key'] and 'group_430' not in o['key']
 for o in pick(lambda o: inbar(o) and near(o['L'], 31.10) and near(o['sw'], 0.30) and near(o['sh'], 0.40)):
     y = (o['a'][1] + o['b'][1]) / 2; z = (o['a'][2] + o['b'][2]) / 2
-    top = z > 5; front = y < 3
+    top = z > 5; front = y < 3; z = ZT if top else ZB; y = YF if front else YB
     mark = ('TC' if top else 'BC') + ('1' if front else '2')
     member(mark, 'BAR-' + ('FRONT' if front else 'BACK'), 'BAR', 'chord', [-1.90, y, z], [29.20, y, z], 'H-390x300x10x16', mm(o), key2(o),
            ('top' if top else 'bottom') + ' ring beam = truss chord; spliced on site (see assembly)')
 for o in pick(lambda o: inbar(o) and near(o['L'], 5.88) and near(o['sw'], 0.30) and near(o['sh'], 0.40)):
-    x = round(o['a'][0], 2); z = o['a'][2]; top = z > 5
+    x = round(o['a'][0], 2); top = o['a'][2] > 5; z = ZT if top else ZB
     member('XT' if top else 'XB', 'BAR-CROSS', 'BAR', 'cross beam', [x, YF, z], [x, YB, z], 'H-390x300x10x16' if (top or x in (-1.75, 29.05)) else 'H-400x200x8x13',
            mm(o), key2(o), f'grid {gx(x)}, ' + ('roof' if top else 'floor') + ' cross beam (end frame)' if x in (-1.75, 29.05) else f'grid {gx(x)}, floor cross beam')
 for o in pick(lambda o: inbar(o) and near(o['L'], 3.20) and near(o['sw'], 0.30) and near(o['sh'], 0.30)):
@@ -101,9 +101,15 @@ for o in pick(lambda o: inbar(o) and 'group_506' in o['key']):
     member('DK1', 'BAR-FLOOR', 'BAR', 'deck', [-1.90, 3.10, 3.64], [29.20, 3.10, 3.64], 'DECK-0.9+RC100', '6195x100 slab', key2(o),
            'metal deck 0.9 mm + 100 mm RC topping (non-structural steel item, weight in DL)', width=6.20)
 # back annex (DAE group_522..529/643: steel-coloured box x 17.4..27.3, y 6.2..8.1, +3.19..+7.19) hangs 1.9 m off the back truss
-for x in (17.45, 20.35, 23.25, 27.25):
+for x in (17.45, 20.35, 23.25, 26.15):
     for z, zt in ((3.39, 'floor'), (6.99, 'roof')):
         member('AB', 'BAR-ANNEX', 'BAR', 'bracket', [x, YB, z], [x, 8.05, z], 'H-200x100x5.5x8', '', 'ASSUMED', f'annex {zt} cantilever bracket 2.0 m')
+for x in (17.45, 20.35, 23.25, 26.15):
+    member('AP', 'BAR-ANNEX', 'BAR', 'post', [x, 8.05, ZB], [x, 8.05, ZT], 'RHS-100x100x4.5', '', 'ASSUMED', 'annex tip post inside the annex wall, ties floor and roof brackets')
+# bar roof plane X-bracing (diaphragm for the metal roof), end modules 1-3 and 10-12
+for x0, x1 in ((-1.75, 4.05), (23.25, 29.05)):
+    member('RB', 'BAR-ROOF', 'BAR', 'brace', [x0, YF, ZT], [x1, YB, ZT], 'L-65x65x6', '', 'ASSUMED', 'bar roof X brace')
+    member('RB', 'BAR-ROOF', 'BAR', 'brace', [x0, YB, ZT], [x1, YF, ZT], 'L-65x65x6', '', 'ASSUMED', 'bar roof X brace')
 member('AE', 'BAR-ANNEX', 'BAR', 'edge beam', [17.45, 8.05, 3.39], [27.25, 8.05, 3.39], 'H-150x75x5x7', '', 'ASSUMED', 'annex floor edge beam')
 member('AE', 'BAR-ANNEX', 'BAR', 'edge beam', [17.45, 8.05, 6.99], [27.25, 8.05, 6.99], 'H-150x75x5x7', '', 'ASSUMED', 'annex roof edge beam')
 # columns under the bar back + common-space columns (DAE instance_2687..2690: 300x300, +0.59..+3.19)
@@ -199,6 +205,8 @@ for f, nm in ((f1, 'flight 1'), (f2, 'flight 2')):
     member('MS', 'MAIN-STAIR', 'MS', 'spine', [10.90, y0, z0], [10.90, y1, z1], 'RHS-300x100x9', f'100x~330 sawtooth ({len(f)} pieces)', 'DAE:group_276 spine', f'central spine {nm}')
 for o in pick(lambda o: 'Component_339' in o['key']):
     member('MS', 'MAIN-STAIR', 'MS', 'landing beam', o['a'], o['b'], 'RHS-300x100x9', mm(o), key2(o), 'landing spine')
+member('MP', 'MAIN-STAIR', 'MS', 'post', [10.90, 10.22, 0.59], [10.90, 10.22, 2.09], 'PIPE-114.3x4.5', '', 'ASSUMED',
+       'landing post: the 9 m spine alone deflects L/155; post under the landing gives 2 spans')
 for o in pick(lambda o: 'group_302' in o['key']):
     member('ML', 'MAIN-STAIR', 'MS', 'landing plate', o['a'], o['b'], 'PL-1840x10', '1835x165 envelope', key2(o), 'landing chequer PL10 + 2 edge flats', plate=[1840, 3260, 10])
 for o in pick(lambda o: 'group_276' in o['key'] and 'Component_340' in o['key'] and o['L'] < 0.6):
@@ -221,7 +229,7 @@ for o in rest:
 # marks with running numbers per (mark, profile)
 cnt = collections.Counter()
 for m in M:
-    cnt[m['mark']] += 1; m['pos'] = f"{m['mark']}{cnt[m['mark']]}"
+    cnt[m['mark']] += 1; m['pos'] = f"{m['mark']}{'-' if m['mark'][-1].isdigit() else ''}{cnt[m['mark']]}"
 for m in M:
     s = sec(m['profile']) if not m['profile'].startswith('DECK') else None
     if m['role'] in ('tread', 'stringer', 'riser', 'landing') and m['group'] == 'SS':
