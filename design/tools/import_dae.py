@@ -41,6 +41,20 @@ def walk(node, M, path):
                 prims.append(('/'.join(path), mm.get(p.material, ''), to_local(V * INCH)))
 for n in d.scene.nodes: walk(n, n.matrix, [getattr(n, 'name', None) or n.id or ''])
 
+# true SketchUp colours (textured materials carry their average texture colour), dumped from SketchUp Ruby:
+# design/source/sketchup_materials.json  [{name, display_name, rgb[0-255], alpha, textured}]
+SUMAT = {}
+_mp = os.path.join(ROOT, 'design', 'source', 'sketchup_materials.json')
+if os.path.exists(_mp):
+    norm = lambda t: re.sub('[^a-z0-9]', '', t.lower())
+    for e in json.load(open(_mp)):
+        for nm in (e['name'], e.get('display_name', '')):
+            SUMAT.setdefault(norm(nm), e)
+    for mid, mi in MINFO.items():
+        if mi['name'] == 'material': continue      # SketchUp default face material (white) keeps its DAE colour
+        base = re.sub(r'_\d+$', '', mi['name'])
+        e = SUMAT.get(norm(mi['name'])) or SUMAT.get(norm(base))
+        if e: mi['color'] = [c / 255 for c in e['rgb']]; mi['alpha'] = float(e['alpha']); mi['su'] = e['name']
 def srgb2lin(c): return round(((c + 0.055) / 1.055) ** 2.4 if c > 0.04045 else c / 12.92, 4)
 MATS = {}; mkey = {}
 for mid, mi in sorted(MINFO.items()):
@@ -48,6 +62,15 @@ for mid, mi in sorted(MINFO.items()):
     col = [srgb2lin(c) for c in mi['color']]
     k = f"{re.sub('[^A-Za-z0-9_.-]', '_', mi['name'])}#({col[0]}, {col[1]}, {col[2]})|0.6|0.2|{glass}|0"
     MATS[k] = dict(color=col, rough=0.6, metal=0.2, glass=glass, emit=0.0, names=[mi['name']]); mkey[mid] = k
+# site ground: SketchUp paints it with the textured 'Material' (texture average 142/134/96); the untextured DAE calls it 'material'
+# like the white default faces, so flat top-level site groups (whole group within 1.5 m of road level) get the ground colour.
+GCOL = [srgb2lin(c / 255) for c in (142, 134, 96)]
+GROUND = f"site_ground#({GCOL[0]}, {GCOL[1]}, {GCOL[2]})|0.9|0|0|0"
+MATS[GROUND] = dict(color=GCOL, rough=0.9, metal=0, glass=0, emit=0, names=['Material (site ground)'])
+TOPZ = collections.defaultdict(lambda: [1e9, -1e9])
+for path, mid, V in prims:
+    t = path.split('/')[1] if '/' in path else path; zz = TOPZ[t]; zz[0] = min(zz[0], V[..., 2].min()); zz[1] = max(zz[1], V[..., 2].max())
+FLAT_SITE = {t for t, (a, b) in TOPZ.items() if b < 1.5 and b - a < 2.0}
 DEF = 'default#(0.5, 0.5, 0.5)|0.7|0|0|0'; MATS[DEF] = dict(color=[0.5, 0.5, 0.5], rough=0.7, metal=0, glass=0, emit=0, names=['default'])
 STEEL_MATS = {'__Color_M07_4', 'Color_I05'}
 
@@ -91,8 +114,10 @@ for oi, (key, parts) in enumerate(objs.items()):
     meta.append(o)
     for mid, V in parts:
         tt = tri_type(V, mid, otype, key)
+        mk_ = mkey.get(mid, DEF)
+        if MINFO.get(mid, {}).get('name') == 'material' and key.split('/')[1] in FLAT_SITE: mk_ = GROUND
         for ty in sorted(set(tt)):
-            groups[(mkey.get(mid, DEF), ty)].append((oi, V[tt == ty]))
+            groups[(mk_, ty)].append((oi, V[tt == ty]))
     if not otype:
         cnt = collections.Counter(); [cnt.update(tri_type(V, mid, None, key)) for mid, V in parts]; o['type'] = cnt.most_common(1)[0][0]
 

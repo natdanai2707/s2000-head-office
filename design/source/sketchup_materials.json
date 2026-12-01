@@ -1,0 +1,5667 @@
+[
+  {
+    "name": "MT_PM_V30_Alns_cremastogyne_01_01 trunk",
+    "display_name": "MT_PM_V30_Alns_cremastogyne_01_01 trunk",
+    "rgb": [
+      85,
+      83,
+      64
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V30_Alns_cremastogyne_01_01 petiole",
+    "display_name": "MT_PM_V30_Alns_cremastogyne_01_01 petiole",
+    "rgb": [
+      107,
+      99,
+      54
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V30_Alns_cremastogyne_01_01 leaf",
+    "display_name": "MT_PM_V30_Alns_cremastogyne_01_01 leaf",
+    "rgb": [
+      39,
+      53,
+      14
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_black",
+    "display_name": "HDM_06_010_HDM_06_010_black",
+    "rgb": [
+      1,
+      1,
+      1
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_headlight_glass",
+    "display_name": "HDM_06_010_HDM_06_010_headlight_glass",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.10000002384185791,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_glass_red",
+    "display_name": "HDM_06_010_HDM_06_010_glass_red",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.09999999999999998,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_glass_bump_red_bump2_dark",
+    "display_name": "HDM_06_010_HDM_06_010_glass_bump_red_bump2_dark",
+    "rgb": [
+      128,
+      10,
+      10
+    ],
+    "alpha": 0.5,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_mirror",
+    "display_name": "HDM_06_010_HDM_06_010_mirror",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_glass_stripes",
+    "display_name": "HDM_06_010_HDM_06_010_glass_stripes",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 0.10000002384185791,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_chrome_stripes",
+    "display_name": "HDM_06_010_HDM_06_010_chrome_stripes",
+    "rgb": [
+      100,
+      100,
+      100
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_glass_orange",
+    "display_name": "HDM_06_010_HDM_06_010_glass_orange",
+    "rgb": [
+      128,
+      31,
+      3
+    ],
+    "alpha": 0.5,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_xenon_lens",
+    "display_name": "HDM_06_010_HDM_06_010_xenon_lens",
+    "rgb": [
+      33,
+      36,
+      49
+    ],
+    "alpha": 0.33000004291534424,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_glass_white_squares",
+    "display_name": "HDM_06_010_HDM_06_010_glass_white_squares",
+    "rgb": [
+      67,
+      67,
+      67
+    ],
+    "alpha": 0.5,
+    "textured": true
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_chrome_squares",
+    "display_name": "HDM_06_010_HDM_06_010_chrome_squares",
+    "rgb": [
+      100,
+      100,
+      100
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_chrome_dark",
+    "display_name": "HDM_06_010_HDM_06_010_chrome_dark",
+    "rgb": [
+      49,
+      49,
+      49
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_glass_glossy",
+    "display_name": "HDM_06_010_HDM_06_010_glass_glossy",
+    "rgb": [
+      230,
+      230,
+      230
+    ],
+    "alpha": 0.25,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_glass_white_glossy",
+    "display_name": "HDM_06_010_HDM_06_010_glass_white_glossy",
+    "rgb": [
+      240,
+      240,
+      240
+    ],
+    "alpha": 0.5,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_chrome_glossy",
+    "display_name": "HDM_06_010_HDM_06_010_chrome_glossy",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_black_plastic",
+    "display_name": "HDM_06_010_HDM_06_010_black_plastic",
+    "rgb": [
+      8,
+      8,
+      8
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_radiator",
+    "display_name": "HDM_06_010_HDM_06_010_radiator",
+    "rgb": [
+      27,
+      27,
+      27
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_skya_logo",
+    "display_name": "HDM_06_010_HDM_06_010_skya_logo",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_interior_light",
+    "display_name": "HDM_06_010_HDM_06_010_interior_light",
+    "rgb": [
+      149,
+      149,
+      149
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_gps",
+    "display_name": "HDM_06_010_HDM_06_010_gps",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_fueltemp",
+    "display_name": "HDM_06_010_HDM_06_010_fueltemp",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_interior_dark",
+    "display_name": "HDM_06_010_HDM_06_010_interior_dark",
+    "rgb": [
+      10,
+      10,
+      10
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_comp",
+    "display_name": "HDM_06_010_HDM_06_010_comp",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_spedometer",
+    "display_name": "HDM_06_010_HDM_06_010_spedometer",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_tachometer",
+    "display_name": "HDM_06_010_HDM_06_010_tachometer",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_brake_disc",
+    "display_name": "HDM_06_010_HDM_06_010_brake_disc",
+    "rgb": [
+      28,
+      28,
+      28
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_brake_caliper",
+    "display_name": "HDM_06_010_HDM_06_010_brake_caliper",
+    "rgb": [
+      196,
+      157,
+      38
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HDM_06_010_HDM_06_010_glass_white_glossy_front",
+    "display_name": "HDM_06_010_HDM_06_010_glass_white_glossy_front",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material2",
+    "display_name": "Material2",
+    "rgb": [
+      66,
+      67,
+      64
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Asphalt_C01_100cm",
+    "display_name": "Asphalt_C01_100cm",
+    "rgb": [
+      96,
+      96,
+      98
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material",
+    "display_name": "Material",
+    "rgb": [
+      142,
+      134,
+      96
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Asphalt_A02_100cm",
+    "display_name": "Asphalt_A02_100cm",
+    "rgb": [
+      81,
+      81,
+      83
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material13",
+    "display_name": "Material13",
+    "rgb": [
+      230,
+      230,
+      230
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material14",
+    "display_name": "Material14",
+    "rgb": [
+      76,
+      76,
+      76
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Polished#1",
+    "display_name": "Aluminum_Polished#1",
+    "rgb": [
+      208,
+      208,
+      208
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Concrete Scored Jointless]",
+    "display_name": "Concrete Scored Jointless",
+    "rgb": [
+      153,
+      153,
+      153
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Concrete_Simple_D01_2m",
+    "display_name": "Concrete_Simple_D01_2m",
+    "rgb": [
+      171,
+      170,
+      170
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Color M07]1",
+    "display_name": "[Color M07]1",
+    "rgb": [
+      141,
+      141,
+      141
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Concrete_Reflective_B01_2m",
+    "display_name": "Concrete_Reflective_B01_2m",
+    "rgb": [
+      126,
+      122,
+      121
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Color I05]",
+    "display_name": "Color I05",
+    "rgb": [
+      5,
+      37,
+      69
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color G07]",
+    "display_name": "Color G07",
+    "rgb": [
+      201,
+      201,
+      201
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "CP_B",
+    "display_name": "CP_B",
+    "rgb": [
+      63,
+      63,
+      63
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Color M07#1",
+    "display_name": "Color M07#1",
+    "rgb": [
+      51,
+      51,
+      51
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Glass_Window_Neutral",
+    "display_name": "Glass_Window_Neutral",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.09999999999999998,
+    "textured": false
+  },
+  {
+    "name": "Material3",
+    "display_name": "Material3",
+    "rgb": [
+      165,
+      165,
+      165
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material4",
+    "display_name": "Material4",
+    "rgb": [
+      173,
+      172,
+      175
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material6",
+    "display_name": "Material6",
+    "rgb": [
+      88,
+      87,
+      90
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Vegetation Grass]",
+    "display_name": "Vegetation Grass",
+    "rgb": [
+      70,
+      79,
+      51
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Asphalt New]",
+    "display_name": "Asphalt New",
+    "rgb": [
+      67,
+      60,
+      62
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Anodized_Clear",
+    "display_name": "Aluminum_Anodized_Clear",
+    "rgb": [
+      229,
+      229,
+      223
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "CP_F",
+    "display_name": "CP_F",
+    "rgb": [
+      148,
+      152,
+      151
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "CP_F1",
+    "display_name": "CP_F1",
+    "rgb": [
+      190,
+      190,
+      190
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Blacktop New]",
+    "display_name": "Blacktop New",
+    "rgb": [
+      30,
+      30,
+      30
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "dessert oak",
+    "display_name": "dessert oak",
+    "rgb": [
+      208,
+      188,
+      158
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material15",
+    "display_name": "Material15",
+    "rgb": [
+      183,
+      183,
+      183
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material16",
+    "display_name": "Material16",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color M01]",
+    "display_name": "Color M01",
+    "rgb": [
+      178,
+      178,
+      178
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color M09]",
+    "display_name": "Color M09",
+    "rgb": [
+      38,
+      38,
+      38
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "casters",
+    "display_name": "casters",
+    "rgb": [
+      56,
+      56,
+      56
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color K02]",
+    "display_name": "Color K02",
+    "rgb": [
+      224,
+      224,
+      224
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material8",
+    "display_name": "Material8",
+    "rgb": [
+      190,
+      190,
+      190
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Polished Concrete New]",
+    "display_name": "Polished Concrete New",
+    "rgb": [
+      200,
+      200,
+      203
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "<White>",
+    "display_name": "<White>",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Gray",
+    "display_name": "Gray",
+    "rgb": [
+      112,
+      112,
+      112
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color M08]",
+    "display_name": "Color M08",
+    "rgb": [
+      30,
+      30,
+      30
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color_000]",
+    "display_name": "Color_000",
+    "rgb": [
+      234,
+      234,
+      234
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "CP_F3",
+    "display_name": "CP_F3",
+    "rgb": [
+      148,
+      152,
+      151
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color M07]2",
+    "display_name": "[Color M07]2",
+    "rgb": [
+      188,
+      188,
+      188
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "3D knit_blue jay",
+    "display_name": "3D knit_blue jay",
+    "rgb": [
+      53,
+      148,
+      163
+    ],
+    "alpha": 0.77,
+    "textured": true
+  },
+  {
+    "name": "[Color_000]1",
+    "display_name": "[Color_000]1",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "alpha": 0.8,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Anodized_DarkGray",
+    "display_name": "Aluminum_Anodized_DarkGray",
+    "rgb": [
+      50,
+      49,
+      47
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "<Charcoal>",
+    "display_name": "<Charcoal>",
+    "rgb": [
+      76,
+      76,
+      76
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material10",
+    "display_name": "Material10",
+    "rgb": [
+      120,
+      120,
+      120
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material12",
+    "display_name": "Material12",
+    "rgb": [
+      206,
+      206,
+      206
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Platinum1",
+    "display_name": "Platinum1",
+    "rgb": [
+      148,
+      152,
+      151
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color_003]",
+    "display_name": "Color_003",
+    "rgb": [
+      170,
+      170,
+      170
+    ],
+    "alpha": 0.91,
+    "textured": false
+  },
+  {
+    "name": "seagull",
+    "display_name": "seagull",
+    "rgb": [
+      226,
+      226,
+      226
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "merle",
+    "display_name": "merle",
+    "rgb": [
+      58,
+      58,
+      58
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color_007]",
+    "display_name": "Color_007",
+    "rgb": [
+      58,
+      58,
+      58
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Black",
+    "display_name": "Black",
+    "rgb": [
+      20,
+      20,
+      20
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material9",
+    "display_name": "Material9",
+    "rgb": [
+      69,
+      82,
+      129
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Color_F06]",
+    "display_name": "Color_F06",
+    "rgb": [
+      91,
+      153,
+      30
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "tangerine",
+    "display_name": "tangerine",
+    "rgb": [
+      255,
+      127,
+      0
+    ],
+    "alpha": 0.56,
+    "textured": false
+  },
+  {
+    "name": "Material11",
+    "display_name": "Material11",
+    "rgb": [
+      97,
+      97,
+      97
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material17",
+    "display_name": "Material17",
+    "rgb": [
+      17,
+      17,
+      17
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material18",
+    "display_name": "Material18",
+    "rgb": [
+      79,
+      79,
+      79
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material19",
+    "display_name": "Material19",
+    "rgb": [
+      87,
+      87,
+      87
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material20",
+    "display_name": "Material20",
+    "rgb": [
+      29,
+      255,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "ps desktop",
+    "display_name": "ps desktop",
+    "rgb": [
+      107,
+      60,
+      119
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "on",
+    "display_name": "on",
+    "rgb": [
+      235,
+      251,
+      254
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material21",
+    "display_name": "Material21",
+    "rgb": [
+      179,
+      179,
+      179
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color C05]",
+    "display_name": "Color C05",
+    "rgb": [
+      53,
+      53,
+      53
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color K07]",
+    "display_name": "Color K07",
+    "rgb": [
+      56,
+      56,
+      56
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Fabric_G01_20cm",
+    "display_name": "Fabric_G01_20cm",
+    "rgb": [
+      49,
+      50,
+      54
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Color M04]",
+    "display_name": "Color M04",
+    "rgb": [
+      81,
+      81,
+      81
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Anodized_DarkGray#3",
+    "display_name": "Aluminum_Anodized_DarkGray#3",
+    "rgb": [
+      57,
+      57,
+      57
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material5",
+    "display_name": "Material5",
+    "rgb": [
+      0,
+      255,
+      255
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Metal_Aluminum_Anodized]",
+    "display_name": "Metal_Aluminum_Anodized",
+    "rgb": [
+      56,
+      56,
+      56
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color M07]",
+    "display_name": "Color M07",
+    "rgb": [
+      58,
+      58,
+      58
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_BookCover",
+    "display_name": "Teddy_BookCover",
+    "rgb": [
+      50,
+      131,
+      50
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_Brim",
+    "display_name": "Teddy_Brim",
+    "rgb": [
+      101,
+      50,
+      61
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_Brim2",
+    "display_name": "Teddy_Brim2",
+    "rgb": [
+      91,
+      45,
+      55
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_DressShadow",
+    "display_name": "Teddy_DressShadow",
+    "rgb": [
+      72,
+      144,
+      214
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_Paper",
+    "display_name": "Teddy_Paper",
+    "rgb": [
+      237,
+      237,
+      189
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_Dress",
+    "display_name": "Teddy_Dress",
+    "rgb": [
+      88,
+      169,
+      221
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_Skin",
+    "display_name": "Teddy_Skin",
+    "rgb": [
+      196,
+      161,
+      133
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_HairLight",
+    "display_name": "Teddy_HairLight",
+    "rgb": [
+      51,
+      36,
+      26
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_DressDepth",
+    "display_name": "Teddy_DressDepth",
+    "rgb": [
+      87,
+      167,
+      219
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_SkinShadow",
+    "display_name": "Teddy_SkinShadow",
+    "rgb": [
+      134,
+      77,
+      23
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_Hair",
+    "display_name": "Teddy_Hair",
+    "rgb": [
+      48,
+      28,
+      16
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_BookJacket",
+    "display_name": "Teddy_BookJacket",
+    "rgb": [
+      67,
+      109,
+      71
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_Glasses",
+    "display_name": "Teddy_Glasses",
+    "rgb": [
+      103,
+      77,
+      64
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_BraceletShadow",
+    "display_name": "Teddy_BraceletShadow",
+    "rgb": [
+      165,
+      134,
+      109
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_Bracelet",
+    "display_name": "Teddy_Bracelet",
+    "rgb": [
+      145,
+      141,
+      147
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_Shoes",
+    "display_name": "Teddy_Shoes",
+    "rgb": [
+      189,
+      191,
+      193
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Teddy_Hat",
+    "display_name": "Teddy_Hat",
+    "rgb": [
+      122,
+      53,
+      68
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material1",
+    "display_name": "Material1",
+    "rgb": [
+      89,
+      96,
+      82
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Color M05]",
+    "display_name": "Color M05",
+    "rgb": [
+      114,
+      114,
+      114
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Polished",
+    "display_name": "Aluminum_Polished",
+    "rgb": [
+      208,
+      208,
+      208
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Anodized_DarkGray#2",
+    "display_name": "Aluminum_Anodized_DarkGray#2",
+    "rgb": [
+      61,
+      61,
+      61
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Grey Linen",
+    "display_name": "Grey Linen",
+    "rgb": [
+      85,
+      115,
+      153
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Grey Linen contrast",
+    "display_name": "Grey Linen contrast",
+    "rgb": [
+      58,
+      58,
+      56
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[0021_DarkRed]",
+    "display_name": "0021_DarkRed",
+    "rgb": [
+      139,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color_004]",
+    "display_name": "Color_004",
+    "rgb": [
+      142,
+      142,
+      142
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color_C09]1",
+    "display_name": "[Color_C09]1",
+    "rgb": [
+      204,
+      163,
+      122
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color_002]",
+    "display_name": "Color_002",
+    "rgb": [
+      198,
+      198,
+      198
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Anodized_DarkGray#1",
+    "display_name": "Aluminum_Anodized_DarkGray#1",
+    "rgb": [
+      60,
+      57,
+      53
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Anodized_Clear#2",
+    "display_name": "Aluminum_Anodized_Clear#2",
+    "rgb": [
+      88,
+      88,
+      84
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Cherry",
+    "display_name": "Cherry",
+    "rgb": [
+      207,
+      177,
+      146
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Brushed_5cm",
+    "display_name": "Aluminum_Brushed_5cm",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Anodized_Clear#1",
+    "display_name": "Aluminum_Anodized_Clear#1",
+    "rgb": [
+      116,
+      116,
+      113
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color_008]",
+    "display_name": "Color_008",
+    "rgb": [
+      30,
+      30,
+      30
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color_C09]",
+    "display_name": "Color_C09",
+    "rgb": [
+      163,
+      145,
+      125
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color E06]",
+    "display_name": "Color E06",
+    "rgb": [
+      55,
+      55,
+      51
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Blacktop Old 01]",
+    "display_name": "Blacktop Old 01",
+    "rgb": [
+      137,
+      132,
+      122
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Cladding Stucco White]",
+    "display_name": "Cladding Stucco White",
+    "rgb": [
+      96,
+      96,
+      96
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Color M07]3",
+    "display_name": "[Color M07]3",
+    "rgb": [
+      29,
+      29,
+      29
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Fencing Construction]",
+    "display_name": "Fencing Construction",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Metal_Pattern_F_bmp_5cm",
+    "display_name": "Metal_Pattern_F_bmp_5cm",
+    "rgb": [
+      64,
+      64,
+      64
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Anodized_DarkGray#4",
+    "display_name": "Aluminum_Anodized_DarkGray#4",
+    "rgb": [
+      38,
+      38,
+      38
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Shaft Glass",
+    "display_name": "Shaft Glass",
+    "rgb": [
+      128,
+      128,
+      128
+    ],
+    "alpha": 0.5,
+    "textured": false
+  },
+  {
+    "name": "_LiftMechanicalColour1",
+    "display_name": "_LiftMechanicalColour1",
+    "rgb": [
+      88,
+      99,
+      107
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Finishing Steel [Brushed]",
+    "display_name": "Finishing Steel [Brushed]",
+    "rgb": [
+      109,
+      109,
+      109
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Shaft Steelwork",
+    "display_name": "Shaft Steelwork",
+    "rgb": [
+      186,
+      186,
+      186
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "_LiftButtons1",
+    "display_name": "_LiftButtons1",
+    "rgb": [
+      100,
+      183,
+      171
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "_LiftButtons2",
+    "display_name": "_LiftButtons2",
+    "rgb": [
+      255,
+      217,
+      2
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "_LiftFloorFinishMaterial",
+    "display_name": "_LiftFloorFinishMaterial",
+    "rgb": [
+      106,
+      119,
+      124
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "_LiftNumberShaftPad",
+    "display_name": "_LiftNumberShaftPad",
+    "rgb": [
+      204,
+      204,
+      204
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[0137_Black]",
+    "display_name": "0137_Black",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "_LiftShaftSpandrelGlass",
+    "display_name": "_LiftShaftSpandrelGlass",
+    "rgb": [
+      58,
+      58,
+      58
+    ],
+    "alpha": 0.9,
+    "textured": false
+  },
+  {
+    "name": "_LiftShaftBallast",
+    "display_name": "_LiftShaftBallast",
+    "rgb": [
+      102,
+      99,
+      98
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Glass_Window_Neutral#1",
+    "display_name": "Glass_Window_Neutral#1",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.1231299757957458,
+    "textured": false
+  },
+  {
+    "name": "[Metal Corrugated Shiny]",
+    "display_name": "Metal Corrugated Shiny",
+    "rgb": [
+      193,
+      193,
+      193
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Polished#2",
+    "display_name": "Aluminum_Polished#2",
+    "rgb": [
+      208,
+      208,
+      208
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Concrete_Simple_C01_2m",
+    "display_name": "Concrete_Simple_C01_2m",
+    "rgb": [
+      134,
+      133,
+      133
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V30_Alns_cremastogyne_01_03 trunk",
+    "display_name": "MT_PM_V30_Alns_cremastogyne_01_03 trunk",
+    "rgb": [
+      85,
+      83,
+      64
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V30_Alns_cremastogyne_01_03 petiole",
+    "display_name": "MT_PM_V30_Alns_cremastogyne_01_03 petiole",
+    "rgb": [
+      107,
+      99,
+      54
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V30_Alns_cremastogyne_01_03 leaf",
+    "display_name": "MT_PM_V30_Alns_cremastogyne_01_03 leaf",
+    "rgb": [
+      39,
+      53,
+      14
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Concrete_Reflective_A01_2m",
+    "display_name": "Concrete_Reflective_A01_2m",
+    "rgb": [
+      121,
+      120,
+      120
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "CarPaint_Matte_Black#2",
+    "display_name": "CarPaint_Matte_Black#2",
+    "rgb": [
+      195,
+      195,
+      195
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Veneer_C01_120cm",
+    "display_name": "Veneer_C01_120cm",
+    "rgb": [
+      151,
+      97,
+      77
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "LED_5500k#7",
+    "display_name": "LED_5500k#7",
+    "rgb": [
+      227,
+      220,
+      212
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Whoite plastic",
+    "display_name": "Whoite plastic",
+    "rgb": [
+      22,
+      22,
+      22
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material12#1",
+    "display_name": "Material12#1",
+    "rgb": [
+      151,
+      97,
+      77
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Metal_Pattern_C_bmp_5cm",
+    "display_name": "Metal_Pattern_C_bmp_5cm",
+    "rgb": [
+      53,
+      53,
+      53
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_06_trunk1",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_06_trunk1",
+    "rgb": [
+      115,
+      105,
+      92
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_06_branch1",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_06_branch1",
+    "rgb": [
+      115,
+      105,
+      92
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf1",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf1",
+    "rgb": [
+      197,
+      201,
+      218
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf2",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf2",
+    "rgb": [
+      176,
+      166,
+      178
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf3",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf3",
+    "rgb": [
+      196,
+      167,
+      182
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_04_trunk1",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_04_trunk1",
+    "rgb": [
+      115,
+      105,
+      92
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_04_branch1",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_04_branch1",
+    "rgb": [
+      115,
+      105,
+      92
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf1",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf1",
+    "rgb": [
+      197,
+      201,
+      218
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf2",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf2",
+    "rgb": [
+      176,
+      166,
+      178
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf3",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf3",
+    "rgb": [
+      196,
+      167,
+      182
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_Ulmus_minor_01_01_H trunk",
+    "display_name": "MT_PM_Ulmus_minor_01_01_H trunk",
+    "rgb": [
+      93,
+      93,
+      90
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_Ulmus_minor_01_01_H leaf 1 Two Sided",
+    "display_name": "MT_PM_Ulmus_minor_01_01_H leaf 1 Two Sided",
+    "rgb": [
+      207,
+      215,
+      199
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_Ulmus_minor_01_01_H leaf 2 Two Sided",
+    "display_name": "MT_PM_Ulmus_minor_01_01_H leaf 2 Two Sided",
+    "rgb": [
+      162,
+      161,
+      217
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V5_17_03 trunk",
+    "display_name": "MT_PM_V5_17_03 trunk",
+    "rgb": [
+      58,
+      56,
+      43
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V5_17_03 branch",
+    "display_name": "MT_PM_V5_17_03 branch",
+    "rgb": [
+      58,
+      56,
+      43
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V5_17_03 leaf 1 Two Sided",
+    "display_name": "MT_PM_V5_17_03 leaf 1 Two Sided",
+    "rgb": [
+      219,
+      171,
+      205
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V5_17_03 leaf 2 Two Sided",
+    "display_name": "MT_PM_V5_17_03 leaf 2 Two Sided",
+    "rgb": [
+      204,
+      191,
+      178
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V5_17_03 leaf 1",
+    "display_name": "MT_PM_V5_17_03 leaf 1",
+    "rgb": [
+      55,
+      80,
+      34
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V5_17_03 leaf 2b",
+    "display_name": "MT_PM_V5_17_03 leaf 2b",
+    "rgb": [
+      85,
+      106,
+      60
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_Ulmus_minor_01_01_H leaf 1",
+    "display_name": "MT_PM_Ulmus_minor_01_01_H leaf 1",
+    "rgb": [
+      59,
+      82,
+      40
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf1_base",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf1_base",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf2_base",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf2_base",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf3_base",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf3_base",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf1_base",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf1_base",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "MT_PM_Ulmus_minor_01_01_H leaf 2b",
+    "display_name": "MT_PM_Ulmus_minor_01_01_H leaf 2b",
+    "rgb": [
+      58,
+      80,
+      39
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_Ulmus_minor_01_01_H leaf 1b",
+    "display_name": "MT_PM_Ulmus_minor_01_01_H leaf 1b",
+    "rgb": [
+      59,
+      82,
+      40
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V5_17_03 leaf 1b",
+    "display_name": "MT_PM_V5_17_03 leaf 1b",
+    "rgb": [
+      85,
+      106,
+      60
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf3_base",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf3_base",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "MT_PM_Ulmus_minor_01_01_H leaf 2",
+    "display_name": "MT_PM_Ulmus_minor_01_01_H leaf 2",
+    "rgb": [
+      58,
+      80,
+      39
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf1_baseb",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_04_leaf1_baseb",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "MT_PM_V5_17_03 leaf 2",
+    "display_name": "MT_PM_V5_17_03 leaf 2",
+    "rgb": [
+      55,
+      80,
+      34
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf2_base",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf2_base",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf1_baseb",
+    "display_name": "MT_PM_V67_Terminalia_mantaly_01_06_leaf1_baseb",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Buxus sempervirens_01_04 trunk",
+    "display_name": "Buxus sempervirens_01_04 trunk",
+    "rgb": [
+      113,
+      114,
+      106
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 stem",
+    "display_name": "Buxus sempervirens_01_04 stem",
+    "rgb": [
+      100,
+      85,
+      40
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 leaf 1 Two Sided",
+    "display_name": "Buxus sempervirens_01_04 leaf 1 Two Sided",
+    "rgb": [
+      206,
+      170,
+      199
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 leaf 2 Two Sided",
+    "display_name": "Buxus sempervirens_01_04 leaf 2 Two Sided",
+    "rgb": [
+      182,
+      196,
+      181
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 leaf 3 Two Sided",
+    "display_name": "Buxus sempervirens_01_04 leaf 3 Two Sided",
+    "rgb": [
+      196,
+      172,
+      172
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 leaf 4 Two Sided",
+    "display_name": "Buxus sempervirens_01_04 leaf 4 Two Sided",
+    "rgb": [
+      216,
+      172,
+      165
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 leaf 1",
+    "display_name": "Buxus sempervirens_01_04 leaf 1",
+    "rgb": [
+      33,
+      87,
+      1
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 leaf 3b",
+    "display_name": "Buxus sempervirens_01_04 leaf 3b",
+    "rgb": [
+      116,
+      165,
+      63
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 leaf 4b",
+    "display_name": "Buxus sempervirens_01_04 leaf 4b",
+    "rgb": [
+      152,
+      159,
+      63
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 leaf 1b",
+    "display_name": "Buxus sempervirens_01_04 leaf 1b",
+    "rgb": [
+      33,
+      87,
+      1
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 leaf 2",
+    "display_name": "Buxus sempervirens_01_04 leaf 2",
+    "rgb": [
+      55,
+      114,
+      6
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 leaf 2b",
+    "display_name": "Buxus sempervirens_01_04 leaf 2b",
+    "rgb": [
+      55,
+      114,
+      6
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 leaf 3",
+    "display_name": "Buxus sempervirens_01_04 leaf 3",
+    "rgb": [
+      116,
+      165,
+      63
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Buxus sempervirens_01_04 leaf 4",
+    "display_name": "Buxus sempervirens_01_04 leaf 4",
+    "rgb": [
+      152,
+      159,
+      63
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material7",
+    "display_name": "Material7",
+    "rgb": [
+      234,
+      234,
+      234
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Car Paint",
+    "display_name": "Car Paint",
+    "rgb": [
+      123,
+      123,
+      123
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material52",
+    "display_name": "Material52",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.0,
+    "textured": false
+  },
+  {
+    "name": "Matte_ FFCCCCCC #3",
+    "display_name": "Matte_ FFCCCCCC #3",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material45",
+    "display_name": "Material45",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Blurry",
+    "display_name": "Aluminum_Blurry",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body chrome 2",
+    "display_name": "ISUZU_DMAX_Body chrome 2",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body wheel",
+    "display_name": "ISUZU_DMAX_Body wheel",
+    "rgb": [
+      30,
+      30,
+      30
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body tire",
+    "display_name": "ISUZU_DMAX_Body tire",
+    "rgb": [
+      41,
+      41,
+      41
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body black 2",
+    "display_name": "ISUZU_DMAX_Body black 2",
+    "rgb": [
+      42,
+      42,
+      42
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "-d843",
+    "display_name": "-d843",
+    "rgb": [
+      149,
+      152,
+      163
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Color B04]",
+    "display_name": "Color B04",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 body",
+    "display_name": "honda_civic_hatchback_2017 body",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 day time light",
+    "display_name": "honda_civic_hatchback_2017 day time light",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.09999999999999998,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 glass",
+    "display_name": "honda_civic_hatchback_2017 glass",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.09999999999999998,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 rear glass",
+    "display_name": "honda_civic_hatchback_2017 rear glass",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.09999999999999998,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 black",
+    "display_name": "honda_civic_hatchback_2017 black",
+    "rgb": [
+      20,
+      20,
+      20
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 tire",
+    "display_name": "honda_civic_hatchback_2017 tire",
+    "rgb": [
+      21,
+      21,
+      21
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 wheel",
+    "display_name": "honda_civic_hatchback_2017 wheel",
+    "rgb": [
+      86,
+      86,
+      86
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 chrome",
+    "display_name": "honda_civic_hatchback_2017 chrome",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 interior",
+    "display_name": "honda_civic_hatchback_2017 interior",
+    "rgb": [
+      17,
+      17,
+      17
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 rear light",
+    "display_name": "honda_civic_hatchback_2017 rear light",
+    "rgb": [
+      254,
+      0,
+      0
+    ],
+    "alpha": 0.2575000107288361,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 chrome 2",
+    "display_name": "honda_civic_hatchback_2017 chrome 2",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 console 2",
+    "display_name": "honda_civic_hatchback_2017 console 2",
+    "rgb": [
+      42,
+      47,
+      52
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "honda_civic_hatchback_2017 breakdisc",
+    "display_name": "honda_civic_hatchback_2017 breakdisc",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "honda_civic_hatchback_2017 console 1",
+    "display_name": "honda_civic_hatchback_2017 console 1",
+    "rgb": [
+      34,
+      37,
+      38
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Honda_Civic_Sedan_2022_Body black 1",
+    "display_name": "Honda_Civic_Sedan_2022_Body black 1",
+    "rgb": [
+      34,
+      34,
+      34
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Car_Id_White",
+    "display_name": "Car_Id_White",
+    "rgb": [
+      212,
+      213,
+      213
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Car_Id_Red",
+    "display_name": "Car_Id_Red",
+    "rgb": [
+      200,
+      139,
+      143
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "ISUZU_DMAX_Body black",
+    "display_name": "ISUZU_DMAX_Body black",
+    "rgb": [
+      42,
+      42,
+      42
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body chrome",
+    "display_name": "ISUZU_DMAX_Body chrome",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body sign light 2",
+    "display_name": "ISUZU_DMAX_Body sign light 2",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "alpha": 0.2575000107288361,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body glass",
+    "display_name": "ISUZU_DMAX_Body glass",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.09999999999999998,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body color",
+    "display_name": "ISUZU_DMAX_Body color",
+    "rgb": [
+      243,
+      243,
+      243
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body mirror",
+    "display_name": "ISUZU_DMAX_Body mirror",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body sign light",
+    "display_name": "ISUZU_DMAX_Body sign light",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.5384401842951775,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body rear lamp",
+    "display_name": "ISUZU_DMAX_Body rear lamp",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.7000000000000001,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body glass 2",
+    "display_name": "ISUZU_DMAX_Body glass 2",
+    "rgb": [
+      33,
+      33,
+      33
+    ],
+    "alpha": 0.2791000008583069,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body red font",
+    "display_name": "ISUZU_DMAX_Body red font",
+    "rgb": [
+      196,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body white font",
+    "display_name": "ISUZU_DMAX_Body white font",
+    "rgb": [
+      237,
+      237,
+      237
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body Daylight",
+    "display_name": "ISUZU_DMAX_Body Daylight",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "alpha": 0.16120001673698425,
+    "textured": false
+  },
+  {
+    "name": "ISUZU_DMAX_Body rear lamp 2",
+    "display_name": "ISUZU_DMAX_Body rear lamp 2",
+    "rgb": [
+      235,
+      0,
+      0
+    ],
+    "alpha": 0.4942000210285187,
+    "textured": false
+  },
+  {
+    "name": "Honda_HR-V_EU_2016 chrome",
+    "display_name": "Honda_HR-V_EU_2016 chrome",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Honda_HR-V_EU_2016 body",
+    "display_name": "Honda_HR-V_EU_2016 body",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Honda_HR-V_EU_2016 glass",
+    "display_name": "Honda_HR-V_EU_2016 glass",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.09999999999999998,
+    "textured": false
+  },
+  {
+    "name": "Honda_HR-V_EU_2016 black",
+    "display_name": "Honda_HR-V_EU_2016 black",
+    "rgb": [
+      29,
+      29,
+      29
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Honda_HR-V_EU_2016 wheel",
+    "display_name": "Honda_HR-V_EU_2016 wheel",
+    "rgb": [
+      86,
+      86,
+      86
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Honda_HR-V_EU_2016 rear lamp",
+    "display_name": "Honda_HR-V_EU_2016 rear lamp",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.6818470295518636,
+    "textured": false
+  },
+  {
+    "name": "Honda_HR-V_EU_2016 sigh light",
+    "display_name": "Honda_HR-V_EU_2016 sigh light",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.3876261204481125,
+    "textured": false
+  },
+  {
+    "name": "rims 2",
+    "display_name": "rims 2",
+    "rgb": [
+      12,
+      12,
+      12
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "brake disc",
+    "display_name": "brake disc",
+    "rgb": [
+      63,
+      63,
+      63
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "brake caliper",
+    "display_name": "brake caliper",
+    "rgb": [
+      38,
+      38,
+      38
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "rims 1",
+    "display_name": "rims 1",
+    "rgb": [
+      140,
+      140,
+      140
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "chrome",
+    "display_name": "chrome",
+    "rgb": [
+      153,
+      153,
+      153
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "black plastic gloss",
+    "display_name": "black plastic gloss",
+    "rgb": [
+      193,
+      193,
+      193
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "tyre",
+    "display_name": "tyre",
+    "rgb": [
+      17,
+      17,
+      17
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "body color",
+    "display_name": "body color",
+    "rgb": [
+      77,
+      81,
+      76
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "glass led",
+    "display_name": "glass led",
+    "rgb": [
+      204,
+      204,
+      204
+    ],
+    "alpha": 0.5,
+    "textured": false
+  },
+  {
+    "name": "glass lamp rear",
+    "display_name": "glass lamp rear",
+    "rgb": [
+      178,
+      0,
+      0
+    ],
+    "alpha": 0.19999999999999996,
+    "textured": false
+  },
+  {
+    "name": "glass lamp",
+    "display_name": "glass lamp",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.19999999999999996,
+    "textured": false
+  },
+  {
+    "name": "glass lamp 2",
+    "display_name": "glass lamp 2",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.5,
+    "textured": false
+  },
+  {
+    "name": "light red led",
+    "display_name": "light red led",
+    "rgb": [
+      193,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "light",
+    "display_name": "light",
+    "rgb": [
+      165,
+      165,
+      165
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "black plastic matt",
+    "display_name": "black plastic matt",
+    "rgb": [
+      20,
+      20,
+      20
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "chrome red 2",
+    "display_name": "chrome red 2",
+    "rgb": [
+      51,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "chrome red 1",
+    "display_name": "chrome red 1",
+    "rgb": [
+      127,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color B07]",
+    "display_name": "Color B07",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "aluminium",
+    "display_name": "aluminium",
+    "rgb": [
+      153,
+      153,
+      153
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Concrete_Simple_D01_2m1",
+    "display_name": "Concrete_Simple_D01_2m1",
+    "rgb": [
+      171,
+      170,
+      170
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "CI-S2000",
+    "display_name": "CI-S2000",
+    "rgb": [
+      64,
+      109,
+      139
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Concrete_Reflective_A01_2m1",
+    "display_name": "Concrete_Reflective_A01_2m1",
+    "rgb": [
+      121,
+      120,
+      120
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Chrome_Polished",
+    "display_name": "Chrome_Polished",
+    "rgb": [
+      229,
+      229,
+      229
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Anodized_DarkGray#5",
+    "display_name": "Aluminum_Anodized_DarkGray#5",
+    "rgb": [
+      126,
+      120,
+      113
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "whiteMar",
+    "display_name": "whiteMar",
+    "rgb": [
+      225,
+      223,
+      222
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Brushed_5cm#1",
+    "display_name": "Aluminum_Brushed_5cm#1",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Color M07]4",
+    "display_name": "[Color M07]4",
+    "rgb": [
+      56,
+      79,
+      101
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Concrete_Flooring_H01_2m",
+    "display_name": "Concrete_Flooring_H01_2m",
+    "rgb": [
+      139,
+      141,
+      143
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Metal_Pattern_F_bmp_5cm#1",
+    "display_name": "Metal_Pattern_F_bmp_5cm#1",
+    "rgb": [
+      64,
+      64,
+      64
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "SEC",
+    "display_name": "SEC",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Steel_Brushed_5cm",
+    "display_name": "Steel_Brushed_5cm",
+    "rgb": [
+      173,
+      173,
+      173
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Anodized_DarkGray#6",
+    "display_name": "Aluminum_Anodized_DarkGray#6",
+    "rgb": [
+      75,
+      75,
+      75
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Brushed_5cm#3",
+    "display_name": "Aluminum_Brushed_5cm#3",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Color M07#2",
+    "display_name": "Color M07#2",
+    "rgb": [
+      116,
+      116,
+      116
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color M09]1",
+    "display_name": "[Color M09]1",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Tesla Model 3_n_light",
+    "display_name": "Tesla Model 3_n_light",
+    "rgb": [
+      44,
+      97,
+      189
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Tesla Model 3_black_m",
+    "display_name": "Tesla Model 3_black_m",
+    "rgb": [
+      22,
+      22,
+      22
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Tesla Model 3_black",
+    "display_name": "Tesla Model 3_black",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Tesla Model 3_d_glass",
+    "display_name": "Tesla Model 3_d_glass",
+    "rgb": [
+      27,
+      27,
+      27
+    ],
+    "alpha": 0.6399999856948853,
+    "textured": false
+  },
+  {
+    "name": "Tesla Model 3_carbon",
+    "display_name": "Tesla Model 3_carbon",
+    "rgb": [
+      50,
+      50,
+      46
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Tesla Model 3_brakes",
+    "display_name": "Tesla Model 3_brakes",
+    "rgb": [
+      168,
+      168,
+      168
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Tesla Model 3_chrome",
+    "display_name": "Tesla Model 3_chrome",
+    "rgb": [
+      203,
+      207,
+      214
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Tesla Model 3_red",
+    "display_name": "Tesla Model 3_red",
+    "rgb": [
+      168,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Tesla Model 3_n_tire",
+    "display_name": "Tesla Model 3_n_tire",
+    "rgb": [
+      38,
+      38,
+      38
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Tesla Model 3_silver",
+    "display_name": "Tesla Model 3_silver",
+    "rgb": [
+      220,
+      220,
+      220
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Tesla Model 3_r_glass",
+    "display_name": "Tesla Model 3_r_glass",
+    "rgb": [
+      150,
+      0,
+      0
+    ],
+    "alpha": 0.4599999785423279,
+    "textured": false
+  },
+  {
+    "name": "Tesla Model 3_gum",
+    "display_name": "Tesla Model 3_gum",
+    "rgb": [
+      60,
+      60,
+      60
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Tesla Model 3_glass",
+    "display_name": "Tesla Model 3_glass",
+    "rgb": [
+      24,
+      27,
+      31
+    ],
+    "alpha": 0.699999988079071,
+    "textured": false
+  },
+  {
+    "name": "Tesla Model 3_black_gradient",
+    "display_name": "Tesla Model 3_black_gradient",
+    "rgb": [
+      220,
+      220,
+      220
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Tesla Model 3_body",
+    "display_name": "Tesla Model 3_body",
+    "rgb": [
+      161,
+      163,
+      168
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Tesla Model 3_orange",
+    "display_name": "Tesla Model 3_orange",
+    "rgb": [
+      236,
+      117,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Mercedes_E63_Sedan_AMG_2021 black 1",
+    "display_name": "Mercedes_E63_Sedan_AMG_2021 black 1",
+    "rgb": [
+      16,
+      16,
+      16
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Mercedes_E63_Sedan_AMG_2021 tag",
+    "display_name": "Mercedes_E63_Sedan_AMG_2021 tag",
+    "rgb": [
+      149,
+      152,
+      163
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Mini Cooper_S_hardtop_2011 tire",
+    "display_name": "Mini Cooper_S_hardtop_2011 tire",
+    "rgb": [
+      36,
+      36,
+      36
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Mini Cooper_S_hardtop_2011 breakdisc",
+    "display_name": "Mini Cooper_S_hardtop_2011 breakdisc",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Mini Cooper_S_hardtop_2011 black",
+    "display_name": "Mini Cooper_S_hardtop_2011 black",
+    "rgb": [
+      33,
+      33,
+      33
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Mini Cooper_S_hardtop_2011 wheel",
+    "display_name": "Mini Cooper_S_hardtop_2011 wheel",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Mini Cooper_S_hardtop_2011 chrome",
+    "display_name": "Mini Cooper_S_hardtop_2011 chrome",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body color",
+    "display_name": "BMW_7_Series_Le_2020_body color",
+    "rgb": [
+      241,
+      240,
+      235
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body black",
+    "display_name": "BMW_7_Series_Le_2020_body black",
+    "rgb": [
+      29,
+      29,
+      29
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body chrome",
+    "display_name": "BMW_7_Series_Le_2020_body chrome",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body glass",
+    "display_name": "BMW_7_Series_Le_2020_body glass",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.09999999999999998,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body logo blue",
+    "display_name": "BMW_7_Series_Le_2020_body logo blue",
+    "rgb": [
+      34,
+      88,
+      141
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body logo blue 2",
+    "display_name": "BMW_7_Series_Le_2020_body logo blue 2",
+    "rgb": [
+      67,
+      132,
+      168
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body logo red",
+    "display_name": "BMW_7_Series_Le_2020_body logo red",
+    "rgb": [
+      180,
+      20,
+      20
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body chrome 2",
+    "display_name": "BMW_7_Series_Le_2020_body chrome 2",
+    "rgb": [
+      156,
+      156,
+      156
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body black 3",
+    "display_name": "BMW_7_Series_Le_2020_body black 3",
+    "rgb": [
+      29,
+      29,
+      29
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body logo white",
+    "display_name": "BMW_7_Series_Le_2020_body logo white",
+    "rgb": [
+      242,
+      242,
+      242
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body rear light",
+    "display_name": "BMW_7_Series_Le_2020_body rear light",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.6946214232593776,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body black 2",
+    "display_name": "BMW_7_Series_Le_2020_body black 2",
+    "rgb": [
+      34,
+      34,
+      34
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body mirror",
+    "display_name": "BMW_7_Series_Le_2020_body mirror",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_breakdisk",
+    "display_name": "BMW_7_Series_Le_2020_breakdisk",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_tire",
+    "display_name": "BMW_7_Series_Le_2020_tire",
+    "rgb": [
+      32,
+      32,
+      32
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "BMW_7_Series_Le_2020_body sign light",
+    "display_name": "BMW_7_Series_Le_2020_body sign light",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "alpha": 0.22780001759529112,
+    "textured": false
+  },
+  {
+    "name": "Mini Cooper_S_hardtop_2011 glass",
+    "display_name": "Mini Cooper_S_hardtop_2011 glass",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.09999999999999998,
+    "textured": false
+  },
+  {
+    "name": "Mini Cooper_S_hardtop_2011 body color white",
+    "display_name": "Mini Cooper_S_hardtop_2011 body color white",
+    "rgb": [
+      191,
+      176,
+      214
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Mini Cooper_S_hardtop_2011 interior",
+    "display_name": "Mini Cooper_S_hardtop_2011 interior",
+    "rgb": [
+      38,
+      38,
+      38
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Mini Cooper_S_hardtop_2011 rear lamp",
+    "display_name": "Mini Cooper_S_hardtop_2011 rear lamp",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.6963097497820855,
+    "textured": false
+  },
+  {
+    "name": "Mini Cooper_S_hardtop_2011 sign light",
+    "display_name": "Mini Cooper_S_hardtop_2011 sign light",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.4233771860599518,
+    "textured": false
+  },
+  {
+    "name": "Mini Cooper_S_hardtop_2011 logo",
+    "display_name": "Mini Cooper_S_hardtop_2011 logo",
+    "rgb": [
+      202,
+      25,
+      25
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Mini Cooper_S_hardtop_2011 mirror",
+    "display_name": "Mini Cooper_S_hardtop_2011 mirror",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "2330996508",
+    "display_name": "2330996508",
+    "rgb": [
+      212,
+      213,
+      213
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "ป้ายแดง-560x1",
+    "display_name": "ป้ายแดง-560x1",
+    "rgb": [
+      200,
+      139,
+      143
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "LED_5500k#4",
+    "display_name": "LED_5500k#4",
+    "rgb": [
+      250,
+      213,
+      172
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Metal1",
+    "display_name": "Metal1",
+    "rgb": [
+      33,
+      33,
+      33
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "LED_5500k",
+    "display_name": "LED_5500k",
+    "rgb": [
+      255,
+      242,
+      225
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "cable",
+    "display_name": "cable",
+    "rgb": [
+      22,
+      22,
+      22
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "HANGER",
+    "display_name": "HANGER",
+    "rgb": [
+      56,
+      56,
+      56
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Anodized_Clear#3",
+    "display_name": "Aluminum_Anodized_Clear#3",
+    "rgb": [
+      229,
+      229,
+      223
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Anodized_DarkGray#7",
+    "display_name": "Aluminum_Anodized_DarkGray#7",
+    "rgb": [
+      108,
+      108,
+      108
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "2.STAINLESS",
+    "display_name": "2.STAINLESS",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[0132_LightGray]",
+    "display_name": "0132_LightGray",
+    "rgb": [
+      169,
+      169,
+      169
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "<auto>14",
+    "display_name": "<auto>14",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Metal_Aluminum_Anodized]1",
+    "display_name": "[Metal_Aluminum_Anodized]1",
+    "rgb": [
+      200,
+      209,
+      218
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Color_001]1",
+    "display_name": "[Color_001]1",
+    "rgb": [
+      226,
+      226,
+      226
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color_000]2",
+    "display_name": "[Color_000]2",
+    "rgb": [
+      81,
+      81,
+      81
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color_008]1",
+    "display_name": "[Color_008]1",
+    "rgb": [
+      17,
+      17,
+      17
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color_004]1",
+    "display_name": "[Color_004]1",
+    "rgb": [
+      142,
+      142,
+      142
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material22",
+    "display_name": "Material22",
+    "rgb": [
+      230,
+      244,
+      255
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Color_009",
+    "display_name": "Color_009",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "overview-gallery3-20090828",
+    "display_name": "overview-gallery3-20090828",
+    "rgb": [
+      163,
+      145,
+      169
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material23",
+    "display_name": "Material23",
+    "rgb": [
+      81,
+      63,
+      54
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "BLACK lathere",
+    "display_name": "BLACK lathere",
+    "rgb": [
+      62,
+      62,
+      62
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "mat0",
+    "display_name": "mat0",
+    "rgb": [
+      149,
+      149,
+      149
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Color_007]1",
+    "display_name": "[Color_007]1",
+    "rgb": [
+      58,
+      58,
+      58
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "mat4",
+    "display_name": "mat4",
+    "rgb": [
+      43,
+      43,
+      43
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Color_003]1",
+    "display_name": "[Color_003]1",
+    "rgb": [
+      170,
+      170,
+      170
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Metal_Corrogated_Shiny1",
+    "display_name": "Metal_Corrogated_Shiny1",
+    "rgb": [
+      211,
+      211,
+      211
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material24",
+    "display_name": "Material24",
+    "rgb": [
+      51,
+      51,
+      51
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "<Black>",
+    "display_name": "<Black>",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "PLASTIC BODY",
+    "display_name": "PLASTIC BODY",
+    "rgb": [
+      49,
+      48,
+      50
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material33",
+    "display_name": "Material33",
+    "rgb": [
+      186,
+      186,
+      186
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material25",
+    "display_name": "Material25",
+    "rgb": [
+      112,
+      112,
+      112
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "arch20_document_02",
+    "display_name": "arch20_document_02",
+    "rgb": [
+      203,
+      203,
+      203
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "arch20_document_01",
+    "display_name": "arch20_document_01",
+    "rgb": [
+      194,
+      194,
+      194
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "arch20_notes_page_01",
+    "display_name": "arch20_notes_page_01",
+    "rgb": [
+      245,
+      245,
+      245
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Metal_Corrogated_Shiny",
+    "display_name": "Metal_Corrogated_Shiny",
+    "rgb": [
+      192,
+      192,
+      192
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "<Charcoal>1",
+    "display_name": "<Charcoal>1",
+    "rgb": [
+      35,
+      35,
+      35
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "boxfile_สัน",
+    "display_name": "boxfile_สัน",
+    "rgb": [
+      115,
+      118,
+      114
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "boxfile_หน้า",
+    "display_name": "boxfile_หน้า",
+    "rgb": [
+      95,
+      94,
+      94
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "RUBBER",
+    "display_name": "RUBBER",
+    "rgb": [
+      30,
+      29,
+      30
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Brushed_5cm#2",
+    "display_name": "Aluminum_Brushed_5cm#2",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V36_Mangifera_indica_01_05 mat2",
+    "display_name": "MT_PM_V36_Mangifera_indica_01_05 mat2",
+    "rgb": [
+      99,
+      88,
+      75
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V36_Mangifera_indica_01_05 mat3",
+    "display_name": "MT_PM_V36_Mangifera_indica_01_05 mat3",
+    "rgb": [
+      30,
+      70,
+      14
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "MT_PM_V36_Mangifera_indica_01_05 mat1",
+    "display_name": "MT_PM_V36_Mangifera_indica_01_05 mat1",
+    "rgb": [
+      53,
+      71,
+      25
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_Fagus_sylvatica_01_06_H trunk",
+    "display_name": "MT_PM_Fagus_sylvatica_01_06_H trunk",
+    "rgb": [
+      80,
+      81,
+      75
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_Fagus_sylvatica_01_06_H leaf 1 Two Sided",
+    "display_name": "MT_PM_Fagus_sylvatica_01_06_H leaf 1 Two Sided",
+    "rgb": [
+      187,
+      215,
+      191
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_Fagus_sylvatica_01_06_H leaf 2 Two Sided",
+    "display_name": "MT_PM_Fagus_sylvatica_01_06_H leaf 2 Two Sided",
+    "rgb": [
+      210,
+      185,
+      216
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_Fagus_sylvatica_01_06_H leaf 2",
+    "display_name": "MT_PM_Fagus_sylvatica_01_06_H leaf 2",
+    "rgb": [
+      60,
+      82,
+      33
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_Fagus_sylvatica_01_06_H leaf 1",
+    "display_name": "MT_PM_Fagus_sylvatica_01_06_H leaf 1",
+    "rgb": [
+      59,
+      79,
+      37
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_Fagus_sylvatica_01_06_H leaf 1b",
+    "display_name": "MT_PM_Fagus_sylvatica_01_06_H leaf 1b",
+    "rgb": [
+      59,
+      79,
+      37
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_Fagus_sylvatica_01_06_H leaf 2b",
+    "display_name": "MT_PM_Fagus_sylvatica_01_06_H leaf 2b",
+    "rgb": [
+      60,
+      82,
+      33
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material26",
+    "display_name": "Material26",
+    "rgb": [
+      175,
+      175,
+      175
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Metal_Pattern_F_bmp_5cm#2",
+    "display_name": "Metal_Pattern_F_bmp_5cm#2",
+    "rgb": [
+      64,
+      64,
+      64
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Brushed_5cm#4",
+    "display_name": "Aluminum_Brushed_5cm#4",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Metal_Pattern_B_bmp_5cm",
+    "display_name": "Metal_Pattern_B_bmp_5cm",
+    "rgb": [
+      30,
+      30,
+      30
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Anodized_Clear#4",
+    "display_name": "Aluminum_Anodized_Clear#4",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[0053_Ivory]",
+    "display_name": "0053_Ivory",
+    "rgb": [
+      255,
+      255,
+      240
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material47",
+    "display_name": "Material47",
+    "rgb": [
+      253,
+      255,
+      252
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[0128_White]",
+    "display_name": "0128_White",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Anodized_Clear#5",
+    "display_name": "Aluminum_Anodized_Clear#5",
+    "rgb": [
+      200,
+      193,
+      185
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "1",
+    "display_name": "1",
+    "rgb": [
+      240,
+      231,
+      224
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Steel Brushed Stainless]",
+    "display_name": "Steel Brushed Stainless",
+    "rgb": [
+      22,
+      22,
+      23
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "sofa",
+    "display_name": "sofa",
+    "rgb": [
+      196,
+      196,
+      191
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Leather_A01_Black_25cm",
+    "display_name": "Leather_A01_Black_25cm",
+    "rgb": [
+      51,
+      51,
+      51
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Anodized_DarkGray#8",
+    "display_name": "Aluminum_Anodized_DarkGray#8",
+    "rgb": [
+      33,
+      33,
+      33
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Groundcover Rock Crushed 2 inch]",
+    "display_name": "Groundcover Rock Crushed 2 inch",
+    "rgb": [
+      130,
+      127,
+      128
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material27",
+    "display_name": "Material27",
+    "rgb": [
+      132,
+      132,
+      132
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "[Metal_Panel]",
+    "display_name": "Metal_Panel",
+    "rgb": [
+      143,
+      157,
+      158
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Brushed_5cm#5",
+    "display_name": "Aluminum_Brushed_5cm#5",
+    "rgb": [
+      173,
+      173,
+      173
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Metal_Galvanized_A_10cm",
+    "display_name": "Metal_Galvanized_A_10cm",
+    "rgb": [
+      158,
+      158,
+      158
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "PolyCarbonate",
+    "display_name": "PolyCarbonate",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.11545569300651548,
+    "textured": false
+  },
+  {
+    "name": "Trunk_1",
+    "display_name": "Trunk_1",
+    "rgb": [
+      129,
+      128,
+      78
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material #0",
+    "display_name": "Material #0",
+    "rgb": [
+      125,
+      130,
+      79
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Leaf",
+    "display_name": "Leaf",
+    "rgb": [
+      162,
+      168,
+      102
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Trunk1",
+    "display_name": "Trunk1",
+    "rgb": [
+      129,
+      128,
+      78
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Brushed_5cm#6",
+    "display_name": "Aluminum_Brushed_5cm#6",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Concrete_Reflective_A01_2m#1",
+    "display_name": "Concrete_Reflective_A01_2m#1",
+    "rgb": [
+      147,
+      104,
+      69
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "CarPaint_Matte_Black#1",
+    "display_name": "CarPaint_Matte_Black#1",
+    "rgb": [
+      53,
+      53,
+      53
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_keyboard button",
+    "display_name": "Computer_Set_01_keyboard button",
+    "rgb": [
+      5,
+      6,
+      5
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Computer_Set_01_keyboard body",
+    "display_name": "Computer_Set_01_keyboard body",
+    "rgb": [
+      232,
+      232,
+      232
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Computer_Set_01_keyboard black",
+    "display_name": "Computer_Set_01_keyboard black",
+    "rgb": [
+      23,
+      23,
+      23
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_keyboard rim",
+    "display_name": "Computer_Set_01_keyboard rim",
+    "rgb": [
+      128,
+      128,
+      128
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_keyboard light",
+    "display_name": "Computer_Set_01_keyboard light",
+    "rgb": [
+      144,
+      254,
+      0
+    ],
+    "alpha": 0.09999999999999998,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_keyboard switch label",
+    "display_name": "Computer_Set_01_keyboard switch label",
+    "rgb": [
+      8,
+      8,
+      8
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Computer_Set_01_monitor sceen",
+    "display_name": "Computer_Set_01_monitor sceen",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_monitor body",
+    "display_name": "Computer_Set_01_monitor body",
+    "rgb": [
+      25,
+      25,
+      25
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_monitor back label",
+    "display_name": "Computer_Set_01_monitor back label",
+    "rgb": [
+      25,
+      25,
+      25
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_monitor front logo Blend",
+    "display_name": "Computer_Set_01_monitor front logo Blend",
+    "rgb": [
+      174,
+      191,
+      170
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_monitor back logo",
+    "display_name": "Computer_Set_01_monitor back logo",
+    "rgb": [
+      44,
+      43,
+      43
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Computer_Set_01_monitor chrome",
+    "display_name": "Computer_Set_01_monitor chrome",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_monitor glass",
+    "display_name": "Computer_Set_01_monitor glass",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 0.09999999999999998,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_monitor light",
+    "display_name": "Computer_Set_01_monitor light",
+    "rgb": [
+      199,
+      199,
+      199
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Computer_Set_01_mousepad fabric",
+    "display_name": "Computer_Set_01_mousepad fabric",
+    "rgb": [
+      1,
+      1,
+      1
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Computer_Set_01_mousepad base",
+    "display_name": "Computer_Set_01_mousepad base",
+    "rgb": [
+      164,
+      193,
+      163
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Computer_Set_01_mouse body 1",
+    "display_name": "Computer_Set_01_mouse body 1",
+    "rgb": [
+      23,
+      23,
+      23
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_mouse body 2",
+    "display_name": "Computer_Set_01_mouse body 2",
+    "rgb": [
+      69,
+      69,
+      69
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_mouse logo",
+    "display_name": "Computer_Set_01_mouse logo",
+    "rgb": [
+      232,
+      232,
+      232
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Computer_Set_01_mouse body 3",
+    "display_name": "Computer_Set_01_mouse body 3",
+    "rgb": [
+      68,
+      68,
+      68
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Computer_Set_01_mouse light",
+    "display_name": "Computer_Set_01_mouse light",
+    "rgb": [
+      142,
+      253,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "alex_stand",
+    "display_name": "alex_stand",
+    "rgb": [
+      245,
+      245,
+      245
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "phone-1",
+    "display_name": "phone-1",
+    "rgb": [
+      159,
+      159,
+      159
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "phone-2",
+    "display_name": "phone-2",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "journals-grey",
+    "display_name": "journals-grey",
+    "rgb": [
+      228,
+      229,
+      229
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "journals-black",
+    "display_name": "journals-black",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "journals-cover",
+    "display_name": "journals-cover",
+    "rgb": [
+      221,
+      232,
+      232
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "book_holder",
+    "display_name": "book_holder",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "books_3-b",
+    "display_name": "books_3-b",
+    "rgb": [
+      228,
+      229,
+      229
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "books_3-a",
+    "display_name": "books_3-a",
+    "rgb": [
+      228,
+      229,
+      229
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "books_3-c",
+    "display_name": "books_3-c",
+    "rgb": [
+      213,
+      211,
+      207
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "paper_box",
+    "display_name": "paper_box",
+    "rgb": [
+      178,
+      165,
+      149
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "storrage_grey box",
+    "display_name": "storrage_grey box",
+    "rgb": [
+      44,
+      44,
+      44
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "storrage_box",
+    "display_name": "storrage_box",
+    "rgb": [
+      10,
+      10,
+      10
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "storrage_sign",
+    "display_name": "storrage_sign",
+    "rgb": [
+      219,
+      219,
+      219
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Fabric_A03_DarkGray_20cm",
+    "display_name": "Fabric_A03_DarkGray_20cm",
+    "rgb": [
+      76,
+      76,
+      76
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "langfjall_chair-white",
+    "display_name": "langfjall_chair-white",
+    "rgb": [
+      86,
+      86,
+      86
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "langfjall_chair-reel black",
+    "display_name": "langfjall_chair-reel black",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "books_2-cover inside",
+    "display_name": "books_2-cover inside",
+    "rgb": [
+      237,
+      234,
+      227
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "books_2-cover",
+    "display_name": "books_2-cover",
+    "rgb": [
+      88,
+      88,
+      86
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "linnmon_tabletop wood",
+    "display_name": "linnmon_tabletop wood",
+    "rgb": [
+      239,
+      210,
+      182
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "linnmon_tabletop black",
+    "display_name": "linnmon_tabletop black",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Two Sided am75 056-1",
+    "display_name": "Two Sided am75 056-1",
+    "rgb": [
+      163,
+      205,
+      216
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Two Sided am75 056",
+    "display_name": "Two Sided am75 056",
+    "rgb": [
+      187,
+      208,
+      219
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Tree Interior 08_TEXT Ravenala 15062020 STV_trunk",
+    "display_name": "Tree Interior 08_TEXT Ravenala 15062020 STV_trunk",
+    "rgb": [
+      59,
+      62,
+      43
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Tree Interior 08_PLANT TEXTURE 07042023_leaf 01",
+    "display_name": "Tree Interior 08_PLANT TEXTURE 07042023_leaf 01",
+    "rgb": [
+      57,
+      57,
+      50
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Tree Interior 08_PLANT TEXTURE BACK 14082020_leaf 02",
+    "display_name": "Tree Interior 08_PLANT TEXTURE BACK 14082020_leaf 02",
+    "rgb": [
+      55,
+      55,
+      42
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Tree Interior 08_soil  12022023_soil",
+    "display_name": "Tree Interior 08_soil  12022023_soil",
+    "rgb": [
+      46,
+      34,
+      22
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Tree Interior 08_POT 14092022 1_pot 01",
+    "display_name": "Tree Interior 08_POT 14092022 1_pot 01",
+    "rgb": [
+      187,
+      182,
+      172
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "am75 056",
+    "display_name": "am75 056",
+    "rgb": [
+      137,
+      117,
+      93
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "am75 056-1",
+    "display_name": "am75 056-1",
+    "rgb": [
+      140,
+      126,
+      85
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V63_Chamaecyparis_pisifera_Sungold_01_05 trunk",
+    "display_name": "MT_PM_V63_Chamaecyparis_pisifera_Sungold_01_05 trunk",
+    "rgb": [
+      124,
+      98,
+      80
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V63_Chamaecyparis_pisifera_Sungold_01_05 branch 1",
+    "display_name": "MT_PM_V63_Chamaecyparis_pisifera_Sungold_01_05 branch 1",
+    "rgb": [
+      112,
+      91,
+      62
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V63_Chamaecyparis_pisifera_Sungold_01_05 branch 2",
+    "display_name": "MT_PM_V63_Chamaecyparis_pisifera_Sungold_01_05 branch 2",
+    "rgb": [
+      122,
+      146,
+      58
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V63_Chamaecyparis_pisifera_Sungold_01_05 leaf Two Sided",
+    "display_name": "MT_PM_V63_Chamaecyparis_pisifera_Sungold_01_05 leaf Two Sided",
+    "rgb": [
+      162,
+      162,
+      178
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V63_Chamaecyparis_pisifera_Sungold_01_05 leaf",
+    "display_name": "MT_PM_V63_Chamaecyparis_pisifera_Sungold_01_05 leaf",
+    "rgb": [
+      169,
+      159,
+      102
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "MT_PM_V63_Chamaecyparis_pisifera_Sungold_01_05 leaf b",
+    "display_name": "MT_PM_V63_Chamaecyparis_pisifera_Sungold_01_05 leaf b",
+    "rgb": [
+      169,
+      159,
+      102
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material28",
+    "display_name": "Material28",
+    "rgb": [
+      102,
+      102,
+      102
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Metal Silver]",
+    "display_name": "Metal Silver",
+    "rgb": [
+      234,
+      233,
+      238
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Wood Cherry Original]",
+    "display_name": "Wood Cherry Original",
+    "rgb": [
+      152,
+      86,
+      42
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "CarPaint_Matte_WhitePearl",
+    "display_name": "CarPaint_Matte_WhitePearl",
+    "rgb": [
+      242,
+      242,
+      240
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "CarPaint_Matte_Gray",
+    "display_name": "CarPaint_Matte_Gray",
+    "rgb": [
+      110,
+      110,
+      110
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "LED_5500k#1",
+    "display_name": "LED_5500k#1",
+    "rgb": [
+      255,
+      242,
+      225
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material29",
+    "display_name": "Material29",
+    "rgb": [
+      230,
+      231,
+      227
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Material30",
+    "display_name": "Material30",
+    "rgb": [
+      136,
+      141,
+      143
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Andrasiitti",
+    "display_name": "Andrasiitti",
+    "rgb": [
+      51,
+      51,
+      51
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "LED_5500k#2",
+    "display_name": "LED_5500k#2",
+    "rgb": [
+      255,
+      242,
+      225
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material280",
+    "display_name": "Material280",
+    "rgb": [
+      64,
+      64,
+      64
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "<DarkGray>",
+    "display_name": "<DarkGray>",
+    "rgb": [
+      81,
+      81,
+      81
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "<Glass Gold Tint>7",
+    "display_name": "<Glass Gold Tint>7",
+    "rgb": [
+      255,
+      241,
+      0
+    ],
+    "alpha": 0.81,
+    "textured": false
+  },
+  {
+    "name": "[Mirror 02]1",
+    "display_name": "[Mirror 02]1",
+    "rgb": [
+      84,
+      84,
+      84
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "CarPaint_Matte_WhitePearl#3",
+    "display_name": "CarPaint_Matte_WhitePearl#3",
+    "rgb": [
+      99,
+      119,
+      138
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Brushed_5cm1",
+    "display_name": "Aluminum_Brushed_5cm1",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "CarPaint_Matte_WhitePearl#2",
+    "display_name": "CarPaint_Matte_WhitePearl#2",
+    "rgb": [
+      240,
+      240,
+      238
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "R15_G15_B15",
+    "display_name": "R15_G15_B15",
+    "rgb": [
+      15,
+      15,
+      15
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Chrome_Polished#2",
+    "display_name": "Chrome_Polished#2",
+    "rgb": [
+      229,
+      229,
+      229
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material31",
+    "display_name": "Material31",
+    "rgb": [
+      165,
+      165,
+      165
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Concrete_Reflective_A01_2m#2",
+    "display_name": "Concrete_Reflective_A01_2m#2",
+    "rgb": [
+      70,
+      86,
+      119
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Color M07 white plastic",
+    "display_name": "Color M07 white plastic",
+    "rgb": [
+      236,
+      236,
+      236
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Color M05 black plastic",
+    "display_name": "Color M05 black plastic",
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Color G04 downlight emissive",
+    "display_name": "Color G04 downlight emissive",
+    "rgb": [
+      255,
+      206,
+      149
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "CEVİZ",
+    "display_name": "CEVİZ",
+    "rgb": [
+      104,
+      81,
+      59
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Brushed_5cm#7",
+    "display_name": "Aluminum_Brushed_5cm#7",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[Color M08]1",
+    "display_name": "[Color M08]1",
+    "rgb": [
+      30,
+      30,
+      30
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Brushed_5cm#8",
+    "display_name": "Aluminum_Brushed_5cm#8",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "Aluminum_Brushed_5cm#9",
+    "display_name": "Aluminum_Brushed_5cm#9",
+    "rgb": [
+      127,
+      127,
+      127
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "LED_5500k#3",
+    "display_name": "LED_5500k#3",
+    "rgb": [
+      255,
+      242,
+      225
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Aluminum_Anodized_DarkGray1",
+    "display_name": "Aluminum_Anodized_DarkGray1",
+    "rgb": [
+      84,
+      79,
+      78
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "iDrawnics-Steel",
+    "display_name": "iDrawnics-Steel",
+    "rgb": [
+      226,
+      226,
+      226
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Plastic_Leather_A01_Black_10cm",
+    "display_name": "Plastic_Leather_A01_Black_10cm",
+    "rgb": [
+      151,
+      151,
+      151
+    ],
+    "alpha": 1.0,
+    "textured": true
+  },
+  {
+    "name": "[0136_Charcoal]",
+    "display_name": "0136_Charcoal",
+    "rgb": [
+      35,
+      35,
+      35
+    ],
+    "alpha": 1.0,
+    "textured": false
+  },
+  {
+    "name": "Material32",
+    "display_name": "Material32",
+    "rgb": [
+      217,
+      217,
+      217
+    ],
+    "alpha": 1.0,
+    "textured": true
+  }
+]
