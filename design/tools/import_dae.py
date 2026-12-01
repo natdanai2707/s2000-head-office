@@ -111,19 +111,63 @@ def tri_type(V, mid, objtype, key):
     out[nz < -0.7] = 'ceiling'
     return out
 
-groups = collections.defaultdict(list); meta = []
+# ---------------- roof vs floor: an up face above +2.0 with nothing over it is roof; the face right under a roof face (< 1 m) is roof too
+def roof_pass(items):
+    """items: list of (oi, mid, V, tt) -> relabels tt in place."""
+    allT = np.concatenate([V for _, _, V, tt in items if len(V)]); glassT = None
+    owner = np.concatenate([np.full(len(V), k) for k, (_, _, V, tt) in enumerate(items) if len(V)])
+    lid = np.concatenate([np.arange(len(V)) for _, _, V, tt in items if len(V)])
+    C = 1.0; mn = allT[..., :2].min(1); mx = allT[..., :2].max(1)
+    grid = collections.defaultdict(list)
+    for i in range(len(allT)):
+        for gx in range(int(np.floor(mn[i, 0] / C)), int(np.floor(mx[i, 0] / C)) + 1):
+            for gy in range(int(np.floor(mn[i, 1] / C)), int(np.floor(mx[i, 1] / C)) + 1): grid[(gx, gy)].append(i)
+    grid = {k: np.array(v) for k, v in grid.items()}
+    A, B, Cc = allT[:, 0], allT[:, 1], allT[:, 2]
+    def hits_above(p, skip, lo=0.02):
+        cand = grid.get((int(np.floor(p[0] / C)), int(np.floor(p[1] / C))))
+        if cand is None: return np.array([], int), np.array([])
+        cand = cand[cand != skip]
+        a, b, c = A[cand], B[cand], Cc[cand]
+        v0 = c[:, :2] - a[:, :2]; v1 = b[:, :2] - a[:, :2]; v2 = p[:2] - a[:, :2]
+        d00 = (v0 * v0).sum(1); d01 = (v0 * v1).sum(1); d11 = (v1 * v1).sum(1); d20 = (v2 * v0).sum(1); d21 = (v2 * v1).sum(1)
+        den = d00 * d11 - d01 * d01; ok = np.abs(den) > 1e-12; den[~ok] = 1
+        u = (d11 * d20 - d01 * d21) / den; v = (d00 * d21 - d01 * d20) / den
+        ins = ok & (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+        z = a[:, 2] + u * (c[:, 2] - a[:, 2]) + v * (b[:, 2] - a[:, 2])
+        sel = ins & (z > p[2] + lo)
+        return cand[sel], z[sel]
+    roof = np.zeros(len(allT), bool)
+    n = np.cross(B - A, Cc - A); nz = n[:, 2] / (np.linalg.norm(n, axis=1) + 1e-12); cen = (A + B + Cc) / 3
+    tt_all = np.concatenate([tt for _, _, V, tt in items if len(V)])
+    for i in np.where((tt_all == 'slab') & (cen[:, 2] > 2.0))[0]:
+        h, _ = hits_above(cen[i], i)
+        if len(h) == 0: roof[i] = True
+    # faces inside the roof build-up: the first face above (same plane included) is roof and less than 1 m up; two passes (layers)
+    for _ in range(2):
+        for i in np.where(np.isin(tt_all, ('ceiling', 'slab')) & (cen[:, 2] > 2.0) & ~roof)[0]:
+            h, z = hits_above(cen[i], i, -0.01)
+            near = h[z - cen[i, 2] < 1.0]
+            if len(near) and roof[near].any(): roof[i] = True
+    for i in np.where(roof)[0]: items[owner[i]][3][lid[i]] = 'roof'
+
+groups = collections.defaultdict(list); meta = []; ITEMS = []
 for oi, (key, parts) in enumerate(objs.items()):
     otype, mn, mx = classify_obj(key, parts)
     o = dict(id=oi, name=key.replace('SketchUp/', ''), type=otype or 'mixed', floor='', room='', ranges=[], bbox=[round(float(v), 3) for v in (*mn, *mx)])
     if otype == 'door': o.update(open=True, clear_w=round(float(max(mx[0] - mn[0], mx[1] - mn[1])), 3), z=[round(float(mn[2]), 3), round(float(mx[2]), 3)])
     meta.append(o)
     for mid, V in parts:
-        tt = tri_type(V, mid, otype, key)
-        mk_ = mkey.get(mid, DEF)
-        for ty in sorted(set(tt)):
-            groups[(mk_, ty)].append((oi, V[tt == ty]))
-    if not otype:
-        cnt = collections.Counter(); [cnt.update(tri_type(V, mid, None, key)) for mid, V in parts]; o['type'] = cnt.most_common(1)[0][0]
+        ITEMS.append((oi, mid, V, tri_type(V, mid, otype, key)))
+roof_pass(ITEMS)
+for oi, mid, V, tt in ITEMS:
+    mk_ = mkey.get(mid, DEF)
+    for ty in sorted(set(tt)):
+        groups[(mk_, ty)].append((oi, V[tt == ty]))
+OCNT = collections.defaultdict(collections.Counter)
+for oi, mid, V, tt in ITEMS: OCNT[oi].update(tt)
+for o in meta:
+    if o['type'] == 'mixed': o['type'] = OCNT[o['id']].most_common(1)[0][0]
 
 os.makedirs(OUT, exist_ok=True)
 buf = bytearray(); js = []

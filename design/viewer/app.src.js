@@ -77,7 +77,14 @@ async function load() {
   }));
   const groups = {};
   // the architect's steel of the new building (the existing factory frame, y > 31.5, stays)
-  const STEEL_OBJ = new Set(meta.objects.filter(o => o.type === 'steel' && o.bbox[4] < 34 && o.bbox[1] > -3).map(o => o.id));
+  // + the architect's frames drawn in other colours and replaced by the BIM steel: carport columns / beams / purlins (Component_367, not the sheet group_670),
+  // common roof purlins (group_560), old columns under G1 (Component_1671..1673, 385)
+  const OLD_RE = /Component_367\/(instance_|group_671)|group_560\/instance_|Component_(1671|1672|1673|385)$/;
+  // a roof sheet drawn in the same object as old purlins: wide triangles are sheet (shortest altitude > 0.6 m), narrow strips are members
+  const wideTri = (pa, t) => { const k = t * 9, P = (i) => new THREE.Vector3(pa[k + i * 3], pa[k + i * 3 + 1], pa[k + i * 3 + 2]);
+    const a = P(0), b = P(1), c = P(2), ar = b.clone().sub(a).cross(c.clone().sub(a)).length();
+    const L = Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a)); return ar / L > 0.6; };
+  const STEEL_OBJ = new Set(meta.objects.filter(o => (o.type === 'steel' && o.bbox[4] < 34 && o.bbox[1] > -3) || OLD_RE.test(o.name)).map(o => o.id));
   geo.chunks.forEach((ch, ci) => {
     const q = new Uint16Array(bin, ch.p, ch.n * 3);
     const pos = new Float32Array(ch.n * 3);
@@ -96,7 +103,7 @@ async function load() {
     // faces of DAE steel objects in other materials (e.g. aluminium faces of an old diagonal): a copy of the positions with those triangles collapsed
     if (faceObj[ci]) {
       const pa = g.attributes.position.array; let cut = null;
-      for (let t = 0; t < ch.c / 3; t++) { const oid = faceObj[ci][t]; if (oid != null && STEEL_OBJ.has(oid)) { if (!cut) cut = pa.slice(); for (let k = t * 9; k < t * 9 + 9; k++) cut[k] = 0; } }
+      for (let t = 0; t < ch.c / 3; t++) { const oid = faceObj[ci][t]; if (oid != null && STEEL_OBJ.has(oid) && !(ch.ty === 'roof' && wideTri(pa, t))) { if (!cut) cut = pa.slice(); for (let k = t * 9; k < t * 9 + 9; k++) cut[k] = 0; } }
       if (cut) m.userData.posCut = { full: g.attributes.position, cut: new THREE.BufferAttribute(cut, 3) };
     }
     scene.add(m); (groups[ch.ty] || (groups[ch.ty] = [])).push(m);
