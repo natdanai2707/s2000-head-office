@@ -44,8 +44,9 @@ X, Y, Z = np.eye(3)
 # ====================================================================== 1 BASE PLATES
 # BP1: C1/C2/C3 pinned base, H-300x300 (or 200), DG1 concentric axial + shear
 reac = RS['reactions']
-Pu = max(abs(v[2]) for k in ('C1 5/B', 'C1 8/B') for c, v in reac[k].items() if c.startswith('U')); Vu = max(math.hypot(v[0], v[1]) for k in ('C1 5/B', 'C1 8/B') for c, v in reac[k].items() if c.startswith('U'))
-Up = max(-v[2] for k in ('C1 5/B', 'C1 8/B') for c, v in reac[k].items() if c.startswith('U')); Up = max(Up, 0)
+CK = [k for k in reac if k.startswith(('C1', 'C4'))]
+Pu = max(abs(v[2]) for k in CK for c, v in reac[k].items() if c.startswith('U')); Vu = max(math.hypot(v[0], v[1]) for k in CK for c, v in reac[k].items() if c.startswith('U'))
+Up = max(-v[2] for k in CK for c, v in reac[k].items() if c.startswith('U')); Up = max(Up, 0)
 d_, bf = 300, 300; Npl, Bpl = 450, 450
 A1 = Npl * Bpl; phiPp = 0.65 * 0.85 * FC * A1 * min(math.sqrt(4.0), 2) / 1e3 / 2      # A2/A1 = 1 conservatively -> sqrt = 1
 phiPp = 0.65 * 0.85 * FC * A1 / 1e3
@@ -55,14 +56,14 @@ l_ = max(m_, n_, lam * lam_n); tp_req = l_ * math.sqrt(2 * Pu * 1e3 / (0.9 * FY 
 nb = 4; dA = 24; Vb = phiRv(dA) * 0.8      # anchors in shear (grout pad, 0.8 for lever) ; shear lug not needed if Vu < 4 x 0.8 x phiRv
 Tfr = 0.4 * Pu   # friction
 wl = 2 * (2 * bf + d_ - 2 * 15) ; a_w = 8
-T('BP1', title='Base plate C1/C2/C3, pinned, 4-M24 anchors', demand=dict(Pu=round(Pu, 1), Vu=round(Vu, 1), uplift=round(Up, 1)),
+T('BP1', title='Base plate C1/C2/C3/C4, pinned, 4-M24 anchors', demand=dict(Pu=round(Pu, 1), Vu=round(Vu, 1), uplift=round(Up, 1)),
   calc=[f'Pu {Pu:.0f} kN, Vu {Vu:.0f} kN (envelope at C1, factored)', f'plate {Bpl}x{Npl}: phiPp = 0.65 x 0.85 x {FC} x {A1:.0f} = {phiPp:.0f} kN -> u {Pu / phiPp:.2f}',
         f'm {m_:.0f}, n {n_:.0f}, lambda n\' {lam * lam_n:.0f} -> l {l_:.0f} mm; t req = l sqrt(2Pu/(0.9 Fy B N)) = {tp_req:.1f} mm -> PL{tp}',
         f'shear: friction 0.4 Pu = {Tfr:.0f} kN > Vu; anchors 4-M24 phiRv x 0.8 = {4 * Vb:.0f} kN (u {Vu / (4 * Vb):.2f})',
         f'weld column to plate fillet {a_w} all round, phiRw = {phiRw(a_w):.2f} kN/mm x {wl:.0f} mm = {phiRw(a_w) * wl:.0f} kN > Pu bearing (milled end)'],
   util=round(max(Pu / phiPp, Vu / (4 * Vb), tp_req / tp), 2), parts_txt=f'PL{tp}x{Bpl}x{Npl}, 4-M{dA}x600 anchor (hooked, SS400) + nuts + PL washers 60x60x8, grout 30 mm')
 for m in M:
-    if m['mark'] in ('C1', 'C2', 'C3'):
+    if m['mark'] in ('C1', 'C2', 'C3', 'C4'):
         x, y = m['a'][0], m['a'][1]; z = 0.59
         inst('BP1', [m['id']], [x, y, z], [plate([x, y, z - tp / 2000], X, Y, Bpl, Npl, tp, 'BP-450')] +
              bolts([x, y, z - 0.30 + tp / 1000], X, Y, Z, 2, 2, 350, 350, 24, 600, '4.6', 'AB') + [weld(a_w, wl)])

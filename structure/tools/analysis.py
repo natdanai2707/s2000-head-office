@@ -33,7 +33,7 @@ SERV = {'S1 D+L (all)': {'D': 1, 'L_all': 1}, 'S1 D+L (ends)': {'D': 1, 'L_ends'
 # ------------------------------------------------------------------ design groups and candidate profiles
 def dgroup(m):
     k = m['mark']
-    if k in ('XB', 'XT') and m['a'][0] in (-1.75, 29.05): return k + '-end'
+    if k in ('TC1', 'TC2', 'BC1', 'BC2') or (k in ('XB', 'XT') and m['a'][0] in (-1.75, 29.05)): return 'RING'   # ring beams: one section, 4 sides, top + bottom
     if k in ('C1', 'C2'): return 'C12'
     if k in ('PM', 'PS') and m['group'] == 'BAR' and m['a'][1] < 3: return 'V-F'        # all front verticals one section (seen through the glass)
     if k in ('PM', 'PS'): return k + '-B'
@@ -45,7 +45,8 @@ H = lambda *n: ['H-' + x for x in n]
 # Every list starts at the smallest section allowed; minimum wall thickness 3.2 mm for load-bearing hollow / cold-formed sections (Surf 1 Dec 2026)
 CHORD = H('175x175x7.5x11','194x150x6x9','200x200x8x12','244x175x7x11','250x250x9x14','294x200x8x12','300x300x10x15','340x250x9x14','390x300x10x16','400x400x13x21')
 CAND = {
-    'TC1': (CHORD, True), 'TC2': (CHORD, True), 'BC1': (CHORD, True), 'BC2': (CHORD, True),
+    'RING': (CHORD, True),
+    'C4': (['RHS-100x100x3.2', 'H-100x100x6x8', 'RHS-125x125x3.2', 'RHS-150x150x3.2', 'H-125x125x6.5x9', 'H-150x150x7x10', 'H-175x175x7.5x11', 'H-200x200x8x12', 'H-250x250x9x14'], True),
     'V-F': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15', '350x350x12x19'), True),
     'PM-B': (H('150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15', '350x350x12x19'), True),
     'PS-B': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14'), True),
@@ -53,8 +54,6 @@ CAND = {
     'DG-B': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15'), True),
     'XB': (H('200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13', '450x200x9x14', '500x200x10x16'), True),
     'XT': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13'), True),
-    'XB-end': (H('200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13', '450x200x9x14'), True),
-    'XT-end': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13'), True),
     'FJ': (H('150x75x5x7', '175x90x5x8', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11'), True),
     'RJ': (H('150x75x5x7', '175x90x5x8', '200x100x5.5x8', '250x125x6x9'), True),
     'RB': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5', 'L-65x65x6'], True),
@@ -238,15 +237,15 @@ def run_bar():
         u = sum(U[c] * k for c, k in fac.items()); live = cn.startswith('S2')
         if cn.startswith('S3'):
             top = max(abs(u[nd([x, y, ZT])][1 if '+y' in cn else 0]) for x in (-1.75, 29.05) for y in (YF, YB))
-            dcheck(f'bar sway at roof (H 7.0) {cn}', ['C12', 'V-F', 'PM-B'], top, 7.0 / 300, cn); continue
+            dcheck(f'bar sway at roof (H 7.0) {cn}', ['C12', 'C4', 'V-F', 'PM-B'], top, 7.0 / 300, cn); continue
         for x, Lc in ((-1.75, 5.80), (29.05, 5.80)):
-            dcheck(f'front cantilever tip x {x} (L {Lc}) {cn}', ['BC1', 'TC1', 'DG-F', 'V-F'], u[nd([x, YF, ZB])][2], 2 * Lc / (360 if live else 240), cn)
+            dcheck(f'front cantilever tip x {x} (L {Lc}) {cn}', ['RING', 'DG-F', 'V-F'], u[nd([x, YF, ZB])][2], 2 * Lc / (360 if live else 240), cn)
         for x, Lc in ((-1.75, 11.60), (29.05, 11.60)):
-            dcheck(f'back cantilever tip x {x} (L {Lc}) {cn}', ['BC2', 'TC2', 'DG-B', 'PS-B'], u[nd([x, YB, ZB])][2], 2 * Lc / (360 if live else 240), cn)
+            dcheck(f'back cantilever tip x {x} (L {Lc}) {cn}', ['RING', 'DG-B', 'PS-B'], u[nd([x, YB, ZB])][2], 2 * Lc / (360 if live else 240), cn)
         mid = u[nd([14.55, YF, ZB])][2] - (u[nd([4.05, YF, ZB])][2] + u[nd([23.25, YF, ZB])][2]) / 2
-        dcheck(f'front span 19.20 mid {cn}', ['BC1', 'TC1', 'DG-F'], mid, 19.2 / (360 if live else 240), cn)
+        dcheck(f'front span 19.20 mid {cn}', ['RING', 'DG-F'], mid, 19.2 / (360 if live else 240), cn)
         mid = u[nd([11.65, YB, ZB])][2] - (u[nd([9.85, YB, ZB])][2] + u[nd([17.45, YB, ZB])][2]) / 2
-        dcheck(f'back span 7.60 mid {cn}', ['BC2', 'TC2'], mid, 7.6 / (360 if live else 240), cn)
+        dcheck(f'back span 7.60 mid {cn}', ['RING'], mid, 7.6 / (360 if live else 240), cn)
         worst = 0
         for x in XM[1:-1]:
             worst = max(worst, abs(u[nd([x, 3.10, ZB])][2] - (u[nd([x, YF, ZB])][2] + u[nd([x, YB, ZB])][2]) / 2))
@@ -257,7 +256,7 @@ def run_bar():
     reac = {}
     for cn, fac in list(COMBOS.items()) + list(SERV.items()):
         Rr = sum(sol[c][2] * k for c, k in fac.items())
-        for p, nm in (([4.05, YF, ZB], 'pier 3/A'), ([23.25, YF, ZB], 'pier 10/A'), ([9.85, YB, 0.59], 'C1 5/B'), ([17.45, YB, 0.59], 'C1 8/B')):
+        for p, nm in [([4.05, YF, ZB], 'pier 3/A'), ([23.25, YF, ZB], 'pier 10/A')] + [([m['a'][0], m['a'][1], 0.59], f"{m['mark']} {m['grid']}") for m in M if m['mark'] in ('C1', 'C4')]:
             reac.setdefault(nm, {})[cn] = [round(float(v), 1) for v in Rr[nd(p)][:3]]
     # member end forces envelope for connections: per member max |N|, |V|, |M|
     env = {}

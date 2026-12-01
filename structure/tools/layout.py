@@ -118,6 +118,10 @@ for o in pick(lambda o: o['key'].split('/')[1] in ('instance_2687', 'instance_26
     x = 9.85 if x < 13 else 17.45; y = 6.05 if y < 10 else 15.00
     member('C1' if y < 10 else 'C2', 'COLUMNS', 'BAR' if y < 10 else 'CR', 'column', [x, y, 0.59], [x, y, 3.19 if y > 10 else 3.19], 'H-300x300x10x15', mm(o), key2(o),
            f'column {gx(x)}/{gy(y)}; base plate on RC footing at +0.59 [ASSUMED]')
+# hidden columns in existing walls on the back line (Surf 1 Dec 2026): grids 2, 3, 4 (wing walls / panels, 100 mm: thicken), 9, 10, 11 (wall 300 mm)
+for g, wall in (('2', 'panel x 0.10-1.30 (100 mm, thicken)'), ('3', 'wing wall x 3.95-4.05 (100 mm, thicken)'), ('4', 'panel x 6.70-7.90 (100 mm, thicken)'),
+                ('9', 'wall x 19.30-27.30 (300 mm)'), ('10', 'wall x 19.30-27.30 (300 mm)'), ('11', 'wall x 19.30-27.30 (300 mm)')):
+    member('C4', 'COLUMNS', 'BAR', 'column', [GX[g], YB, 0.59], [GX[g], YB, 3.19], 'H-150x150x7x10', '', 'ASSUMED', f'column {g}/B hidden in the {wall}')
 for g in ('5', '8'):
     member('C3', 'COLUMNS', 'CR', 'column', [GX[g], 23.45, 0.59], [GX[g], 23.45, 3.19], 'H-300x300x10x15', '', 'ASSUMED', f'column {g}/F inside back wall, carries girder G1 end')
 

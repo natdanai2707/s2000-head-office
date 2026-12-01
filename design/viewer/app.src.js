@@ -170,18 +170,21 @@ load().then(({ meta, faceObj, groups }) => {
   // layers
   const lbox = ui('layers');
   const hidden = new Set([...(qs.get('hide') || '').split(',').filter(Boolean), ...((VIEWS[qs.get('view')] || {}).hide || [])]);
+  const LB = {};
   for (const ty of Object.keys(TYPE_TH)) {
     if (!groups[ty]) continue;
     const b = document.createElement('button'); b.textContent = TYPE_TH[ty]; b.className = hidden.has(ty) ? '' : 'on';
     const apply = () => groups[ty].forEach(m => m.visible = !hidden.has(ty));
-    b.onclick = () => { hidden.has(ty) ? hidden.delete(ty) : hidden.add(ty); b.className = hidden.has(ty) ? '' : 'on'; apply(); };
-    apply(); lbox.appendChild(b);
+    const set = (show) => { show ? hidden.delete(ty) : hidden.add(ty); b.className = show ? 'on' : ''; apply(); };
+    b.onclick = () => set(hidden.has(ty));
+    LB[ty] = set; apply(); lbox.appendChild(b);
   }
   // steel BIM layer
   const sb = document.createElement('button'); sb.textContent = 'เหล็ก BIM'; lbox.appendChild(sb);
   const ub = document.createElement('button'); ub.textContent = 'สี utilization'; ub.style.display = 'none'; lbox.appendChild(ub);
   const showSteel = async (on) => {
     const st = await loadSteel(); st.root.visible = on; sb.className = on ? 'on' : ''; ub.style.display = on ? '' : 'none';
+    if (LB.steel) LB.steel(!on);            // the architect's DAE steel (ring bands, cladding in steel colour) off while the BIM layer is on
     if (on) info.innerHTML = `<b>เหล็ก BIM (Phase 3)</b><br>${st.d.members.length} ชิ้น + ${st.d.plates.length} เพลท · ${(st.d.total_kg / 1000).toFixed(1)} ตัน<br>คลิกชิ้นเหล็กดูหน้าตัด ความยาว น้ำหนัก utilization`;
   };
   sb.onclick = () => showSteel(!(STEEL && STEEL.root.visible));
@@ -196,7 +199,7 @@ load().then(({ meta, faceObj, groups }) => {
   ui('cut2').onclick = () => { cut.value = 5.6; setCut(5.6); };
   if (qs.has('cut')) { cut.value = qs.get('cut'); setCut(+qs.get('cut')); }
   // pick + measure
-  const info = ui('info'); const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
+  const info = ui('info'); info.onclick = () => { info.innerHTML = ''; }; const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
   let measuring = false, pts = [], mline = null;
   ui('measure').onclick = (e) => { measuring = !measuring; e.target.className = measuring ? 'on' : ''; pts = []; if (mline) scene.remove(mline); info.textContent = measuring ? 'คลิกจุดที่ 1' : ''; };
   let down = null;

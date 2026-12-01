@@ -35,6 +35,8 @@ Every value below is [ASSUMED] until Surf confirms (STOP 1). Geometry comes from
 | G10 | Carports (Surf, 1 Dec 2026) | outer column line removed; one line moved 0.60 m toward the aisle (x -2.00 / 29.30), fixed bases; cantilever frame at every column + knee brace from +1.95 (ahead of the door hinge, > +2.4 where doors open); purlins along y | replaces the DAE 2-line carport |
 | G11 | Common roof portals (Surf, 1 Dec 2026) | rafters rigid to the clerestory posts at the 4 post lines with a triangular knee brace at each post head; posts pinned on G1; frames without posts stay simple rafters on the eave beams | |
 | F4 | Portal thrust | horizontal thrust at the post bases (about 9 kN per frame ULS) taken by G1 bolted to the wing RC roof edge at 1.5 m centres | wing RC roofs by others |
+| G13 | Ring beams (Surf, 1 Dec 2026) | top and bottom ring beams on all 4 sides (front/back chords + end cross beams) one section | corners consistent |
+| G14 | Hidden columns (Surf, 1 Dec 2026) | 6 columns C4 on the back line at grids 2, 3, 4 (in 100 mm wing walls / panels, to be thickened to 150-200 mm) and 9, 10, 11 (in the 300 mm wall x 19.3-27.3), pinned on footings at +0.59 | back truss cantilevers 11.6 m -> 2.9 m |
 | G12 | Chords | chord tops fixed at +3.59 / +7.19, chords may be shallower than the cross beams: H stubs under the chord at cross beam lines, stool plate on the piers | architecture to be adjusted later (Surf) |
 | G7 | Purlins | C-100x50x20x2.3 on every 2nd DAE rib line (~1.1 m); other rib lines = sheet battens | DAE ribs are 30x52 |
 | C1 | Paint system | blast Sa 2.5; zinc-rich epoxy 75 um + epoxy MIO 100 um + PU top 50 um (DFT 225 um); colour SketchUp steel 108/140/174 (bar, common roof, stairs); carports white | |

@@ -17,41 +17,40 @@ sh design/viewer/bundle.sh           # only if the viewer source changed
 ## Totals
 | Group | t (members + connection plates) |
 |---|---|
-| Bar 2F truss | 29.16 |
-| Common roof | 8.32 |
+| Bar 2F truss | 28.74 |
+| Common roof | 8.01 |
 | Carports | 5.42 |
 | Spiral stair | 4.03 |
 | Main stair | 0.78 |
-| **Total** | **47.7** |
+| **Total** | **47.0** |
 
-Bolts/anchors 1136 (392 kg), welds 338 m, paint 1578 m2. Rev A (STOP 1 look kept) was 62.2 t.
+Bolts/anchors 1272 (476 kg), welds 295 m, paint 1563 m2. Rev A (STOP 1 look kept) 62.2 t, rev B 47.7 t.
 
 ## Highest utilisation
 | # | Member | Section | Grid | u | Check | Combination |
 |---|---|---|---|---|---|---|
-| 1 | XB2 | H-400x200x8x13 | 3/A | 0.90 | H1-1b (T) | U2 1.2D+1.6L+0.5Lr (ends) |
-| 2 | KP1 | C-100x50x20x3.2 | -0.44/A | 0.89 | H1-1b (C) | 1.2D+1.6Lr |
-| 3 | G1-1 | H-300x150x6.5x9 | 5/B | 0.88 | H1-1b (C) | 1.2D+1.6Lr+L |
-| 4 | PM5 | H-200x200x8x12 | 12/A | 0.85 | H1-1b (C) | U2 1.2D+1.6L+0.5Lr (all) |
-| 5 | BC2-1 | H-390x300x10x16 | 1/B | 0.85 | H1-1a (C) | U2 1.2D+1.6L+0.5Lr (all) |
+| 1 | C4-6 | H-125x125x6.5x9 | 11/B | 0.89 | H1-1a (C) | U2 1.2D+1.6L+0.5Lr (ends) |
+| 2 | XB2 | H-400x200x8x13 | 3/A | 0.89 | H1-1b (T) | U2 1.2D+1.6L+0.5Lr (ends) |
+| 3 | KP1 | C-100x50x20x3.2 | -0.44/A | 0.89 | H1-1b (C) | 1.2D+1.6Lr |
+| 4 | AP4 | RHS-100x100x4.5 | 11/8.05 | 0.89 | H1-1b (T) | U2 1.2D+1.6L+0.5Lr (ends) |
+| 5 | G1-1 | H-300x150x6.5x9 | 5/B | 0.88 | H1-1b (C) | 1.2D+1.6Lr+L |
 
 Every member <= 0.90 and every deflection within its limit. Main stair fn 12.3 Hz, spiral 21.4 Hz.
 
 ## Sections (STOP 1 proposal -> rev B)
 | Group | STOP 1 | Rev B | u | defl ratio |
 |---|---|---|---|---|
-| AB | H-200x100x5.5x8 | H-350x175x7x11 | 0.62 | 1.00 |
-| AE | H-150x75x5x7 | H-150x75x5x7 | 0.76 | 0.00 |
-| AP | RHS-100x100x4.5 | RHS-100x100x4.5 | 0.66 | 1.00 |
+| AB | H-200x100x5.5x8 | H-350x175x7x11 | 0.67 | 0.84 |
+| AE | H-150x75x5x7 | H-150x75x5x7 | 0.77 | 0.00 |
+| AP | RHS-100x100x4.5 | RHS-100x100x4.5 | 0.89 | 0.84 |
 | B4 | H-200x200x8x12 | H-150x150x7x10 | 0.70 | 0.55 |
-| BC1 | H-390x300x10x16 | H-200x200x8x12 | 0.60 | 0.09 |
-| BC2 | H-390x300x10x16 | H-390x300x10x16 | 0.85 | 0.40 |
-| C12 | H-300x300x10x15 | H-300x300x10x15 | 0.84 | 0.12 |
+| C12 | H-300x300x10x15 | H-150x150x7x10 | 0.80 | 0.10 |
 | C3 | H-150x150x7x10 | H-150x150x7x10 | 0.02 | 0.00 |
+| C4 | H-150x150x7x10 | H-125x125x6.5x9 | 0.89 | 0.10 |
 | CP | RHS-150x100x4.5 | RHS-200x100x3.2 | 0.68 | 0.66 |
 | CP-R | RHS-150x100x4.5 | RHS-100x100x3.2 | 0.36 | 0.02 |
-| DG-B | H-200x200x8x12 | H-250x250x9x14 | 0.72 | 0.40 |
-| DG-F | H-200x200x8x12 | H-200x200x8x12 | 0.74 | 0.09 |
+| DG-B | H-200x200x8x12 | H-125x125x6.5x9 | 0.37 | 0.03 |
+| DG-F | H-200x200x8x12 | H-175x175x7.5x11 | 0.85 | 0.08 |
 | EB | H-400x200x8x13 | H-200x100x5.5x8 | 0.72 | 0.07 |
 | FJ | H-200x100x5.5x8 | H-300x150x6.5x9 | 0.68 | 0.60 |
 | G1 | H-200x100x5.5x8 | H-300x150x6.5x9 | 0.88 | 0.82 |
@@ -62,26 +61,23 @@ Every member <= 0.90 and every deflection within its limit. Main stair fn 12.3 H
 | KP | C-150x50x20x3.2 | C-100x50x20x3.2 | 0.89 | 0.70 |
 | MP | PIPE-114.3x4.5 | PIPE-89.1x3.2 | 0.50 | 0.36 |
 | MS | RHS-300x100x9 | RHS-250x150x4.5 | 0.75 | 0.41 |
-| PM-B | H-300x300x10x15 | H-250x250x9x14 | 0.62 | 0.12 |
-| PS-B | H-200x200x8x12 | H-150x150x7x10 | 0.40 | 0.40 |
+| PM-B | H-300x300x10x15 | H-250x250x9x14 | 0.84 | 0.10 |
+| PS-B | H-200x200x8x12 | H-125x125x6.5x9 | 0.85 | 0.03 |
 | PU | C-100x50x20x3.2 | C-100x50x20x3.2 | 0.70 | 0.80 |
-| RB | L-65x65x6 | L-40x40x4 | 0.48 | 0.00 |
+| RB | L-65x65x6 | L-40x40x4 | 0.07 | 0.00 |
 | RC | PIPE-165.2x5 | PIPE-165.2x4.5 | 0.41 | 0.61 |
 | RF-P | RHS-150x100x4.5 | RHS-150x100x3.2 | 0.57 | 0.66 |
 | RF-S | RHS-150x100x4.5 | RHS-250x150x4.5 | 0.64 | 0.90 |
+| RING | H-390x300x10x16 | H-250x250x9x14 | 0.64 | 0.22 |
 | RJ | H-150x75x5x7 | H-150x75x5x7 | 0.47 | 0.83 |
 | SB | RHS-100x100x3.2 | RHS-100x100x3.2 | 0.18 | 0.05 |
 | SI | PL-1270x6 | PL-1270x6 | 0.13 | 0.06 |
 | SO | PL-1470x6 | PL-1470x6 | 0.13 | 0.06 |
-| TC1 | H-390x300x10x16 | H-200x200x8x12 | 0.56 | 0.09 |
-| TC2 | H-390x300x10x16 | H-250x250x9x14 | 0.83 | 0.40 |
 | TR | C-150x50x20x3.2 | C-100x50x20x3.2 | 0.11 | 0.05 |
-| V-F | H-300x300x10x15 | H-200x200x8x12 | 0.85 | 0.12 |
-| XB | H-400x200x8x13 | H-400x200x8x13 | 0.90 | 0.51 |
-| XB-end | H-200x100x5.5x8 | H-350x175x7x11 | 0.72 | 0.00 |
+| V-F | H-300x300x10x15 | H-250x250x9x14 | 0.64 | 0.10 |
+| XB | H-400x200x8x13 | H-400x200x8x13 | 0.89 | 0.51 |
 | XR | L-50x50x5 | L-40x40x4 | 0.32 | 0.00 |
-| XT | H-300x150x6.5x9 | H-350x175x7x11 | 0.53 | 0.00 |
-| XT-end | H-150x75x5x7 | H-300x150x6.5x9 | 0.70 | 0.00 |
+| XT | H-300x150x6.5x9 | H-300x150x6.5x9 | 0.59 | 0.00 |
 | XW | L-50x50x5 | L-40x40x4 | 0.17 | 0.00 |
 
 ## Outputs
@@ -92,7 +88,7 @@ Every member <= 0.90 and every deflection within its limit. Main stair fn 12.3 H
 | `out/S2000_HQ_steel_GA.dxf`, `out/S2000_HQ_steel_3D.dxf` | plan + elevations by layer, anchor plan; 3D centrelines + plates |
 | `drawings/S2000_HQ_steel_shop_drawings.pdf` + `S-xxx.png` | 24 A3 sheets |
 | `out/S2000_HQ_steel_BOM.xlsx` | by section (stock bars), assembly, part, plates, bolts, welds, paint |
-| `out/CLASH_REPORT.md`, `clash.json`, `clash.png` | steel vs DAE architecture. Result: 195 hard, 86 soft (< 20 mm), 107 expected (designed embedment). |
+| `out/CLASH_REPORT.md`, `clash.json`, `clash.png` | steel vs DAE architecture. Result: 200 hard, 93 soft (< 20 mm), 108 expected (designed embedment). |
 | `../model/steel.json` | web layer for /model/ |
 | `ASSUMPTIONS.md` | every [ASSUMED] value |
 
@@ -102,6 +98,7 @@ extract_steel -> layout -> analysis (3D frame + AISC 360 checks + sizing: greedy
 ## Design changes vs the DAE (all [ASSUMED])
 - Back truss diagonals and mid posts inside the back wall panels; floor joists, roof joists, roof cross beams; bar roof X-bracing; annex brackets + tip posts.
 - Girder G1 in the plaster band on grids 5 and 8, columns C3 at 5/F and 8/F, two round columns at the factory end (y 33.00), main stair landing post.
+- Rev C: ring beams one section on all 4 sides (top + bottom); 6 hidden columns C4 in the existing walls on the back line (grids 2, 3, 4, 9, 10, 11).
 - Rev B: chords of different depth (tops fixed at +3.59 / +7.19), H stubs under shallow chords at the cross beam lines; carport one column line at x -2.00 / 29.30 with cantilever frames, knee braces and purlins; portal knees at the 4 clerestory post lines (thrust to the wing RC roofs, F4).
 
 ## Open items

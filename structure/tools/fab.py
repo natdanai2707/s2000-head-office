@@ -27,6 +27,8 @@ def cut(m):
             p0 = lo + dd * ((zb + GAP * s - lo[2]) / dd[2]); p1 = lo + dd * ((zt - GAP * s - lo[2]) / dd[2])
             return (p0, p1, f'mitre {math.degrees(math.asin(s)):.1f} deg both ends') if a[2] < b[2] else (p1, p0, f'mitre {math.degrees(math.asin(s)):.1f} deg both ends')
         if r in ('cross beam', 'bracket'):
+            Hb = sec(m['profile'])['H'] / 1000; zc = (7.19 if a[2] > 5 else 3.59) - Hb / 2      # top flush with the chord top
+            a = np.array([a[0], a[1], zc]); b = np.array([b[0], b[1], zc])
             off = 0.15 + 0.02 + 0.02          # half chord flange + face plate + end plate
             if r == 'bracket': return a + d * off, b, 'end plate one end'
             return a + d * off, b - d * off, 'end plates both ends'
@@ -34,7 +36,7 @@ def cut(m):
         if mk == 'AP': return a + d * 0.075, b - d * 0.075, 'square'
         if mk == 'AE': return a, b, 'square'
         if mk == 'RB': return a + d * 0.25, b - d * 0.25, 'to gusset'
-    if mk == 'C1': return a, np.array([b[0], b[1], 3.59 - CH['BC2']]), 'milled base, cap plate under BC2'
+    if mk in ('C1', 'C4'): return a, np.array([b[0], b[1], 3.59 - CH['BC2']]), 'milled base, cap plate under BC2'
     if mk in ('C2', 'C3'): return a, b - d * 0.02, 'milled base, cap plate'
     if mk == 'KC': return a + d * 0.02, b, 'base plate + cap plate (KP2)'
     if mk in ('KK', 'KN'): return a + d * 0.06, b - d * 0.06, 'to gussets, 1 row of bolts each end'

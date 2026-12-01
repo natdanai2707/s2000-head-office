@@ -36,7 +36,7 @@ def sheet(no, title, scale_txt):
     import textwrap
     bg.text(W - 188, 19.5, '\n'.join(textwrap.wrap(title, 36)), fontsize=6.0 if len(title) > 36 else 7.0, weight='bold', va='center'); bg.text(W - 188, 13, f'scale {scale_txt} on A3 · units mm, levels m', fontsize=5)
     bg.text(W - 128, 34, 'S-2000 Steel Fabricated Co.', fontsize=5.5); bg.text(W - 128, 30, 'steel contractor / shop drawings', fontsize=4.5)
-    bg.text(W - 128, 19, f'date {DATE}  rev B', fontsize=5.5); bg.text(W - 128, 14, 'generated: structure/tools/drawings.py', fontsize=4.2)
+    bg.text(W - 128, 19, f'date {DATE}  rev C', fontsize=5.5); bg.text(W - 128, 14, 'generated: structure/tools/drawings.py', fontsize=4.2)
     bg.text(W - 31, 31, no, fontsize=13, weight='bold', ha='center', va='center'); bg.text(W - 31, 17, 'FOR APPROVAL\nnot for construction until\nsigned by licensed engineer', fontsize=4.5, ha='center', va='center', color='#b91c1c')
     SHEETS.append((no, title, fig)); return fig, bg
 def vp(fig, x, y, scale, xlim, ylim, title=None, frame=False):
@@ -177,7 +177,7 @@ for k, (zsel, ttl, y0) in enumerate(((lambda z: z < 5, '2F FLOOR FRAMING TOS +3.
     if k == 0:
         ax.text(14.0, 7.5, 'deck: metal deck 0.9 mm + RC 100 mm topping to +3.69 (shear studs ø19 @ 300 on joists)', fontsize=4.5)
 rows = []
-for mk in ('BC1', 'BC2', 'XB', 'XB-end', 'FJ', 'AB', 'AE', 'TC1', 'TC2', 'XT', 'XT-end', 'RJ', 'RB'):
+for mk in ('RING', 'XB', 'FJ', 'AB', 'AE', 'XT', 'RJ', 'RB', 'C4', 'C12'):
     ms = [m for m in M if (m.get('dgroup') == mk)]
     if ms: rows.append([mk, ms[0]['profile'], len(ms), f"{max(m['util'] or 0 for m in ms):.2f}", ms[0]['note'][:48]])
 table(bg, 300, 70, ['Mark', 'Section', 'Qty', 'u max', 'Note'], rows, [14, 30, 8, 10, 48][:4] + [0] if False else [12, 26, 8, 9, 50], fs=4.4)
@@ -217,7 +217,7 @@ for (sel, ttl, y0) in ((lambda m: m['group'] in ('BAR',) and m['a'][1] < 0.5 and
     if 'GRID A' in ttl:
         for x in (4.05, 23.25): ax.add_patch(Rectangle((x - 0.15, 0), 0.3, 3.19, fc='#d4d4d4', ec='k', lw=0.3)); ax.text(x + 0.2, 1.5, 'RC pier\n(by others)', fontsize=4)
         ax.text(13.6, 1.4, 'field splice x 10.30 (SP1) in slot bay 5-6', fontsize=4.3, ha='center')
-note(bg, 300, 50, ['Truss panels shop-welded: TF1, TF2, TB1, TB2 (see S-301..S-304).', 'Chord tops fixed at +3.59 / +7.19; chords of different depth front/back.', 'H stubs under shallow chords at cross beam lines (EP1/EP2).'], title='NOTES')
+note(bg, 300, 50, ['Truss panels shop-welded: TF1, TF2, TB1, TB2 (see S-301..S-304).', 'Ring beams (chords + end cross beams, top and bottom) one section; tops +3.59 / +7.19.', 'H stubs under shallow chords at cross beam lines (EP1/EP2).'], title='NOTES')
 
 # ======================================================================= S-202 END ELEVATIONS + SECTIONS
 fig, bg = sheet('S-202', 'BAR END FRAMES, CROSS SECTION, ANNEX', '1:75')
