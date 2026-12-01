@@ -1,9 +1,12 @@
 // S-2000 Head Office walk mode. Source of /walk.js (esbuild). Geometry only from model/ (geo.json + geo.bin + objects.json).
-// Collision is derived from object types: walkable = slab/stair/site/parking, blockers = wall/glass/window/guard/structure/steel/
+// Collision is derived from object types: walkable = slab/stair/site/parking, blockers = wall/glass/window/guard/structure/steel/ + the Phase 3 BIM steel members (not stairs, not plates);
+// the architect's old frame (model/old_frames.json) is neither drawn nor collided, except the spiral treads (walkable).
+//
 // furniture/sanitary/fence/factory/tree. Doors are never blockers (the wall builder already cuts the opening to the door height).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter } from './steel_build.js';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
@@ -39,10 +42,17 @@ let yaw = 0, pitch = 0, vy = 0;
 const ray = new THREE.Raycaster();
 
 async function load() {
-  const [geo, bin, meta] = await Promise.all([
+  const [geo, bin, meta, steel, pv, oldf] = await Promise.all([
     fetch(`${BASE}geo.json?v=${V}`).then(r => r.json()), fetch(`${BASE}geo.bin?v=${V}`).then(r => r.arrayBuffer()),
-    fetch(`${BASE}objects.json?v=${V}`).then(r => r.json())]);
+    fetch(`${BASE}objects.json?v=${V}`).then(r => r.json()),
+    fetch(`${BASE}steel.json?v=${V}`).then(r => r.json()).catch(() => null), fetch(`${BASE}pv.json?v=${V}`).then(r => r.json()).catch(() => null),
+    fetch(`${BASE}old_frames.json?v=${V}`).then(r => r.json()).catch(() => ({ hide: [], narrow_only: [] }))]);
   META = meta;
+  // Phase 4: the architect's old steel frame is replaced by the designed BIM steel (same rule as /model/: structure/tools/old_frames.py)
+  const faceObj = [];
+  meta.objects.forEach(o => o.ranges.forEach(([ci, a, c]) => { const arr = faceObj[ci] || (faceObj[ci] = []); for (let i = a; i < a + c; i++) arr[i] = o.id; }));
+  const cutOld = oldFrameCutter(oldf);
+  const SPIRAL = new Set(meta.objects.filter(o => o.name.startsWith('group_426/group_430/')).map(o => o.id));   // DAE spiral treads stay walkable (the BIM spiral is the same mesh)
   const mats = {};
   for (const [k, m] of Object.entries(geo.mats)) {
     const glass = m.glass >= 1, mesh = m.glass > 0 && m.glass < 1;
@@ -51,7 +61,7 @@ async function load() {
       emissive: m.emit ? new THREE.Color(...m.color).multiplyScalar(m.emit) : new THREE.Color(0) });
   }
   const wg = [], bg = [];
-  geo.chunks.forEach(ch => {
+  geo.chunks.forEach((ch, ci) => {
     const q = new Uint16Array(bin, ch.p, ch.n * 3); const pos = new Float32Array(ch.n * 3);
     for (let i = 0; i < ch.n; i++) {
       const x = ch.mn[0] + q[i * 3] / 65535 * ch.ex[0], y = ch.mn[1] + q[i * 3 + 1] / 65535 * ch.ex[1], z = ch.mn[2] + q[i * 3 + 2] / 65535 * ch.ex[2];
@@ -59,11 +69,30 @@ async function load() {
     }
     const idx = ch.b ? new Uint32Array(bin, ch.i, ch.c) : new Uint16Array(bin, ch.i, ch.c);
     let g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
-    g = g.toNonIndexed(); g.computeVertexNormals();
+    g = g.toNonIndexed();
+    const full = g.getAttribute('position').array, nt = ch.c / 3;
+    const vis = cutOld(full, faceObj[ci], nt);                                  // old frame: not drawn
+    const col = cutOld(full, faceObj[ci], nt, (oid) => SPIRAL.has(oid));        // old frame: no collision, except the spiral treads
+    if (vis) g.setAttribute('position', new THREE.BufferAttribute(vis, 3));
+    g.computeVertexNormals();
     const m = new THREE.Mesh(g, mats[ch.k]); m.castShadow = !mats[ch.k].transparent && ch.ty !== 'site'; m.receiveShadow = true; scene.add(m);
-    const gc = new THREE.BufferGeometry(); gc.setAttribute('position', g.getAttribute('position'));
+    const gc = new THREE.BufferGeometry(); gc.setAttribute('position', new THREE.BufferAttribute(col || full, 3));
     if (WALK.has(ch.ty)) wg.push(gc); else if (BLOCK.has(ch.ty)) bg.push(gc);
   });
+  // designed steel: drawn, and every member is an obstacle except the stairs (walked on via the DAE treads) and the connection plates
+  if (steel) {
+    const base = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(...STEEL_RGB, THREE.SRGBColorSpace), roughness: 0.5, metalness: 0.3, side: THREE.DoubleSide,
+      polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 });
+    const pmat = new THREE.MeshStandardMaterial({ color: 0x8aa0b8, roughness: 0.5, metalness: 0.3, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 });
+    for (const it of buildSteel(steel, base, pmat)) {
+      it.mesh.castShadow = it.kind === 'member'; it.mesh.receiveShadow = true; scene.add(it.mesh);
+      if (it.kind === 'member' && !/stair/i.test(it.data.g)) {
+        it.mesh.updateMatrixWorld(true); const gc = it.mesh.geometry.clone().applyMatrix4(it.mesh.matrixWorld);
+        if (gc) { const ni = gc.index ? gc.toNonIndexed() : gc; const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', ni.getAttribute('position')); bg.push(g2); }
+      }
+    }
+  }
+  if (pv) scene.add(buildPV(pv, new THREE.MeshStandardMaterial({ color: 0x0f2a5c, roughness: 0.25, metalness: 0.4 })));
   const mk = (arr) => { const g = mergeGeometries(arr); g.computeBoundsTree(); const m = new THREE.Mesh(g); m.visible = false; return m; };
   walkMesh = mk(wg); blockMesh = mk(bg);
   document.getElementById('status').remove();

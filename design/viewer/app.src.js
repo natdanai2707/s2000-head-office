@@ -1,6 +1,7 @@
 // S-2000 Head Office 3D viewer (orbit, level cut, layers, measure, metadata). Source of model/app.js (esbuild).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter } from './steel_build.js';
 
 const V = window.S2K_VERSION || 'dev';
 const qs = new URLSearchParams(location.search);
@@ -80,11 +81,7 @@ async function load() {
   // the architect's structural members replaced by the BIM steel: explicit list from structure/tools/old_frames.py (report structure/out/OLD_FRAMES.md).
   // Walls, the 2F slab, louver blades, gable infill and roof sheets drawn in the steel colour are architecture and stay.
   const OLDF = await fetch(`old_frames.json?v=${V}`).then(r => r.json()).catch(() => ({ hide: [], narrow_only: [] }));
-  const STEEL_OBJ = new Set(OLDF.hide), NARROW = new Set(OLDF.narrow_only);
-  // roof sheet + old purlins in one object: wide triangles are sheet (shortest altitude > 0.6 m), narrow strips are purlins
-  const wideTri = (pa, t) => { const k = t * 9, P = (i) => new THREE.Vector3(pa[k + i * 3], pa[k + i * 3 + 1], pa[k + i * 3 + 2]);
-    const a = P(0), b = P(1), c = P(2), ar = b.clone().sub(a).cross(c.clone().sub(a)).length();
-    const L = Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a)); return ar / L > 0.6; };
+  const cutOld = oldFrameCutter(OLDF);
   geo.chunks.forEach((ch, ci) => {
     const q = new Uint16Array(bin, ch.p, ch.n * 3);
     const pos = new Float32Array(ch.n * 3);
@@ -102,8 +99,7 @@ async function load() {
     m.userData = { ci, ty: ch.ty };
     // faces of DAE steel objects in other materials (e.g. aluminium faces of an old diagonal): a copy of the positions with those triangles collapsed
     if (faceObj[ci]) {
-      const pa = g.attributes.position.array; let cut = null;
-      for (let t = 0; t < ch.c / 3; t++) { const oid = faceObj[ci][t]; if (oid != null && (STEEL_OBJ.has(oid) || (NARROW.has(oid) && !wideTri(pa, t)))) { if (!cut) cut = pa.slice(); for (let k = t * 9; k < t * 9 + 9; k++) cut[k] = 0; } }
+      const cut = cutOld(g.attributes.position.array, faceObj[ci], ch.c / 3);
       if (cut) m.userData.posCut = { full: g.attributes.position, cut: new THREE.BufferAttribute(cut, 3) };
     }
     scene.add(m); (groups[ch.ty] || (groups[ch.ty] = [])).push(m);
@@ -114,19 +110,7 @@ async function load() {
 
 
 // ---------------- Phase 3 steel BIM layer (model/steel.json from structure/tools/web_export.py)
-const STEEL_RGB = [108 / 255, 140 / 255, 174 / 255];
 const utilColor = (u) => u == null ? 0x9ca3af : u < 0.5 ? 0x16a34a : u < 0.75 ? 0xeab308 : u <= 0.9 ? 0xf97316 : 0xdc2626;
-function profileShape(p) {
-  const k = 0.001, H = p.H * k, B = p.B * k, tw = p.tw * k, tf = p.tf * k, sh = new THREE.Shape();
-  const poly = (pts) => { sh.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach(q => sh.lineTo(q[0], q[1])); sh.closePath(); };
-  if (p.shape === 'H') poly([[-B / 2, -H / 2], [B / 2, -H / 2], [B / 2, -H / 2 + tf], [tw / 2, -H / 2 + tf], [tw / 2, H / 2 - tf], [B / 2, H / 2 - tf], [B / 2, H / 2], [-B / 2, H / 2], [-B / 2, H / 2 - tf], [-tw / 2, H / 2 - tf], [-tw / 2, -H / 2 + tf], [-B / 2, -H / 2 + tf]]);
-  else if (p.shape === 'RHS') { poly([[-B / 2, -H / 2], [B / 2, -H / 2], [B / 2, H / 2], [-B / 2, H / 2]]); const h = new THREE.Path(); h.moveTo(-B / 2 + tw, -H / 2 + tw); h.lineTo(-B / 2 + tw, H / 2 - tw); h.lineTo(B / 2 - tw, H / 2 - tw); h.lineTo(B / 2 - tw, -H / 2 + tw); h.closePath(); sh.holes.push(h); }
-  else if (p.shape === 'PIPE') { sh.absarc(0, 0, H / 2, 0, Math.PI * 2, false); const h = new THREE.Path(); h.absarc(0, 0, H / 2 - tw, 0, Math.PI * 2, true); sh.holes.push(h); }
-  else if (p.shape === 'C') { const C = p.C * k; poly([[0, -H / 2], [B, -H / 2], [B, -H / 2 + C], [B - tw, -H / 2 + C], [B - tw, -H / 2 + tw], [tw, -H / 2 + tw], [tw, H / 2 - tw], [B - tw, H / 2 - tw], [B - tw, H / 2 - C], [B, H / 2 - C], [B, H / 2], [0, H / 2]]); }
-  else if (p.shape === 'L') poly([[0, 0], [B, 0], [B, tw], [tw, tw], [tw, H], [0, H]]);
-  else poly([[-B / 2, -H / 2], [B / 2, -H / 2], [B / 2, H / 2], [-B / 2, H / 2]]);
-  return sh;
-}
 let STEEL = null;
 async function loadSteel() {
   if (STEEL) return STEEL;
@@ -135,31 +119,9 @@ async function loadSteel() {
   // polygonOffset: BIM steel sits a hair behind the architecture where they touch (joist tops = floor top +3.59) so the floor never flickers
   const OFS = { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 };
   const mats = new Map(); const base = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(...STEEL_RGB, THREE.SRGBColorSpace), roughness: 0.5, metalness: 0.3, clippingPlanes: [clip], side: THREE.DoubleSide, ...OFS });
-  const meshes = [];
-  const shapes = {}; for (const [k, p] of Object.entries(d.profiles)) shapes[k] = profileShape(p);
-  for (const m of d.members) {
-    if (m.mesh) {
-      const pos = new Float32Array(m.mesh.length);
-      for (let i = 0; i < m.mesh.length; i += 3) { pos[i] = m.mesh[i]; pos[i + 1] = m.mesh[i + 2]; pos[i + 2] = -m.mesh[i + 1]; }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.computeVertexNormals();
-      const me = new THREE.Mesh(g, base); me.userData.steel = m; me.castShadow = true; root.add(me); meshes.push(me); continue;
-    }
-    for (const pc of m.pc) {
-      const a = new THREE.Vector3(...pc.a), b = new THREE.Vector3(...pc.b), L = a.distanceTo(b); if (L < 1e-3) continue;
-      const dz = b.clone().sub(a).normalize(), w = new THREE.Vector3(...pc.w), xr = w.clone().cross(dz).normalize();
-      const g = new THREE.ExtrudeGeometry(shapes[m.prof], { depth: L, bevelEnabled: false, curveSegments: 10 });
-      const me = new THREE.Mesh(g, base);
-      const mtx = new THREE.Matrix4().makeBasis(T(xr.x, xr.y, xr.z), T(w.x, w.y, w.z), T(dz.x, dz.y, dz.z)); mtx.setPosition(T(a.x, a.y, a.z));
-      me.applyMatrix4(mtx); me.userData.steel = Object.assign({ part: pc.part, asm: pc.asm, cut: pc.cut }, m); me.castShadow = true; root.add(me); meshes.push(me);
-    }
-  }
   const pmat = new THREE.MeshStandardMaterial({ color: 0x8aa0b8, roughness: 0.5, metalness: 0.3, clippingPlanes: [clip], ...OFS });
-  for (const p of d.plates) {
-    const g = new THREE.BoxGeometry(p.s[0] / 1000, p.s[1] / 1000, p.s[2] / 1000); const me = new THREE.Mesh(g, pmat);
-    const u = new THREE.Vector3(...p.u), v = new THREE.Vector3(...p.v), n = u.clone().cross(v);
-    const mtx = new THREE.Matrix4().makeBasis(T(u.x, u.y, u.z), T(v.x, v.y, v.z), T(n.x, n.y, n.z)); mtx.setPosition(T(...p.c));
-    me.applyMatrix4(mtx); me.userData.plate = Object.assign({ title: (d.conn[p.t] || {}).title, util: (d.conn[p.t] || {}).util }, p); root.add(me); meshes.push(me);
-  }
+  const meshes = [];
+  for (const it of buildSteel(d, base, pmat)) { it.mesh.castShadow = it.kind === 'member'; root.add(it.mesh); meshes.push(it.mesh); }
   STEEL = { root, meshes, base, d, utilMode: false,
     setUtil(on) { this.utilMode = on; for (const me of meshes) { const s = me.userData.steel; if (!s) continue;
       if (!on) { me.material = base; continue; } const c = utilColor(s.u); if (!mats.has(c)) mats.set(c, new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, clippingPlanes: [clip], side: THREE.DoubleSide, ...OFS })); me.material = mats.get(c); } } };
@@ -214,12 +176,8 @@ load().then(({ meta, faceObj, groups }) => {
   const pvb = document.createElement('button'); pvb.textContent = 'โซลาร์'; lbox.appendChild(pvb); let PV = null;
   const showPV = async (on) => {
     if (!PV) {
-      const d = await fetch(`pv.json?v=${V}`).then(r => r.json()); PV = new THREE.Group(); scene.add(PV);
-      const mat = new THREE.MeshStandardMaterial({ color: 0x0f2a5c, roughness: 0.25, metalness: 0.4, clippingPlanes: [clip] });
-      for (const p of d.panels) {
-        const g = new THREE.BoxGeometry(p.x1 - p.x0, d.panel.t, p.y1 - p.y0); const me = new THREE.Mesh(g, mat);
-        me.position.copy(T(...p.c)); me.rotation.z = p.tilt * Math.PI / 180; me.castShadow = true; me.userData.pv = Object.assign({ n: d.n, kWp: d.kWp, area: d.area_m2 }, p); PV.add(me);
-      }
+      const d = await fetch(`pv.json?v=${V}`).then(r => r.json());
+      PV = buildPV(d, new THREE.MeshStandardMaterial({ color: 0x0f2a5c, roughness: 0.25, metalness: 0.4, clippingPlanes: [clip] })); scene.add(PV);
     }
     PV.visible = on; pvb.className = on ? 'on' : '';
   };
