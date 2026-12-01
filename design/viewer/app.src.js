@@ -76,6 +76,7 @@ async function load() {
     for (let i = a; i < a + c; i++) arr[i] = o.id;
   }));
   const groups = {};
+  const STEEL_OBJ = new Set(meta.objects.filter(o => o.type === 'steel').map(o => o.id));
   geo.chunks.forEach((ch, ci) => {
     const q = new Uint16Array(bin, ch.p, ch.n * 3);
     const pos = new Float32Array(ch.n * 3);
@@ -91,6 +92,12 @@ async function load() {
     const opaque = !mats[ch.k].transparent;
     m.castShadow = opaque && ch.ty !== 'site' && ch.ty !== 'parking'; m.receiveShadow = true;
     m.userData = { ci, ty: ch.ty, daeSteel: /^(__Color_M07_4|Color_I05)#/.test(ch.k) };
+    // faces of DAE steel objects in other materials (e.g. aluminium faces of an old diagonal): a copy of the positions with those triangles collapsed
+    if (!m.userData.daeSteel && faceObj[ci]) {
+      const pa = g.attributes.position.array; let cut = null;
+      for (let t = 0; t < ch.c / 3; t++) { const oid = faceObj[ci][t]; if (oid != null && STEEL_OBJ.has(oid)) { if (!cut) cut = pa.slice(); for (let k = t * 9; k < t * 9 + 9; k++) cut[k] = 0; } }
+      if (cut) m.userData.posCut = { full: g.attributes.position, cut: new THREE.BufferAttribute(cut, 3) };
+    }
     scene.add(m); (groups[ch.ty] || (groups[ch.ty] = [])).push(m);
   });
   status.remove();
@@ -186,7 +193,10 @@ load().then(({ meta, faceObj, groups }) => {
     const st = await loadSteel(); st.root.visible = on; sb.className = on ? 'on' : ''; ub.style.display = on ? '' : 'none';
     if (LB.steel) LB.steel(!on);            // the architect's DAE steel off while the BIM layer is on
     // every DAE face in the steel materials goes, whatever group it was sorted into (top / bottom faces land in slab / ceiling)
-    for (const ty of Object.keys(groups)) groups[ty].forEach(m => { if (m.userData.daeSteel) { m.userData.steelOff = on; m.visible = !on && !hidden.has(ty); } });
+    for (const ty of Object.keys(groups)) groups[ty].forEach(m => {
+      if (m.userData.daeSteel) { m.userData.steelOff = on; m.visible = !on && !hidden.has(ty); }
+      if (m.userData.posCut) { m.geometry.setAttribute('position', on ? m.userData.posCut.cut : m.userData.posCut.full); m.geometry.computeBoundingSphere(); }
+    });
     if (on) info.innerHTML = `<b>เหล็ก BIM (Phase 3)</b><br>${st.d.members.length} ชิ้น + ${st.d.plates.length} เพลท · ${(st.d.total_kg / 1000).toFixed(1)} ตัน<br>คลิกชิ้นเหล็กดูหน้าตัด ความยาว น้ำหนัก utilization`;
   };
   sb.onclick = () => showSteel(!(STEEL && STEEL.root.visible));
