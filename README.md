@@ -7,7 +7,7 @@
 | 1 | Architectural model + viewer `/model/` | done |
 | 2 | Walk mode `/` + 360° + lightmap | walk live, lightmap/360 next |
 | 3 | Steel BIM LOD 400 `/structure/` (calc, shop drawings, BOM, IFC/DXF, clash, web layer) | done, rev E6 (42.9 t, max u 0.89, bar roof joists 5 deg + hidden gutter, PV 33 panels) |
-| 4 | Real steel in walk mode + BOQ | next |
+| 4 | BOQ `/boq/` (Excel ปร.4/ปร.5, 19.47 MB incl. VAT, 26,883 /m2) · real steel in walk mode | BOQ done (preliminary ±15-20 %), walk-mode steel next |
 
 Start every new chat with `design/DESIGN_STATE.md`. Geometry has one source: the SketchUp DAE `design/source/S2000_HQ_lite3.dae` -> `design/tools/import_dae.py` -> `model/`. Steel: `structure/README.md` (`sh structure/tools/run_all.sh`).
 

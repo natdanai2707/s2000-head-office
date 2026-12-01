@@ -17,7 +17,8 @@ Drawings: Studio US Architects PRELIM 3 (30/11/2569), 37 pages. Brief: `S2000-HQ
 - Phase 1 (architectural model, viewer, checks): done.
 - Phase 2 (walk mode): first cut live at https://s2000-hq.vercel.app/. Bot test 20/28 on the SketchUp model (the 8 failures are exterior doors with no step, known). Lightmap + 360° still to do. See design/walk-tools/README.md.
 - Phase 3 (steel BIM LOD 400): done 1 Dec 2026, rev B (sections minimised) same day, see below and `structure/README.md`. Live: https://s2000-hq.vercel.app/structure/ and /model/?steel.
-- Phase 4 (BOQ + real steel in walk mode): next.
+- Phase 4 BOQ (1 Dec 2026): https://s2000-hq.vercel.app/boq/ + boq/out/S2000_HQ_BOQ.xlsx (ปร.4 with live formulas, ปร.5 summary, steel by section, model quantities, sources). Total 19,465,327 THB incl. VAT 7 % (26,883 /m2 on GFA 724 m2), direct cost 14,859,017; preliminary ±15-20 %. Quantities: steel from the Phase 3 BOM, glass / plaster faces / bar cladding / carport sheets from the DAE, rooms floors doors from the PRELIM 3 schedule, RC wings + foundations + MEP + sanitary by ratio [ASSUMED]. Rates: Songkhla Commerce Office Aug 2569 (excl. VAT), labour ว480 (26 Jun 2569), market 2569 with URL, else [ASSUMED] (red in the Excel). Rebuild: `python3 boq/tools/boq.py && python3 boq/tools/export.py`. Personal cloud environment `s2000-head-office` opens yotathai / tpso / moc / cgd for price sources.
+- Phase 4 remaining: real steel in walk mode.
 
 ## Phase 3: steel BIM (1 Dec 2026)
 - Source: every steel member measured on the DAE (`structure/tools/extract_steel.py`, `layout.py`), STOP 1 confirmed by Surf. Single source of truth `structure/model/members.json` (412 members, 78 [ASSUMED]) + `connections.json` (25 types, 507 instances) + `assemblies.json`.
