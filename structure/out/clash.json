@@ -197,7 +197,7 @@
    8.04,
    5.23
   ],
-  "pen_mm": 1946,
+  "pen_mm": 1933,
   "ntri": 5,
   "status": "hard",
   "note": "",
@@ -1190,6 +1190,210 @@
   "fix": "drop ceiling below steel or box out around the member"
  },
  {
+  "steel": "RB1 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   13.65,
+   0.7,
+   6.79
+  ],
+  "pen_mm": 100,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel"
+ },
+ {
+  "steel": "RB1 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   13.65,
+   0.7,
+   6.79
+  ],
+  "pen_mm": 100,
+  "ntri": 2,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel"
+ },
+ {
+  "steel": "RB2 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   0.83,
+   6.79
+  ],
+  "pen_mm": 100,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel"
+ },
+ {
+  "steel": "RB2 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   0.83,
+   6.79
+  ],
+  "pen_mm": 100,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel"
+ },
+ {
+  "steel": "RB3 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   0.83,
+   6.79
+  ],
+  "pen_mm": 100,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel"
+ },
+ {
+  "steel": "RB3 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   0.83,
+   6.79
+  ],
+  "pen_mm": 100,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel"
+ },
+ {
+  "steel": "RB4 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   0.83,
+   6.79
+  ],
+  "pen_mm": 100,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel"
+ },
+ {
+  "steel": "RB4 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   0.83,
+   6.79
+  ],
+  "pen_mm": 100,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel"
+ },
+ {
+  "steel": "RB5 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   0.83,
+   6.79
+  ],
+  "pen_mm": 100,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel"
+ },
+ {
+  "steel": "RB5 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   0.83,
+   6.79
+  ],
+  "pen_mm": 100,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel"
+ },
+ {
+  "steel": "RB6 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "ceiling: SketchUp/group_644 [material_26]",
+  "type": "ceiling",
+  "loc": [
+   18.73,
+   0.83,
+   6.79
+  ],
+  "pen_mm": 100,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel"
+ },
+ {
+  "steel": "RB6 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "slab: SketchUp/group_644 [material]",
+  "type": "slab",
+  "loc": [
+   18.73,
+   0.83,
+   6.79
+  ],
+  "pen_mm": 100,
+  "ntri": 1,
+  "status": "hard",
+  "note": "",
+  "fix": "bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel"
+ },
+ {
   "steel": "BC2-1 (TB1/bc2-1) H-294x200x8x12",
   "kind": "member",
   "mark": "BC2",
@@ -1275,7 +1479,7 @@
   "fix": "wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord"
  },
  {
-  "steel": "PM13 (TB2/pm2) H-150x150x7x10",
+  "steel": "PM13 (TB2/pm1) H-175x175x7.5x11",
   "kind": "member",
   "mark": "PM",
   "arch": "slab: group_426/group_529 [Aluminum_Brushed_5cm_4]",
@@ -1513,6 +1717,40 @@
   "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
  },
  {
+  "steel": "RB1-10 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: Component_368/group_549 [Aluminum_Anodized_Clear_4]",
+  "type": "wall",
+  "loc": [
+   28.87,
+   5.93,
+   5.39
+  ],
+  "pen_mm": 77,
+  "ntri": 10,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
+  "steel": "RB1-10 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: instance_1753/Component_332 [Aluminum_Anodized_Clear_4]",
+  "type": "wall",
+  "loc": [
+   28.87,
+   5.93,
+   5.39
+  ],
+  "pen_mm": 77,
+  "ntri": 10,
+  "status": "hard",
+  "note": "",
+  "fix": "adjust architectural element or member position"
+ },
+ {
   "steel": "CR5-60 PL8x150x150",
   "kind": "plate",
   "mark": "CR5",
@@ -1562,6 +1800,23 @@
   "status": "hard",
   "note": "",
   "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "PM13 (TB2/pm1) H-175x175x7.5x11",
+  "kind": "member",
+  "mark": "PM",
+  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   17.37,
+   6.41,
+   7.0
+  ],
+  "pen_mm": 75,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "wall finish to wrap the truss member (dry lining both sides)"
  },
  {
   "steel": "AE1 (AN1/ae1) H-150x75x5x7",
@@ -1630,23 +1885,6 @@
   "status": "hard",
   "note": "",
   "fix": "adjust architectural element or member position"
- },
- {
-  "steel": "PM13 (TB2/pm2) H-150x150x7x10",
-  "kind": "member",
-  "mark": "PM",
-  "arch": "wall: group_426/group_529 [Aluminum_Brushed_5cm_4]",
-  "type": "wall",
-  "loc": [
-   17.37,
-   6.41,
-   7.0
-  ],
-  "pen_mm": 62,
-  "ntri": 4,
-  "status": "hard",
-  "note": "",
-  "fix": "wall finish to wrap the truss member (dry lining both sides)"
  },
  {
   "steel": "C4-2 (C4-1/c4-1) H-125x125x6.5x9",
@@ -1953,6 +2191,23 @@
   "status": "hard",
   "note": "",
   "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
+ },
+ {
+  "steel": "RB1-10 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "glass: Component_368/group_550 [Glass_Window_Neutral]",
+  "type": "glass",
+  "loc": [
+   28.71,
+   5.94,
+   5.78
+  ],
+  "pen_mm": 31,
+  "ntri": 4,
+  "status": "hard",
+  "note": "",
+  "fix": "move glass line / mullion or cope member: glass must clear steel by 25 mm"
  },
  {
   "steel": "KN2 (KN1/kn1) RHS-75x75x3.2",
@@ -2312,7 +2567,199 @@
   "fix": "adjust architectural element or member position"
  },
  {
-  "steel": "AD2 (AD1/ad1) L-40x40x4",
+  "steel": "RB1 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   1.1,
+   6.63
+  ],
+  "pen_mm": 784,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   1.1,
+   6.63
+  ],
+  "pen_mm": 784,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB2 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   1.1,
+   6.63
+  ],
+  "pen_mm": 784,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB2 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   1.1,
+   6.63
+  ],
+  "pen_mm": 784,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB3 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   1.1,
+   6.63
+  ],
+  "pen_mm": 784,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB3 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   1.1,
+   6.63
+  ],
+  "pen_mm": 784,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB4 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   1.1,
+   6.63
+  ],
+  "pen_mm": 784,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB4 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   1.1,
+   6.63
+  ],
+  "pen_mm": 784,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB5 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   1.1,
+   6.63
+  ],
+  "pen_mm": 784,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB5 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   1.1,
+   6.63
+  ],
+  "pen_mm": 784,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB6 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   1.1,
+   6.63
+  ],
+  "pen_mm": 784,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB6 (RB1/rb1) L-50x50x4",
+  "kind": "member",
+  "mark": "RB",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   1.1,
+   6.63
+  ],
+  "pen_mm": 784,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "AD2 (AD1/ad1) L-75x75x6",
   "kind": "member",
   "mark": "AD",
   "arch": "slab: group_426/group_522 [material_27]",
@@ -2322,13 +2769,13 @@
    7.47,
    3.69
   ],
-  "pen_mm": 307,
+  "pen_mm": 315,
   "ntri": 1,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
  {
-  "steel": "AD2 (AD1/ad1) L-40x40x4",
+  "steel": "AD2 (AD1/ad1) L-75x75x6",
   "kind": "member",
   "mark": "AD",
   "arch": "ceiling: group_426/group_522 [material_27]",
@@ -2338,13 +2785,13 @@
    7.47,
    3.69
   ],
-  "pen_mm": 307,
+  "pen_mm": 315,
   "ntri": 1,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
  {
-  "steel": "AD3 (AD1/ad1) L-40x40x4",
+  "steel": "AD3 (AD1/ad1) L-75x75x6",
   "kind": "member",
   "mark": "AD",
   "arch": "slab: group_426/group_522 [material_27]",
@@ -2354,13 +2801,13 @@
    7.47,
    3.69
   ],
-  "pen_mm": 307,
+  "pen_mm": 315,
   "ntri": 1,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
  {
-  "steel": "AD3 (AD1/ad1) L-40x40x4",
+  "steel": "AD3 (AD1/ad1) L-75x75x6",
   "kind": "member",
   "mark": "AD",
   "arch": "ceiling: group_426/group_522 [material_27]",
@@ -2370,13 +2817,13 @@
    7.47,
    3.69
   ],
-  "pen_mm": 307,
+  "pen_mm": 315,
   "ntri": 1,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
  {
-  "steel": "AD4 (AD1/ad1) L-40x40x4",
+  "steel": "AD4 (AD1/ad1) L-75x75x6",
   "kind": "member",
   "mark": "AD",
   "arch": "slab: group_426/group_522 [material_27]",
@@ -2386,13 +2833,13 @@
    7.15,
    3.69
   ],
-  "pen_mm": 307,
+  "pen_mm": 315,
   "ntri": 2,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
  {
-  "steel": "AD4 (AD1/ad1) L-40x40x4",
+  "steel": "AD4 (AD1/ad1) L-75x75x6",
   "kind": "member",
   "mark": "AD",
   "arch": "ceiling: group_426/group_522 [material_27]",
@@ -2402,7 +2849,7 @@
    7.15,
    3.69
   ],
-  "pen_mm": 307,
+  "pen_mm": 315,
   "ntri": 2,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
@@ -3224,6 +3671,502 @@
   "note": "column hidden in the existing wall (G14)"
  },
  {
+  "steel": "RJ1 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   6.63
+  ],
+  "pen_mm": 88,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ1 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   6.78
+  ],
+  "pen_mm": 88,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ3 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   6.63
+  ],
+  "pen_mm": 88,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ3 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   6.78
+  ],
+  "pen_mm": 88,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ5 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   6.63
+  ],
+  "pen_mm": 88,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ5 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   6.78
+  ],
+  "pen_mm": 88,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ7 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.54
+  ],
+  "pen_mm": 88,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ7 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   11.96,
+   4.03,
+   6.67
+  ],
+  "pen_mm": 88,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ9 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.54
+  ],
+  "pen_mm": 88,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ9 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   11.96,
+   4.03,
+   6.67
+  ],
+  "pen_mm": 88,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ9 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_646 [Metal_Pattern_B_bmp_5cm]",
+  "type": "wall",
+  "loc": [
+   12.43,
+   5.91,
+   6.54
+  ],
+  "pen_mm": 88,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ10 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.54
+  ],
+  "pen_mm": 88,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ10 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   11.96,
+   4.03,
+   6.67
+  ],
+  "pen_mm": 88,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ10 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_646 [Metal_Pattern_B_bmp_5cm]",
+  "type": "wall",
+  "loc": [
+   12.43,
+   5.91,
+   6.54
+  ],
+  "pen_mm": 88,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ11 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 88,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ11 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   15.34,
+   2.17,
+   6.82
+  ],
+  "pen_mm": 88,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ11 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_646 [Metal_Pattern_B_bmp_5cm]",
+  "type": "wall",
+  "loc": [
+   13.24,
+   5.91,
+   6.51
+  ],
+  "pen_mm": 88,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ12 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 88,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ12 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   15.34,
+   2.17,
+   6.82
+  ],
+  "pen_mm": 88,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ12 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_646 [Metal_Pattern_B_bmp_5cm]",
+  "type": "wall",
+  "loc": [
+   14.06,
+   5.9,
+   6.51
+  ],
+  "pen_mm": 88,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ13 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 88,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ13 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   15.34,
+   2.17,
+   6.82
+  ],
+  "pen_mm": 88,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ13 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_646 [Metal_Pattern_B_bmp_5cm]",
+  "type": "wall",
+  "loc": [
+   14.87,
+   5.91,
+   6.54
+  ],
+  "pen_mm": 88,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ15 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 88,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ15 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   15.34,
+   2.17,
+   6.82
+  ],
+  "pen_mm": 88,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ17 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 88,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ17 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   6.76
+  ],
+  "pen_mm": 88,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ19 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 88,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ19 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   6.76
+  ],
+  "pen_mm": 88,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ21 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 88,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ21 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   6.76
+  ],
+  "pen_mm": 88,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
   "steel": "RB1-1 PL8x150x150",
   "kind": "plate",
   "mark": "RB1",
@@ -3232,12 +4175,12 @@
   "loc": [
    3.48,
    0.43,
-   7.18
+   6.93
   ],
-  "pen_mm": 76,
+  "pen_mm": 77,
   "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-1 PL8x150x150",
@@ -3248,28 +4191,12 @@
   "loc": [
    3.48,
    0.43,
-   7.18
+   6.93
   ],
-  "pen_mm": 76,
+  "pen_mm": 77,
   "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RB1-3 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   0.43,
-   5.56,
-   7.09
-  ],
-  "pen_mm": 76,
-  "ntri": 5,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-3 PL8x150x150",
@@ -3278,14 +4205,222 @@
   "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
   "type": "wall",
   "loc": [
-   0.43,
-   5.56,
-   7.09
+   -1.6,
+   5.08,
+   6.47
+  ],
+  "pen_mm": 77,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-10 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   28.9,
+   5.08,
+   6.47
+  ],
+  "pen_mm": 77,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ2 (RJ2/rj2) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   6.63
   ],
   "pen_mm": 76,
-  "ntri": 5,
+  "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ2 (RJ2/rj2) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   3.1,
+   6.78
+  ],
+  "pen_mm": 76,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ6 (RJ2/rj2) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.54
+  ],
+  "pen_mm": 76,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ6 (RJ2/rj2) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   11.96,
+   4.03,
+   6.67
+  ],
+  "pen_mm": 76,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ16 (RJ2/rj2) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 76,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ16 (RJ2/rj2) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   6.76
+  ],
+  "pen_mm": 76,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ20 (RJ2/rj2) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 76,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ20 (RJ2/rj2) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   6.76
+  ],
+  "pen_mm": 76,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "AD1 (AD1/ad1) L-75x75x6",
+  "kind": "member",
+  "mark": "AD",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   20.78,
+   8.0,
+   5.37
+  ],
+  "pen_mm": 75,
+  "ntri": 3,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AD2 (AD1/ad1) L-75x75x6",
+  "kind": "member",
+  "mark": "AD",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   23.93,
+   8.0,
+   4.66
+  ],
+  "pen_mm": 75,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AD3 (AD1/ad1) L-75x75x6",
+  "kind": "member",
+  "mark": "AD",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   23.93,
+   8.0,
+   4.66
+  ],
+  "pen_mm": 75,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AD4 (AD1/ad1) L-75x75x6",
+  "kind": "member",
+  "mark": "AD",
+  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
+  "type": "wall",
+  "loc": [
+   23.93,
+   8.0,
+   4.66
+  ],
+  "pen_mm": 75,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
  {
   "steel": "RB1-4 PL8x150x150",
@@ -3296,12 +4431,12 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 74,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-4 PL8x150x150",
@@ -3312,12 +4447,12 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 74,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-5 PL8x150x150",
@@ -3328,12 +4463,12 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 74,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-5 PL8x150x150",
@@ -3344,12 +4479,12 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 74,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-8 PL8x150x150",
@@ -3358,14 +4493,14 @@
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    0.3,
-   7.18
+   7.06
   ],
   "pen_mm": 74,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-8 PL8x150x150",
@@ -3374,14 +4509,14 @@
   "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    0.3,
-   7.18
+   7.06
   ],
   "pen_mm": 74,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-9 PL8x150x150",
@@ -3390,14 +4525,14 @@
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    0.3,
-   7.18
+   7.06
   ],
   "pen_mm": 74,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-9 PL8x150x150",
@@ -3406,14 +4541,14 @@
   "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    0.3,
-   7.18
+   7.06
   ],
   "pen_mm": 74,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-12 PL8x150x150",
@@ -3424,12 +4559,12 @@
   "loc": [
    23.82,
    0.43,
-   7.37
+   6.99
   ],
   "pen_mm": 74,
   "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-12 PL8x150x150",
@@ -3440,12 +4575,28 @@
   "loc": [
    23.82,
    0.43,
-   7.37
+   6.99
   ],
   "pen_mm": 74,
   "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-2 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.54
+  ],
+  "pen_mm": 73,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-2 PL8x150x150",
@@ -3454,30 +4605,62 @@
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   8.57,
+   13.65,
    5.9,
-   7.18
+   6.54
   ],
   "pen_mm": 73,
-  "ntri": 1,
+  "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "RB1-2 PL8x150x150",
+  "steel": "RB1-3 PL8x150x150",
   "kind": "plate",
   "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "arch": "wall: SketchUp/group_644 [material_26]",
   "type": "wall",
   "loc": [
    8.57,
    5.9,
-   7.18
+   6.63
   ],
   "pen_mm": 73,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-3 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   1.79,
+   5.36,
+   6.52
+  ],
+  "pen_mm": 73,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RB1-6 PL8x150x150",
+  "kind": "plate",
+  "mark": "RB1",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 73,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-6 PL8x150x150",
@@ -3486,30 +4669,30 @@
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    5.9,
-   7.18
+   6.46
   ],
   "pen_mm": 73,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "RB1-6 PL8x150x150",
+  "steel": "RB1-7 PL8x150x150",
   "kind": "plate",
   "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "arch": "wall: SketchUp/group_644 [material_26]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    5.9,
-   7.18
+   6.46
   ],
   "pen_mm": 73,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-7 PL8x150x150",
@@ -3518,30 +4701,30 @@
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    5.9,
-   7.18
+   6.46
   ],
   "pen_mm": 73,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "RB1-7 PL8x150x150",
+  "steel": "RB1-10 PL8x150x150",
   "kind": "plate",
   "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "arch": "wall: SketchUp/group_644 [material_26]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    5.9,
-   7.18
+   6.46
   ],
   "pen_mm": 73,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-10 PL8x150x150",
@@ -3550,30 +4733,30 @@
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   26.87,
-   5.56,
-   7.16
+   25.51,
+   5.36,
+   6.47
   ],
   "pen_mm": 73,
-  "ntri": 5,
+  "ntri": 3,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "RB1-10 PL8x150x150",
+  "steel": "RB1-11 PL8x150x150",
   "kind": "plate",
   "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "arch": "wall: SketchUp/group_644 [material_26]",
   "type": "wall",
   "loc": [
-   26.87,
-   5.56,
-   7.16
+   18.73,
+   5.9,
+   6.46
   ],
   "pen_mm": 73,
-  "ntri": 5,
+  "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "RB1-11 PL8x150x150",
@@ -3582,30 +4765,14 @@
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    5.9,
-   7.18
+   6.46
   ],
   "pen_mm": 73,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RB1-11 PL8x150x150",
-  "kind": "plate",
-  "mark": "RB1",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 73,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "AE1 (AN1/ae1) H-150x75x5x7",
@@ -3620,70 +4787,6 @@
   ],
   "pen_mm": 66,
   "ntri": 2,
-  "status": "expected",
-  "note": "annex frame inside the annex cladding / floor build-up (G6)"
- },
- {
-  "steel": "AD1 (AD1/ad1) L-40x40x4",
-  "kind": "member",
-  "mark": "AD",
-  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
-  "type": "wall",
-  "loc": [
-   20.84,
-   8.0,
-   5.79
-  ],
-  "pen_mm": 60,
-  "ntri": 1,
-  "status": "expected",
-  "note": "annex frame inside the annex cladding / floor build-up (G6)"
- },
- {
-  "steel": "AD2 (AD1/ad1) L-40x40x4",
-  "kind": "member",
-  "mark": "AD",
-  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
-  "type": "wall",
-  "loc": [
-   23.93,
-   8.0,
-   4.66
-  ],
-  "pen_mm": 60,
-  "ntri": 1,
-  "status": "expected",
-  "note": "annex frame inside the annex cladding / floor build-up (G6)"
- },
- {
-  "steel": "AD3 (AD1/ad1) L-40x40x4",
-  "kind": "member",
-  "mark": "AD",
-  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
-  "type": "wall",
-  "loc": [
-   23.93,
-   8.0,
-   4.66
-  ],
-  "pen_mm": 60,
-  "ntri": 1,
-  "status": "expected",
-  "note": "annex frame inside the annex cladding / floor build-up (G6)"
- },
- {
-  "steel": "AD4 (AD1/ad1) L-40x40x4",
-  "kind": "member",
-  "mark": "AD",
-  "arch": "wall: group_426/group_526 [Aluminum_Brushed_5cm_4]",
-  "type": "wall",
-  "loc": [
-   23.93,
-   8.0,
-   4.66
-  ],
-  "pen_mm": 60,
-  "ntri": 1,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
@@ -3704,676 +4807,132 @@
   "note": "column hidden in the existing wall (G14)"
  },
  {
-  "steel": "FP2-2 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
+  "steel": "RJ4 (RJ3/rj3) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   6.63
+  ],
+  "pen_mm": 50,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ4 (RJ3/rj3) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
    8.57,
-   5.9,
-   7.18
+   3.1,
+   6.78
   ],
-  "pen_mm": 48,
-  "ntri": 1,
+  "pen_mm": 50,
+  "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "FP2-2 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-4 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-4 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-6 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-6 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-8 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-8 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-10 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-10 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-12 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-12 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-14 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-14 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-16 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-16 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-18 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-18 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-20 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-20 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-22 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-22 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-24 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-24 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-26 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-26 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-28 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-28 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-30 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-30 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   5.9,
-   7.18
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-32 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
+  "steel": "RJ8 (RJ3/rj3) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
   "type": "wall",
   "loc": [
    13.65,
    5.9,
-   7.37
+   6.54
   ],
-  "pen_mm": 48,
+  "pen_mm": 50,
   "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "FP2-32 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "steel": "RJ8 (RJ3/rj3) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   13.65,
-   5.9,
-   7.37
+   11.96,
+   4.03,
+   6.67
   ],
-  "pen_mm": 48,
+  "pen_mm": 50,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ14 (RJ3/rj3) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 50,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ14 (RJ3/rj3) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   15.34,
+   2.17,
+   6.82
+  ],
+  "pen_mm": 50,
+  "ntri": 3,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ18 (RJ3/rj3) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 50,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ18 (RJ3/rj3) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   3.1,
+   6.76
+  ],
+  "pen_mm": 50,
   "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-34 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.57
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-34 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.57
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-36 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.57
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-36 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.57
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-38 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.57
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-38 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.57
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-40 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.57
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-40 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.57
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-42 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.57
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-42 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   5.9,
-   7.57
-  ],
-  "pen_mm": 48,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-1 PL10x196x64",
@@ -4384,12 +4943,12 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-1 PL10x196x64",
@@ -4400,12 +4959,44 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-2 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-2 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-3 PL10x196x64",
@@ -4416,12 +5007,12 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-3 PL10x196x64",
@@ -4432,12 +5023,44 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-4 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-4 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-5 PL10x196x64",
@@ -4448,12 +5071,12 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-5 PL10x196x64",
@@ -4464,12 +5087,44 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-6 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-6 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-7 PL10x196x64",
@@ -4480,12 +5135,12 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-7 PL10x196x64",
@@ -4496,12 +5151,44 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-8 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-8 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-9 PL10x196x64",
@@ -4512,12 +5199,12 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-9 PL10x196x64",
@@ -4528,12 +5215,44 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-10 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-10 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-11 PL10x196x64",
@@ -4544,12 +5263,12 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-11 PL10x196x64",
@@ -4560,12 +5279,44 @@
   "loc": [
    8.57,
    0.3,
-   7.18
+   6.93
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-12 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 47,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-12 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 47,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-13 PL10x196x64",
@@ -4574,14 +5325,14 @@
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   8.57,
+   13.65,
    0.3,
-   7.18
+   6.99
   ],
   "pen_mm": 47,
-  "ntri": 1,
+  "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-13 PL10x196x64",
@@ -4590,14 +5341,46 @@
   "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
   "type": "wall",
   "loc": [
-   8.57,
+   13.65,
    0.3,
-   7.18
+   6.99
   ],
   "pen_mm": 47,
-  "ntri": 1,
+  "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-14 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 47,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-14 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 47,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-15 PL10x196x64",
@@ -4606,14 +5389,14 @@
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    0.3,
-   7.18
+   7.06
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-15 PL10x196x64",
@@ -4622,14 +5405,46 @@
   "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    0.3,
-   7.18
+   7.06
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-16 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.06
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-16 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.06
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-17 PL10x196x64",
@@ -4638,14 +5453,14 @@
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    0.3,
-   7.18
+   7.06
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-17 PL10x196x64",
@@ -4654,14 +5469,46 @@
   "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    0.3,
-   7.18
+   7.06
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-18 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.06
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-18 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.06
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-19 PL10x196x64",
@@ -4670,14 +5517,14 @@
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    0.3,
-   7.18
+   7.06
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-19 PL10x196x64",
@@ -4686,14 +5533,46 @@
   "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    0.3,
-   7.18
+   7.06
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-20 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.06
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "FP2-20 PL10x196x64",
+  "kind": "plate",
+  "mark": "FP2",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.06
+  ],
+  "pen_mm": 47,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-21 PL10x196x64",
@@ -4702,14 +5581,14 @@
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
-   8.57,
+   18.73,
    0.3,
-   7.18
+   7.06
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP2-21 PL10x196x64",
@@ -4718,334 +5597,14 @@
   "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
   "type": "wall",
   "loc": [
-   8.57,
-   0.3,
-   7.18
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-23 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   0.3,
-   7.18
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-23 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   0.3,
-   7.18
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-25 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   0.3,
-   7.18
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-25 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   0.3,
-   7.18
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-27 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   0.3,
-   7.18
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-27 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   0.3,
-   7.18
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-29 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   0.3,
-   7.18
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-29 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   0.3,
-   7.18
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-31 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   0.3,
-   7.37
-  ],
-  "pen_mm": 47,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-31 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   13.65,
-   0.3,
-   7.37
-  ],
-  "pen_mm": 47,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-33 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
    18.73,
    0.3,
-   7.57
+   7.06
   ],
   "pen_mm": 47,
   "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-33 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.57
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-35 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.57
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-35 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.57
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-37 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.57
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-37 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.57
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-39 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.57
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-39 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.57
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-41 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.57
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "FP2-41 PL10x196x64",
-  "kind": "plate",
-  "mark": "FP2",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   0.3,
-   7.57
-  ],
-  "pen_mm": 47,
-  "ntri": 1,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "FP3-3 PL10x200x200",
@@ -5544,6 +6103,342 @@
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
  {
+  "steel": "RJ1 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ2 (RJ2/rj2) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ3 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ4 (RJ3/rj3) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ5 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ6 (RJ2/rj2) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ7 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ8 (RJ3/rj3) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ9 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ10 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   0.3,
+   6.93
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ11 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 39,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ12 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 39,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ13 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 39,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ14 (RJ3/rj3) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 39,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ15 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   0.3,
+   6.99
+  ],
+  "pen_mm": 39,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ16 (RJ2/rj2) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.06
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ17 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.06
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ18 (RJ3/rj3) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.06
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ19 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.06
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ20 (RJ2/rj2) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.06
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "RJ21 (RJ1/rj1) H-100x100x6x8",
+  "kind": "member",
+  "mark": "RJ",
+  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   0.3,
+   7.06
+  ],
+  "pen_mm": 39,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
   "steel": "AB3 (AN1/ab1) H-150x75x5x7",
   "kind": "member",
   "mark": "AB",
@@ -5592,676 +6487,132 @@
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
  {
-  "steel": "RJ1 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
+  "steel": "HG3-2 PL10x188x150",
+  "kind": "plate",
+  "mark": "HG3",
+  "arch": "wall: SketchUp/group_644 [material_26]",
   "type": "wall",
   "loc": [
-   8.57,
-   3.1,
-   7.18
+   13.65,
+   5.9,
+   6.54
   ],
-  "pen_mm": 35,
+  "pen_mm": 36,
   "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "RJ1 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ2 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ2 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ3 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ3 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ4 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ4 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ5 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ5 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ6 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ6 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ7 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ7 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ8 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ8 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ9 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ9 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ10 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ10 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ11 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ11 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ12 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ12 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ13 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ13 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ14 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ14 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   8.57,
-   3.1,
-   7.18
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ15 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
+  "steel": "HG3-2 PL10x188x150",
+  "kind": "plate",
+  "mark": "HG3",
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
    13.65,
-   3.1,
-   7.37
+   5.9,
+   6.54
   ],
-  "pen_mm": 35,
-  "ntri": 4,
+  "pen_mm": 36,
+  "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "RJ15 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "steel": "HG3-4 PL10x188x150",
+  "kind": "plate",
+  "mark": "HG3",
+  "arch": "wall: SketchUp/group_644 [material_26]",
   "type": "wall",
   "loc": [
    13.65,
-   3.1,
-   7.37
+   5.9,
+   6.54
   ],
-  "pen_mm": 35,
-  "ntri": 4,
+  "pen_mm": 36,
+  "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "RJ16 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
+  "steel": "HG3-4 PL10x188x150",
+  "kind": "plate",
+  "mark": "HG3",
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
    13.65,
-   3.1,
-   7.37
+   5.9,
+   6.54
   ],
-  "pen_mm": 35,
-  "ntri": 4,
+  "pen_mm": 36,
+  "ntri": 2,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "RJ16 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "steel": "HG3-5 PL10x188x150",
+  "kind": "plate",
+  "mark": "HG3",
+  "arch": "wall: SketchUp/group_644 [material_26]",
   "type": "wall",
   "loc": [
-   13.65,
-   3.1,
-   7.37
+   18.73,
+   5.9,
+   6.46
   ],
-  "pen_mm": 35,
-  "ntri": 4,
+  "pen_mm": 36,
+  "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "RJ17 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
+  "steel": "HG3-5 PL10x188x150",
+  "kind": "plate",
+  "mark": "HG3",
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
    18.73,
-   3.1,
-   7.57
+   5.9,
+   6.46
   ],
-  "pen_mm": 35,
-  "ntri": 2,
+  "pen_mm": 36,
+  "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "RJ17 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
+  "steel": "HG3-7 PL10x188x150",
+  "kind": "plate",
+  "mark": "HG3",
+  "arch": "wall: SketchUp/group_644 [material_26]",
   "type": "wall",
   "loc": [
    18.73,
-   3.1,
-   7.57
+   5.9,
+   6.46
   ],
-  "pen_mm": 35,
-  "ntri": 2,
+  "pen_mm": 36,
+  "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
-  "steel": "RJ18 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
+  "steel": "HG3-7 PL10x188x150",
+  "kind": "plate",
+  "mark": "HG3",
   "arch": "wall: SketchUp/group_644 [material]",
   "type": "wall",
   "loc": [
    18.73,
-   3.1,
-   7.57
+   5.9,
+   6.46
   ],
-  "pen_mm": 35,
-  "ntri": 2,
+  "pen_mm": 36,
+  "ntri": 1,
   "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ18 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   3.1,
-   7.57
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ19 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   3.1,
-   7.57
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ19 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   3.1,
-   7.57
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ20 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   3.1,
-   7.57
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ20 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   3.1,
-   7.57
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ21 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [material]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   3.1,
-   7.57
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
- },
- {
-  "steel": "RJ21 (RJ1/rj1) H-100x100x6x8",
-  "kind": "member",
-  "mark": "RJ",
-  "arch": "wall: SketchUp/group_644 [Aluminum_Brushed_5cm_3]",
-  "type": "wall",
-  "loc": [
-   18.73,
-   3.1,
-   7.57
-  ],
-  "pen_mm": 35,
-  "ntri": 2,
-  "status": "expected",
-  "note": "bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)"
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "AD1-2 PL8x150x150",
@@ -6360,103 +6711,7 @@
   "note": "column inside wall / column cladding"
  },
  {
-  "steel": "AD1-4 PL8x150x150",
-  "kind": "plate",
-  "mark": "AD1",
-  "arch": "slab: group_426/group_522 [material_27]",
-  "type": "slab",
-  "loc": [
-   20.79,
-   7.47,
-   3.69
-  ],
-  "pen_mm": 12,
-  "ntri": 1,
-  "status": "expected",
-  "note": "annex frame inside the annex cladding / floor build-up (G6)"
- },
- {
-  "steel": "AD1-4 PL8x150x150",
-  "kind": "plate",
-  "mark": "AD1",
-  "arch": "ceiling: group_426/group_522 [material_27]",
-  "type": "ceiling",
-  "loc": [
-   20.79,
-   7.47,
-   3.69
-  ],
-  "pen_mm": 12,
-  "ntri": 1,
-  "status": "expected",
-  "note": "annex frame inside the annex cladding / floor build-up (G6)"
- },
- {
-  "steel": "AD1-6 PL8x150x150",
-  "kind": "plate",
-  "mark": "AD1",
-  "arch": "slab: group_426/group_522 [material_27]",
-  "type": "slab",
-  "loc": [
-   20.79,
-   7.47,
-   3.69
-  ],
-  "pen_mm": 12,
-  "ntri": 1,
-  "status": "expected",
-  "note": "annex frame inside the annex cladding / floor build-up (G6)"
- },
- {
-  "steel": "AD1-6 PL8x150x150",
-  "kind": "plate",
-  "mark": "AD1",
-  "arch": "ceiling: group_426/group_522 [material_27]",
-  "type": "ceiling",
-  "loc": [
-   20.79,
-   7.47,
-   3.69
-  ],
-  "pen_mm": 12,
-  "ntri": 1,
-  "status": "expected",
-  "note": "annex frame inside the annex cladding / floor build-up (G6)"
- },
- {
-  "steel": "AD1-8 PL8x150x150",
-  "kind": "plate",
-  "mark": "AD1",
-  "arch": "slab: group_426/group_522 [material_27]",
-  "type": "slab",
-  "loc": [
-   20.79,
-   7.47,
-   3.69
-  ],
-  "pen_mm": 12,
-  "ntri": 1,
-  "status": "expected",
-  "note": "annex frame inside the annex cladding / floor build-up (G6)"
- },
- {
-  "steel": "AD1-8 PL8x150x150",
-  "kind": "plate",
-  "mark": "AD1",
-  "arch": "ceiling: group_426/group_522 [material_27]",
-  "type": "ceiling",
-  "loc": [
-   20.79,
-   7.47,
-   3.69
-  ],
-  "pen_mm": 12,
-  "ntri": 1,
-  "status": "expected",
-  "note": "annex frame inside the annex cladding / floor build-up (G6)"
- },
- {
-  "steel": "AD1 (AD1/ad1) L-40x40x4",
+  "steel": "AD1 (AD1/ad1) L-75x75x6",
   "kind": "member",
   "mark": "AD",
   "arch": "slab: group_426/group_526 [Aluminum_Brushed_5cm_4]",
@@ -6466,13 +6721,13 @@
    8.07,
    3.39
   ],
-  "pen_mm": 7,
+  "pen_mm": 15,
   "ntri": 1,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
  {
-  "steel": "AD2 (AD1/ad1) L-40x40x4",
+  "steel": "AD2 (AD1/ad1) L-75x75x6",
   "kind": "member",
   "mark": "AD",
   "arch": "slab: group_426/group_526 [Aluminum_Brushed_5cm_4]",
@@ -6482,13 +6737,13 @@
    8.05,
    3.39
   ],
-  "pen_mm": 7,
+  "pen_mm": 15,
   "ntri": 2,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
  {
-  "steel": "AD3 (AD1/ad1) L-40x40x4",
+  "steel": "AD3 (AD1/ad1) L-75x75x6",
   "kind": "member",
   "mark": "AD",
   "arch": "slab: group_426/group_526 [Aluminum_Brushed_5cm_4]",
@@ -6498,13 +6753,13 @@
    8.03,
    3.39
   ],
-  "pen_mm": 7,
+  "pen_mm": 15,
   "ntri": 1,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
  },
  {
-  "steel": "AD4 (AD1/ad1) L-40x40x4",
+  "steel": "AD4 (AD1/ad1) L-75x75x6",
   "kind": "member",
   "mark": "AD",
   "arch": "slab: group_426/group_526 [Aluminum_Brushed_5cm_4]",
@@ -6514,10 +6769,298 @@
    8.03,
    3.39
   ],
-  "pen_mm": 7,
+  "pen_mm": 15,
   "ntri": 1,
   "status": "expected",
   "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AD1-4 PL8x150x150",
+  "kind": "plate",
+  "mark": "AD1",
+  "arch": "slab: group_426/group_522 [material_27]",
+  "type": "slab",
+  "loc": [
+   20.79,
+   7.47,
+   3.69
+  ],
+  "pen_mm": 12,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AD1-4 PL8x150x150",
+  "kind": "plate",
+  "mark": "AD1",
+  "arch": "ceiling: group_426/group_522 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   20.79,
+   7.47,
+   3.69
+  ],
+  "pen_mm": 12,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AD1-6 PL8x150x150",
+  "kind": "plate",
+  "mark": "AD1",
+  "arch": "slab: group_426/group_522 [material_27]",
+  "type": "slab",
+  "loc": [
+   20.79,
+   7.47,
+   3.69
+  ],
+  "pen_mm": 12,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AD1-6 PL8x150x150",
+  "kind": "plate",
+  "mark": "AD1",
+  "arch": "ceiling: group_426/group_522 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   20.79,
+   7.47,
+   3.69
+  ],
+  "pen_mm": 12,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AD1-8 PL8x150x150",
+  "kind": "plate",
+  "mark": "AD1",
+  "arch": "slab: group_426/group_522 [material_27]",
+  "type": "slab",
+  "loc": [
+   20.79,
+   7.47,
+   3.69
+  ],
+  "pen_mm": 12,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "AD1-8 PL8x150x150",
+  "kind": "plate",
+  "mark": "AD1",
+  "arch": "ceiling: group_426/group_522 [material_27]",
+  "type": "ceiling",
+  "loc": [
+   20.79,
+   7.47,
+   3.69
+  ],
+  "pen_mm": 12,
+  "ntri": 1,
+  "status": "expected",
+  "note": "annex frame inside the annex cladding / floor build-up (G6)"
+ },
+ {
+  "steel": "HG3-1 PL10x162x150",
+  "kind": "plate",
+  "mark": "HG3",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   6.63
+  ],
+  "pen_mm": 10,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "HG3-1 PL10x162x150",
+  "kind": "plate",
+  "mark": "HG3",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   8.57,
+   5.9,
+   6.63
+  ],
+  "pen_mm": 10,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "HG3-3 PL10x162x150",
+  "kind": "plate",
+  "mark": "HG3",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.54
+  ],
+  "pen_mm": 10,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "HG3-3 PL10x162x150",
+  "kind": "plate",
+  "mark": "HG3",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.9,
+   6.54
+  ],
+  "pen_mm": 10,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "HG3-6 PL10x162x150",
+  "kind": "plate",
+  "mark": "HG3",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 10,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "HG3-6 PL10x162x150",
+  "kind": "plate",
+  "mark": "HG3",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 10,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "HG3-8 PL10x162x150",
+  "kind": "plate",
+  "mark": "HG3",
+  "arch": "wall: SketchUp/group_644 [material_26]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 10,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "HG3-8 PL10x162x150",
+  "kind": "plate",
+  "mark": "HG3",
+  "arch": "wall: SketchUp/group_644 [material]",
+  "type": "wall",
+  "loc": [
+   18.73,
+   5.9,
+   6.46
+  ],
+  "pen_mm": 10,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "HG2-5 PL10x100x150",
+  "kind": "plate",
+  "mark": "HG2",
+  "arch": "wall: SketchUp/group_646 [Metal_Pattern_B_bmp_5cm]",
+  "type": "wall",
+  "loc": [
+   12.43,
+   5.91,
+   6.62
+  ],
+  "pen_mm": 8,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "HG2-6 PL10x100x150",
+  "kind": "plate",
+  "mark": "HG2",
+  "arch": "wall: SketchUp/group_646 [Metal_Pattern_B_bmp_5cm]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.91,
+   6.54
+  ],
+  "pen_mm": 8,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "HG2-7 PL10x100x150",
+  "kind": "plate",
+  "mark": "HG2",
+  "arch": "wall: SketchUp/group_646 [Metal_Pattern_B_bmp_5cm]",
+  "type": "wall",
+  "loc": [
+   13.65,
+   5.91,
+   6.54
+  ],
+  "pen_mm": 8,
+  "ntri": 2,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
+ },
+ {
+  "steel": "HG2-8 PL10x100x150",
+  "kind": "plate",
+  "mark": "HG2",
+  "arch": "wall: SketchUp/group_646 [Metal_Pattern_B_bmp_5cm]",
+  "type": "wall",
+  "loc": [
+   14.87,
+   5.91,
+   6.45
+  ],
+  "pen_mm": 8,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "C4-1 (C4-1/c4-1) H-125x125x6.5x9",
@@ -6550,6 +7093,22 @@
   "ntri": 4,
   "status": "expected",
   "note": "column hidden in the existing wall (G14)"
+ },
+ {
+  "steel": "HG2-9 PL10x100x150",
+  "kind": "plate",
+  "mark": "HG2",
+  "arch": "wall: SketchUp/group_646 [Metal_Pattern_B_bmp_5cm]",
+  "type": "wall",
+  "loc": [
+   14.87,
+   5.91,
+   6.45
+  ],
+  "pen_mm": 7,
+  "ntri": 1,
+  "status": "expected",
+  "note": "bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)"
  },
  {
   "steel": "BP2-1 PL20x560x560",

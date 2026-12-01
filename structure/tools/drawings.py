@@ -405,7 +405,7 @@ def conn_detail(fig, bg, x, y, tp, wmm=125, hmm=78):
                                            fontsize=3.8, color='#92400e', arrowprops=dict(arrowstyle='-', lw=0.2, color='#92400e'), annotation_clip=False)
         ax.set_xlim(c[i] - R, c[i] + R); ax.set_ylim(c[j] - R, c[j] + R)
         bg.text(x + 2 + k * (wmm / 2), y + 2 + 2 * R * 1000 / sc + 1, f"{'ELEVATION' if k == 0 else 'PLAN / SIDE'} ({vw}) 1:{sc}", fontsize=4.2)
-types_order = [t for t in ['BP1', 'PB1', 'CC1', 'TN1', 'SP1', 'FP1', 'FP2', 'RE1', 'FP4', 'FP3', 'EV1', 'AD1', 'RB1', 'BP2', 'BP3', 'KP1', 'KP2', 'KP3', 'CR1', 'CR2', 'CR3', 'CR4', 'CR5', 'CR6', 'CR7', 'CR8', 'CR9', 'CR10', 'CR11', 'CR12', 'RT1', 'SS1', 'SS2', 'MS1'] if t in C['types']]
+types_order = [t for t in ['BP1', 'PB1', 'CC1', 'TN1', 'SP1', 'FP1', 'FP2', 'RE1', 'FP4', 'FP3', 'EV1', 'AD1', 'RB1', 'BP2', 'BP3', 'KP1', 'KP2', 'KP3', 'CR1', 'CR2', 'CR3', 'CR4', 'CR5', 'CR6', 'CR7', 'CR8', 'CR9', 'CR10', 'CR11', 'CR12', 'HG1', 'HG2', 'HG3', 'SS1', 'SS2', 'MS1'] if t in C['types']]
 for s_i in range(0, len(types_order), 6):
     fig, bg = sheet(f'S-6{s_i // 6 + 1:02d}', 'CONNECTION DETAILS', 'as noted')
     for k, tp in enumerate(types_order[s_i:s_i + 6]):

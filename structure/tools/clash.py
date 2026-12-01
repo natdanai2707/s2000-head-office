@@ -64,8 +64,8 @@ def expected(b, ty, obj, mat):
     if b['mark'] in ('BP1', 'BP2', 'BP3', 'MS1', 'SS1') and ty in ('slab', 'ceiling', 'wall'): return 'base plate on / anchored into the slab or footing'
     if b['mark'] in ('KC',) and ty in ('slab', 'ceiling'): return 'column through paving to footing'
     if b['mark'] == 'PB1': return 'bearing on the RC pier'
-    if b['mark'] in ('RJ', 'FP2', 'RB1', 'RB', 'RU', 'RT', 'RT1') and 'group_644' in obj and ty == 'wall':
-        return 'bar roof box closure (y 0.30 / 5.90, inside the ring): flashing cut around the joists and gussets (roof lifted onto the joists, Surf 1 Dec 2026)'
+    if b['mark'] in ('RJ', 'FP2', 'RB1', 'RB', 'RU', 'HG', 'HG2', 'HG3') and ('group_644' in obj or 'group_646' in obj) and ty == 'wall':
+        return 'bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)'
     if b['mark'] in ('AB', 'AE', 'AP', 'AD', 'AD1', 'FP3', 'FP4') and any(g in obj for g in ('group_52', 'group_643', 'group_360')): return 'annex frame inside the annex cladding / floor build-up (G6)'
     if b['mark'] in ('C4', 'BP1', 'CC1') and any(g in obj for g in ('group_275', 'group_230', 'group_387', 'group_393')): return 'column hidden in the existing wall (G14)'
     return None
@@ -90,7 +90,7 @@ st = collections.Counter(r['status'] for r in rows)
 # group hard/soft by (arch type, steel mark) for the summary table
 def fix(r):
     t, mk = r['type'], r['mark']
-    if 'group_644' in r['arch']: return 'bar roof (lifted +0.76 onto the joists): adjust the roof box / closure to clear the steel'
+    if 'group_644' in r['arch']: return 'bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel'
     if 'Metal1' in r['arch'] or 'LED' in r['arch'] or 'cable' in r['arch']: return 'light fitting / cable tray: hang below the steel (MEP coordination)'
     if any(g in r['arch'] for g in ('group_230', 'group_275', 'group_392', 'group_649')): return 'wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord'
     if t == 'glass': return 'move glass line / mullion or cope member: glass must clear steel by 25 mm'

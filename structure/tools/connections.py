@@ -108,13 +108,6 @@ for m in M:
     if m['mark'] == 'EC':
         x, y, z = m['a']
         inst('BP3', [m['id']], [x, y, z], [plate([x, y, z - 0.008], X, Y, 250, 250, 16, 'BP-250')] + bolts([x, y, z - 0.10], X, Y, Z, 2, 2, 170, 170, 16, 200, '8.8', 'AB') + [weld(6, 600)])
-# RT1: bar roof stool (sheet lifted onto the joists): RHS-75 welded all round to the joist top flange, cap PL8x100x150 + 2-M12 to the purlin
-T('RT1', title='Bar roof stool: RHS-75x75x3.2 welded to the joist top flange, cap PL8 + 2-M12 to purlin RU', demand=dict(N=6, H=0.8),
-  calc=['N <= 6 kN, H <= 0.8 kN (wind on the 0.76 m fascia, front line); fillet 4 all round RHS 75: 0.75 x 0.6 x 480 x 0.7 x 4 x 300 / 1e3 = 181 kN',
-        '2-M12 4.6 in shear/tension on the purlin web cleat: 2 x 15 kN'], util=0.20, parts_txt='PL8x100x150 cap, 2-M12 4.6, fillet 4 all round')
-for m in M:
-    if m['mark'] == 'RT':
-        q = m['b']; inst('RT1', [m['id']], q, [plate(np.add(q, [0, 0, 0.004]), X, Y, 100, 150, 8, 'CAP')] + bolts(np.add(q, [0, 0, 0.008]), X, Y, Z, 1, 2, 0, 90, 12, 35, '4.6') + [weld(4, 300)])
 # CR12: eave beam seated on a bracket at the portal post head (the round pipes on the wing roof are downpipes, not columns)
 T('CR12', title='Eave beam bracket at the portal post head: RHS stub + seat PL12, 2-M16', demand=dict(Ru=8, e=0.35),
   calc=['bracket RHS-100x100x3.2 x 350 welded to the post face (fillet 5 all round), seat PL12x150x200, EB bottom flange 2-M16 8.8',
@@ -135,10 +128,10 @@ YCH = {True: 0.15, False: 6.05}                                     # front? -> 
 def inner(yc): return 1 if yc < 3 else -1                           # direction from the chord web toward the bar interior
 def stiffener(x, yc, top, side, t=10, mark='ST'):                   # web stiffener between the flanges, one side of the web
     ws = (BC - TWC) / 2 - 0.010; return plate([x, yc + side * (TWC / 2 + ws / 2), chord_z(top)], Y, Z, round(ws * 1000), round((HC - 2 * TFC) * 1000), t, mark)
-def ext_fin(x, yc, top, side, Hb, tfb, twb, n, d=16, t=10, mark='FIN'):
+def ext_fin(x, yc, top, side, Hb, tfb, twb, n, d=16, t=10, mark='FIN', zt=None):
     """extended fin plate: welded to the chord web and both flanges, projects 100 mm past the flange tip; beam web bolted to it (beam top flush, no cope)."""
-    w = (BC - TWC) / 2 + 0.100; ztop = 7.19 if top else 3.59
-    z0 = max(ztop - Hb / 1000 + tfb / 1000 + 0.010, ztop - HC + TFC); z1 = min(ztop - tfb / 1000 - 0.010, ztop - TFC); h = (z1 - z0)
+    w = (BC - TWC) / 2 + 0.100; ztop = 7.19 if top else 3.59; zb_ = zt if zt is not None else ztop       # zb_: beam top (flush unless given)
+    z0 = max(zb_ - Hb / 1000 + tfb / 1000 + 0.010, ztop - HC + TFC); z1 = min(zb_ - tfb / 1000 - 0.010, ztop - TFC); h = (z1 - z0)
     xp = x + (twb / 2000 + t / 2000); yc_ = yc + side * (TWC / 2 + w / 2); zc = (z0 + z1) / 2
     pl = plate([xp, yc_, zc], Y, Z, round(w * 1000), round(h * 1000), t, mark)
     yb = yc + side * (BC / 2 + 0.050)
@@ -213,7 +206,7 @@ for m in ch:
     inst('SP1', [m['id']], [xs, yc, z], parts)
 
 # ====================================================================== 4 PINNED BEAM CONNECTIONS TO THE CHORDS (extended fin plates) + COLUMN CAPS + BRACING GUSSETS
-def fin_type(tag, marks, title, ends='both', side_of=lambda m, yc: inner(yc)):
+def fin_type(tag, marks, title, ends='both', side_of=lambda m, yc: inner(yc), zt=None):
     ms = [m for m in M if m['mark'] in marks]
     if not ms: return
     sb = sec(ms[0]['profile']); Vu = max(env(m['id'])['V'] for m in ms) * 1.0
@@ -229,10 +222,40 @@ def fin_type(tag, marks, title, ends='both', side_of=lambda m, yc: inner(yc)):
     for m in ms:
         top = m['a'][2] > 5
         for p in ([m['a']] if ends == 'a' else [m['a'], m['b']]):
-            yc = YCH[p[1] < 3]; prt, h = ext_fin(p[0], yc, top, side_of(m, yc), sb['H'], sb['tf'], sb['tw'], n, d)
+            yc = YCH[p[1] < 3]; prt, h = ext_fin(p[0], yc, top, side_of(m, yc), sb['H'], sb['tf'], sb['tw'], n, d, zt=zt)
             inst(tag, [m['id']], [p[0], yc, chord_z(top)], prt)
 fin_type('FP1', ('FJ',), 'Floor joist FJ to chord web: extended fin plate (pinned)')
-fin_type('FP2', ('RJ',), 'Roof joist RJ to chord web: extended fin plate (pinned)')
+fin_type('FP2', ('RJ',), 'Roof joist RJ (5 deg) to the front chord web: extended fin plate (pinned), joist top +7.02', ends='a', zt=7.02)
+# HG1 / HG2: back end of the sloped roof joists (rev E6): hanger post RHS welded under the back ring bottom flange (stiffener pair in the ring above),
+# joist web on a PL10 fin plate welded to the hanger foot, 2-M16
+hgs = [m for m in M if m['mark'] == 'HG']
+if hgs:
+    Rj = max(env(m['id'])['V'] for m in M if m['mark'] == 'RJ'); Nh = max(max(env(m['id'])['Nt'], env(m['id'])['Nc']) for m in hgs)
+    Mh = max(env(m['id'])['M'] for m in hgs); sh_ = sec(hgs[0]['profile'])
+    T('HG1', title='Roof joist hanger top: RHS hanger fillet welded all round under the back ring bottom flange, stiffener pair PL10 in the ring above',
+      demand=dict(N=round(Nh, 1), M=round(Mh, 2)),
+      calc=[f'N {Nh:.1f} kN tension, M {Mh:.2f} kNm (roof brace / eccentricity): fillet 6 all round {sh_["H"]:.0f}x{sh_["B"]:.0f}: '
+            f'0.75 x 0.6 x 480 x 0.707 x 6 x {4 * sh_["H"]:.0f} / 1e3 = {0.75 * 0.6 * 480 * 0.707 * 6 * 4 * sh_["H"] / 1e3:.0f} kN',
+            'ring bottom flange local bending under the hanger: stiffener pair PL10 on the ring web above (same as TN1 practice)'],
+      util=round(max(Nh / (0.75 * 0.6 * 480 * 0.707 * 6 * 4 * sh_['H'] / 1e3), 0.1), 2), parts_txt='fillet 6 all round, 2 x PL10 stiffeners in the ring')
+    T('HG2', title='Roof joist to hanger foot: PL10 fin plate welded to the hanger, 2-M16 8.8 to the joist web (pinned)', demand=dict(Vu=round(Rj, 1)),
+      calc=[f'Vu {Rj:.1f} kN -> 2-M16 8.8: {2 * min(phiRv(16), phiRbr(16, 6)):.0f} kN (u {Rj / (2 * min(phiRv(16), phiRbr(16, 6))):.2f})'],
+      util=round(Rj / (2 * min(phiRv(16), phiRbr(16, 6))), 2), parts_txt='PL10x100x150 fin plate, 2-M16 8.8, fillet 6 both sides')
+    # HG3: joist on a back truss post: extended fin plate welded to the post web (between the flanges), 2-M16
+    T('HG3', title='Roof joist to the back truss post (5 deg): extended PL10 fin plate welded to the post web, 2-M16 8.8 (pinned); roof brace gusset on the same node',
+      demand=dict(Vu=round(Rj, 1)), calc=[f'Vu {Rj:.1f} kN -> 2-M16 8.8: {2 * min(phiRv(16), phiRbr(16, 6)):.0f} kN (u {Rj / (2 * min(phiRv(16), phiRbr(16, 6))):.2f})'],
+      util=round(Rj / (2 * min(phiRv(16), phiRbr(16, 6))), 2), parts_txt='PL10 extended fin plate, 2-M16 8.8, fillet 6 both sides')
+    for j in [j for j in M if j['mark'] == 'RJ']:
+        po = next((q for q in M if q['mark'] in ('PM', 'PS') and q['a'][1] > 3 and abs(q['a'][0] - j['a'][0]) < 0.01), None)
+        if not po: continue
+        bp = sec(po['profile'])['B'] / 1000; x = j['a'][0]; zf = j['b'][2]; q = [x + 0.011, 6.05 - bp / 4 - 0.05, zf]
+        inst('HG3', [j['id'], po['id']], q, [plate(q, Y, Z, round(bp * 500 + 100), 150, 10, 'FIN')] + bolts([x, 6.05 - bp / 2 - 0.05, zf], Y, Z, X, 1, 2, 0, 60, 16, 45, '8.8') + [weld(6, 300)])
+    for m in hgs:
+        x, y, zt_ = m['a']; zf = m['b'][2]
+        inst('HG1', [m['id']], [x, y, 7.19 - HC], [stiffener(x, y, True, 1), stiffener(x, y, True, -1), weld(6, 4 * sh_['H'])])
+        if any(abs(j['a'][0] - x) < 0.01 for j in M if j['mark'] == 'RJ'):
+            q = [x, y - sh_['B'] / 2000 - 0.05, zf]
+            inst('HG2', [m['id']], q, [plate(q, Y, Z, 100, 150, 10, 'FIN')] + bolts([x, y - sh_['B'] / 2000 - 0.06, zf], Y, Z, X, 1, 2, 0, 60, 16, 45, '8.8') + [weld(6, 300)])
 fin_type('RE1', ('XB', 'XT'), 'Ring end beam to chord web: extended fin plate (pinned, end wall braced by EV)')
 fin_type('FP4', ('AB',), 'Annex bracket AB to the back chord web, outer side: extended fin plate (pinned)', ends='a', side_of=lambda m, yc: -inner(yc))
 # annex tip: posts AP / edge beams AE / diagonal AD on fin plates and gussets
@@ -253,7 +276,7 @@ for m in cols:
 # bracing gussets: end wall X braces EV, annex diagonals AD, bar roof bracing RB
 for tag, mk, plane, ttl in (('EV1', 'EV', 'yz', 'End wall X brace EV to corner node: gusset PL8 welded to chord and post, M16'),
                             ('AD1', 'AD', 'yz', 'Annex diagonal AD: gusset PL8 at the top chord node (outer side) and at the bracket tip, M16'),
-                            ('RB1', 'RB', 'xy', 'Bar roof X brace RB: gusset PL8 welded to the top chord top flange, M16')):
+                            ('RB1', 'RB', 'roof', 'Bar roof X brace RB 80 mm under the 5 deg joists: gusset PL8 welded under the chord / to the back post, M16')):
     ms = [m for m in M if m['mark'] == mk]
     if not ms: continue
     N = max(max(env(m['id'])['Nt'], 1) for m in ms); nb = max(1, math.ceil(N / (0.85 * min(phiRv(16), phiRbr(16, 8)))))
@@ -261,10 +284,11 @@ for tag, mk, plane, ttl in (('EV1', 'EV', 'yz', 'End wall X brace EV to corner n
       util=round(N / (nb * min(phiRv(16), phiRbr(16, 8))), 2), parts_txt=f'PL8x150x150 gussets, {nb}-M16 per end')
     for m in ms:
         a_, b_ = np.array(m['a']), np.array(m['b']); dv = (b_ - a_) / np.linalg.norm(b_ - a_)
-        nrm = X if plane == 'yz' else Z; v_ = np.cross(nrm, dv)
+        nrm = X if plane == 'yz' else (Z if plane == 'xy' else np.cross(X, np.array([0, YCH[False] - YCH[True], m['a'][2] - 6.99 if False else -0.516]) / np.hypot(5.9, 0.516)))
+        v_ = np.cross(nrm, dv); v_ = v_ / (np.linalg.norm(v_) + 1e-12)
         for p, sg in ((a_, 1), (b_, -1)):
             q = p + dv * sg * 0.25
-            if plane == 'xy': q = q + Z * (HC / 2 + 0.004 if False else 0)
+            if plane == 'roof': q = np.array([q[0], q[1], 7.02 - math.tan(math.radians(5.0)) * (q[1] - 0.15) - 0.05 - 0.08])     # brace plane under the joists
             inst(tag, [m['id']], q, gusset(q, dv, v_, nb, 16, 150, 8, 'GP'))
 
 # ====================================================================== 5 COMMON ROOF, CARPORTS, G1

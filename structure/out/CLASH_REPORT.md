@@ -1,14 +1,16 @@
 # Clash report: steel BIM vs architecture (SketchUp DAE)
 
-Steel: 385 member pieces (profile envelope, shrunk 5 mm) + 610 connection plates. Architecture: 237,646 triangles (walls, glass, floors, ceilings, roofs of the DAE; steel-coloured items and the existing factory excluded). Test: separating axis, triangle vs oriented box.
+Steel: 293 member pieces (profile envelope, shrunk 5 mm) + 531 connection plates. Architecture: 237,646 triangles (walls, glass, floors, ceilings, roofs of the DAE; steel-coloured items and the existing factory excluded). Test: separating axis, triangle vs oriented box.
 
-**Result: 121 hard, 15 soft (< 20 mm), 275 expected (designed embedment).**
+**Result: 136 hard, 15 soft (< 20 mm), 294 expected (designed embedment).**
 
 | Status | Arch type | Steel mark | Clashes |
 |---|---|---|---|
 | hard | wall | RF | 13 |
 | hard | wall | FJ | 8 |
 | hard | wall | CR5 | 8 |
+| hard | ceiling | RB | 6 |
+| hard | slab | RB | 6 |
 | hard | slab | CR2 | 6 |
 | hard | ceiling | CR2 | 6 |
 | hard | wall | CR2 | 6 |
@@ -28,6 +30,7 @@ Steel: 385 member pieces (profile envelope, shrunk 5 mm) + 610 connection plates
 | hard | wall | XW | 2 |
 | hard | slab | BC2 | 2 |
 | hard | ceiling | BC2 | 2 |
+| hard | wall | RB1 | 2 |
 | hard | wall | C4 | 2 |
 | hard | wall | TC2 | 1 |
 | hard | wall | AE | 1 |
@@ -46,21 +49,24 @@ Steel: 385 member pieces (profile envelope, shrunk 5 mm) + 610 connection plates
 | hard | ceiling | MS | 1 |
 | hard | slab | PM | 1 |
 | hard | ceiling | TR | 1 |
+| hard | wall | PM | 1 |
 | hard | slab | AE | 1 |
 | hard | ceiling | AE | 1 |
-| hard | wall | PM | 1 |
 | hard | wall | CR7 | 1 |
+| hard | glass | RB1 | 1 |
 | soft | wall | CR9 | 6 |
 | soft | wall | DG | 4 |
 | soft | wall | C4 | 2 |
 | soft | wall | PS | 1 |
 | soft | wall | CR6 | 1 |
 | soft | wall | CR3 | 1 |
-| expected | wall | FP2 | 84 |
-| expected | wall | RJ | 42 |
-| expected | wall | RB1 | 24 |
+| expected | wall | RJ | 68 |
+| expected | wall | FP2 | 42 |
+| expected | wall | RB1 | 26 |
 | expected | wall | FP3 | 16 |
+| expected | wall | HG3 | 16 |
 | expected | wall | AB | 13 |
+| expected | wall | RB | 12 |
 | expected | slab | AD | 7 |
 | expected | slab | FP3 | 7 |
 | expected | ceiling | BP2 | 6 |
@@ -70,6 +76,7 @@ Steel: 385 member pieces (profile envelope, shrunk 5 mm) + 610 connection plates
 | expected | slab | KC | 5 |
 | expected | ceiling | KC | 5 |
 | expected | wall | AE | 5 |
+| expected | wall | HG2 | 5 |
 | expected | ceiling | AP | 4 |
 | expected | wall | AD | 4 |
 | expected | wall | AD1 | 4 |
@@ -102,7 +109,7 @@ Steel: 385 member pieces (profile envelope, shrunk 5 mm) + 610 connection plates
 | 9 | FJ6 (FJ1/fj1) H-244x175x7x11 | wall: group_211/group_230 [material_27] | 5.32, 3.71, 2.59 | 2327 | wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord |
 | 10 | FJ6 (FJ1/fj1) H-244x175x7x11 | wall: instance_1924/Component_291 [Whoite_plastic] | 7.0, 2.86, 3.39 | 2281 | wall finish to wrap the truss member (dry lining both sides) |
 | 11 | AE1 (AN1/ae1) H-150x75x5x7 | wall: group_211/group_216 [material_27] | 19.37, 9.88, 3.22 | 2045 | adjust architectural element or member position |
-| 12 | G1-2 (G1-1/g1-1) H-400x200x8x13 | wall: group_426/group_526 [Aluminum_Brushed_5cm_4] | 18.77, 8.04, 5.23 | 1946 | adjust architectural element or member position |
+| 12 | G1-2 (G1-1/g1-1) H-400x200x8x13 | wall: group_426/group_526 [Aluminum_Brushed_5cm_4] | 18.77, 8.04, 5.23 | 1933 | adjust architectural element or member position |
 | 13 | SB3 (SB1/sb1) RHS-100x100x3.2 | wall: group_426/group_526 [Aluminum_Brushed_5cm_4] | 19.12, 8.05, 5.09 | 1896 | adjust architectural element or member position |
 | 14 | PU8 (PU1/pu1) C-100x50x20x3.2 | wall: group_426/group_529 [Aluminum_Brushed_5cm_4] | 17.38, 7.34, 6.11 | 1896 | adjust architectural element or member position |
 | 15 | BC2-1 (TB1/bc2-1) H-294x200x8x12 | wall: group_211/group_230 [material_27] | 3.31, 5.24, 2.23 | 1895 | wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord |

@@ -44,7 +44,7 @@
 | group_426/group_526 | [0.1, 4.44, 10.0] | 3.39..7.19 | architecture (wall / slab / louver / fascia / sheet): kept |
 | group_426/group_527 | [0.3, 3.11, 4.3] | 3.69..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
 | group_426/group_528 | [0.31, 3.12, 5.61] | 3.69..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/group_529 | [0.1, 2.55, 3.39] | 4.19..7.19 | architecture (wall / slab / louver / fascia / sheet): kept |
+| group_426/group_529 | [0.1, 2.55, 3.4] | 4.19..7.19 | architecture (wall / slab / louver / fascia / sheet): kept |
 | group_426/instance_1702/Component_1544 | [0.3, 0.41, 31.1] | 3.19..3.59 | measured as a BIM member |
 | group_426/instance_1703/Component_1545 | [0.3, 0.41, 31.1] | 3.19..3.59 | measured as a BIM member |
 | group_426/instance_1704/Component_1546 | [0.3, 0.42, 5.89] | 3.19..3.59 | measured as a BIM member |

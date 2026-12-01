@@ -57,7 +57,8 @@ CAND = {
     'XB': (H('200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13', '450x200x9x14', '500x200x10x16'), True),
     'XT': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13'), True),
     'FJ': (H('150x75x5x7', '175x90x5x8', '200x100x5.5x8', '250x125x6x9', '200x200x8x12', '244x175x7x11', '300x150x6.5x9', '250x250x9x14', '350x175x7x11'), True),
-    'RJ': (H('100x100x6x8', '150x75x5x7', '175x90x5x8', '200x100x5.5x8', '250x125x6x9'), True),
+    'RJ': (H('100x100x6x8',), True),     # rev E6: top +7.02 / bottom >= +6.92 inside the ring web at the front -> H-100 only
+    'HG': (['RHS-100x100x4.5', 'RHS-125x125x4.5', 'RHS-150x150x6'], True),
     'EV': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5', 'L-65x65x6', 'L-75x75x6'], True),
     'AD': (['L-40x40x4', 'L-50x50x5', 'L-65x65x6', 'L-75x75x6', 'RHS-100x100x3.2', 'RHS-100x100x4.5'], True),
     'RB': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5', 'L-65x65x6'], True),
@@ -75,7 +76,7 @@ CAND = {
     'CP': (['RHS-100x100x3.2', 'RHS-125x75x3.2', 'RHS-150x100x3.2', 'RHS-150x100x4.5', 'RHS-200x100x3.2', 'RHS-200x100x4.5', 'RHS-150x150x4.5', 'RHS-200x100x6', 'RHS-250x150x4.5', 'RHS-200x200x6'], True),
     'CP-R': (['RHS-100x100x3.2', 'RHS-125x75x3.2', 'RHS-150x100x3.2', 'RHS-150x100x4.5'], True),
     'SB': (['RHS-100x100x3.2', 'RHS-100x100x4.5'], True), 'TR': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2'], True),
-    'RU': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2'], True), 'RT': (['RHS-75x75x3.2', 'RHS-100x100x3.2'], True),
+    'RU': (['C-150x50x20x3.2', 'C-150x65x20x3.2'], True),     # depth 150 fixed: sheet +0.15 above the joists (hidden gutter depth)
     'PU': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2', 'C-150x65x20x3.2'], True),
     'EC': (H('100x100x6x8', '125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12'), True),
     'XR': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5'], True), 'XW': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5'], True),
@@ -110,6 +111,7 @@ def check_beam(mid, s, combo, N, Mx, My, V, Lx, Ly, Lb):
 XS = [-1.75, 1.15, 4.05, 6.95, 9.85, 11.65, 14.55, 17.45, 20.35, 23.25, 26.15, 29.05]
 XM = [-1.75, 4.05, 9.85, 11.65, 17.45, 23.25, 29.05]
 YF, YB, ZB, ZT = 0.15, 6.05, 3.39, 6.99
+ZRB = round(7.02 - math.tan(math.radians(5.0)) * (YB - YF) - 0.05, 3)    # roof joist centre at the back hanger foot (rev E6)
 YJ = [0.15, 1.625, 3.10, 4.575, 6.05]
 def module_len(x):
     for a, b in zip(XM[:-1], XM[1:]):
@@ -121,7 +123,7 @@ def bar_model():
     for m in M:
         if m['group'] != 'BAR' and m['mark'] not in ('C1',): continue
         g = dgroup(m)
-        if m['role'] in ('deck',) or m['mark'] in ('RU', 'RT'): continue      # sheet purlins + stools on the roof joists: checked locally (run_secondary)
+        if m['role'] in ('deck',) or m['mark'] in ('RU',): continue      # sheet purlins on the roof joists: checked locally (run_secondary)
         s = sec(P(g)) if g in PROF else sec(m['profile'])
         a, b = np.array(m['a']), np.array(m['b'])
         if m['role'] == 'chord':
@@ -130,15 +132,22 @@ def bar_model():
                 ids = F.add([x0, a[1], a[2]], [x1, a[1], a[2]], s, [0, 0, 1], m['id'], nseg=2)
                 for i in ids: F.el[i].update(Lx=x1 - x0, Ly=(x1 - x0) / 2, Lb=(x1 - x0) / 2)      # joists at every node and mid-panel brace the chords
                 EL[m['id']] += ids; lines[m['mark']] += ids
-        elif m['role'] in ('cross beam', 'joist'):         # pinned both ends (fin plates to the chord webs)
-            ids = F.add([a[0], YF, a[2]], [a[0], YB, a[2]], s, [0, 0, 1], m['id'], nseg=4, rel=(True, True))
+        elif m['role'] == 'hanger':                         # roof joist hanger under the back ring: welded at the top (fixed), joist pinned at its foot
+            ids = F.add(a, b, s, [1, 0, 0], m['id'], nseg=1)
+            for i in ids: F.el[i].update(Lx=2 * m['L'], Ly=2 * m['L'], Lb=m['L'])
+            EL[m['id']] += ids
+        elif m['role'] in ('cross beam', 'joist'):         # pinned both ends (fin plates to the chord web / hanger)
+            ids = F.add([a[0], YF, a[2]], [a[0], YB, b[2]], s, [0, 0, 1], m['id'], nseg=4, rel=(True, True))
             for i in ids: F.el[i].update(Lx=5.9, Ly=5.9 if m['mark'] in ('RJ', 'XT') else 1.0, Lb=2.95 if m['mark'] in ('RJ', 'XT') else 1.0)
             if m['role'] == 'joist': EL[m['id']] += ids; lines[m['mark']].append((a[0], ids)); continue
             EL[m['id']] += ids; lines['XB_end' if m['mark'] == 'XB' and a[0] in (-1.75, 29.05) else ('XT_end' if a[0] in (-1.75, 29.05) else m['mark'])] += ids
         elif m['role'] in ('post', 'diagonal'):
             d = b - a; v = np.cross(d, [0, 1, 0]); v = v / np.linalg.norm(v)
             if m['mark'] == 'AP': v = np.array([0, 1.0, 0])
-            ids = F.add(a, b, s, v, m['id'], nseg=2, rel=(True, True) if m['mark'] == 'AP' else None)
+            if m['role'] == 'post' and m['mark'] in ('PM', 'PS') and a[1] > 3:      # back post: node at the roof joist end (+ZRB), joist + roof brace land here
+                lo, hi = (a, b) if a[2] < b[2] else (b, a); mid = np.array([lo[0], lo[1], ZRB])
+                ids = F.add(lo, mid, s, v, m['id'], nseg=2) + F.add(mid, hi, s, v, m['id'], nseg=1)
+            else: ids = F.add(a, b, s, v, m['id'], nseg=2, rel=(True, True) if m['mark'] == 'AP' else None)
             for i in ids: F.el[i].update(Lx=m['L'], Ly=m['L'], Lb=m['L'])
             EL[m['id']] += ids
         elif m['role'] == 'brace':
@@ -244,10 +253,10 @@ def run_bar():
         dcheck(f'front span 19.20 mid {cn}', ['RING', 'DG-F'], mid, 19.2 / (360 if live else 240), cn)
         mid = u[nd([11.65, YB, ZB])][2] - (u[nd([9.85, YB, ZB])][2] + u[nd([17.45, YB, ZB])][2]) / 2
         dcheck(f'back span 7.60 mid {cn}', ['RING'], mid, 7.6 / (360 if live else 240), cn)
-        for mk, zz in (('FJ', ZB), ('RJ', ZT)):
+        for mk, zz, zb in (('FJ', ZB, ZB), ('RJ', ZT, ZRB)):
             worst = 0
             for x, ids in lines[mk]:
-                worst = max(worst, abs(u[nd([x, 3.10, zz])][2] - (u[nd([x, YF, zz])][2] + u[nd([x, YB, zz])][2]) / 2))
+                worst = max(worst, abs(u[nd([x, 3.10, (zz + zb) / 2])][2] - (u[nd([x, YF, zz])][2] + u[nd([x, YB, zb])][2]) / 2))
             dcheck(f'{"floor" if mk == "FJ" else "roof"} joist 5.90 mid {cn}', [mk], worst, 5.9 / (360 if live and mk == 'FJ' else 240), cn)
         tip = max(abs(u[nd([x, 8.05, ZB])][2] - u[nd([x, YB, ZB])][2]) for x in (17.45, 20.35, 23.25, 26.15))
         dcheck(f'annex bracket tip (L 2.0) {cn}', ['AD'], tip, 2 * 2.0 / (360 if live else 240), cn)
@@ -385,20 +394,11 @@ def run_secondary():
             for mid in mp('RF', lambda m: not m.get('portal')): check_beam(mid, s, cn, fa[6], max(abs(fa[5]), abs(fa[11])), 0, max(abs(fa[1]), abs(fa[7])), 3.88, 1.1, 3.88 if cn.startswith('0.9') else 1.12)
     rf_react = {cn: float(sum(solr[c][2][Fr.node(pts[0])][2] * k for c, k in f.items())) for cn, f in rcomb.items()}
     dcheck('simple rafter ridge (L 7.72)', ['RF-S'], solr['D'][0][Fr.node(pts[1])][2] + solr['Lr'][0][Fr.node(pts[1])][2], 7.72 / 240, 'S D+Lr')
-    # ---------------- bar roof (sheet lifted onto the joists): purlins RU continuous over the joists (span 1.45, spacing 1.20, checked simply supported),
-    # stools RT = cantilever posts from the joist top flange: axial = purlin reaction, lateral = wind on the 0.76 m fascia above the ring (front line)
+    # ---------------- bar roof (rev E6): purlins RU on the 5 deg joists, continuous (span 1.45, spacing 1.25, checked simply supported)
     for m in M:
         if m['mark'] == 'RU':
-            ss_beam(m['id'], sec(P('RU')), 1.45, Q['roof_D'] * 1.20, 0, Q['roof_Lr'] * 1.20, wW=-Q['Cp_roof'] * QW * 1.20, Lb_top=0, Lb_unb=1.45,
+            ss_beam(m['id'], sec(P('RU')), 1.45, Q['roof_D'] * 1.25, 0, Q['roof_Lr'] * 1.25, wW=-Q['Cp_roof'] * QW * 1.25, Lb_top=0, Lb_unb=1.45,
                     limL=180, limT=180, name='bar roof purlin RU', groups=['RU'])
-    sT = sec(P('RT')); swU = sec(P('RU'))['kgm'] * G
-    for m in M:
-        if m['mark'] == 'RT':
-            h = max(m['L'], 0.1); A = 1.20 * 1.45; Fw = QW * Q['Cp_wall'] * 0.76 * 1.45 if m['a'][1] < 1.0 else QW * 0.2 * 0.30 * 1.45
-            for cn, N, H_ in (('1.2D+1.6Lr', -(1.2 * (Q['roof_D'] * A + swU * 1.45) + 1.6 * Q['roof_Lr'] * A), 0.0),
-                              ('1.2D+1.0W+0.5Lr', -(1.2 * Q['roof_D'] * A + 0.5 * Q['roof_Lr'] * A), Fw),
-                              ('0.9D+1.0W', 0.9 * Q['roof_D'] * A * 0 - (0.9 * Q['roof_D'] * A) - Q['Cp_roof'] * QW * A, Fw)):
-                check_beam(m['id'], sT, cn, N, H_ * h, 0, H_, 2 * h, 2 * h, 2 * h)
     # ---------------- purlins (span 4.80, spacing 1.12; uplift: inner flange unbraced, sag rod at mid)
     for m in M:
         if m['mark'] == 'PU':

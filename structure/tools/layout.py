@@ -91,18 +91,21 @@ for x0, x1 in [(-1.75, 4.05), (4.05, 9.85), (17.45, 23.25), (23.25, 29.05)]:
 # roof cross beams on every main post line (DAE has them only at the two ends)
 
 # floor and roof joists along y, at every truss node and mid-panel (~1.45 m), spanning chord to chord, top flush, extended fin plates (rev D)
+SL5 = math.tan(math.radians(5.0)); ZJ = lambda y: 7.02 - SL5 * (y - YF)      # roof joist top line (rev E6)
+ZRB = round(ZJ(YB) - 0.05, 3)                                                  # joist centre at the back hanger (H-100)
+BACKPOST = {round(m['a'][0], 3) for m in M if m['mark'] in ('PM', 'PS') and m['a'][1] > 3}   # roof braces RB land on these posts
 XN = list(GX.values()); JX = sorted(set([round(x, 3) for x in XN[1:-1]] + [round((a_ + b_) / 2, 3) for a_, b_ in zip(XN[:-1], XN[1:])]))
 for x in JX:
     member('FJ', 'BAR-FLOOR', 'BAR', 'joist', [x, YF, ZB], [x, YB, ZB], 'H-250x125x6x9', '', 'ASSUMED', 'floor joist along y, extended fin plates to the chord webs')
-    member('RJ', 'BAR-ROOF', 'BAR', 'joist', [x, YF, ZT], [x, YB, ZT], 'H-150x75x5x7', '', 'ASSUMED', 'roof joist along y (strut for the roof bracing)')
-# bar roof sheet lifted onto the joists (Surf 1 Dec 2026): DAE group_644 +0.76 m so the gutter sole (+7.20) sits on the joists; sheet 5 deg
-# from +7.95 (y 0.30) to +7.49 (y 5.55). Purlins along x on RHS stools at every joist crossing carry the sheet.
-ZS = lambda y: 7.95 - (0.46 / 5.25) * (y - 0.30)           # sheet underside
-for yp in (0.55, 1.75, 2.95, 4.15, 5.35):
-    zc = ZS(yp) - 0.05
-    member('RU', 'BAR-ROOF', 'BAR', 'purlin', [-1.60, yp, zc], [28.90, yp, zc], 'C-100x50x20x3.2', '', 'ASSUMED', f'bar roof purlin y {yp:.2f} on stools (sheet lifted onto the joists)')
-    for x in JX:
-        member('RT', 'BAR-ROOF', 'BAR', 'stool', [x, yp, 7.19], [x, yp, zc - 0.05], 'RHS-75x75x3.2', '', 'ASSUMED', f'roof stool on joist x {x:.2f}, h {zc - 0.05 - 7.19:.2f}')
+    member('RJ', 'BAR-ROOF', 'BAR', 'joist', [x, YF, ZT], [x, YB, ZRB], 'H-100x100x6x8', '', 'ASSUMED', 'roof joist along y, 5 deg to the back, fin plate at the front chord, hanger HG at the back')
+    if round(x, 3) not in BACKPOST:     # where a back truss post stands, the joist lands on the post (fin plate on the post web)
+        member('HG', 'BAR-ROOF', 'BAR', 'hanger', [x, YB, ZT], [x, YB, ZRB], 'RHS-100x100x4.5', '', 'ASSUMED', 'hanger post welded under the back ring bottom flange, joist fin plate at its foot')
+# bar roof (rev E6, Surf 1 Dec 2026): sheet as drawn (+7.19 front -> +6.73 back, 5 deg), never above the front ring. Joists RJ slope 5 deg to the
+# back: top +7.02 at the front chord web line (inside the ring web, standard fin plate), hung at the back from hanger posts HG under the back ring.
+# Purlins RU C-150 on the joists carry the sheet (top +7.17 at the front); hidden box gutter inside the back ring sits on the joists.
+for yp in (0.40, 1.65, 2.90, 4.15, 5.35):     # purlins on the sloped joists (web vertical), sheet on top
+    zc = ZJ(yp) + 0.075
+    member('RU', 'BAR-ROOF', 'BAR', 'purlin', [-1.60, yp, zc], [28.90, yp, zc], 'C-150x50x20x3.2', '', 'ASSUMED', f'bar roof purlin y {yp:.2f} on the sloped joists, sheet on top')
 for x in (-1.75, 29.05):   # end walls: vertical X bracing (the ring end beams are pinned)
     member('EV', 'BAR-CROSS', 'BAR', 'brace', [x, YF, ZB], [x, YB, ZT], 'L-65x65x6', '', 'ASSUMED', 'end wall X brace (in the end wall cladding)')
     member('EV', 'BAR-CROSS', 'BAR', 'brace', [x, YB, ZB], [x, YF, ZT], 'L-65x65x6', '', 'ASSUMED', 'end wall X brace (in the end wall cladding)')
@@ -119,8 +122,8 @@ for x in (17.45, 20.35, 23.25, 26.15):
     member('AP', 'BAR-ANNEX', 'BAR', 'post', [x, 8.05, ZB], [x, 8.05, ZT], 'RHS-100x100x4.5', '', 'ASSUMED', 'annex tip post inside the annex wall, ties floor and roof brackets')
 # bar roof plane X-bracing (diaphragm for the metal roof), end modules 1-3 and 10-12
 for x0, x1 in ((-1.75, 4.05), (17.45, 23.25), (23.25, 29.05)):
-    member('RB', 'BAR-ROOF', 'BAR', 'brace', [x0, YF, ZT], [x1, YB, ZT], 'L-65x65x6', '', 'ASSUMED', 'bar roof X brace')
-    member('RB', 'BAR-ROOF', 'BAR', 'brace', [x0, YB, ZT], [x1, YF, ZT], 'L-65x65x6', '', 'ASSUMED', 'bar roof X brace')
+    member('RB', 'BAR-ROOF', 'BAR', 'brace', [x0, YF, ZT], [x1, YB, ZRB], 'L-65x65x6', '', 'ASSUMED', 'bar roof X brace in the sloped joist plane')
+    member('RB', 'BAR-ROOF', 'BAR', 'brace', [x0, YB, ZRB], [x1, YF, ZT], 'L-65x65x6', '', 'ASSUMED', 'bar roof X brace in the sloped joist plane')
 member('AE', 'BAR-ANNEX', 'BAR', 'edge beam', [17.45, 8.05, 3.39], [27.25, 8.05, 3.39], 'H-150x75x5x7', '', 'ASSUMED', 'annex floor edge beam')
 member('AE', 'BAR-ANNEX', 'BAR', 'edge beam', [17.45, 8.05, 6.99], [27.25, 8.05, 6.99], 'H-150x75x5x7', '', 'ASSUMED', 'annex roof edge beam')
 # columns under the bar back + common-space columns (DAE instance_2687..2690: 300x300, +0.59..+3.19)
