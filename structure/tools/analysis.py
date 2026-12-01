@@ -35,44 +35,59 @@ def dgroup(m):
     k = m['mark']
     if k in ('XB', 'XT') and m['a'][0] in (-1.75, 29.05): return k + '-end'
     if k in ('C1', 'C2'): return 'C12'
-    if k in ('PS', 'DG'): return k + ('-F' if m['a'][1] < 3 else '-B')
+    if k in ('PM', 'PS') and m['group'] == 'BAR' and m['a'][1] < 3: return 'V-F'        # all front verticals one section (seen through the glass)
+    if k in ('PM', 'PS'): return k + '-B'
+    if k == 'DG': return 'DG-F' if m['a'][1] < 3 else 'DG-B'
+    if k == 'RF': return 'RF-P' if m.get('portal') else 'RF-S'
+    if k == 'CP' and abs(m['a'][0] - 13.65) < 1: return 'CP-R'
     return k
 H = lambda *n: ['H-' + x for x in n]
-CAND = {  # (candidate list, can go below the STOP 1 proposal)
-    'TC1': (H('390x300x10x16', '400x400x13x21'), False), 'TC2': (H('390x300x10x16', '400x400x13x21'), False),
-    'BC1': (H('390x300x10x16', '400x400x13x21'), False), 'BC2': (H('390x300x10x16', '400x400x13x21'), False),
-    'PM': (H('300x300x10x15', '350x350x12x19'), False), 'PS-F': (H('200x200x8x12', '250x250x9x14', '300x300x10x15'), False),
-    'DG-F': (H('200x200x8x12', '250x250x9x14', '300x300x10x15'), False), 'DG-B': (H('200x200x8x12', '250x250x9x14', '300x300x10x15'), False),
-    'PS-B': (H('200x200x8x12', '250x250x9x14', '300x300x10x15'), False), 'AP': (['RHS-100x100x3.2', 'RHS-100x100x4.5', 'RHS-150x150x4.5'], True),
-    'XB': (H('250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13', '450x200x9x14', '500x200x10x16'), True),
-    'XT': (H('200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13'), True),
-    'XB-end': (H('390x300x10x16', '400x400x13x21'), False), 'XT-end': (H('390x300x10x16', '400x400x13x21'), False),
-    'FJ': (H('150x75x5x7', '175x90x5x8', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9'), True),
+# Every list starts at the smallest section allowed; minimum wall thickness 3.2 mm for load-bearing hollow / cold-formed sections (Surf 1 Dec 2026)
+CHORD = H('175x175x7.5x11','194x150x6x9','200x200x8x12','244x175x7x11','250x250x9x14','294x200x8x12','300x300x10x15','340x250x9x14','390x300x10x16','400x400x13x21')
+CAND = {
+    'TC1': (CHORD, True), 'TC2': (CHORD, True), 'BC1': (CHORD, True), 'BC2': (CHORD, True),
+    'V-F': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15', '350x350x12x19'), True),
+    'PM-B': (H('150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15', '350x350x12x19'), True),
+    'PS-B': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14'), True),
+    'DG-F': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15'), True),
+    'DG-B': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15'), True),
+    'XB': (H('200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13', '450x200x9x14', '500x200x10x16'), True),
+    'XT': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13'), True),
+    'XB-end': (H('200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13', '450x200x9x14'), True),
+    'XT-end': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13'), True),
+    'FJ': (H('150x75x5x7', '175x90x5x8', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11'), True),
     'RJ': (H('150x75x5x7', '175x90x5x8', '200x100x5.5x8', '250x125x6x9'), True),
-    'RB': (['L-50x50x5', 'L-65x65x6', 'L-75x75x6'], True),
-    'AB': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11'), True),
-    'AE': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9'), True),
-    'C12': (H('300x300x10x15', '350x350x12x19', '400x400x13x21'), False), 'C3': (H('200x200x8x12', '250x250x9x14', '300x300x10x15'), True),
-    'G1': (H('250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13', '450x200x9x14', '500x200x10x16'), True),
-    'B4': (H('200x200x8x12', '250x250x9x14'), False),
-    'EB': (H('300x150x6.5x9', '350x175x7x11', '400x200x8x13', '450x200x9x14', '500x200x10x16'), True),
-    'RF': (['RHS-150x100x4.5', 'RHS-200x100x4.5', 'RHS-200x100x6', 'RHS-250x150x6', 'RHS-300x150x9'], False),
-    'CP': (['RHS-150x100x4.5', 'RHS-200x100x4.5', 'RHS-200x100x6'], False), 'SB': (['RHS-100x100x3.2', 'RHS-100x100x4.5'], False),
-    'TR': (['C-150x50x20x3.2', 'C-150x65x20x3.2'], False),
-    'PU': (['C-100x50x20x2.3', 'C-125x50x20x3.2', 'C-150x50x20x3.2', 'C-150x65x20x3.2'], True),
-    'RC': (['PIPE-165.2x5', 'PIPE-165.2x6', 'PIPE-216.3x6'], False),
-    'XR': (['L-50x50x5', 'L-65x65x6'], False), 'XW': (['L-50x50x5', 'L-65x65x6'], False),
-    'KC': (['RHS-200x200x6', 'RHS-200x200x9'], False), 'KB': (['RHS-200x100x3.2', 'RHS-200x100x4.5', 'RHS-200x100x6', 'RHS-250x150x6'], True),
-    'KR': (['RHS-200x100x3.2', 'RHS-200x100x4.5', 'RHS-200x100x6'], True),
-    'MS': (['RHS-300x100x9', 'RHS-300x150x9', 'RHS-300x200x9'], False), 'MP': (['PIPE-114.3x4.5', 'PIPE-139.8x4.5'], True),
-    'SO': (['PL-1470x12', 'PL-1470x16', 'PL-1470x20'], True), 'SI': (['PL-1270x10', 'PL-1270x12', 'PL-1270x16'], True),
+    'RB': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5', 'L-65x65x6'], True),
+    'AB': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13'), True),
+    'AE': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9'), True),
+    'AP': (['RHS-100x100x3.2', 'RHS-100x100x4.5', 'RHS-150x150x4.5'], True),
+    'C12': (H('150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15', '350x350x12x19'), True),
+    'C3': (H('150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14'), True),
+    'G1': (H('200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13', '450x200x9x14'), True),
+    'B4': (H('150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14'), True),
+    'EB': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13'), True),
+    'RF-P': (['RHS-100x100x3.2', 'RHS-125x75x3.2', 'RHS-150x100x3.2', 'RHS-150x100x4.5', 'RHS-200x100x3.2', 'RHS-200x100x4.5', 'RHS-250x150x4.5', 'RHS-250x150x6'], True),
+    'RF-S': (['RHS-150x100x3.2', 'RHS-150x100x4.5', 'RHS-200x100x3.2', 'RHS-200x100x4.5', 'RHS-200x100x6', 'RHS-250x150x4.5', 'RHS-250x150x6', 'RHS-300x150x9'], True),
+    'KN': (['RHS-75x75x3.2', 'RHS-100x100x3.2', 'RHS-100x100x4.5'], True),
+    'CP': (['RHS-100x100x3.2', 'RHS-125x75x3.2', 'RHS-150x100x3.2', 'RHS-150x100x4.5', 'RHS-200x100x3.2', 'RHS-200x100x4.5', 'RHS-150x150x4.5', 'RHS-200x200x6'], True),
+    'CP-R': (['RHS-100x100x3.2', 'RHS-125x75x3.2', 'RHS-150x100x3.2', 'RHS-150x100x4.5'], True),
+    'SB': (['RHS-100x100x3.2', 'RHS-100x100x4.5'], True), 'TR': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2'], True),
+    'PU': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2', 'C-150x65x20x3.2'], True),
+    'RC': (['PIPE-101.6x3.2', 'PIPE-114.3x3.2', 'PIPE-139.8x3.5', 'PIPE-165.2x4.5', 'PIPE-165.2x5', 'PIPE-216.3x6'], True),
+    'XR': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5'], True), 'XW': (['L-40x40x4', 'L-45x45x4', 'L-50x50x4', 'L-50x50x5'], True),
+    'KC': (['RHS-150x150x3.2', 'H-200x100x5.5x8', 'RHS-150x150x4.5', 'H-250x125x6x9', 'H-300x150x6.5x9', 'H-350x175x7x11', 'H-294x200x8x12', 'RHS-200x200x6', 'H-400x200x8x13', 'RHS-250x250x9'], True),
+    'KF': (['RHS-125x75x3.2', 'H-150x75x5x7', 'RHS-150x100x3.2', 'H-200x100x5.5x8', 'RHS-200x100x3.2', 'H-250x125x6x9', 'RHS-200x100x4.5', 'H-300x150x6.5x9', 'RHS-250x150x4.5', 'H-350x175x7x11'], True),
+    'KK': (['RHS-75x75x3.2', 'RHS-100x100x3.2', 'RHS-100x100x4.5', 'RHS-125x125x4.5'], True),
+    'KP': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2', 'C-150x65x20x3.2'], True),
+    'MS': (['RHS-200x100x3.2', 'RHS-200x100x4.5', 'RHS-250x150x4.5', 'RHS-300x100x9', 'RHS-300x150x9'], True), 'MP': (['PIPE-89.1x3.2', 'PIPE-101.6x3.2', 'PIPE-114.3x3.2', 'PIPE-114.3x4.5'], True),
+    'SO': (['PL-1470x6', 'PL-1470x8', 'PL-1470x10', 'PL-1470x12'], True), 'SI': (['PL-1270x6', 'PL-1270x8', 'PL-1270x10'], True),
 }
 PROF = {}
 for m in M:
     g = dgroup(m)
     if g in CAND and g not in PROF:
-        lst = CAND[g][0]; PROF[g] = lst.index(m['profile']) if m['profile'] in lst else 0
-START = dict(PROF)
+        PROF[g] = 0
+START = {g: CAND[g][0].index(next(m['profile'] for m in M if dgroup(m) == g)) if next(m['profile'] for m in M if dgroup(m) == g) in CAND[g][0] else 0 for g in PROF}
 def P(g): return CAND[g][0][PROF[g]]
 
 R = {}                 # member id -> dict(util, gov, combo, N, M ...)
@@ -223,9 +238,9 @@ def run_bar():
         u = sum(U[c] * k for c, k in fac.items()); live = cn.startswith('S2')
         if cn.startswith('S3'):
             top = max(abs(u[nd([x, y, ZT])][1 if '+y' in cn else 0]) for x in (-1.75, 29.05) for y in (YF, YB))
-            dcheck(f'bar sway at roof (H 7.0) {cn}', ['C12', 'PM'], top, 7.0 / 300, cn); continue
+            dcheck(f'bar sway at roof (H 7.0) {cn}', ['C12', 'V-F', 'PM-B'], top, 7.0 / 300, cn); continue
         for x, Lc in ((-1.75, 5.80), (29.05, 5.80)):
-            dcheck(f'front cantilever tip x {x} (L {Lc}) {cn}', ['BC1', 'TC1', 'DG-F', 'PS-F'], u[nd([x, YF, ZB])][2], 2 * Lc / (360 if live else 240), cn)
+            dcheck(f'front cantilever tip x {x} (L {Lc}) {cn}', ['BC1', 'TC1', 'DG-F', 'V-F'], u[nd([x, YF, ZB])][2], 2 * Lc / (360 if live else 240), cn)
         for x, Lc in ((-1.75, 11.60), (29.05, 11.60)):
             dcheck(f'back cantilever tip x {x} (L {Lc}) {cn}', ['BC2', 'TC2', 'DG-B', 'PS-B'], u[nd([x, YB, ZB])][2], 2 * Lc / (360 if live else 240), cn)
         mid = u[nd([14.55, YF, ZB])][2] - (u[nd([4.05, YF, ZB])][2] + u[nd([23.25, YF, ZB])][2]) / 2
@@ -287,6 +302,40 @@ def beam2d(supports, spans_pts, s, loads, name, mid_list, groups, lim=(360, 240)
         res[c] = F.solve(dict(L))
     return F, ids, res
 
+
+def frame2d(elems, supports, cases, combos, plane='xz'):
+    """elems: list of dict(tag, a, b, s, rel, nseg, Lx, Ly, Lb, v). cases: name -> list of (tag, w_global_vec, 'proj'|'len') or ('pt', p, f).
+    Returns (F, ids_by_tag, solutions, factored forces by combo)."""
+    F = Frame(); ids = collections.defaultdict(list)
+    for e in elems:
+        for i in F.add(e['a'], e['b'], e['s'], e.get('v', [0, 0, 1]), e['tag'], nseg=e.get('nseg', 6), rel=e.get('rel')): F.el[i].update(Lx=e['Lx'], Ly=e['Ly'], Lb=e['Lb'], mid=e.get('mid')); ids[e['tag']].append(i)
+    for p, d in supports: F.support(p, d)
+    lock = 'yXZ' if plane == 'xz' else 'xYZ'
+    for n in range(len(F.X)): F.fix[n] = ''.join(sorted(set(F.fix.get(n, '') + lock)))
+    sol = {}
+    for c, lst in cases.items():
+        L = collections.defaultdict(lambda: np.zeros(6))
+        for item in lst:
+            if item[0] == 'pt': L[F.node(item[1])][:3] += np.asarray(item[2]); continue
+            tag, w, mode = item
+            for i in ids[tag]:
+                e = F.el[i]; pa, pb = F.X[e['n'][0]], F.X[e['n'][1]]
+                Ln = abs(pb[0] - pa[0]) if mode == 'proj' else np.linalg.norm(pb - pa)
+                for n in e['n']: L[n][:3] += np.asarray(w) * Ln / 2
+        sol[c] = F.solve(dict(L))
+    fac = {cn: sum(sol[c][1] * k for c, k in f.items()) for cn, f in combos.items()}
+    return F, ids, sol, fac
+def check_frame(F, ids, fac, tag_to_members, brace_tags=()):
+    for cn, f in fac.items():
+        for tag, mids in tag_to_members.items():
+            for i in ids[tag]:
+                e = F.el[i]; fa = f[i]
+                for mid in mids:
+                    if tag in brace_tags:
+                        sB = e['s']; cap = capacities(sB, e['Lx'], e['Ly'], e['Lb'])
+                        N = fa[6]; u = max(N, 0) / cap['Pt'] + max(-N, 0) / cap['Pc']; rec(mid, u, 'D2/E3 axial (pinned brace)', cn, N=N)
+                    else: check_beam(mid, e['s'], cn, fa[6], max(abs(fa[5]), abs(fa[11])), 0, max(abs(fa[1]), abs(fa[7])), e['Lx'], e['Ly'], e['Lb'])
+
 def run_secondary():
     out = {}
     # ---------------- floor and roof joists (top flange braced by deck / roof sheet)
@@ -297,29 +346,53 @@ def run_secondary():
         if m['mark'] == 'RJ':
             ss_beam(m['id'], sec(P('RJ')), m['L'], Q['roof_D'] * 1.475, 0, Q['roof_Lr'] * 1.475, wW=(-Q['Cp_roof'] * QW) * 1.475, Lb_top=0.0, Lb_unb=m['L'] / 2,
                     limT=240, limL=240, name='roof joist RJ', groups=['RJ'] if m['L'] > 5 else None)
-    # ---------------- common roof rafter frame (kinked beam, pin + roller, tributary 4.80 = worst frame)
-    s = sec(P('RF')); trib = 4.80; sw = s['kgm'] * G
-    F = Frame(); pts = [[9.79, 0, 7.02], [13.65, 0, 7.36], [17.51, 0, 7.02]]
-    ids = F.add(pts[0], pts[1], s, [0, 0, 1], 'r', nseg=6) + F.add(pts[1], pts[2], s, [0, 0, 1], 'r', nseg=6)
-    F.support(pts[0], 'xyzX'); F.support(pts[2], 'yzX')
-    for n in range(len(F.X)): F.fix[n] = ''.join(sorted(set(F.fix.get(n, '') + 'yXZ')))
-    cases = {}
-    for c, w in (('D', -(Q['cr_roof_D'] * trib + sw)), ('Lr', -Q['roof_Lr'] * trib), ('W', -Q['Cp_roof'] * QW * trib)):
-        L = collections.defaultdict(lambda: np.zeros(6))
-        for i in ids:
-            e = F.el[i]; Ln = F_len(F, i)
-            for n in e['n']: L[n][2] += w * (abs(F.X[e['n'][1]][0] - F.X[e['n'][0]][0])) / 2
-        cases[c] = F.solve(dict(L))
-    rf_react = {}
-    for cn, fac in (('1.4D', {'D': 1.4}), ('1.2D+1.6Lr', {'D': 1.2, 'Lr': 1.6}), ('0.9D+W', {'D': 0.9, 'W': 1.0})):
-        f = sum(cases[c][1] * k for c, k in fac.items())
-        for i in ids:
-            fa = f[i]; Mx = max(abs(fa[5]), abs(fa[11])); up = cn.startswith('0.9')
-            for m in M:
-                if m['mark'] == 'RF': check_beam(m['id'], s, cn, fa[6], Mx, 0, max(abs(fa[1]), abs(fa[7])), 3.88, 1.1, 3.88 if up else 1.12)
-        rf_react[cn] = float(sum(cases[c][2][F.node(pts[0])][2] * k for c, k in fac.items()))
-    u = cases['D'][0][F.node(pts[1])][2] + cases['Lr'][0][F.node(pts[1])][2]
-    dcheck('common roof rafter ridge (L 7.72)', ['RF'], u, 7.72 / 240, 'S D+Lr')
+    # ---------------- common roof: (a) portal frames at the 4 post lines (rafters rigid to the clerestory posts, knee brace
+    # triangle at each post head, posts pinned on G1, thrust to the wing RC roofs F4); (b) simple kinked rafters at the 3 frames without posts
+    trib = 4.80; sR = sec(P('RF-P')); sP = sec(P('CP')); sK = sec(P('KN'))
+    xl, xr, xm, ze, zr, zb = 9.94, 17.36, 13.65, 7.03, 7.36, 4.19
+    zk = lambda x: ze + (zr - ze) * (1 - abs(x - xm) / (xm - xl))
+    el = [dict(tag='postL', a=[xl, 0, zb], b=[xl, 0, 6.10], s=sP, rel=(True, False), Lx=ze - zb, Ly=ze - zb, Lb=ze - zb, v=[1, 0, 0], nseg=4),
+          dict(tag='postL', a=[xl, 0, 6.10], b=[xl, 0, ze], s=sP, Lx=ze - zb, Ly=ze - zb, Lb=ze - zb, v=[1, 0, 0], nseg=2),
+          dict(tag='postR', a=[xr, 0, zb], b=[xr, 0, 6.10], s=sP, rel=(True, False), Lx=ze - zb, Ly=ze - zb, Lb=ze - zb, v=[1, 0, 0], nseg=4),
+          dict(tag='postR', a=[xr, 0, 6.10], b=[xr, 0, ze], s=sP, Lx=ze - zb, Ly=ze - zb, Lb=ze - zb, v=[1, 0, 0], nseg=2),
+          dict(tag='rafL', a=[xl, 0, ze], b=[xm, 0, zr], s=sR, Lx=3.72, Ly=1.12, Lb=1.12, nseg=8), dict(tag='rafR', a=[xm, 0, zr], b=[xr, 0, ze], s=sR, Lx=3.72, Ly=1.12, Lb=1.12, nseg=8),
+          dict(tag='knL', a=[xl, 0, 6.10], b=[xl + 1.0, 0, zk(xl + 1.0)], s=sK, rel=(True, True), Lx=1.37, Ly=1.37, Lb=1.37, nseg=1),
+          dict(tag='knR', a=[xr, 0, 6.10], b=[xr - 1.0, 0, zk(xr - 1.0)], s=sK, rel=(True, True), Lx=1.37, Ly=1.37, Lb=1.37, nseg=1)]
+    # rafter nodes must meet the knee brace tops: add the knee points as rafter nodes (nseg 8 over 3.72: 0.465 grid -> force node)
+    el[4:6] = [dict(tag='rafL', a=[xl, 0, ze], b=[xl + 1.0, 0, zk(xl + 1.0)], s=sR, Lx=3.72, Ly=1.12, Lb=1.12, nseg=2), dict(tag='rafL', a=[xl + 1.0, 0, zk(xl + 1.0)], b=[xm, 0, zr], s=sR, Lx=3.72, Ly=1.12, Lb=1.12, nseg=6),
+               dict(tag='rafR', a=[xm, 0, zr], b=[xr - 1.0, 0, zk(xr - 1.0)], s=sR, Lx=3.72, Ly=1.12, Lb=1.12, nseg=6), dict(tag='rafR', a=[xr - 1.0, 0, zk(xr - 1.0)], b=[xr, 0, ze], s=sR, Lx=3.72, Ly=1.12, Lb=1.12, nseg=2)]
+    swR = sR['kgm'] * G; qD = Q['cr_roof_D'] * trib; qL = Q['roof_Lr'] * trib; qW = -Q['Cp_roof'] * QW * trib
+    hw = 0.655 * trib * 0.8 / 1.3; lw = 0.655 * trib * 0.5 / 1.3          # lateral wind on posts (windward 0.8, leeward 0.5 of q Ce)
+    cases = {'D': [('rafL', [0, 0, -qD], 'proj'), ('rafR', [0, 0, -qD], 'proj'), ('rafL', [0, 0, -swR], 'len'), ('rafR', [0, 0, -swR], 'len'),
+                   ('postL', [0, 0, -sP['kgm'] * G - Q['cr_louver'] * trib / 2.84 * 0], 'len'), ('postR', [0, 0, -sP['kgm'] * G], 'len')],
+             'Lr': [('rafL', [0, 0, -qL], 'proj'), ('rafR', [0, 0, -qL], 'proj')],
+             'Wu': [('rafL', [0, 0, qW], 'proj'), ('rafR', [0, 0, qW], 'proj'), ('postL', [hw, 0, 0], 'len'), ('postR', [lw, 0, 0], 'len')]}
+    combos = {'1.4D': {'D': 1.4}, '1.2D+1.6Lr': {'D': 1.2, 'Lr': 1.6}, '1.2D+1.0W+0.5Lr': {'D': 1.2, 'Wu': 1.0, 'Lr': 0.5}, '0.9D+1.0W': {'D': 0.9, 'Wu': 1.0}}
+    Fp, idp, solp, facp = frame2d(el, [([xl, 0, zb], 'xz'), ([xr, 0, zb], 'xz')], cases, combos)
+    mp = lambda mk, cond=lambda m: True: [m['id'] for m in M if m['mark'] == mk and cond(m)]
+    check_frame(Fp, idp, facp, {'rafL': mp('RF', lambda m: m.get('portal')), 'rafR': mp('RF', lambda m: m.get('portal')),
+                                'postL': mp('CP', lambda m: abs(m['a'][0] - 13.65) > 1), 'postR': mp('CP', lambda m: abs(m['a'][0] - 13.65) > 1),
+                                'knL': mp('KN'), 'knR': mp('KN')}, brace_tags=('knL', 'knR'))
+    us = solp['D'][0] + solp['Lr'][0]
+    dcheck('portal rafter ridge (span 7.42)', ['RF-P', 'KN', 'CP'], us[Fp.node([xm, 0, zr])][2], 7.42 / 240, 'S D+Lr')
+    dcheck('portal sway at eaves (H 2.84)', ['CP', 'RF-P', 'KN'], solp['Wu'][0][Fp.node([xl, 0, ze])][0] * 0.7, 2.84 / 150, 'S 0.7W')
+    Rv = {cn: max(abs(float(sum(solp[c][2][Fp.node([x, 0, zb])][2] * k for c, k in combos[cn].items()))) for x in (xl, xr)) for cn in combos}
+    Rh = {cn: max(abs(float(sum(solp[c][2][Fp.node([x, 0, zb])][0] * k for c, k in combos[cn].items()))) for x in (xl, xr)) for cn in combos}
+    Mk = max(abs(f[i][s_]) for f in facp.values() for t in ('rafL', 'rafR') for i in idp[t] for s_ in (5, 11))
+    out['portal'] = dict(Rv=Rv, Rh=Rh, M_knee=round(float(Mk), 1), Nk=round(float(max(abs(f[i][6]) for f in facp.values() for t in ('knL', 'knR') for i in idp[t])), 1))
+    # (b) simple kinked rafters (frames at y 6.25, 28.33, 33.13): pin + roller on the eave beams
+    s = sec(P('RF-S')); sw = s['kgm'] * G
+    pts = [[9.79, 0, 7.02], [13.65, 0, 7.36], [17.51, 0, 7.02]]
+    el = [dict(tag='r', a=pts[0], b=pts[1], s=s, Lx=3.88, Ly=1.12, Lb=1.12), dict(tag='r', a=pts[1], b=pts[2], s=s, Lx=3.88, Ly=1.12, Lb=1.12)]
+    cases = {'D': [('r', [0, 0, -Q['cr_roof_D'] * trib], 'proj'), ('r', [0, 0, -sw], 'len')], 'Lr': [('r', [0, 0, -Q['roof_Lr'] * trib], 'proj')], 'W': [('r', [0, 0, -Q['Cp_roof'] * QW * trib], 'proj')]}
+    rcomb = {'1.4D': {'D': 1.4}, '1.2D+1.6Lr': {'D': 1.2, 'Lr': 1.6}, '0.9D+W': {'D': 0.9, 'W': 1.0}}
+    Fr, idr, solr, facr = frame2d(el, [(pts[0], 'xz'), (pts[2], 'z')], cases, rcomb)
+    for cn, f in facr.items():
+        for i in idr['r']:
+            fa = f[i]
+            for mid in mp('RF', lambda m: not m.get('portal')): check_beam(mid, s, cn, fa[6], max(abs(fa[5]), abs(fa[11])), 0, max(abs(fa[1]), abs(fa[7])), 3.88, 1.1, 3.88 if cn.startswith('0.9') else 1.12)
+    rf_react = {cn: float(sum(solr[c][2][Fr.node(pts[0])][2] * k for c, k in f.items())) for cn, f in rcomb.items()}
+    dcheck('simple rafter ridge (L 7.72)', ['RF-S'], solr['D'][0][Fr.node(pts[1])][2] + solr['Lr'][0][Fr.node(pts[1])][2], 7.72 / 240, 'S D+Lr')
     # ---------------- purlins (span 4.80, spacing 1.12; uplift: inner flange unbraced, sag rod at mid)
     for m in M:
         if m['mark'] == 'PU':
@@ -365,8 +438,8 @@ def run_secondary():
             dcheck(f'round column sway (H {L:.2f})', ['RC'], Pw / 1.0 * L ** 3 / (3 * E * s['Ix'] * 1e-12) * 0.7, L / 150, 'S 0.7W')
     # ---------------- clerestory posts, sill, braces, back beam B4, girders G1, C2/C3 columns
     for m in M:
-        if m['mark'] == 'CP':
-            ss_beam(m['id'], sec(P('CP')), m['L'], 0, 0, 0, wW=0.655 * 4.35, Lb_unb=m['L'], name='clerestory post CP (wind)', groups=['CP'], limT=180, limL=180)
+        if m['mark'] == 'CP' and abs(m['a'][0] - 13.65) < 1:
+            ss_beam(m['id'], sec(P('CP-R')), m['L'], 0, 0, 0, wW=0.655 * 4.35, Lb_unb=m['L'], name='gable ridge post CP-R (wind)', groups=['CP-R'], limT=180, limL=180)
         if m['mark'] == 'SB':
             ss_beam(m['id'], sec(P('SB')), 4.35, 0, 0, 0, wW=0.655 * 1.3, Lb_unb=4.35, name='sill SB (wind)', groups=['SB'], limL=180, limT=180)
         if m['mark'] in ('XR', 'XW'):
@@ -377,43 +450,47 @@ def run_secondary():
             ss_beam(m['id'], sec(P('B4')), 7.6, 0.3 * 2.6 + 0.2, 0, 0, name='back beam B4', groups=['B4'], extra_M=ridge * 7.6 / 4)
         if m['mark'] == 'G1':
             for sp in (8.95, 8.45):
-                ss_beam(m['id'], sec(P('G1')), sp, Q['cr_louver'] * 2.6 + 0.4 + 0.3, 0, 0, Lb_top=sp / 2, name='girder G1', groups=['G1'])
+                pv = out['portal']['Rv']; wDp = pv['1.4D'] / 1.4 / 4.35; wLp = max(0, (pv['1.2D+1.6Lr'] - 1.2 * wDp * 4.35) / 1.6 / 4.35)
+                ss_beam(m['id'], sec(P('G1')), sp, Q['cr_louver'] * 2.6 + 0.4 + 0.3 + wDp, 0, wLp, Lb_top=sp / 2, name='girder G1 (portal post reactions)', groups=['G1'])
         if m['mark'] in ('C2', 'C3'):
             s = sec(P('C12') if m['mark'] == 'C2' else P('C3')); N = -(sec(P('G1'))['kgm'] * G + 2.0) * 8.7 * 1.4
             check_beam(m['id'], s, '1.4D', N, 0, 0, 0, 2.6, 2.6, 2.6)
-    # ---------------- carports: rafter on two beams with overhangs, beams continuous 4 x 5.80, cantilever columns
-    s = sec(P('KR')); sp = 1.95
-    F = Frame(); pts = [[-6.48, 0, 2.95], [-5.40, 0, 2.84], [-1.40, 0, 2.50], [-0.44, 0, 2.41]]; ids = []
-    for a, b in zip(pts[:-1], pts[1:]): ids += F.add(a, b, s, [0, 0, 1], 'kr', nseg=6)
-    F.support(pts[1], 'xyzX'); F.support(pts[2], 'yzX')
-    for n in range(len(F.X)): F.fix[n] = ''.join(sorted(set(F.fix.get(n, '') + 'yXZ')))
-    cs = {}
-    for c, w in (('D', (Q['cp_roof_D'] * sp + s['kgm'] * G)), ('Lr', Q['roof_Lr'] * sp), ('Wd', Q['Cn_canopy'] * QW * sp), ('Wu', -Q['Cn_canopy'] * QW * sp)):
-        L = collections.defaultdict(lambda: np.zeros(6))
-        for i in ids:
-            for n in F.el[i]['n']: L[n][2] -= w * F_len(F, i) / 2
-        cs[c] = F.solve(dict(L))
-    kreac = {}
-    for cn, fac in (('1.4D', {'D': 1.4}), ('1.2D+1.6Lr', {'D': 1.2, 'Lr': 1.6}), ('1.2D+W(down)+0.5Lr', {'D': 1.2, 'Wd': 1.0, 'Lr': 0.5}), ('0.9D+W(up)', {'D': 0.9, 'Wu': 1.0})):
-        f = sum(cs[c][1] * k for c, k in fac.items())
-        for i in ids:
-            fa = f[i]
-            for m in M:
-                if m['mark'] == 'KR': check_beam(m['id'], s, cn, fa[6], max(abs(fa[5]), abs(fa[11])), 0, max(abs(fa[1]), abs(fa[7])), 4.0, 1.0, 4.0)
-        kreac[cn] = [abs(float(sum(cs[c][2][F.node(p)][2] * k for c, k in fac.items()))) for p in (pts[1], pts[2])]
-    u = (cs['D'][0] + cs['Lr'][0])
-    dcheck('carport rafter span (L 4.0)', ['KR'], u[F.node([-3.40, 0, 2.67])][2] if False else max(abs(x) for x in u[:, 2]), 4.0 / 180, 'S D+Lr')
-    sb = sec(P('KB'))
+    # ---------------- carports (redesign): one column line, cantilever frame beam + knee brace, purlins 4 x 5.80 continuous
+    sC, sF, sKk, sPu = sec(P('KC')), sec(P('KF')), sec(P('KK')), sec(P('KP'))
+    xb, xc, xf = -0.44, -2.00, -6.48; xk = xc - 1.60; trib = 5.80
+    zz = lambda x: 2.41 + abs(x - xb) * 0.54 / 6.04 - 0.10
+    el = [dict(tag='col', a=[xc, 0, 0], b=[xc, 0, 1.95], s=sC, Lx=2 * zz(xc), Ly=2 * zz(xc), Lb=zz(xc), v=[1, 0, 0], nseg=3),
+          dict(tag='col', a=[xc, 0, 1.95], b=[xc, 0, zz(xc)], s=sC, Lx=2 * zz(xc), Ly=2 * zz(xc), Lb=zz(xc), v=[1, 0, 0], nseg=2),
+          dict(tag='bk', a=[xb, 0, zz(xb)], b=[xc, 0, zz(xc)], s=sF, Lx=1.56, Ly=1.21, Lb=1.56, nseg=3),
+          dict(tag='cb', a=[xc, 0, zz(xc)], b=[xk, 0, zz(xk)], s=sF, Lx=1.6, Ly=1.21, Lb=1.6, nseg=3),
+          dict(tag='cb', a=[xk, 0, zz(xk)], b=[xf, 0, zz(xf)], s=sF, Lx=2.88, Ly=1.21, Lb=2.88, nseg=6),
+          dict(tag='kk', a=[xc, 0, 1.95], b=[xk, 0, zz(xk)], s=sKk, rel=(True, True), Lx=1.7, Ly=1.7, Lb=1.7, nseg=1)]
+    qD = (Q['cp_roof_D'] + 6 * sPu['kgm'] * G / 6.04) * trib; qL = Q['roof_Lr'] * trib; qW = Q['Cn_canopy'] * QW * trib
+    Hf = 0.655 * 0.6 * trib
+    cases = {'D': [(t, [0, 0, -qD], 'proj') for t in ('bk', 'cb')] + [(t, [0, 0, -sF['kgm'] * G], 'len') for t in ('bk', 'cb')] + [('col', [0, 0, -sC['kgm'] * G], 'len')],
+             'Lr': [(t, [0, 0, -qL], 'proj') for t in ('bk', 'cb')], 'Wd': [(t, [0, 0, -qW], 'proj') for t in ('bk', 'cb')] + [('pt', [xf, 0, zz(xf)], [Hf, 0, 0])],
+             'Wu': [(t, [0, 0, qW], 'proj') for t in ('bk', 'cb')] + [('pt', [xf, 0, zz(xf)], [-Hf, 0, 0])]}
+    ccomb = {'1.4D': {'D': 1.4}, '1.2D+1.6Lr': {'D': 1.2, 'Lr': 1.6}, '1.2D+W(down)+0.5Lr': {'D': 1.2, 'Wd': 1.0, 'Lr': 0.5}, '0.9D+W(up)': {'D': 0.9, 'Wu': 1.0}}
+    Fc, idc, solc, facc = frame2d(el, [([xc, 0, 0], 'xzY')], cases, ccomb)
+    check_frame(Fc, idc, facc, {'col': mp('KC'), 'bk': mp('KF'), 'cb': mp('KF'), 'kk': mp('KK')}, brace_tags=('kk',))
+    for cn, U_ in (('S D+Lr', solc['D'][0] + solc['Lr'][0]), ('S Lr', solc['Lr'][0])):
+        tip = U_[Fc.node([xf, 0, zz(xf)])][2]
+        dcheck(f'carport cantilever tip (L {abs(xf - xc):.2f}) {cn}', ['KF', 'KK', 'KC'], tip, 2 * abs(xf - xc) / 180, cn)
+    dcheck('carport sway at beam (H 2.4) 0.7W', ['KC'], solc['Wd'][0][Fc.node([xc, 0, zz(xc)])][0] * 0.7, zz(xc) / 150, 'S 0.7W')
+    base = {cn: [float(v) for v in sum(solc[c][2][Fc.node([xc, 0, 0])] * k for c, k in f.items())] for cn, f in ccomb.items()}
+    Mtop = max(abs(f[i][s_]) for f in facc.values() for i in idc['col'][-1:] for s_ in (5, 11))
+    out['carport'] = dict(base=base, M_col_top=round(float(Mtop), 1), N_brace=round(float(max(abs(f[i][6]) for f in facc.values() for i in idc['kk'])), 1))
+    for m in M:                       # purlins: 4 continuous spans 5.80 @ 1.21: M = 0.107 wL2, end-span defl 0.0065 wL4/EI
+        if m['mark'] != 'KP': continue
+        s = sPu; sw = s['kgm'] * G; sp = 1.21; Lp = 5.80
+        for cn, wu, Lb in (('1.2D+1.6Lr', 1.2 * (Q['cp_roof_D'] * sp + sw) + 1.6 * Q['roof_Lr'] * sp, 0), ('1.2D+W(down)', 1.2 * (Q['cp_roof_D'] * sp + sw) + Q['Cn_canopy'] * QW * sp, 0),
+                           ('0.9D+W(up)', -0.9 * (Q['cp_roof_D'] * sp + sw) + Q['Cn_canopy'] * QW * sp, Lp / 2)):
+            check_beam(m['id'], s, cn, 0, 0.107 * abs(wu) * Lp ** 2, 0, 0.6 * abs(wu) * Lp, Lp, Lp, Lb)
+        d = 0.0065 * (Q['cp_roof_D'] * sp + sw + Q['roof_Lr'] * sp) * Lp ** 4 / (E * s['Ix'] * 1e-12)
+        dcheck('carport purlin (4 spans 5.80)', ['KP'], d, Lp / 180, 'S D+Lr'); break
     for m in M:
-        if m['mark'] == 'KB':
-            R1 = max(kreac[c][0] for c in kreac) / sp; R1u = max(kreac[c][1] for c in kreac) / sp
-            ss_beam(m['id'], sb, 5.80, (max(R1, R1u)) / 1.45, max(R1, R1u) * 0.45 / 1.6, 0, name='carport beam KB (5.80, factored reaction / 1.45 as D)', groups=['KB'], limL=180, limT=180)
-    sc = sec(P('KC'))
-    for m in M:
-        if m['mark'] == 'KC':
-            N = -max(max(v) for v in kreac.values()) * 5.8 / sp; Hh = 0.655 * 0.6 * 5.8
-            check_beam(m['id'], sc, 'max', N, Hh * m['L'], 0, Hh, 2 * m['L'], 2 * m['L'], m['L'])
-            dcheck('carport column sway', ['KC'], Hh * 0.7 * m['L'] ** 3 / (3 * E * sc['Ix'] * 1e-12), m['L'] / 150, 'S 0.7W')
+        if m['mark'] == 'KP' and m['id'] not in R:
+            src = next(x for x in M if x['mark'] == 'KP' and x['id'] in R); R[m['id']] = dict(R[src['id']])
     # ---------------- main stair spine: 2-span inclined beam (1F y 15.15 -> landing post y 10.22 -> 2F y 6.20), torsion from half-width LL
     s = sec(P('MS')); w = 1.84; sw = s['kgm'] * G
     F = Frame(); pts = [[0, 15.15, 0.59], [0, 11.85, 2.24], [0, 10.22, 2.24], [0, 8.59, 2.24], [0, 6.20, 3.69]]; ids = []
@@ -481,14 +558,14 @@ def group_status():
             if g in st: st[g]['d'] = max(st[g]['d'], d['ratio'])
     return st
 log = []
-for it in range(12):
+for it in range(40):
     reac, env, extra = run_all(); st = group_status(); changed = False
     for g, v in st.items():
         if (v['u'] > UTIL_MAX or v['d'] > 1.0) and PROF[g] < len(CAND[g][0]) - 1:
             PROF[g] += 1; changed = True; log.append(f'it{it}: {g} up -> {P(g)} (u {v["u"]:.2f}, defl {v["d"]:.2f})')
     if not changed: break
 # downsizing pass for hidden groups
-for it in range(10):
+for it in range(30):
     moved = False
     for g, (lst, down) in CAND.items():
         if not down or g not in PROF or PROF[g] == 0: continue
@@ -496,6 +573,19 @@ for it in range(10):
         if any(v['u'] > UTIL_MAX or v['d'] > 1.0 for v in st.values()): PROF[g] += 1
         else: moved = True; log.append(f'down: {g} -> {P(g)}')
     if not moved: break
+import itertools
+def gweight(g): return sum(sec(P(g))['kgm'] * m['L'] for m in M if dgroup(m) == g and not P(g).startswith('PL'))
+def search(groups):
+    best = None; keep = {g: PROF[g] for g in groups}
+    for combo in itertools.product(*[range(len(CAND[g][0])) for g in groups]):
+        for g, i in zip(groups, combo): PROF[g] = i
+        R.clear(); DEF.clear(); run_secondary(); st = group_status()
+        if all(st.get(g, dict(u=0, d=0))['u'] <= UTIL_MAX and st.get(g, dict(u=0, d=0))['d'] <= 1.0 for g in groups):
+            w = sum(gweight(g) for g in groups)
+            if best is None or w < best[0]: best = (w, combo)
+    for g, i in zip(groups, best[1] if best else [keep[g] for g in groups]): PROF[g] = i
+    log.append(f'search {groups}: ' + ', '.join(P(g) for g in groups) + (f' ({best[0]:.0f} kg)' if best else ' (no feasible combo, kept)'))
+search(['KC', 'KF', 'KK']); search(['RF-P', 'CP', 'KN']); search(['G1', 'C3'])
 reac, env, extra = run_all(); st = group_status()
 # write back
 for m in M:

@@ -66,15 +66,38 @@ for m in M:
         x, y = m['a'][0], m['a'][1]; z = 0.59
         inst('BP1', [m['id']], [x, y, z], [plate([x, y, z - tp / 2000], X, Y, Bpl, Npl, tp, 'BP-450')] +
              bolts([x, y, z - 0.30 + tp / 1000], X, Y, Z, 2, 2, 350, 350, 24, 600, '4.6', 'AB') + [weld(a_w, wl)])
-# BP2: carport column fixed base: N, M (wind) - RHS 200
-kc = [m for m in M if m['mark'] == 'KC']; Mu2 = 0.655 * 0.6 * 5.8 * 2.76 * 1.0; Nu2 = 40.0
-e = Mu2 / max(Nu2, 1); Tb = (Mu2 * 1e3 / 250 - 0) / 2   # 2 anchors per side, lever 250
-T('BP2', title='Carport column base, fixed, 4-M20', demand=dict(Mu=round(Mu2, 1), Nu=Nu2),
-  calc=[f'Mu (wind) = {Mu2:.1f} kNm, lever 250 mm -> T per bolt {Tb:.1f} kN < phiRt M20 {phiRt(20, "4.6") if False else 0.75 * 300 * 314 / 1e3:.0f} kN',
-        'plate PL20x350x350, column RHS-200 fillet 6 all round'], util=round(Tb / (0.75 * 300 * 314 / 1e3), 2), parts_txt='PL20x350x350, 4-M20x500 anchors')
+# BP2: carport column fixed base (one column line, cantilever canopy): Mu, Nu from the carport frame analysis
+cb = RS['extra']['carport']['base']; kc = [m for m in M if m['mark'] == 'KC']; skc = sec(kc[0]['profile'])
+Mu2 = max(abs(v[4]) for v in cb.values()); Nu2 = max(v[2] for v in cb.values()); Vu2 = max(abs(v[0]) for v in cb.values())
+lev = (skc['H'] + 160) / 1000; Tb = Mu2 / lev / 2                         # 2 anchors in tension each side
+dA2 = 20 if Tb < 0.75 * 300 * 245 / 1e3 * 0.9 else 24
+nA = 4; Bp = int(skc['H'] + 260); tp2 = max(20, int(math.ceil(math.sqrt(4 * Tb * 1e3 * 60 / (0.9 * FY * Bp)) / 2) * 2))
+T('BP2', title=f'Carport column base, fixed (cantilever canopy), 4-M{dA2}', demand=dict(Mu=round(Mu2, 1), Nu=round(Nu2, 1), Vu=round(Vu2, 1)),
+  calc=[f'Mu {Mu2:.0f} kNm, Nu {Nu2:.0f} kN (carport frame, factored)', f'lever = column depth + 160 = {lev * 1000:.0f} mm -> T = {Tb:.0f} kN per bolt (2 bolts each side)',
+        f'anchor M{dA2} SS400 phiRt = 0.75 x 300 x As = {0.75 * 300 * BOLT[dA2][0] / 1e3:.0f} kN (u {Tb / (0.75 * 300 * BOLT[dA2][0] / 1e3):.2f})',
+        f'plate t = sqrt(4 T x 60 / (0.9 Fy x B)) -> PL{tp2}x{Bp}x{Bp}; column fillet 8 all round + 4 stiffeners PL10x100x150'],
+  util=round(Tb / (0.75 * 300 * BOLT[dA2][0] / 1e3), 2), parts_txt=f'PL{tp2}x{Bp}x{Bp}, 4-M{dA2}x600 anchors, 4 x PL10 stiffeners')
 for m in kc:
     x, y = m['a'][0], m['a'][1]
-    inst('BP2', [m['id']], [x, y, 0.0], [plate([x, y, -0.01], X, Y, 350, 350, 20, 'BP-350')] + bolts([x, y, -0.23], X, Y, Z, 2, 2, 270, 270, 20, 500, '4.6', 'AB') + [weld(6, 800)])
+    inst('BP2', [m['id']], [x, y, 0.0], [plate([x, y, -tp2 / 2000], X, Y, Bp, Bp, tp2, 'BP')] + bolts([x, y, -0.30], X, Y, Z, 2, 2, Bp - 80, Bp - 80, dA2, 600, '4.6', 'AB') + [weld(8, 4 * skc['H'])])
+# KP2: carport beam continuous over the column top: moment joint (column cap + haunch plates), KP3: knee brace ends, KP1: purlin cleats
+Mt = RS['extra']['carport']['M_col_top']; Nb = RS['extra']['carport']['N_brace']; kf = [m for m in M if m['mark'] == 'KF']; skf = sec(kf[0]['profile'])
+nb2 = max(4, math.ceil(Mt / ((skc['H'] - 60) / 1000) / phiRt(16) / 2) * 2)
+T('KP2', title='Carport beam over column: cap plate PL20 + moment bolts, column web stiffeners', demand=dict(Mu=Mt),
+  calc=[f'Mu column top {Mt:.0f} kNm -> Ft = Mu/(h-60) = {Mt / ((skc["H"] - 60) / 1000):.0f} kN -> {nb2}-M16 8.8 tension: {nb2 / 2 * phiRt(16):.0f} kN per side (u {Mt / ((skc["H"] - 60) / 1000) / (nb2 / 2 * phiRt(16)):.2f})'],
+  util=round(Mt / ((skc['H'] - 60) / 1000) / (nb2 / 2 * phiRt(16)), 2), parts_txt=f'PL20x{int(skc["B"]) + 60}x{int(skc["H"]) + 100} cap, {nb2}-M16 8.8, 2 x PL8 beam web stiffeners')
+for c in kc:
+    q = c['b']; inst('KP2', [c['id']], q, [plate(np.add(q, [0, 0, 0.01]), X, Y, skc['H'] + 100, skc['B'] + 60, 20, 'CAP')] + bolts(np.add(q, [0, 0, 0.02]), X, Y, Z, 2, nb2 // 2, skc['H'] + 20, 60, 16, 60) + [weld(8, 2 * (skc['H'] + skc['B']))])
+cap3 = min(phiRv(20), phiRbr(20, 12)); n3 = max(2, math.ceil(Nb / (0.85 * cap3)))
+T('KP3', title=f'Carport knee brace: gusset PL12 each end, {n3}-M20 8.8', demand=dict(N=Nb),
+  calc=[f'N brace {Nb:.0f} kN -> {n3}-M20 single shear {n3 * phiRv(20):.0f} kN, bearing PL12 {n3 * phiRbr(20, 12):.0f} kN (u {Nb / (n3 * cap3):.2f})', 'gusset PL12 fillet 8 both sides to column / beam'],
+  util=round(Nb / (n3 * cap3), 2), parts_txt=f'2 x PL12x200x200 gussets, {2 * n3}-M20 per brace')
+for m in [m for m in M if m['mark'] == 'KK']:
+    for p in (m['a'], m['b']): inst('KP3', [m['id']], p, [plate(p, X, Z, 200, 200, 12, 'GP')] + bolts(p, X, Z, Y, n3, 1, 70, 0, 20, 50))
+T('KP1', title='Carport purlin on frame beam: cleat L75x75x6, 2-M12', demand={}, calc=['purlin reaction <= 8 kN (4-span continuous, 1.21 m tributary) -> 2-M12 4.6 single shear 2 x 25 = 50 kN'], util=0.16, parts_txt='L75x75x6x100 cleat, 2-M12')
+for pu in [m for m in M if m['mark'] == 'KP']:
+    for f_ in [m for m in kf if (m['a'][0] < 10) == (pu['a'][0] < 10)]:
+        q = [pu['a'][0], f_['a'][1], pu['a'][2]]; inst('KP1', [pu['id'], f_['id']], q, [plate(q, Y, Z, 100, 75, 6, 'CLT')] + bolts(q, Y, Z, X, 2, 1, 50, 0, 12, 35, '4.6'))
 # BP3: round column fixed base on wing roof edge beam (chemical anchors), and new end columns on footing
 T('BP3', title='Round column base PIPE-165, fixed, 4-M16 chemical anchors', demand=dict(Mu=9.7, Vu=3.7, Nu=30),
   calc=['Mu = 3.7 kN x 2.65 m = 9.7 kNm; lever 200 -> T = 24 kN/2 bolts = 12 kN < phiNa (M16 chem, hef 125) 25 kN [ASSUMED product value]',
@@ -98,7 +121,8 @@ T('PB1', title='Chord bearing on RC pier (pier 10/A slotted for +-20 C)', demand
 for x, nm in ((4.05, 'pier 3/A'), (23.25, 'pier 10/A')):
     bc = next(m for m in M if m['mark'] == 'BC1')
     inst('PB1', [bc['id']], [x, 0.15, 3.19], [plate([x, 0.15, 3.19 - tb / 2000], X, Y, 300, 500, tb, 'BRG')] +
-         [plate([x + dx, 0.15 + s * 0.08, 3.39], Y, Z, 140, 358, 16, 'ST16') for s in (-1, 1) for dx in (-0.2, 0.2)] + bolts([x, 0.15, 3.0], X, Y, Z, 2, 2, 200, 380, 24, 500, '8.8', 'AB') + [weld(6, 4 * 358)],
+         [plate([x + dx, 0.15 + s * 0.08, 3.59 - sec(bc['profile'])['H'] / 2000], Y, Z, 140, sec(bc['profile'])['H'] - 32, 16, 'ST16') for s in (-1, 1) for dx in (-0.2, 0.2)] +
+         ([plate([x, 0.15, (3.19 + 3.59 - sec(bc['profile'])['H'] / 1000) / 2], X, Z, 300, 3590 - 3190 - sec(bc['profile'])['H'], 20, 'STOOL')] if sec(bc['profile'])['H'] < 390 else []) + bolts([x, 0.15, 3.0], X, Y, Z, 2, 2, 200, 380, 24, 500, '8.8', 'AB') + [weld(6, 4 * 358)],
          note=nm + (' slotted' if x > 20 else ' fixed'))
 
 # ====================================================================== 3 TRUSS NODES (shop welded) and CHORD SPLICES (site, HSFG)
@@ -130,14 +154,14 @@ T('SP1', title=f'Chord field splice at x {xs} (front and back, top and bottom): 
         'outer cover PL16x300x(2x4 rows @ 80 + edge 50), inner 2 x PL16x120; web 2 x PL10x260, 6-M20 each side'],
   util=round(Ff / (nf * 2 * phiRv(22, '10.9')), 2), parts_txt=f'per splice: PL16x300x690 + 2 x PL16x120x690 per flange, 2 x PL10x260x330 web, {2 * nf}+12 bolts')
 for m in ch:
-    y, z = m['a'][1], m['a'][2]; hh = sc['H'] / 2000; L = 0.69
+    sc = sec(m['profile']); y = m['a'][1]; z = (3.59 if m['a'][2] < 5 else 7.19) - sc['H'] / 2000; hh = sc['H'] / 2000; L = 0.69
     parts = []
     for sgn in (1, -1):
         zf = z + sgn * (hh + 0.008)
-        parts.append(plate([xs, y, zf], X, Y, 690, 300, 16, 'SPF'))
-        parts += [plate([xs, y + o, z + sgn * (hh - sc['tf'] / 1000 - 0.008)], X, Y, 690, 120, 16, 'SPI') for o in (-0.085, 0.085)]
+        parts.append(plate([xs, y, zf], X, Y, 690, sc['B'], 16, 'SPF'))
+        parts += [plate([xs, y + o, z + sgn * (hh - sc['tf'] / 1000 - 0.008)], X, Y, 690, int(sc['B'] / 2 - 30), 16, 'SPI') for o in (-sc['B'] / 4000 - 0.01, sc['B'] / 4000 + 0.01)]
         parts += bolts([xs, y, zf], X, Y, Z, nf // 2, 2, 80, 180, 22, bolt_len(48, 22), '10.9', 'HS')
-    parts += [plate([xs, y + o, z], X, Z, 330, 260, 10, 'SPW') for o in (-0.011, 0.011)]
+    parts += [plate([xs, y + o, z], X, Z, 330, int(sc['H'] - 2 * sc['tf'] - 30), 10, 'SPW') for o in (-0.011, 0.011)]
     parts += bolts([xs, y, z], X, Z, Y, 2, 3, 160, 80, 20, bolt_len(30, 20), '10.9', 'HS')
     inst('SP1', [m['id']], [xs, y, z], parts)
 
@@ -164,7 +188,12 @@ def endplate(tag, marks, title):
         for p in ends:
             sgn = 1 if np.allclose(p, a) else -1; c = p + dvec * sgn * 0.15
             u = np.cross(dvec, Z); u = u / np.linalg.norm(u)
-            parts = [plate(c + dvec * sgn * 0.02, u, Z, sb['B'] + 40, h + 20, tpe, 'EP'), plate(c - dvec * sgn * 0.0, u, Z, 300, 390, 20, 'FACE')]
+            chm = ('TC' if p[2] > 5 else 'BC') + ('1' if p[1] < 3 else '2'); hc_ = sec(next(x for x in M if x['mark'] == chm)['profile'])['H']; bc_ = sec(next(x for x in M if x['mark'] == chm)['profile'])['B']
+            ztop = 7.19 if p[2] > 5 else 3.59; zc_ = ztop - h / 2000
+            parts = [plate([c[0], c[1], zc_] + dvec * sgn * 0.02, u, Z, sb['B'] + 40, h + 20, tpe, 'EP'), plate([c[0], c[1], zc_], u, Z, bc_, h, 20, 'FACE')]
+            if h > hc_ + 10:            # beam deeper than the chord: H stub under the chord to the beam soffit (3 plates)
+                st = (h - hc_) / 1000; pz = ztop - hc_ / 1000 - st / 2; pc_ = np.array([p[0], p[1], pz])
+                parts += [plate(pc_ + u * s_ * (bc_ / 2000 - 0.007), dvec, Z, 140, h - hc_, 14, 'STUB') for s_ in (-1, 1)] + [plate(pc_, u, Z, bc_ - 28, h - hc_, 10, 'STUBW')]
             parts += bolts(c, u, Z, dvec, 2, nb // 2, sb['B'] - 60, (h - 120) / max(1, nb // 2 - 1), d, bolt_len(tpe + 20, d), g, 'B')
             parts += [weld(aw, 2 * sb['B'] * 2), weld(6, 2 * h), weld(8, 2 * 390)]
             inst(tag, [m['id']], c, parts)
@@ -194,9 +223,7 @@ simple = [
     ('CR4', 'EB', 'Eave beam on round column: cap plate PL16x250x250, 4-M16', 'PL16x250x250 cap, 4-M16 8.8', 0.28),
     ('CR5', 'XR', 'X-brace angle to gusset PL150x150x8: 1-M16 (U 0.6 net section in member check)', '1-M16 8.8 each end', 0.30),
     ('CR6', 'G1', 'Girder G1 on column C1/C2/C3: cap plate PL20x300x300, 4-M20', 'PL20x300x300 cap, 4-M20 8.8', 0.22),
-    ('CR7', 'CP', 'Clerestory post base/top: PL10x200x250, 2-M16', 'PL10x200x250, 2-M16', 0.20),
-    ('KP1', 'KR', 'Carport rafter on beam: clip L75x75x6, 2-M12', 'L75x75x6x100, 2-M12', 0.25),
-    ('KP2', 'KB', 'Carport beam on column: cap plate PL12x250x250, 4-M16', 'PL12x250x250, 4-M16', 0.20),
+    ('CR7', 'CP', 'Portal post base on G1 (pinned): PL12x200x250, 4-M16 (thrust to the wing RC roof, F4)', 'PL12x200x250, 4-M16 8.8', 0.30),
 ]
 for tag, mk, ttl, ptxt, u in simple:
     T(tag, title=ttl, demand={}, calc=['light connection, nominal: governing force < 30 % of capacity (see results.json envelopes)'], util=u, parts_txt=ptxt)
@@ -206,7 +233,9 @@ for tag, mk, ttl, ptxt, u in simple:
         if tag == 'CR2':
             if not left: continue
             p = m['b']
-        elif tag == 'CR1': p = m['a'] if m['a'][0] < 13 else m['b']
+        elif tag == 'CR1':
+            if m.get('portal'): continue
+            p = m['a'] if m['a'][0] < 13 else m['b']
         else: p = m['a']
         if tag in ('CR3', 'KP1'):
             if tag == 'CR3':
@@ -236,6 +265,19 @@ for tag, mk, ttl, ptxt, u in simple:
                 inst(tag, [c['id'], m['id']], q, [plate(np.add(q, [0, 0, t / 2000]), X, Y, w, w, t, 'CAP')] + bolts(np.add(q, [0, 0, t / 1000]), X, Y, Z, 2, 2, w - 80, w - 80, d, 50) + [weld(6, 4 * w)])
             continue
         inst(tag, [m['id']], p, prt)
+pt_ = RS['extra']['portal']; Mk = pt_['M_knee']; Nk = pt_['Nk']; srf = sec(next(m for m in M if m['mark'] == 'RF' and m.get('portal'))['profile'])
+nk = max(4, math.ceil(Mk / ((srf['H'] - 50) / 1000) / phiRt(16) / 2) * 2)
+T('CR8', title='Portal knee: rafter end plate to post (moment), triangle with knee brace KN', demand=dict(Mu=Mk),
+  calc=[f'Mu at the knee {Mk:.0f} kNm (portal analysis, max of rafter end / post top)', f'Ft = Mu/(h-50) = {Mk / ((srf["H"] - 50) / 1000):.0f} kN -> {nk}-M16 8.8: {nk / 2 * phiRt(16):.0f} kN per side (u {Mk / ((srf["H"] - 50) / 1000) / (nk / 2 * phiRt(16)):.2f})',
+        'end plate PL16, rafter fillet 6 all round; post cap PL16'],
+  util=round(Mk / ((srf['H'] - 50) / 1000) / (nk / 2 * phiRt(16)), 2), parts_txt=f'2 x PL16x{int(srf["B"]) + 50}x{int(srf["H"]) + 100}, {nk}-M16 8.8')
+T('CR9', title='Portal knee brace KN: gusset PL10 each end, 2-M16', demand=dict(N=Nk),
+  calc=[f'N brace {Nk:.0f} kN -> 2-M16: {2 * phiRv(16):.0f} kN (u {Nk / (2 * phiRv(16)):.2f})'], util=round(Nk / (2 * phiRv(16)), 2), parts_txt='2 x PL10x120x120, 2-M16 per end')
+for m in [m for m in M if m['mark'] == 'RF' and m.get('portal')]:
+    p = m['a'] if m['a'][0] < 13 else m['b']
+    inst('CR8', [m['id']], p, [plate(p, Y, Z, srf['B'] + 50, srf['H'] + 100, 16, 'EP'), plate(np.add(p, [0, 0, -srf['H'] / 2000 - 0.06]), X, Y, 200, 200, 16, 'CAP')] + bolts(p, Y, Z, X, 2, nk // 2, srf['B'] - 20, srf['H'] / max(1, nk // 2 - 1), 16, 60))
+for m in [m for m in M if m['mark'] == 'KN']:
+    for p in (m['a'], m['b']): inst('CR9', [m['id']], p, [plate(p, X, Z, 120, 120, 10, 'GP')] + bolts(p, X, Z, Y, 2, 1, 60, 0, 16, 40))
 for m in M:
     if m['mark'] in ('GP',):
         inst('CR5', [m['id']], m['a'], [plate(m['a'], X, Y, 150, 150, 8, 'GP')])

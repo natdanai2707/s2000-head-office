@@ -48,7 +48,7 @@ def web_dir(m, d):
     if m['group'] == 'BAR' and m['role'] in ('diagonal',): v = np.cross(d, [0, 1, 0]); return v / np.linalg.norm(v)
     v = np.array([0, 0, 1.0]) - d * d[2]; return v / np.linalg.norm(v)
 CLS = dict(column='IfcColumn', post='IfcColumn', chord='IfcBeam', **{'cross beam': 'IfcBeam'}, joist='IfcBeam', girder='IfcBeam', beam='IfcBeam', rafter='IfcBeam',
-           purlin='IfcMember', brace='IfcMember', diagonal='IfcMember', bracket='IfcBeam', trimmer='IfcMember', spine='IfcBeam')
+           purlin='IfcMember', brace='IfcMember', diagonal='IfcMember', bracket='IfcBeam', trimmer='IfcMember', spine='IfcBeam', **{'cantilever beam': 'IfcBeam', 'knee brace': 'IfcMember', 'eave beam': 'IfcBeam', 'sill beam': 'IfcBeam', 'edge beam': 'IfcBeam'})
 def pset(el, name, props):
     ps = api('pset.add_pset', f, product=el, name=name); api('pset.edit_pset', f, pset=ps, properties={k: v for k, v in props.items() if v is not None})
 n_el = 0; all_els = []

@@ -36,7 +36,7 @@ def sheet(no, title, scale_txt):
     import textwrap
     bg.text(W - 188, 19.5, '\n'.join(textwrap.wrap(title, 36)), fontsize=6.0 if len(title) > 36 else 7.0, weight='bold', va='center'); bg.text(W - 188, 13, f'scale {scale_txt} on A3 · units mm, levels m', fontsize=5)
     bg.text(W - 128, 34, 'S-2000 Steel Fabricated Co.', fontsize=5.5); bg.text(W - 128, 30, 'steel contractor / shop drawings', fontsize=4.5)
-    bg.text(W - 128, 19, f'date {DATE}  rev A', fontsize=5.5); bg.text(W - 128, 14, 'generated: structure/tools/drawings.py', fontsize=4.2)
+    bg.text(W - 128, 19, f'date {DATE}  rev B', fontsize=5.5); bg.text(W - 128, 14, 'generated: structure/tools/drawings.py', fontsize=4.2)
     bg.text(W - 31, 31, no, fontsize=13, weight='bold', ha='center', va='center'); bg.text(W - 31, 17, 'FOR APPROVAL\nnot for construction until\nsigned by licensed engineer', fontsize=4.5, ha='center', va='center', color='#b91c1c')
     SHEETS.append((no, title, fig)); return fig, bg
 def vp(fig, x, y, scale, xlim, ylim, title=None, frame=False):
@@ -139,7 +139,8 @@ y = note(bg, 20, 258, [
     '2. Steel: SS400 (Fy 245 MPa) rolled H and plates; STKR400 / SSC400 hollow and cold-formed sections. Bolts ISO 8.8 (connections), 10.9 (chord splices), anchors SS400 / 4.6.',
     '   Welds E70XX, fillet sizes as shown, shop welds unless noted. AWS D1.1, tolerances EN 1090-2 EXC2.',
     '3. Design: AISC 360-16 LRFD. Loads: office 2.5 kPa, meeting room / stairs 4.0 kPa, floor DL+SDL 5.0 kPa, roof 0.6 + 0.5 kPa, wind DPT 1311-50 q 0.56 kPa (TF 1.2) [ASSUMED].',
-    '   Every member checked: max utilisation 0.78, all deflections within limits (calc: structure/calc/CALC_REPORT.pdf).',
+    f'   Every member checked: max utilisation {max((m.get("util") or 0) for m in M):.2f}, all deflections within limits (calc: structure/calc/CALC_REPORT.pdf). Sections minimised (rev B, 1 Dec 2026):',
+    '   hollow / cold-formed load-bearing members t >= 3.2 mm; front truss verticals one section, front diagonals one section; carports one column line + cantilever frames; portal knees.',
     '4. Paint: blast Sa 2.5, zinc-rich epoxy 75 um + epoxy MIO 100 um + PU 50 um. Colour: SketchUp steel 108/140/174 (bar, common roof, stairs); carports white.',
     '5. Members marked [ASSUMED] (dashed) are not in the architect\'s model but needed by the structure: back truss diagonals inside the back wall panels, joists, roof cross beams,',
     '   roof bracing, girder G1 in the plaster band, columns C3 and the 2 round columns at the factory end, annex brackets and tip posts, main stair landing post.',
@@ -176,7 +177,7 @@ for k, (zsel, ttl, y0) in enumerate(((lambda z: z < 5, '2F FLOOR FRAMING TOS +3.
     if k == 0:
         ax.text(14.0, 7.5, 'deck: metal deck 0.9 mm + RC 100 mm topping to +3.69 (shear studs ø19 @ 300 on joists)', fontsize=4.5)
 rows = []
-for mk in ('BC1', 'BC2', 'XB', 'XB-end', 'FJ', 'AB', 'AE', 'TC1', 'XT', 'XT-end', 'RJ', 'RB'):
+for mk in ('BC1', 'BC2', 'XB', 'XB-end', 'FJ', 'AB', 'AE', 'TC1', 'TC2', 'XT', 'XT-end', 'RJ', 'RB'):
     ms = [m for m in M if (m.get('dgroup') == mk)]
     if ms: rows.append([mk, ms[0]['profile'], len(ms), f"{max(m['util'] or 0 for m in ms):.2f}", ms[0]['note'][:48]])
 table(bg, 300, 70, ['Mark', 'Section', 'Qty', 'u max', 'Note'], rows, [14, 30, 8, 10, 48][:4] + [0] if False else [12, 26, 8, 9, 50], fs=4.4)
@@ -216,7 +217,7 @@ for (sel, ttl, y0) in ((lambda m: m['group'] in ('BAR',) and m['a'][1] < 0.5 and
     if 'GRID A' in ttl:
         for x in (4.05, 23.25): ax.add_patch(Rectangle((x - 0.15, 0), 0.3, 3.19, fc='#d4d4d4', ec='k', lw=0.3)); ax.text(x + 0.2, 1.5, 'RC pier\n(by others)', fontsize=4)
         ax.text(13.6, 1.4, 'field splice x 10.30 (SP1) in slot bay 5-6', fontsize=4.3, ha='center')
-note(bg, 300, 50, ['Truss panels shop-welded: TF1, TF2, TB1, TB2 (see S-301..S-304).', 'Back diagonals and mid posts are hidden in the 300 mm wall panels [ASSUMED].', 'Section marks as part marks on the assembly sheets.'], title='NOTES')
+note(bg, 300, 50, ['Truss panels shop-welded: TF1, TF2, TB1, TB2 (see S-301..S-304).', 'Chord tops fixed at +3.59 / +7.19; chords of different depth front/back.', 'H stubs under shallow chords at cross beam lines (EP1/EP2).'], title='NOTES')
 
 # ======================================================================= S-202 END ELEVATIONS + SECTIONS
 fig, bg = sheet('S-202', 'BAR END FRAMES, CROSS SECTION, ANNEX', '1:75')
@@ -248,7 +249,7 @@ draw_members(ax3, 'xz', lambda m: m['group'] == 'CR' and (abs((m['a'][1] + m['b'
 for i in C['instances']:
     if i['type'] in ('CR1', 'CR2', 'CR3', 'CR4') and abs(i['at'][1] - 14.83) < 0.5: draw_parts(ax3, 'xz', i['parts'])
 dim(ax3, (9.79, 7.65), (17.51, 7.65), 0, fs=4.5); dim(ax3, (18.2, 6.79), (18.2, 7.48), 0, fs=4.5)
-rows = [[g, v['profile'], f"{v['u']:.2f}", f"{v['d']:.2f}"] for g, v in RS['groups'].items() if g in ('EB', 'RF', 'PU', 'RC', 'CP', 'SB', 'XR', 'XW', 'G1', 'B4', 'C3', 'TR')]
+rows = [[g, v['profile'], f"{v['u']:.2f}", f"{v['d']:.2f}"] for g, v in RS['groups'].items() if g in ('EB', 'RF-P', 'RF-S', 'KN', 'PU', 'RC', 'CP', 'CP-R', 'SB', 'XR', 'XW', 'G1', 'B4', 'C3', 'TR')]
 table(bg, 300, 120, ['Mark', 'Section', 'u', 'defl ratio'], rows, [14, 32, 10, 14], fs=4.6)
 
 # ======================================================================= S-204 CARPORTS
@@ -256,15 +257,19 @@ fig, bg = sheet('S-204', 'CARPORTS L AND R: PLAN, ELEVATION, SECTION', '1:150 / 
 ax = vp(fig, 22, 60, 150, (-7.0, 0.2), (-0.5, 24.0), 'CARPORT L PLAN  1:150 (R mirrored about x 13.65)')
 draw_members(ax, 'xy', lambda m: m['group'] == 'CP' and m['a'][0] < 10, label=lambda m, p: m['mark'] if m['role'] in ('column', 'beam') else None)
 ys = [0.2, 6.0, 11.8, 17.6, 23.4]; [dim(ax, (-6.8, a), (-6.8, b), 0, fs=4.3) for a, b in zip(ys[:-1], ys[1:])]
-ax2 = vp(fig, 100, 200, 150, (-0.6, 24.0), (-0.3, 3.4), 'ELEVATION x -1.40  1:150')
-draw_members(ax2, 'yz', lambda m: m['group'] == 'CP' and m['a'][0] < 10 and (abs(m['a'][0] + 1.40) < 0.1 or m['role'] == 'beam' and abs(m['a'][0] + 1.40) < 0.1), label=lambda m, p: m['mark'])
+ax2 = vp(fig, 100, 200, 150, (-0.6, 24.0), (-0.3, 3.4), 'ELEVATION ON THE COLUMN LINE x -2.00  1:150')
+draw_members(ax2, 'yz', lambda m: m['group'] == 'CP' and m['a'][0] < 10 and (m['role'] == 'column' or (m['role'] == 'purlin' and abs(m['a'][0] + 2.05) < 0.6)), label=lambda m, p: m['mark'])
 ax3 = vp(fig, 100, 60, 50, (-7.0, 0.3), (-0.3, 3.4), 'SECTION y 6.00  1:50')
-draw_members(ax3, 'xz', lambda m: m['group'] == 'CP' and m['a'][0] < 10 and (abs(m['a'][1] - 6.0) < 0.12 and abs(m['b'][1] - 6.0) < 0.12 or m['role'] in ('beam',)), label=lambda m, p: m['mark'])
+draw_members(ax3, 'xz', lambda m: m['group'] == 'CP' and m['a'][0] < 10 and (abs(m['a'][1] - 6.0) < 0.12 and abs(m['b'][1] - 6.0) < 0.12 or m['role'] in ('purlin', 'gutter')), label=lambda m, p: m['mark'] if m['role'] != 'purlin' else None)
 for i in C['instances']:
-    if i['type'] in ('BP2', 'KP1', 'KP2') and abs(i['at'][1] - 6.0) < 0.15 and i['at'][0] < 10: draw_parts(ax3, 'xz', i['parts'])
-dim(ax3, (-5.40, 0.15), (-1.40, 0.15), 0, fs=4.5); dim(ax3, (-6.48, 3.25), (-0.44, 3.25), 0, fs=4.5)
-note(bg, 300, 120, ['KC RHS-200x200x6 fixed base BP2, KB RHS-200x100x3.2 continuous over 4 bays (shop CJP splice, stock 12 m),',
-                    'KR RHS-200x100x3.2 @ 1.95, slope to the building, KG box gutter PL2.', 'Paint: white PU top coat.'], fs=4.8, title='NOTES')
+    if i['type'] in ('BP2', 'KP1', 'KP2', 'KP3') and abs(i['at'][1] - 6.0) < 0.15 and i['at'][0] < 10: draw_parts(ax3, 'xz', i['parts'])
+dim(ax3, (-6.48, 0.15), (-2.00, 0.15), 0, fs=4.5); dim(ax3, (-2.00, 0.15), (-0.44, 0.15), 0, fs=4.5)
+ax3.plot([-6.0, -1.6], [1.45, 1.45], color='#999', lw=0.4, ls=':'); ax3.text(-5.9, 1.5, 'car door top (open) ~ +1.45', fontsize=4, color='#666')
+_cp = {mk: next(m['profile'] for m in M if m['mark'] == mk) for mk in ('KC', 'KF', 'KK', 'KP')}
+note(bg, 100, 270, [f"Redesign (Surf 1 Dec 2026): outer column line removed; columns KC {_cp['KC']} moved 0.60 m toward the aisle (x -2.00), fixed base BP2.",
+                    f"Cantilever frame KF {_cp['KF']} at every column, 4.48 m to the aisle; knee brace KK {_cp['KK']} from +1.95 at the column",
+                    "(ahead of the door hinge, above the bonnet) to the beam 1.60 m out (> +2.4 where doors open).", f"Purlins KP {_cp['KP']} along y, 4 continuous spans of 5.80; KG box gutter PL2 on the building side.",
+                    'R carport mirrored (column line x 29.30). Paint: white PU top coat.'], fs=4.6, title='NOTES')
 
 # ======================================================================= S-301..304 TRUSS ASSEMBLIES
 asmp = collections.defaultdict(list)
@@ -325,7 +330,7 @@ def assembly_box(fig, bg, x, y, am, sc=25, w_mm=125):
             axs.add_patch(Rectangle(r[:2], r[2], r[3], fc='#1f3f75', lw=0))
     else: axs.add_patch(Rectangle((-Bs / 2, -Hs / 2), Bs, Hs, fc='none', ec='#1f3f75', lw=1.0))
 for no, marks, ttl in (('S-401', ('XB2', 'XB1', 'XT1', 'XT2', 'FJ1', 'RJ1', 'C1-1', 'C3-1'), 'TYPICAL BEAM AND COLUMN ASSEMBLIES (BAR)'),
-                       ('S-402', ('G1-1', 'B4-1', 'EB1', 'RF1', 'PU1', 'RC1', 'KC1', 'KB1'), 'TYPICAL ASSEMBLIES (COMMON ROOF, CARPORTS)')):
+                       ('S-402', ('G1-1', 'B4-1', 'EB1', 'RF1', 'PU1', 'RC1', 'KC1', 'KF1'), 'TYPICAL ASSEMBLIES (COMMON ROOF, CARPORTS)')):
     fig, bg = sheet(no, ttl, 'as noted')
     marks = [mk for mk in marks if any(a['mark'] == mk for a in A['assemblies'])]
     alt = [a['mark'] for a in A['assemblies'] if a['mark'][:2] in {mk[:2] for mk in marks} and a['mark'] not in marks]
@@ -400,7 +405,7 @@ def conn_detail(fig, bg, x, y, tp, wmm=125, hmm=78):
                                            fontsize=3.8, color='#92400e', arrowprops=dict(arrowstyle='-', lw=0.2, color='#92400e'), annotation_clip=False)
         ax.set_xlim(c[i] - R, c[i] + R); ax.set_ylim(c[j] - R, c[j] + R)
         bg.text(x + 2 + k * (wmm / 2), y + 2 + 2 * R * 1000 / sc + 1, f"{'ELEVATION' if k == 0 else 'PLAN / SIDE'} ({vw}) 1:{sc}", fontsize=4.2)
-types_order = ['BP1', 'PB1', 'SP1', 'EP1', 'EP2', 'EP3', 'TN1', 'FP1', 'FP2', 'FP3', 'BP2', 'BP3', 'CR1', 'CR2', 'CR3', 'CR4', 'CR5', 'CR6', 'CR7', 'KP1', 'KP2', 'SS1', 'SS2', 'MS1']
+types_order = ['BP1', 'PB1', 'SP1', 'EP1', 'EP2', 'EP3', 'TN1', 'FP1', 'FP2', 'FP3', 'BP2', 'BP3', 'KP1', 'KP2', 'KP3', 'CR1', 'CR2', 'CR3', 'CR4', 'CR5', 'CR6', 'CR7', 'CR8', 'CR9', 'SS1', 'SS2', 'MS1']
 for s_i in range(0, len(types_order), 6):
     fig, bg = sheet(f'S-6{s_i // 6 + 1:02d}', 'CONNECTION DETAILS', 'as noted')
     for k, tp in enumerate(types_order[s_i:s_i + 6]):

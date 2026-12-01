@@ -12,7 +12,7 @@ LAY = {'column': ('S-COLUMN', 1), 'post': ('S-TRUSS-POST', 5), 'chord': ('S-TRUS
        'joist': ('S-JOIST', 8), 'girder': ('S-BEAM', 3), 'beam': ('S-BEAM', 3), 'eave beam': ('S-BEAM', 3), 'rafter': ('S-RAFTER', 30), 'purlin': ('S-PURLIN', 8),
        'brace': ('S-BRACE', 6), 'bracket': ('S-BEAM', 3), 'edge beam': ('S-BEAM', 3), 'sill beam': ('S-BEAM', 3), 'trimmer': ('S-PURLIN', 8), 'gutter': ('S-MISC', 9),
        'spine': ('S-STAIR', 210), 'landing beam': ('S-STAIR', 210), 'landing plate': ('S-STAIR', 210), 'tread': ('S-STAIR', 210), 'stringer': ('S-STAIR', 210),
-       'riser': ('S-STAIR', 210), 'landing': ('S-STAIR', 210), 'gusset': ('S-CONN-PLATE', 40)}
+       'riser': ('S-STAIR', 210), 'landing': ('S-STAIR', 210), 'gusset': ('S-CONN-PLATE', 40), 'cantilever beam': ('S-BEAM', 3), 'knee brace': ('S-BRACE', 6)}
 def doc():
     d = ezdxf.new('R2018', setup=True); d.units = ezdxf.units.M
     for n, c in set(LAY.values()) | {('S-GRID', 252), ('S-TEXT', 7), ('S-CONN-PLATE', 40), ('S-BOLT', 1), ('S-DIM', 7), ('S-ASSUMED', 2)}:

@@ -16,7 +16,7 @@ Drawings: Studio US Architects PRELIM 3 (30/11/2569), 37 pages. Brief: `S2000-HQ
 ## Status
 - Phase 1 (architectural model, viewer, checks): done.
 - Phase 2 (walk mode): first cut live at https://s2000-hq.vercel.app/. Bot test 20/28 on the SketchUp model (the 8 failures are exterior doors with no step, known). Lightmap + 360° still to do. See design/walk-tools/README.md.
-- Phase 3 (steel BIM LOD 400): done 1 Dec 2026, see below and `structure/README.md`. Live: https://s2000-hq.vercel.app/structure/ and /model/?steel.
+- Phase 3 (steel BIM LOD 400): done 1 Dec 2026, rev B (sections minimised) same day, see below and `structure/README.md`. Live: https://s2000-hq.vercel.app/structure/ and /model/?steel.
 - Phase 4 (BOQ + real steel in walk mode): next.
 
 ## Phase 3: steel BIM (1 Dec 2026)
@@ -25,7 +25,8 @@ Drawings: Studio US Architects PRELIM 3 (30/11/2569), 37 pages. Brief: `S2000-HQ
 - Bar: front truss on RC piers 4.05/23.25 (span 19.2 + 2 x 5.8), back truss on C1 9.85/17.45 (span 7.6 + 2 x 11.6). Chords H-390x300, posts H-300x300 / H-200x200, front diagonals H-200x200, back H-250x250 (hidden), XB H-400x200, FJ H-300x150 @ 1.475, XT H-350x175, RJ H-150x75.
 - Common roof: rafters RHS-250x150x6 (DAE 100x150), purlins C-125x50, eave beams H-300x150, round columns PIPE-165 (+2 new at y 33.00), G1 H-250x125 in the plaster band, bracing L50.
 - Carports: KC RHS-200x200x6, KB / KR RHS-200x100x3.2. Spiral: folded plate PL12 / PL10 / PL8. Main stair: spine RHS-300x100x9 + landing post PIPE-114.
-- Total steel 62.2 t (members 57.8 + plates 4.3), max utilisation 0.78, all deflections pass. Outputs: calc PDF, IFC4 (0 errors), DXF, 23 A3 shop drawings, BOM xlsx, clash report (222 hard / 102 soft, mostly bar roof slope and wing wall tops), web layer.
+- Rev A total 62.2 t (DAE look kept). Rev B (Surf 1 Dec 2026: minimise sections, load-bearing t >= 3.2 mm, front verticals one section and front diagonals one section, carports one column line + cantilever frames + knee braces, common roof portal knees): 47.7 t, max utilisation 0.90, all deflections pass. Sizes in `structure/README.md`. Architecture to be adjusted to rev B later.
+- Rev A sizes listed above are superseded by rev B for: chords (BC1/TC1 H-200x200, TC2 H-250x250, BC2 H-390x300), front verticals H-200x200, back posts H-250x250 / H-150x150, carports (KC H-300x150, KF H-200x100, KK RHS-100x100x3.2, KP C-100x50x20x3.2), common roof (rafters RHS-150x100x3.2 portal / RHS-250x150x4.5 simple, posts RHS-200x100x3.2, eave beams H-200x100, G1 H-300x150). Outputs: calc PDF, IFC4 (0 errors), DXF, 23 A3 shop drawings, BOM xlsx, clash report (222 hard / 102 soft, mostly bar roof slope and wing wall tops), web layer.
 - Rebuild: `sh structure/tools/run_all.sh` (80 s). `params.yaml` / `build_model.py` are not used by Phase 3.
 
 ## Rev 2 changes (Surf review 30/11/2569)

@@ -10,16 +10,22 @@ MJ = os.path.join(ROOT, 'structure', 'model', 'members.json')
 D = json.load(open(MJ)); M = D['members']
 C = json.load(open(os.path.join(ROOT, 'structure', 'model', 'connections.json')))
 STOCK = 12.0; XSPLICE = 10.30; GAP = 0.010
-hc = sec(next(m for m in M if m['mark'] == 'BC1')['profile'])['H'] / 1000      # chord depth
+CH = {mk: sec(next(m for m in M if m['mark'] == mk)['profile'])['H'] / 1000 for mk in ('BC1', 'BC2', 'TC1', 'TC2')}
+def faces(y):                   # (top of bottom chord, underside of top chord) for the plane at y; chord tops fixed at +3.59 / +7.19
+    f = 'BC1' if y < 3 else 'BC2'; t = 'TC1' if y < 3 else 'TC2'; return 3.59, 7.19 - CH[t]
+hc = CH['BC1']
 ep = {t: 0.02 for t in C['types']}
 def cut(m):
     a, b = np.array(m['a']), np.array(m['b']); L = m['L']; d = (b - a) / max(L, 1e-9)
     r = m['role']; mk = m['mark']
     if m['group'] == 'BAR':
-        if mk in ('PM', 'PS'): return a + d * hc / 2, b - d * hc / 2, 'square both ends, milled'
+        if mk in ('PM', 'PS'):
+            zb, zt = faces(a[1]); return np.array([a[0], a[1], zb]), np.array([b[0], b[1], zt]), 'square both ends, milled'
         if mk == 'DG':
-            s = abs(d[2]); t = hc / 2 / max(s, 0.3) + GAP
-            return a + d * t, b - d * t, f'mitre {math.degrees(math.asin(s)):.1f} deg both ends'
+            zb, zt = faces(a[1]); s = abs(d[2])
+            lo, hi = (a, b) if a[2] < b[2] else (b, a); dd = (hi - lo) / np.linalg.norm(hi - lo)
+            p0 = lo + dd * ((zb + GAP * s - lo[2]) / dd[2]); p1 = lo + dd * ((zt - GAP * s - lo[2]) / dd[2])
+            return (p0, p1, f'mitre {math.degrees(math.asin(s)):.1f} deg both ends') if a[2] < b[2] else (p1, p0, f'mitre {math.degrees(math.asin(s)):.1f} deg both ends')
         if r in ('cross beam', 'bracket'):
             off = 0.15 + 0.02 + 0.02          # half chord flange + face plate + end plate
             if r == 'bracket': return a + d * off, b, 'end plate one end'
@@ -28,8 +34,10 @@ def cut(m):
         if mk == 'AP': return a + d * 0.075, b - d * 0.075, 'square'
         if mk == 'AE': return a, b, 'square'
         if mk == 'RB': return a + d * 0.25, b - d * 0.25, 'to gusset'
-    if mk in ('C1', 'C2', 'C3'): return a, b - d * 0.02, 'milled base, cap plate'
-    if mk == 'KC': return a + d * 0.02, b, 'base plate'
+    if mk == 'C1': return a, np.array([b[0], b[1], 3.59 - CH['BC2']]), 'milled base, cap plate under BC2'
+    if mk in ('C2', 'C3'): return a, b - d * 0.02, 'milled base, cap plate'
+    if mk == 'KC': return a + d * 0.02, b, 'base plate + cap plate (KP2)'
+    if mk in ('KK', 'KN'): return a + d * 0.06, b - d * 0.06, 'to gussets, 1 row of bolts each end'
     if mk in ('PU', 'BT', 'KB', 'EB', 'SB', 'G1'): return a, b, 'square'
     if mk in ('XR', 'XW'): return a + d * 0.05, b - d * 0.05, '1 hole each end'
     return a, b, 'square'
@@ -39,7 +47,8 @@ for m in M:
         m['pieces'] = [dict(a=m['a'], b=m['b'], L=m['L'], cutL=round(m['L'], 3), ends='as DAE mesh' if m['group'] == 'SS' else '')]; continue
     a, b, ends = cut(m)
     segs = [(a, b)]
-    if m['role'] == 'chord':          # field splice at x 10.30
+    if m['role'] == 'chord':          # field splice at x 10.30; chord top fixed at +3.59 / +7.19
+        zc = (3.59 if a[2] < 5 else 7.19) - CH[m['mark']] / 2; a = np.array([a[0], a[1], zc]); b = np.array([b[0], b[1], zc])
         p = np.array([XSPLICE, a[1], a[2]]); segs = [(a, p - [GAP / 2, 0, 0]), (p + [GAP / 2, 0, 0], b)]
     pcs = []
     for s0, s1 in segs:

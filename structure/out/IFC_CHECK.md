@@ -1,21 +1,21 @@
 # IFC check
 
-File: `structure/out/S2000_HQ_steel.ifc` (3.1 MB, schema IFC4)
+File: `structure/out/S2000_HQ_steel.ifc` (3.2 MB, schema IFC4)
 
 - Schema validation errors: 0
-- Geometry built: 2060 products, failed: 0
-- Model extent x -6.53..33.83, y -2.82..33.23, z -0.48..7.53 m
-- Weight in IFC psets 60,903 kg (members + connection plates) vs members.json 57,039 kg (members only)
+- Geometry built: 2217 products, failed: 0
+- Model extent x -6.51..33.80, y -2.82..33.23, z -0.60..7.53 m
+- Weight in IFC psets 46,439 kg (members + connection plates) vs members.json 43,241 kg (members only)
 
 | IFC class | count |
 |---|---|
-| IfcBeam | 119 |
+| IfcBeam | 102 |
 | IfcBuilding | 1 |
 | IfcBuildingStorey | 3 |
-| IfcColumn | 70 |
-| IfcElementAssembly | 489 |
-| IfcMechanicalFastener | 1084 |
-| IfcMember | 103 |
-| IfcPlate | 683 |
+| IfcColumn | 60 |
+| IfcElementAssembly | 513 |
+| IfcMechanicalFastener | 1136 |
+| IfcMember | 126 |
+| IfcPlate | 792 |
 | IfcSite | 1 |
 | IfcSlab | 1 |

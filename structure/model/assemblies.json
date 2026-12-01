@@ -22,10 +22,10 @@
     "ps1": 2,
     "dg1": 4
    },
-   "kg": 4772.8,
+   "kg": 3029.0,
    "group": "BAR",
    "qty": 1,
-   "kg_each": 4772.8
+   "kg_each": 3029.0
   },
   {
    "mark": "TF2",
@@ -53,10 +53,10 @@
     "ps1": 3,
     "dg1": 6
    },
-   "kg": 6880.3,
+   "kg": 4332.5,
    "group": "BAR",
    "qty": 1,
-   "kg_each": 6880.3
+   "kg_each": 4332.5
   },
   {
    "mark": "TB1",
@@ -76,14 +76,14 @@
    "parts": {
     "bc2-1": 1,
     "tc2-1": 1,
-    "pm1": 3,
-    "ps1": 2,
+    "pm2": 3,
+    "ps2": 2,
     "dg2": 4
    },
-   "kg": 5071.5,
+   "kg": 4388.2,
    "group": "BAR",
    "qty": 1,
-   "kg_each": 5071.5
+   "kg_each": 4388.2
   },
   {
    "mark": "TB2",
@@ -103,14 +103,14 @@
    "parts": {
     "bc2-2": 1,
     "tc2-2": 1,
-    "pm1": 3,
-    "ps1": 2,
+    "pm2": 3,
+    "ps2": 2,
     "dg2": 4
    },
-   "kg": 6350.7,
+   "kg": 5456.2,
    "group": "BAR",
    "qty": 1,
-   "kg_each": 6350.7
+   "kg_each": 5456.2
   },
   {
    "mark": "XB1",
@@ -121,10 +121,10 @@
    "parts": {
     "xb1": 2
    },
-   "kg": 1253.4,
+   "kg": 606.7,
    "group": "BAR",
    "qty": 2,
-   "kg_each": 626.7
+   "kg_each": 303.4
   },
   {
    "mark": "XB2",
@@ -138,10 +138,10 @@
    "parts": {
     "xb2": 5
    },
-   "kg": 2052.9,
+   "kg": 1960.2,
    "group": "BAR",
    "qty": 5,
-   "kg_each": 410.6
+   "kg_each": 392.0
   },
   {
    "mark": "XT1",
@@ -152,10 +152,10 @@
    "parts": {
     "xt1": 2
    },
-   "kg": 1218.3,
+   "kg": 438.0,
    "group": "BAR",
    "qty": 2,
-   "kg_each": 609.1
+   "kg_each": 219.0
   },
   {
    "mark": "XT2",
@@ -169,10 +169,10 @@
    "parts": {
     "xt2": 5
    },
-   "kg": 1521.9,
+   "kg": 1444.5,
    "group": "BAR",
    "qty": 5,
-   "kg_each": 304.4
+   "kg_each": 288.9
   },
   {
    "mark": "FJ1",
@@ -281,10 +281,10 @@
     "ap1": 4,
     "ae1": 2
    },
-   "kg": 1041.2,
+   "kg": 1287.9,
    "group": "BAR",
    "qty": 1,
-   "kg_each": 1041.2
+   "kg_each": 1287.9
   },
   {
    "mark": "RB1",
@@ -297,10 +297,10 @@
    "parts": {
     "rb1": 4
    },
-   "kg": 116.0,
+   "kg": 74.4,
    "group": "BAR",
    "qty": 4,
-   "kg_each": 29.0
+   "kg_each": 18.6
   },
   {
    "mark": "C2-1",
@@ -325,10 +325,10 @@
    "parts": {
     "c1-1": 2
    },
-   "kg": 527.7,
+   "kg": 533.3,
    "group": "BAR",
    "qty": 2,
-   "kg_each": 263.9
+   "kg_each": 266.6
   },
   {
    "mark": "C3-1",
@@ -339,10 +339,10 @@
    "parts": {
     "c3-1": 2
    },
-   "kg": 305.3,
+   "kg": 212.3,
    "group": "CR",
    "qty": 2,
-   "kg_each": 152.7
+   "kg_each": 106.2
   },
   {
    "mark": "G1-1",
@@ -353,10 +353,10 @@
    "parts": {
     "g1-1": 2
    },
-   "kg": 995.0,
+   "kg": 1238.2,
    "group": "CR",
    "qty": 2,
-   "kg_each": 497.5
+   "kg_each": 619.1
   },
   {
    "mark": "B4-1",
@@ -366,10 +366,10 @@
    "parts": {
     "b4-1": 1
    },
-   "kg": 370.3,
+   "kg": 233.2,
    "group": "CR",
    "qty": 1,
-   "kg_each": 370.3
+   "kg_each": 233.2
   },
   {
    "mark": "SB1",
@@ -413,10 +413,10 @@
    "parts": {
     "cp1": 8
    },
-   "kg": 412.5,
+   "kg": 359.7,
    "group": "CR",
    "qty": 8,
-   "kg_each": 51.6
+   "kg_each": 45.0
   },
   {
    "mark": "CP2",
@@ -426,10 +426,10 @@
    "parts": {
     "cp2": 1
    },
-   "kg": 57.2,
+   "kg": 33.5,
    "group": "CR",
    "qty": 1,
-   "kg_each": 57.2
+   "kg_each": 33.5
   },
   {
    "mark": "RC1",
@@ -444,10 +444,10 @@
    "parts": {
     "rc1": 6
    },
-   "kg": 379.7,
+   "kg": 349.1,
    "group": "CR",
    "qty": 6,
-   "kg_each": 63.3
+   "kg_each": 58.2
   },
   {
    "mark": "RC2",
@@ -458,10 +458,10 @@
    "parts": {
     "rc2": 2
    },
-   "kg": 284.2,
+   "kg": 258.8,
    "group": "CR",
    "qty": 2,
-   "kg_each": 142.1
+   "kg_each": 129.4
   },
   {
    "mark": "EB1",
@@ -472,10 +472,10 @@
    "parts": {
     "eb1": 2
    },
-   "kg": 1929.8,
+   "kg": 1112.0,
    "group": "CR",
    "qty": 2,
-   "kg_each": 964.9
+   "kg_each": 556.0
   },
   {
    "mark": "RF1",
@@ -483,18 +483,15 @@
     145,
     147,
     149,
-    151,
-    153,
-    155,
-    157
+    151
    ],
    "parts": {
-    "rf1": 7
+    "rf1": 4
    },
-   "kg": 1001.5,
+   "kg": 209.5,
    "group": "CR",
-   "qty": 7,
-   "kg_each": 143.1
+   "qty": 4,
+   "kg_each": 52.4
   },
   {
    "mark": "RF2",
@@ -502,104 +499,143 @@
     146,
     148,
     150,
-    152,
+    152
+   ],
+   "parts": {
+    "rf2": 4
+   },
+   "kg": 242.6,
+   "group": "CR",
+   "qty": 4,
+   "kg_each": 60.6
+  },
+  {
+   "mark": "RF3",
+   "members": [
+    153,
+    155,
+    157
+   ],
+   "parts": {
+    "rf3": 3
+   },
+   "kg": 325.1,
+   "group": "CR",
+   "qty": 3,
+   "kg_each": 108.4
+  },
+  {
+   "mark": "RF4",
+   "members": [
     154,
     156,
     158
    ],
    "parts": {
-    "rf2": 7
+    "rf4": 3
    },
-   "kg": 1059.6,
+   "kg": 350.0,
    "group": "CR",
-   "qty": 7,
-   "kg_each": 151.4
+   "qty": 3,
+   "kg_each": 116.7
+  },
+  {
+   "mark": "KN1",
+   "members": [
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166
+   ],
+   "parts": {
+    "kn1": 8
+   },
+   "kg": 82.6,
+   "group": "CR",
+   "qty": 8,
+   "kg_each": 10.3
   },
   {
    "mark": "TR1",
    "members": [
-    159,
-    160
+    167,
+    168
    ],
    "parts": {
     "tr1": 2
    },
-   "kg": 26.6,
+   "kg": 22.0,
    "group": "CR",
    "qty": 2,
-   "kg_each": 13.3
+   "kg_each": 11.0
   },
   {
    "mark": "PU1",
    "members": [
-    161,
-    163,
-    165,
-    167,
     169,
     171,
     173,
-    175
+    175,
+    177,
+    179,
+    181,
+    183
    ],
    "parts": {
     "pu1": 8
    },
-   "kg": 1449.4,
+   "kg": 1313.4,
    "group": "CR",
    "qty": 8,
-   "kg_each": 181.2
+   "kg_each": 164.2
   },
   {
    "mark": "XW1",
    "members": [
-    176
+    184
    ],
    "parts": {
     "xw1": 1
    },
-   "kg": 16.4,
+   "kg": 10.5,
    "group": "CR",
    "qty": 1,
-   "kg_each": 16.4
+   "kg_each": 10.5
   },
   {
    "mark": "XW2",
    "members": [
-    177
+    185
    ],
    "parts": {
     "xw2": 1
    },
-   "kg": 16.4,
+   "kg": 10.5,
    "group": "CR",
    "qty": 1,
-   "kg_each": 16.4
+   "kg_each": 10.5
   },
   {
    "mark": "XW3",
    "members": [
-    178,
-    179
+    186,
+    187
    ],
    "parts": {
     "xw3": 2
    },
-   "kg": 32.8,
+   "kg": 21.0,
    "group": "CR",
    "qty": 2,
-   "kg_each": 16.4
+   "kg_each": 10.5
   },
   {
    "mark": "XW4",
    "members": [
-    180,
-    181,
-    182,
-    183,
-    184,
-    185,
-    186,
-    187,
     188,
     189,
     190,
@@ -607,123 +643,123 @@
     192,
     193,
     194,
-    195
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203
    ],
    "parts": {
     "xw4": 16
    },
-   "kg": 291.2,
+   "kg": 187.2,
    "group": "CR",
    "qty": 16,
-   "kg_each": 18.2
+   "kg_each": 11.7
   },
   {
    "mark": "XR1",
    "members": [
-    196,
-    198,
-    202,
-    205,
-    207,
-    209,
-    211
+    204,
+    206,
+    210,
+    213,
+    215,
+    217,
+    219
    ],
    "parts": {
     "xr1": 7
    },
-   "kg": 142.8,
+   "kg": 91.7,
    "group": "CR",
    "qty": 7,
-   "kg_each": 20.4
+   "kg_each": 13.1
   },
   {
    "mark": "XR2",
    "members": [
-    197,
-    199,
-    200,
-    201,
-    203,
-    204,
-    206,
+    205,
+    207,
     208,
-    210
+    209,
+    211,
+    212,
+    214,
+    216,
+    218
    ],
    "parts": {
     "xr2": 9
    },
-   "kg": 183.6,
+   "kg": 117.9,
    "group": "CR",
    "qty": 9,
-   "kg_each": 20.4
+   "kg_each": 13.1
   },
   {
    "mark": "XR3",
    "members": [
-    212
+    220
    ],
    "parts": {
     "xr3": 1
    },
-   "kg": 21.7,
+   "kg": 13.9,
    "group": "CR",
    "qty": 1,
-   "kg_each": 21.7
+   "kg_each": 13.9
   },
   {
    "mark": "XR4",
    "members": [
-    213
+    221
    ],
    "parts": {
     "xr4": 1
    },
-   "kg": 21.7,
+   "kg": 13.9,
    "group": "CR",
    "qty": 1,
-   "kg_each": 21.7
+   "kg_each": 13.9
   },
   {
    "mark": "XR5",
    "members": [
-    214,
-    215
+    222,
+    223
    ],
    "parts": {
     "xr5": 2
    },
-   "kg": 43.4,
+   "kg": 27.8,
    "group": "CR",
    "qty": 2,
-   "kg_each": 21.7
+   "kg_each": 13.9
   },
   {
    "mark": "XR6",
    "members": [
-    216,
-    217,
-    218,
-    219
+    224,
+    225,
+    226,
+    227
    ],
    "parts": {
     "xr6": 4
    },
-   "kg": 86.8,
+   "kg": 55.6,
    "group": "CR",
    "qty": 4,
-   "kg_each": 21.7
+   "kg_each": 13.9
   },
   {
    "mark": "GP1",
    "members": [
-    220,
-    221,
-    222,
-    223,
-    224,
-    225,
-    226,
-    227,
     228,
     229,
     230,
@@ -769,7 +805,15 @@
     270,
     271,
     272,
-    273
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281
    ],
    "parts": {
     "gp1": 54
@@ -782,8 +826,8 @@
   {
    "mark": "KG1",
    "members": [
-    274,
-    302
+    282,
+    283
    ],
    "parts": {
     "kg1": 2
@@ -796,109 +840,133 @@
   {
    "mark": "KC1",
    "members": [
-    275,
-    277,
-    278,
-    281,
+    284,
+    287,
+    290,
     293,
-    303,
-    305,
-    306,
-    309,
-    321
+    296
    ],
    "parts": {
-    "kc1": 10
+    "kc1": 5
    },
-   "kg": 1128.6,
+   "kg": 588.1,
    "group": "CP",
-   "qty": 10,
-   "kg_each": 112.9
+   "qty": 5,
+   "kg_each": 117.6
   },
   {
-   "mark": "KR1",
+   "mark": "KF1",
    "members": [
-    276,
-    279,
-    282,
-    284,
     285,
-    286,
-    287,
     288,
-    289,
-    290,
+    291,
     294,
+    297
+   ],
+   "parts": {
+    "kf1": 5
+   },
+   "kg": 621.5,
+   "group": "CP",
+   "qty": 5,
+   "kg_each": 124.3
+  },
+  {
+   "mark": "KK1",
+   "members": [
+    286,
+    289,
+    292,
     295,
-    296,
+    298
+   ],
+   "parts": {
+    "kk1": 5
+   },
+   "kg": 95.4,
+   "group": "CP",
+   "qty": 5,
+   "kg_each": 19.1
+  },
+  {
+   "mark": "KP1",
+   "members": [
+    299,
+    300,
+    301,
+    302,
+    303,
     304,
-    307,
-    310,
-    312,
-    313,
-    314,
-    315,
-    316,
-    317,
-    318,
+    320,
+    321,
     322,
     323,
-    324
+    324,
+    325
    ],
    "parts": {
-    "kr1": 26
+    "kp1": 12
    },
-   "kg": 2354.3,
+   "kg": 1703.7,
    "group": "CP",
-   "qty": 26,
-   "kg_each": 90.6
-  },
-  {
-   "mark": "KB1",
-   "members": [
-    280,
-    283,
-    291,
-    292,
-    308,
-    311,
-    319,
-    320
-   ],
-   "parts": {
-    "kb1": 8
-   },
-   "kg": 2760.8,
-   "group": "CP",
-   "qty": 8,
-   "kg_each": 345.1
+   "qty": 12,
+   "kg_each": 142.0
   },
   {
    "mark": "KC2",
    "members": [
-    297,
-    298,
-    299,
-    300,
-    301,
-    325,
-    326,
-    327,
-    328,
-    329
+    305,
+    308,
+    311,
+    314,
+    317
    ],
    "parts": {
-    "kc2": 10
+    "kc2": 5
    },
-   "kg": 998.6,
+   "kg": 589.6,
    "group": "CP",
-   "qty": 10,
-   "kg_each": 99.9
+   "qty": 5,
+   "kg_each": 117.9
+  },
+  {
+   "mark": "KF2",
+   "members": [
+    306,
+    309,
+    312,
+    315,
+    318
+   ],
+   "parts": {
+    "kf2": 5
+   },
+   "kg": 628.5,
+   "group": "CP",
+   "qty": 5,
+   "kg_each": 125.7
+  },
+  {
+   "mark": "KK2",
+   "members": [
+    307,
+    310,
+    313,
+    316,
+    319
+   ],
+   "parts": {
+    "kk2": 5
+   },
+   "kg": 95.4,
+   "group": "CP",
+   "qty": 5,
+   "kg_each": 19.1
   },
   {
    "mark": "SL1",
    "members": [
-    330
+    326
    ],
    "parts": {
     "sl1": 1
@@ -911,7 +979,7 @@
   {
    "mark": "SR1",
    "members": [
-    331
+    327
    ],
    "parts": {
     "sr1": 1
@@ -924,10 +992,10 @@
   {
    "mark": "ST1",
    "members": [
+    328,
     332,
-    336,
-    368,
-    372
+    364,
+    368
    ],
    "parts": {
     "st1": 4
@@ -940,8 +1008,8 @@
   {
    "mark": "SR2",
    "members": [
-    333,
-    369
+    329,
+    365
    ],
    "parts": {
     "sr2": 2
@@ -954,47 +1022,47 @@
   {
    "mark": "SO1",
    "members": [
+    330,
     334,
     338,
-    342,
-    374,
-    390
+    370,
+    386
    ],
    "parts": {
     "so1": 5
    },
-   "kg": 651.0,
+   "kg": 338.0,
    "group": "SS",
    "qty": 5,
-   "kg_each": 130.2
+   "kg_each": 67.6
   },
   {
    "mark": "SI1",
    "members": [
+    331,
     335,
     339,
-    343,
-    355,
-    363,
+    351,
+    359,
+    367,
     371,
     375,
-    379,
-    391,
-    396
+    387,
+    392
    ],
    "parts": {
     "si1": 10
    },
-   "kg": 455.0,
+   "kg": 273.0,
    "group": "SS",
    "qty": 10,
-   "kg_each": 45.5
+   "kg_each": 27.3
   },
   {
    "mark": "SR3",
    "members": [
-    337,
-    373
+    333,
+    369
    ],
    "parts": {
     "sr3": 2
@@ -1007,8 +1075,8 @@
   {
    "mark": "ST2",
    "members": [
-    340,
-    388
+    336,
+    384
    ],
    "parts": {
     "st2": 2
@@ -1021,8 +1089,8 @@
   {
    "mark": "SR4",
    "members": [
-    341,
-    389
+    337,
+    385
    ],
    "parts": {
     "sr4": 2
@@ -1035,10 +1103,10 @@
   {
    "mark": "ST3",
    "members": [
-    344,
-    364,
-    384,
-    397
+    340,
+    360,
+    380,
+    393
    ],
    "parts": {
     "st3": 4
@@ -1051,8 +1119,8 @@
   {
    "mark": "SR5",
    "members": [
-    345,
-    385
+    341,
+    381
    ],
    "parts": {
     "sr5": 2
@@ -1065,42 +1133,42 @@
   {
    "mark": "SO2",
    "members": [
-    346,
-    366,
-    386,
-    399
+    342,
+    362,
+    382,
+    395
    ],
    "parts": {
     "so2": 4
    },
-   "kg": 500.4,
+   "kg": 250.0,
    "group": "SS",
    "qty": 4,
-   "kg_each": 125.1
+   "kg_each": 62.5
   },
   {
    "mark": "SI2",
    "members": [
-    347,
-    367,
-    387,
-    400
+    343,
+    363,
+    383,
+    396
    ],
    "parts": {
     "si2": 4
    },
-   "kg": 182.0,
+   "kg": 109.2,
    "group": "SS",
    "qty": 4,
-   "kg_each": 45.5
+   "kg_each": 27.3
   },
   {
    "mark": "ST4",
    "members": [
-    348,
-    356,
-    380,
-    401
+    344,
+    352,
+    376,
+    397
    ],
    "parts": {
     "st4": 4
@@ -1113,8 +1181,8 @@
   {
    "mark": "SR6",
    "members": [
-    349,
-    381
+    345,
+    377
    ],
    "parts": {
     "sr6": 2
@@ -1127,42 +1195,42 @@
   {
    "mark": "SO3",
    "members": [
-    350,
-    358,
-    382,
-    403
+    346,
+    354,
+    378,
+    399
    ],
    "parts": {
     "so3": 4
    },
-   "kg": 500.4,
+   "kg": 250.0,
    "group": "SS",
    "qty": 4,
-   "kg_each": 125.1
+   "kg_each": 62.5
   },
   {
    "mark": "SI3",
    "members": [
-    351,
-    359,
-    383,
-    404
+    347,
+    355,
+    379,
+    400
    ],
    "parts": {
     "si3": 4
    },
-   "kg": 182.0,
+   "kg": 109.2,
    "group": "SS",
    "qty": 4,
-   "kg_each": 45.5
+   "kg_each": 27.3
   },
   {
    "mark": "ST5",
    "members": [
-    352,
-    360,
-    376,
-    393
+    348,
+    356,
+    372,
+    389
    ],
    "parts": {
     "st5": 4
@@ -1175,8 +1243,8 @@
   {
    "mark": "SR7",
    "members": [
-    353,
-    377
+    349,
+    373
    ],
    "parts": {
     "sr7": 2
@@ -1189,25 +1257,25 @@
   {
    "mark": "SO4",
    "members": [
-    354,
-    362,
-    370,
-    378,
-    395
+    350,
+    358,
+    366,
+    374,
+    391
    ],
    "parts": {
     "so4": 5
    },
-   "kg": 625.5,
+   "kg": 312.5,
    "group": "SS",
    "qty": 5,
-   "kg_each": 125.1
+   "kg_each": 62.5
   },
   {
    "mark": "SR8",
    "members": [
-    357,
-    402
+    353,
+    398
    ],
    "parts": {
     "sr8": 2
@@ -1220,8 +1288,8 @@
   {
    "mark": "SR9",
    "members": [
-    361,
-    394
+    357,
+    390
    ],
    "parts": {
     "sr9": 2
@@ -1234,8 +1302,8 @@
   {
    "mark": "SR10",
    "members": [
-    365,
-    398
+    361,
+    394
    ],
    "parts": {
     "sr10": 2
@@ -1248,7 +1316,7 @@
   {
    "mark": "SL2",
    "members": [
-    392
+    388
    ],
    "parts": {
     "sl2": 1
@@ -1261,7 +1329,7 @@
   {
    "mark": "SL3",
    "members": [
-    405
+    401
    ],
    "parts": {
     "sl3": 1
@@ -1274,8 +1342,8 @@
   {
    "mark": "SL4",
    "members": [
-    406,
-    407
+    402,
+    403
    ],
    "parts": {
     "sl4": 2
@@ -1288,59 +1356,59 @@
   {
    "mark": "MS1",
    "members": [
-    408
+    404
    ],
    "parts": {
     "ms1": 1
    },
-   "kg": 208.8,
+   "kg": 109.7,
    "group": "MS",
    "qty": 1,
-   "kg_each": 208.8
+   "kg_each": 109.7
   },
   {
    "mark": "MS2",
    "members": [
-    409
+    405
    ],
    "parts": {
     "ms2": 1
    },
-   "kg": 148.6,
+   "kg": 76.0,
    "group": "MS",
    "qty": 1,
-   "kg_each": 148.6
+   "kg_each": 76.0
   },
   {
    "mark": "MS3",
    "members": [
-    410
+    406
    ],
    "parts": {
     "ms3": 1
    },
-   "kg": 181.7,
+   "kg": 96.1,
    "group": "MS",
    "qty": 1,
-   "kg_each": 181.7
+   "kg_each": 96.1
   },
   {
    "mark": "MP1",
    "members": [
-    411
+    407
    ],
    "parts": {
     "mp1": 1
    },
-   "kg": 22.2,
+   "kg": 14.1,
    "group": "MS",
    "qty": 1,
-   "kg_each": 22.2
+   "kg_each": 14.1
   },
   {
    "mark": "ML1",
    "members": [
-    412
+    408
    ],
    "parts": {
     "ml1": 1
@@ -1353,13 +1421,13 @@
  ],
  "parts": {
   "bc1-1": {
-   "profile": "H-390x300x10x16",
+   "profile": "H-200x200x8x12",
    "cut_mm": 12195,
    "ends": "square; 1 shop CJP butt splice(s), stock 12 m",
    "mark": "BC1"
   },
   "bc1-2": {
-   "profile": "H-390x300x10x16",
+   "profile": "H-200x200x8x12",
    "cut_mm": 18895,
    "ends": "square; 1 shop CJP butt splice(s), stock 12 m",
    "mark": "BC1"
@@ -1377,31 +1445,31 @@
    "mark": "BC2"
   },
   "tc2-1": {
-   "profile": "H-390x300x10x16",
+   "profile": "H-250x250x9x14",
    "cut_mm": 12195,
    "ends": "square; 1 shop CJP butt splice(s), stock 12 m",
    "mark": "TC2"
   },
   "tc2-2": {
-   "profile": "H-390x300x10x16",
+   "profile": "H-250x250x9x14",
    "cut_mm": 18895,
    "ends": "square; 1 shop CJP butt splice(s), stock 12 m",
    "mark": "TC2"
   },
   "tc1-1": {
-   "profile": "H-390x300x10x16",
+   "profile": "H-200x200x8x12",
    "cut_mm": 12195,
    "ends": "square; 1 shop CJP butt splice(s), stock 12 m",
    "mark": "TC1"
   },
   "tc1-2": {
-   "profile": "H-390x300x10x16",
+   "profile": "H-200x200x8x12",
    "cut_mm": 18895,
    "ends": "square; 1 shop CJP butt splice(s), stock 12 m",
    "mark": "TC1"
   },
   "xb1": {
-   "profile": "H-390x300x10x16",
+   "profile": "H-350x175x7x11",
    "cut_mm": 5520,
    "ends": "end plates both ends",
    "mark": "XB"
@@ -1413,32 +1481,44 @@
    "mark": "XB"
   },
   "xt1": {
-   "profile": "H-390x300x10x16",
+   "profile": "H-300x150x6.5x9",
    "cut_mm": 5520,
    "ends": "end plates both ends",
    "mark": "XT"
   },
   "pm1": {
-   "profile": "H-300x300x10x15",
-   "cut_mm": 3210,
+   "profile": "H-200x200x8x12",
+   "cut_mm": 3400,
+   "ends": "square both ends, milled",
+   "mark": "PM"
+  },
+  "pm2": {
+   "profile": "H-250x250x9x14",
+   "cut_mm": 3350,
    "ends": "square both ends, milled",
    "mark": "PM"
   },
   "ps1": {
    "profile": "H-200x200x8x12",
-   "cut_mm": 3210,
+   "cut_mm": 3400,
    "ends": "square both ends, milled",
    "mark": "PS"
   },
   "dg1": {
    "profile": "H-200x200x8x12",
-   "cut_mm": 4102,
+   "cut_mm": 4346,
    "ends": "mitre 51.1 deg both ends",
    "mark": "DG"
   },
+  "ps2": {
+   "profile": "H-150x150x7x10",
+   "cut_mm": 3350,
+   "ends": "square both ends, milled",
+   "mark": "PS"
+  },
   "dg2": {
    "profile": "H-250x250x9x14",
-   "cut_mm": 4102,
+   "cut_mm": 4282,
    "ends": "mitre 51.1 deg both ends",
    "mark": "DG"
   },
@@ -1479,19 +1559,19 @@
    "mark": "DK1"
   },
   "ab1": {
-   "profile": "H-300x150x6.5x9",
+   "profile": "H-350x175x7x11",
    "cut_mm": 1810,
    "ends": "end plate one end",
    "mark": "AB"
   },
   "ap1": {
-   "profile": "RHS-100x100x3.2",
+   "profile": "RHS-100x100x4.5",
    "cut_mm": 3450,
    "ends": "square",
    "mark": "AP"
   },
   "rb1": {
-   "profile": "L-50x50x5",
+   "profile": "L-40x40x4",
    "cut_mm": 7773,
    "ends": "to gusset",
    "mark": "RB"
@@ -1510,24 +1590,24 @@
   },
   "c1-1": {
    "profile": "H-300x300x10x15",
-   "cut_mm": 2580,
-   "ends": "milled base, cap plate",
+   "cut_mm": 2610,
+   "ends": "milled base, cap plate under BC2",
    "mark": "C1"
   },
   "c3-1": {
-   "profile": "H-200x200x8x12",
+   "profile": "H-150x150x7x10",
    "cut_mm": 2580,
    "ends": "milled base, cap plate",
    "mark": "C3"
   },
   "g1-1": {
-   "profile": "H-250x125x6x9",
+   "profile": "H-300x150x6.5x9",
    "cut_mm": 17400,
    "ends": "square; 1 shop CJP butt splice(s), stock 12 m",
    "mark": "G1"
   },
   "b4-1": {
-   "profile": "H-200x200x8x12",
+   "profile": "H-150x150x7x10",
    "cut_mm": 7600,
    "ends": "square",
    "mark": "B4"
@@ -1545,55 +1625,73 @@
    "mark": "SB"
   },
   "cp1": {
-   "profile": "RHS-150x100x4.5",
+   "profile": "RHS-200x100x3.2",
    "cut_mm": 2912,
    "ends": "square",
    "mark": "CP"
   },
   "cp2": {
-   "profile": "RHS-150x100x4.5",
+   "profile": "RHS-100x100x3.2",
    "cut_mm": 3240,
    "ends": "square",
    "mark": "CP"
   },
   "rc1": {
-   "profile": "PIPE-165.2x5",
+   "profile": "PIPE-165.2x4.5",
    "cut_mm": 2650,
    "ends": "square",
    "mark": "RC"
   },
   "rc2": {
-   "profile": "PIPE-165.2x5",
+   "profile": "PIPE-165.2x4.5",
    "cut_mm": 6640,
    "ends": "square",
    "mark": "RC"
   },
   "eb1": {
-   "profile": "H-300x150x6.5x9",
+   "profile": "H-200x100x5.5x8",
    "cut_mm": 27120,
    "ends": "square; 2 shop CJP butt splice(s), stock 12 m",
    "mark": "EB"
   },
   "rf1": {
-   "profile": "RHS-250x150x6",
+   "profile": "RHS-150x100x3.2",
    "cut_mm": 3882,
    "ends": "square",
    "mark": "RF"
   },
   "rf2": {
-   "profile": "RHS-250x150x6",
+   "profile": "RHS-150x100x3.2",
    "cut_mm": 3881,
    "ends": "square",
    "mark": "RF"
   },
+  "rf3": {
+   "profile": "RHS-250x150x4.5",
+   "cut_mm": 3882,
+   "ends": "square",
+   "mark": "RF"
+  },
+  "rf4": {
+   "profile": "RHS-250x150x4.5",
+   "cut_mm": 3881,
+   "ends": "square",
+   "mark": "RF"
+  },
+  "kn1": {
+   "profile": "RHS-75x75x3.2",
+   "cut_mm": 1275,
+   "ends": "to gussets, 1 row of bolts each end",
+   "mark": "KN"
+  },
   "tr1": {
-   "profile": "C-150x50x20x3.2",
+   "profile": "C-100x50x20x3.2",
    "cut_mm": 1824,
    "ends": "square",
    "mark": "TR"
   },
   "pu1": {
-   "profile": "C-125x50x20x3.2",
+   "profile": "C-100x50x20x3.2",
    "cut_mm": 26981,
    "ends": "square; 2 shop CJP butt splice(s), stock 12 m",
    "mark": "PU"
@@ -1605,61 +1703,61 @@
    "mark": "BT"
   },
   "xw1": {
-   "profile": "L-50x50x5",
+   "profile": "L-40x40x4",
    "cut_mm": 4399,
    "ends": "1 hole each end",
    "mark": "XW"
   },
   "xw2": {
-   "profile": "L-50x50x5",
+   "profile": "L-40x40x4",
    "cut_mm": 4397,
    "ends": "1 hole each end",
    "mark": "XW"
   },
   "xw3": {
-   "profile": "L-50x50x5",
+   "profile": "L-40x40x4",
    "cut_mm": 4398,
    "ends": "1 hole each end",
    "mark": "XW"
   },
   "xw4": {
-   "profile": "L-50x50x5",
+   "profile": "L-40x40x4",
    "cut_mm": 4879,
    "ends": "1 hole each end",
    "mark": "XW"
   },
   "xr1": {
-   "profile": "L-50x50x5",
+   "profile": "L-40x40x4",
    "cut_mm": 5475,
    "ends": "1 hole each end",
    "mark": "XR"
   },
   "xr2": {
-   "profile": "L-50x50x5",
+   "profile": "L-40x40x4",
    "cut_mm": 5476,
    "ends": "1 hole each end",
    "mark": "XR"
   },
   "xr3": {
-   "profile": "L-50x50x5",
+   "profile": "L-40x40x4",
    "cut_mm": 5814,
    "ends": "1 hole each end",
    "mark": "XR"
   },
   "xr4": {
-   "profile": "L-50x50x5",
+   "profile": "L-40x40x4",
    "cut_mm": 5813,
    "ends": "1 hole each end",
    "mark": "XR"
   },
   "xr5": {
-   "profile": "L-50x50x5",
+   "profile": "L-40x40x4",
    "cut_mm": 5823,
    "ends": "1 hole each end",
    "mark": "XR"
   },
   "xr6": {
-   "profile": "L-50x50x5",
+   "profile": "L-40x40x4",
    "cut_mm": 5817,
    "ends": "1 hole each end",
    "mark": "XR"
@@ -1677,28 +1775,46 @@
    "mark": "KG"
   },
   "kc1": {
-   "profile": "RHS-200x200x6",
-   "cut_mm": 2743,
-   "ends": "base plate",
+   "profile": "H-300x150x6.5x9",
+   "cut_mm": 2429,
+   "ends": "base plate + cap plate (KP2)",
    "mark": "KC"
   },
-  "kr1": {
-   "profile": "RHS-200x100x3.2",
-   "cut_mm": 6116,
+  "kf1": {
+   "profile": "H-200x100x5.5x8",
+   "cut_mm": 6064,
    "ends": "square",
-   "mark": "KR"
+   "mark": "KF"
   },
-  "kb1": {
-   "profile": "RHS-200x100x3.2",
+  "kk1": {
+   "profile": "RHS-100x100x3.2",
+   "cut_mm": 1570,
+   "ends": "to gussets, 1 row of bolts each end",
+   "mark": "KK"
+  },
+  "kp1": {
+   "profile": "C-100x50x20x3.2",
    "cut_mm": 23400,
    "ends": "square; 1 shop CJP butt splice(s), stock 12 m",
-   "mark": "KB"
+   "mark": "KP"
   },
   "kc2": {
-   "profile": "RHS-200x200x6",
-   "cut_mm": 2388,
-   "ends": "base plate",
+   "profile": "H-300x150x6.5x9",
+   "cut_mm": 2436,
+   "ends": "base plate + cap plate (KP2)",
    "mark": "KC"
+  },
+  "kf2": {
+   "profile": "H-200x100x5.5x8",
+   "cut_mm": 6134,
+   "ends": "square",
+   "mark": "KF"
+  },
+  "kk2": {
+   "profile": "RHS-100x100x3.2",
+   "cut_mm": 1572,
+   "ends": "to gussets, 1 row of bolts each end",
+   "mark": "KK"
   },
   "sl1": {
    "profile": "PL-1500x10",
@@ -1725,13 +1841,13 @@
    "mark": "SR"
   },
   "so1": {
-   "profile": "PL-1470x12",
+   "profile": "PL-1470x6",
    "cut_mm": 1559,
    "ends": "as DAE mesh",
    "mark": "SO"
   },
   "si1": {
-   "profile": "PL-1270x10",
+   "profile": "PL-1270x6",
    "cut_mm": 1297,
    "ends": "as DAE mesh",
    "mark": "SI"
@@ -1767,13 +1883,13 @@
    "mark": "SR"
   },
   "so2": {
-   "profile": "PL-1470x12",
+   "profile": "PL-1470x6",
    "cut_mm": 1556,
    "ends": "as DAE mesh",
    "mark": "SO"
   },
   "si2": {
-   "profile": "PL-1270x10",
+   "profile": "PL-1270x6",
    "cut_mm": 1296,
    "ends": "as DAE mesh",
    "mark": "SI"
@@ -1791,13 +1907,13 @@
    "mark": "SR"
   },
   "so3": {
-   "profile": "PL-1470x12",
+   "profile": "PL-1470x6",
    "cut_mm": 1555,
    "ends": "as DAE mesh",
    "mark": "SO"
   },
   "si3": {
-   "profile": "PL-1270x10",
+   "profile": "PL-1270x6",
    "cut_mm": 1295,
    "ends": "as DAE mesh",
    "mark": "SI"
@@ -1815,7 +1931,7 @@
    "mark": "SR"
   },
   "so4": {
-   "profile": "PL-1470x12",
+   "profile": "PL-1470x6",
    "cut_mm": 1558,
    "ends": "as DAE mesh",
    "mark": "SO"
@@ -1857,25 +1973,25 @@
    "mark": "SL"
   },
   "ms1": {
-   "profile": "RHS-300x100x9",
+   "profile": "RHS-250x150x4.5",
    "cut_mm": 3759,
    "ends": "square",
    "mark": "MS"
   },
   "ms2": {
-   "profile": "RHS-300x100x9",
+   "profile": "RHS-250x150x4.5",
    "cut_mm": 2753,
    "ends": "square",
    "mark": "MS"
   },
   "ms3": {
-   "profile": "RHS-300x100x9",
+   "profile": "RHS-250x150x4.5",
    "cut_mm": 3250,
    "ends": "square",
    "mark": "MS"
   },
   "mp1": {
-   "profile": "PIPE-114.3x4.5",
+   "profile": "PIPE-89.1x3.2",
    "cut_mm": 1500,
    "ends": "square",
    "mark": "MP"

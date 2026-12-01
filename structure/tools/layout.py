@@ -147,6 +147,16 @@ for o in pick(lambda o: 'Component_439' in o['key']):
 for o in pick(lambda o: 'Component_380' in o['key']):
     a, b = sorted([o['a'], o['b']], key=lambda v: v[0])
     member('RF', 'CR-FRAME', 'CR', 'rafter', a, b, 'RHS-150x100x4.5', mm(o), key2(o), f'gable rafter y {a[1]:.2f}')
+# portal frames: rafters rigid to the clerestory posts, triangular knee brace at each post head (Surf 1 Dec 2026)
+cps = [m for m in M if m['mark'] == 'CP' and abs(m['a'][0] - 13.65) > 1.0]
+for r in [m for m in M if m['mark'] == 'RF']:
+    y = r['a'][1]; xe = r['a'][0] if r['a'][0] < 13 else r['b'][0]
+    post = next((p for p in cps if abs(p['a'][1] - y) < 0.12 and abs(p['a'][0] - xe) < 0.4), None)
+    r['portal'] = bool(post)
+    if not post: continue
+    xp = post['a'][0]; sg = 1 if xp < 13 else -1; xk = xp + sg * 1.00
+    lo, hi = sorted([r['a'], r['b']], key=lambda v: v[0]); zk = lo[2] + (xk - lo[0]) * (hi[2] - lo[2]) / (hi[0] - lo[0])
+    member('KN', 'CR-FRAME', 'CR', 'knee brace', [xp, y, 6.10], [xk, y, zk - 0.05], 'RHS-100x100x3.2', '', 'ASSUMED', 'portal knee brace (triangle at the post head)')
 for o in pick(lambda o: 'Component_379' in o['key']):
     a, b = sorted([o['a'], o['b']], key=lambda v: v[0])
     member('TR', 'CR-FRAME', 'CR', 'trimmer', a, b, 'C-150x50x20x3.2', mm(o), key2(o), 'skylight trimmer')
@@ -168,19 +178,30 @@ for o in pick(lambda o: 'Gusset_Plate' in o['key']):
 for o, c in gs.values():
     member('GP', 'CR-BRACING', 'CR', 'gusset', c, c + [0, 0, 0.001], 'PL-150x8', f"{mm(o)} (DAE 66x6)", key2(o), 'brace gusset 150x150x8', plate=[150, 150, 8])
 
-# ================================================================= CARPORTS (2 units, Steel_Brushed_5cm)
+# ================================================================= CARPORTS (redesign per Surf 1 Dec 2026)
+# DAE: 2 column lines (x -5.40 outer / -1.40 inner), beams and rafters @ 1.95. Redesign: outer columns removed, inner line moved 0.60 m
+# toward the aisle, one cantilever frame per column (beam + knee brace above door height), purlins along y. The DAE gutter is kept.
+CPT = dict(L=dict(xc=-2.00, xb=-0.44, xf=-6.48, s=-1), R=dict(xc=29.30, xb=27.67, xf=33.78, s=1))
+def cp_z(side, x):              # roof slope: +2.41 at the building edge -> +2.95 at the aisle edge (DAE), top of steel
+    c = CPT[side]; return 2.41 + abs(x - c['xb']) * (0.54 / 6.04)
 for o in pick(lambda o: o['mat'] == 'Steel_Brushed_5cm'):
-    side = 'L' if o['a'][0] < 10 else 'R'; asm = f'CARPORT-{side}'
-    a, b = sorted([o['a'], o['b']], key=lambda v: (v[2], v[1]))
-    if o['axis'][2] > 0.9:
-        member('KC', asm, 'CP', 'column', a, b, 'RHS-200x200x6', mm(o), key2(o), f'carport column, base +0.00')
-    elif near(o['sw'], 0.391, 0.02):
-        member('KG', asm, 'CP', 'gutter', a, b, 'PL-1000x2', mm(o), key2(o), 'box gutter 390x310, folded PL2 (non-structural)', plate=[1000, 0, 2])
-    elif abs(o['axis'][1]) > 0.9:
-        member('KB', asm, 'CP', 'beam', a, b, 'RHS-200x100x4.5', mm(o), key2(o), f'longitudinal beam x {a[0]:.2f}')
-    else:
-        a, b = sorted([o['a'], o['b']], key=lambda v: -v[2])
-        member('KR', asm, 'CP', 'rafter', a, b, 'RHS-200x100x3.2' if False else 'RHS-200x100x4.5', mm(o), key2(o), 'rafter @ 1.95, slope to the building')
+    side = 'L' if o['a'][0] < 10 else 'R'
+    if near(o['sw'], 0.391, 0.02):
+        a, b = sorted([o['a'], o['b']], key=lambda v: v[1])
+        member('KG', f'CARPORT-{side}', 'CP', 'gutter', a, b, 'PL-1000x2', mm(o), key2(o), 'box gutter 390x310, folded PL2 (non-structural)', plate=[1000, 0, 2])
+for side, c in CPT.items():
+    asm = f'CARPORT-{side}'; xc, xb, xf, sg = c['xc'], c['xb'], c['xf'], c['s']
+    xk = xc + sg * 1.60                                   # knee brace top, 1.6 m toward the aisle
+    for y in (0.20, 6.00, 11.80, 17.60, 23.40):
+        zt = cp_z(side, xc) - 0.10                        # beam centreline under the sheet
+        member('KC', asm, 'CP', 'column', [xc, y, 0.0], [xc, y, zt], 'RHS-150x150x4.5', '', 'ASSUMED', f'carport column (one line, moved 0.60 toward the aisle), fixed base')
+        member('KF', asm, 'CP', 'cantilever beam', [xb, y, cp_z(side, xb) - 0.10], [xf, y, cp_z(side, xf) - 0.10], 'RHS-200x100x3.2', '', 'ASSUMED',
+               f'cantilever frame beam {abs(xf - xc):.2f} m to the aisle, {abs(xc - xb):.2f} m back span')
+        member('KK', asm, 'CP', 'knee brace', [xc, y, 1.95], [xk, y, cp_z(side, xk) - 0.20], 'RHS-100x100x3.2', '', 'ASSUMED',
+               'knee brace: +1.95 at the column (above the car bonnet, ahead of the door hinge), > +2.4 where doors open')
+    for i in range(6):
+        x = xb + (xf - xb) * i / 5
+        member('KP', asm, 'CP', 'purlin', [x, 0.10, cp_z(side, x) + 0.05], [x, 23.50, cp_z(side, x) + 0.05], 'C-150x50x20x3.2', '', 'ASSUMED', 'carport purlin, 4 spans of 5.80')
 
 # ================================================================= SPIRAL STAIR (group_430)
 SPC = (12.82, -0.40)

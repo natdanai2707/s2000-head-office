@@ -15,3 +15,4 @@ python3 clash.py             # out/CLASH_REPORT.md
 python3 dxf_export.py        # out/*.dxf
 python3 drawings.py          # drawings/*.pdf, S-xxx.png
 python3 calc.py              # calc/CALC_REPORT.pdf
+python3 docs.py              # README.md + index.html

@@ -7,6 +7,7 @@ Every value below is [ASSUMED] until Surf confirms (STOP 1). Geometry comes from
 | S1 | Steel grade, rolled H and plate | SS400 (TIS 1227 / JIS G3101), Fy 245 MPa, Fu 400 MPa | Common Thai stock |
 | S2 | Steel grade, RHS / pipe / C | STKR400 / STK400 / SSC400, Fy 245 MPa | Thai cold-formed stock |
 | S3 | Bolts / anchors / welds | Gr 8.8 (M16-M24) for connections, F10T HSFG at chord splices, anchor bolts SS400 M24 hooked, weld E70XX (Fu 480 MPa) | |
+| S5 | Minimum thickness (Surf, 1 Dec 2026) | load-bearing RHS / pipe / C >= 3.2 mm; non-load-bearing (handrails, mesh frames for boards) may be 2.3 mm | sections minimised to utilisation <= 0.90 (rev B) |
 | S4 | Design code | AISC 360-16 LRFD (+ EIT 011038 for detailing). Loads per Ministerial Regulation on building loads + DPT 1311-50 (wind) | LRFD combos 1.4D, 1.2D+1.6L+0.5Lr, 1.2D+1.6Lr+L, 1.2D+1.0W+L+0.5Lr, 0.9D+1.0W |
 | L1 | Floor dead load, bar 2F | metal deck 0.9 mm + 100 mm RC topping = 2.5 kPa | DAE floor plate 100 thick at +3.59..+3.69 |
 | L2 | Floor superimposed dead load | finishes 1.0 + ceiling/MEP 0.5 + light partitions 1.0 = 2.5 kPa | |
@@ -31,6 +32,10 @@ Every value below is [ASSUMED] until Surf confirms (STOP 1). Geometry comes from
 | G8 | Bar roof bracing | L-65x65x6 X-bracing in the roof plane, modules 1-3 and 10-12 | metal roof is no diaphragm |
 | G9 | Main stair landing post | PIPE-114.3x4.5 under the landing at y 10.22 | spine alone 9 m span deflects L/155 |
 | L11 | Back annex use | AC ledge / plant: DL 1.0 kPa + equipment 3.0 kPa, walls 0.5 kPa | function not shown in DAE |
+| G10 | Carports (Surf, 1 Dec 2026) | outer column line removed; one line moved 0.60 m toward the aisle (x -2.00 / 29.30), fixed bases; cantilever frame at every column + knee brace from +1.95 (ahead of the door hinge, > +2.4 where doors open); purlins along y | replaces the DAE 2-line carport |
+| G11 | Common roof portals (Surf, 1 Dec 2026) | rafters rigid to the clerestory posts at the 4 post lines with a triangular knee brace at each post head; posts pinned on G1; frames without posts stay simple rafters on the eave beams | |
+| F4 | Portal thrust | horizontal thrust at the post bases (about 9 kN per frame ULS) taken by G1 bolted to the wing RC roof edge at 1.5 m centres | wing RC roofs by others |
+| G12 | Chords | chord tops fixed at +3.59 / +7.19, chords may be shallower than the cross beams: H stubs under the chord at cross beam lines, stool plate on the piers | architecture to be adjusted later (Surf) |
 | G7 | Purlins | C-100x50x20x2.3 on every 2nd DAE rib line (~1.1 m); other rib lines = sheet battens | DAE ribs are 30x52 |
 | C1 | Paint system | blast Sa 2.5; zinc-rich epoxy 75 um + epoxy MIO 100 um + PU top 50 um (DFT 225 um); colour SketchUp steel 108/140/174 (bar, common roof, stairs); carports white | |
 | C2 | Fire protection | none (2-storey office, steel exposed) | |
