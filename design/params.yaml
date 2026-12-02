@@ -56,21 +56,20 @@ rooms_1f:   # name: [x0, x1, y0, y1, area_in_table, floor]
   Common Space:        [7.90, 19.30, 5.85, 23.60, 0, wood]
 restroom_1f_total: 46      # table value, compared to the sum of the restroom rooms
 
-doors_1f:   # [wall axis, fixed coord, from, to, room, kind]  kind: single/double/glass2/sliding
-  - [x, 7.90, 11.60, 12.60, Engineering Office, glass1]
-  - [x, 7.90, 15.80, 16.70, Procurement Office, single]
-  - [y, 17.50, 2.40, 3.30, Storage R., single]
-  - [y, 19.40, 5.50, 6.50, Meeting R. 1F, single]
-  - [y, 6.25, 1.20, 2.10, Manager R. 1, single]
-  - [y, 6.25, 5.10, 6.00, Manager R. 2, single]
-  - [x, 19.30, 11.80, 12.80, Accounting Office, glass1]
+doors_1f:   # [wall axis, fixed coord, from, to, room, kind]  positions measured on the SketchUp door leaves (2 Dec 2026), not the drawing table  kind: single/double/glass2/sliding
+  - [x, 7.93, 12.70, 13.69, Engineering Office, glass1]
+  - [x, 7.97, 16.14, 17.05, Procurement Office, glass1]
+  - [x, 3.65, 18.30, 19.30, Storage R., single]
+  - [y, 19.33, 6.93, 7.85, Meeting R. 1F, glass1]
+  - [y, 6.15, 2.97, 3.89, Manager R. 1, glass1]
+  - [y, 6.15, 4.11, 5.02, Manager R. 2, glass1]
+  - [x, 19.36, 12.70, 13.69, Accounting Office, glass1]
   - [x, 17.30, 15.20, 16.10, Document R., single]
   - [y, 17.60, 21.80, 22.70, Restroom 1F, single]
   - [y, 19.20, 21.80, 22.70, Restroom 1F back, single]
   - [x, 17.30, 17.90, 18.90, Corridor R, single]
   - [y, 19.20, 17.70, 18.60, Service R. 1F, single]
   - [y, 19.20, 19.50, 20.40, Janitor R., single]
-  - [y, 24.60, 25.80, 26.70, Water System, single]
 # main entrance (y 5.85) and factory entrance (y 23.60) are open, no glass (p19, p22, p23, p26)
 
 stair_main:   # straight stair in the common space, rises toward the bar
@@ -99,12 +98,12 @@ rooms_2f:
   Restroom 2F:     [17.35, 20.65, 6.25, 8.10, 7, tile]
   Service R. 2F:   [20.65, 27.05, 6.25, 8.10, 0, tile]
 doors_2f:
-  - [x, 10.00, 4.80, 5.80, Meeting R. 2F, single]
-  - [y, 4.60, 15.70, 16.60, CEO R. 20 A, single]
-  - [y, 4.60, 21.50, 22.40, CEO R. 20 B, single]
-  - [x, 23.00, 4.90, 5.80, CEO R. 30, single]
-  - [y, 6.25, 18.20, 19.10, Restroom 2F, single]
-  - [y, 6.25, 24.00, 24.90, Service R. 2F, single]
+  - [x, 9.95, 4.65, 5.85, Meeting R. 2F, glass1]
+  - [y, 4.55, 11.85, 12.75, CEO R. 20 A, glass1]
+  - [y, 4.55, 17.65, 18.55, CEO R. 20 B, glass1]
+  - [x, 23.35, 4.65, 5.85, CEO R. 30, glass1]
+  - [y, 6.15, 17.65, 18.45, Restroom 2F, single]
+  - [y, 6.15, 22.25, 23.05, Service R. 2F, single]
 # Landing 2F (x 10.00-11.50) is an open slot through the bar to the spiral stair, no glass (p20, p26)
 
 spiral:       # front spiral stair, U-shape in plan (p9): starts on the west (building) side, ends on the west side

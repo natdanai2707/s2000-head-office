@@ -7,7 +7,7 @@ import OPENINGS from './openings.json';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
-import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture } from './steel_build.js';
+import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture, perforatedSteel } from './steel_build.js';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
@@ -62,7 +62,7 @@ async function load() {
       transparent: glass || mesh, opacity: glass ? 0.3 : mesh ? 0.55 : 1, depthWrite: !(glass || mesh), side: geo.doublesided ? THREE.FrontSide : THREE.DoubleSide,
       emissive: m.emit ? new THREE.Color(...m.color).multiplyScalar(m.emit) : new THREE.Color(0) });
   }
-  for (const k of Object.keys(mats)) if (k.startsWith('Metal_Pattern_F')) expandedMesh(mats[k]);   // see-through expanded metal
+  for (const k of Object.keys(mats)) if (k.startsWith('Metal_Pattern_F')) expandedMesh(mats[k]); else if (k.startsWith('Metal_Pattern_B')) perforatedSteel(mats[k]);   // see-through expanded metal
   const wg = [], bg = [], sg = [];
   geo.chunks.forEach((ch, ci) => {
     const q = new Uint16Array(bin, ch.p, ch.n * 3); const pos = new Float32Array(ch.n * 3);

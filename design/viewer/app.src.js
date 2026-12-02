@@ -1,7 +1,7 @@
 // S-2000 Head Office 3D viewer (orbit, level cut, layers, measure, metadata). Source of model/app.js (esbuild).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture } from './steel_build.js';
+import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture, perforatedSteel } from './steel_build.js';
 
 const V = window.S2K_VERSION || 'dev';
 const qs = new URLSearchParams(location.search);
@@ -71,7 +71,7 @@ async function load() {
       emissive: m.emit ? new THREE.Color(...m.color).multiplyScalar(m.emit) : new THREE.Color(0),
     });
   }
-  for (const k of Object.keys(mats)) if (k.startsWith('Metal_Pattern_F')) expandedMesh(mats[k]);   // see-through expanded metal
+  for (const k of Object.keys(mats)) if (k.startsWith('Metal_Pattern_F')) expandedMesh(mats[k]); else if (k.startsWith('Metal_Pattern_B')) perforatedSteel(mats[k]);   // see-through expanded metal
   const faceObj = [];
   meta.objects.forEach(o => o.ranges.forEach(([ci, a, c]) => {
     const arr = faceObj[ci] || (faceObj[ci] = []);

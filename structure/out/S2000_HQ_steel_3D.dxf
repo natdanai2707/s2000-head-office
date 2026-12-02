@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461377.200162037
+2461377.2590393517
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461377.200162037
+2461377.2590393517
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{B062749E-AEF4-422A-83C9-190A9DAE4B9A}
+{1EA99301-A544-48D9-B323-09DFB0E09F2E}
   9
 $VERSIONGUID
   2
-{DBD7968B-9E53-453D-9F2F-17EE84C9B604}
+{75F74658-7CC8-435B-A17E-D791B7098694}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -2299,11 +2299,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-DIM
+S-CONN-PLATE
  70
 0
  62
-7
+40
   6
 Continuous
 370
@@ -2323,11 +2323,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-TRUSS-CHORD
+S-TEXT
  70
 0
  62
-5
+7
   6
 Continuous
 370
@@ -2347,11 +2347,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-TEXT
+S-JOIST
  70
 0
  62
-7
+8
   6
 Continuous
 370
@@ -2395,11 +2395,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-PURLIN
+S-TRUSS-POST
  70
 0
  62
-8
+5
   6
 Continuous
 370
@@ -2412,198 +2412,6 @@ Continuous
 LAYER
   5
 8F
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-BEAM
- 70
-0
- 62
-3
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-90
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-MISC
- 70
-0
- 62
-9
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-91
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-BOLT
- 70
-0
- 62
-1
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-92
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-TRUSS-DIAG
- 70
-0
- 62
-4
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-93
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-JOIST
- 70
-0
- 62
-8
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-94
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-ASSUMED
- 70
-0
- 62
-2
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-95
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-BRACE
- 70
-0
- 62
-6
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-96
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-RAFTER
- 70
-0
- 62
-30
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-97
 330
 1
 100
@@ -2627,7 +2435,31 @@ Continuous
   0
 LAYER
   5
-98
+90
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-DIM
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+91
 330
 1
 100
@@ -2651,6 +2483,174 @@ Continuous
   0
 LAYER
   5
+92
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-RAFTER
+ 70
+0
+ 62
+30
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+93
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-BRACE
+ 70
+0
+ 62
+6
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+94
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-BOLT
+ 70
+0
+ 62
+1
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+95
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-PURLIN
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+96
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-TRUSS-CHORD
+ 70
+0
+ 62
+5
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+97
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-ASSUMED
+ 70
+0
+ 62
+2
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+98
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-TRUSS-DIAG
+ 70
+0
+ 62
+4
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
 99
 330
 1
@@ -2659,11 +2659,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-CONN-PLATE
+S-BEAM
  70
 0
  62
-40
+3
   6
 Continuous
 370
@@ -2683,11 +2683,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-TRUSS-POST
+S-MISC
  70
 0
  62
-5
+9
   6
 Continuous
 370
@@ -133107,7 +133107,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-02T04:48:14.102802+00:00
+1.4.5 @ 2026-12-02T06:13:01.911051+00:00
   0
 VISUALSTYLE
   5
@@ -139669,7 +139669,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-02T04:48:14.179282+00:00
+1.4.5 @ 2026-12-02T06:13:01.988052+00:00
   0
 ENDSEC
   0

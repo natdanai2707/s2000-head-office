@@ -1,6 +1,6 @@
 # Furniture layer
 
-74 sets placed, 0 dropped (clash or door zone), ~123 chairs.
+73 sets placed, 0 dropped (clash or door zone), ~119 chairs.
 
 Layout from the room plan (params.yaml) and the drawing furniture; the SketchUp furniture was stripped from the lite DAE.
 
@@ -72,7 +72,6 @@ Layout from the room plan (params.yaml) and the drawing furniture; the SketchUp 
 | sofa CEO R. 20 B | CEO R. 20 B | placed |
 | desk CEO R. 30 | CEO R. 30 | placed |
 | sofa CEO R. 30 | CEO R. 30 | placed |
-| meeting table CEO R. 30 | CEO R. 30 | placed |
 | desk Manager R. 1 | Manager R. 1 | placed |
 | desk Manager R. 2 | Manager R. 2 | placed |
 | long table Common Space 1a | Common Space | placed |

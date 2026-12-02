@@ -88,7 +88,18 @@ for path, mid, V in prims:
     objs.setdefault(key, []).append((mid, V))
 # ---------------- architecture changes agreed with Surf (design/tools/arch_changes.py, shared with structure/tools/extract_steel.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import arch_changes
-for key in list(objs): objs[key] = [(mid, arch_changes.apply(key, V)) for mid, V in objs[key]]
+for key in list(objs):
+    objs[key] = [(mid, W) for mid, W in ((mid, arch_changes.apply_all(key, V)) for mid, V in objs[key]) if len(W)]
+    if not objs[key]: del objs[key]
+_byname = {mi['name']: mid for mid, mi in sorted(MINFO.items())}
+for key, ms, V in arch_changes.extra():                          # new geometry (windows, tanks, wall end caps)
+    if isinstance(ms, str): mid = _byname[ms]
+    else:
+        mid = 'arch_' + ms['name']
+        if mid not in MINFO:
+            MINFO[mid] = dict(name=ms['name'], color=ms['color'], alpha=ms['alpha']); col = [srgb2lin(c) for c in ms['color']]
+            k = f"{ms['name']}#({col[0]}, {col[1]}, {col[2]})|0.5|0.3|0|0"; MATS[k] = dict(color=col, rough=0.5, metal=0.3, glass=0, emit=0, names=[ms['name']]); mkey[mid] = k
+    objs.setdefault(key, []).append((mid, V))
 DEFCOUNT = collections.Counter(k.split('/')[-1] for k in objs if 'Component' in k.split('/')[-1])
 def classify_obj(key, parts):
     allv = np.concatenate([V.reshape(-1, 3) for _, V in parts]); mn, mx = allv.min(0), allv.max(0); ext = mx - mn

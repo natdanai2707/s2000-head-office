@@ -125,21 +125,19 @@ def meeting(room, zf, cx, cy, lx, ly, top='walnut', ends=True):
     place(f'meeting table {room}', room, zf, p)
 meeting('Meeting R. 1F', F1, 3.95, 21.80, 4.2, 1.3)
 meeting('Meeting R. 2F', F2, 3.60, 3.55, 6.0, 1.5)
-# CEO rooms (2F): desk facing the corridor, executive chair on the glass side, 2 guest chairs, sofa + coffee table
-def office(room, zf, x0, x1, y0, y1, dy, dw=1.8, dd=0.8, sofa=True, cnf=None, cx=None):
-    cx = cx if cx is not None else (x0 + x1) / 2 + (0.6 if sofa else 0)
+# CEO rooms (2F): ONE desk per room (Surf 2 Dec): desk, executive chair on the glass side, 2 guest chairs; a sofa on the far side from the door
+def office(room, zf, x0, x1, y0, y1, dy, dw=1.8, dd=0.8, sofa=True, cx=None):
+    cx = cx if cx is not None else (x0 + x1) / 2 - (0.6 if sofa else 0)
     p = desk(cx - dw / 2, cx + dw / 2, dy - dd / 2, dy + dd / 2, zf, top='walnut')
     p += chair(cx, dy - dd / 2 - 0.42, zf, (0, 1), 'exec')
     for sx in (-0.45, 0.45): p += chair(cx + sx, dy + dd / 2 + 0.45, zf, (0, -1), 'guest')
     place(f'desk {room}', room, zf, p)
     if sofa:
-        place(f'sofa {room}', room, zf, [bx('sofa', x0 + 0.60, x0 + 1.40, y0 + 0.55, y0 + 2.55, zf, zf + 0.42), bx('sofa', x0 + 0.60, x0 + 0.80, y0 + 0.55, y0 + 2.55, zf + 0.42, zf + 0.80),
-                                         bx('walnut', x0 + 1.70, x0 + 2.30, y0 + 1.05, y0 + 2.05, zf, zf + 0.40)])
-    if cnf: meeting(room, zf, cnf[0], cnf[1], 1.6, 0.9, ends=False)
+        place(f'sofa {room}', room, zf, [bx('sofa', x1 - 1.40, x1 - 0.60, y0 + 0.55, y0 + 2.55, zf, zf + 0.42), bx('sofa', x1 - 0.80, x1 - 0.60, y0 + 0.55, y0 + 2.55, zf + 0.42, zf + 0.80)])
 office('CEO R. 20 A', F2, 11.5, 17.2, 0.9, 4.6, 2.45)
 office('CEO R. 20 B', F2, 17.2, 23.0, 0.9, 4.6, 2.45)
-office('CEO R. 30', F2, 23.0, 29.2, 0.9, 6.25, 2.65, dw=2.0, cnf=(27.7, 4.35), cx=26.4)
-office('Manager R. 1', F1, 0.0, 3.95, 3.6, 6.25, 4.95, dw=1.4, dd=0.7, sofa=False, cx=2.95)
+office('CEO R. 30', F2, 23.0, 29.2, 0.9, 6.25, 2.65, dw=2.0, cx=26.0)
+office('Manager R. 1', F1, 0.0, 3.95, 3.6, 6.25, 4.95, dw=1.4, dd=0.7, sofa=False, cx=2.05)
 office('Manager R. 2', F1, 3.95, 7.9, 3.6, 6.25, 4.95, dw=1.4, dd=0.7, sofa=False, cx=6.95)
 # common space: two long tables with chairs (build_model drawing layout)
 for k, cx in enumerate((12.6, 14.9)):

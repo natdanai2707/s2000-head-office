@@ -71,7 +71,7 @@ export function oldFrameCutter(oldf) {
 /** Expanded metal mesh (SketchUp "Metal_Pattern_F" texture, lost in the lite DAE): diamond openings cut in the fragment shader
  *  from world coordinates (no UVs in geo.bin), so the panel reads as a see-through mesh. Diamond 60 x 30 mm, strand ~ 22 %. */
 export function expandedMesh(mat) {
-  mat.color = new THREE.Color(0x3a3d42); mat.metalness = 0.6; mat.roughness = 0.45; mat.side = THREE.DoubleSide; mat.transparent = false;
+  mat.color = new THREE.Color(0x4a4e55); mat.metalness = 0.25; mat.roughness = 0.5; mat.side = THREE.DoubleSide; mat.transparent = false;
   mat.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal);');
@@ -101,4 +101,19 @@ export function buildFurniture(d, matOpts = {}) {
     const me = new THREE.Mesh(g, mat); me.castShadow = true; me.receiveShadow = true; me.userData.furn = { m, n: d.sets.length }; grp.add(me);
   }
   return grp;
+}
+/** Perforated steel treads + guard infill (SketchUp "Metal_Pattern_B": its texture averages to near black because most of it is holes;
+ *  drawn flat that made the stair pitch black). Galvanised grey sheet with a 40 mm grid of dark round holes, shaded not cut (treads stay solid). */
+export function perforatedSteel(mat) {
+  mat.color = new THREE.Color(0x9aa1a9); mat.metalness = 0.25; mat.roughness = 0.55; mat.transparent = false; mat.opacity = 1;
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+  vec3 an = abs(vWN); vec2 uv = an.x > an.z ? (an.x > an.y ? vWP.zy : vWP.xz) : (an.z > an.y ? vWP.xy : vWP.xz);
+  vec2 f = fract(uv / 0.040) - 0.5; float hole = 1.0 - smoothstep(0.24, 0.30, length(f));
+  diffuseColor.rgb *= mix(1.0, 0.35, hole);`);
+  };
+  mat.customProgramCacheKey = () => 'perforated-steel'; return mat;
 }
