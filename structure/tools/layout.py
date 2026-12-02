@@ -83,17 +83,29 @@ for o in pick(lambda o: inbar(o) and near(o['L'], 4.16, 0.05) and near(o['sw'], 
     member('DG', 'BAR-FRONT', 'BAR', 'diagonal', a, b, 'H-200x200x8x12', '200x200 (DAE 200x226 cut)', key2(o), f'bay {gx(x0)}-{gx(x1)}')
 # back plane: the DAE fills grids 1-3, 3-5, 8-10, 10-12 with 300 mm steel-coloured wall panels (group_507/508/517/509) and shows no
 # diagonals. A back truss is required for the 11.6 m back cantilevers: same Lambda pattern hidden in those panels. ASSUMED.
-for x0, x1 in [(-1.75, 4.05), (4.05, 9.85), (17.45, 23.25), (23.25, 29.05)]:
+for x0, x1 in [(-1.75, 4.05), (4.05, 9.85), (23.25, 29.05)]:
     xm = (x0 + x1) / 2
     member('PS', 'BAR-BACK', 'BAR', 'post', [xm, YB, ZB], [xm, YB, ZT], 'H-200x200x8x12', '', 'ASSUMED', f'back mid post {gx(xm)}/B inside wall panel')
     member('DG', 'BAR-BACK', 'BAR', 'diagonal', [x0, YB, ZB], [xm, YB, ZT], 'H-200x200x8x12', '', 'ASSUMED', f'back diagonal bay {gx(x0)}-{gx(xm)} inside wall panel')
     member('DG', 'BAR-BACK', 'BAR', 'diagonal', [xm, YB, ZT], [x1, YB, ZB], 'H-200x200x8x12', '', 'ASSUMED', f'back diagonal bay {gx(xm)}-{gx(x1)} inside wall panel')
+# bay 17.45-23.25 back (rev F, Surf 2 Dec 2026 "every room must be enterable"): the 3 core doors of the 2F (x 17.6-18.5, 19.6-20.5,
+# 22.2-23.1, head +5.89) stay. Door-head truss: intermediate chord IC at +6.00 (underside >= +5.90), Warren band IC-top chord with short posts
+# PB at 18.90 / 20.35 / 21.80 (roof joists land on them); below IC only rigid posts PV at 19.05 / 21.35 between the doors (Vierendeel panels).
+ZIC = 6.00
+member('IC', 'BAR-BACK', 'BAR', 'door-head chord', [17.45, YB, ZIC], [23.25, YB, ZIC], 'H-150x150x7x10', '', 'ASSUMED', 'door-head chord over the 2F core doors, moment end plates to PM')
+for xp in (18.90, 20.35, 21.80):
+    member('PB', 'BAR-BACK', 'BAR', 'post', [xp, YB, ZIC], [xp, YB, ZT], 'H-125x125x6.5x9', '', 'ASSUMED', f'door-head band post x {xp:.2f} (roof joist lands here)')
+for xa, xb_ in ((17.45, 18.90), (18.90, 20.35), (20.35, 21.80), (21.80, 23.25)):
+    lo, hi = (xa, xb_) if xa in (17.45, 20.35) else (xb_, xa)
+    member('DB', 'BAR-BACK', 'BAR', 'diagonal', [lo, YB, ZIC], [hi, YB, ZT], 'H-100x100x6x8', '', 'ASSUMED', 'door-head band diagonal (Warren)')
+for xp in (19.05, 21.35):
+    member('PV', 'BAR-BACK', 'BAR', 'post', [xp, YB, ZB], [xp, YB, ZIC], 'H-150x150x7x10', '', 'ASSUMED', f'rigid post x {xp:.2f} between the core doors (Vierendeel panel)')
 # roof cross beams on every main post line (DAE has them only at the two ends)
 
 # floor and roof joists along y, at every truss node and mid-panel (~1.45 m), spanning chord to chord, top flush, extended fin plates (rev D)
 SL5 = math.tan(math.radians(5.0)); ZJ = lambda y: 7.02 - SL5 * (y - YF)      # roof joist top line (rev E6)
 ZRB = round(ZJ(YB) - 0.05, 3)                                                  # joist centre at the back hanger (H-100)
-BACKPOST = {round(m['a'][0], 3) for m in M if m['mark'] in ('PM', 'PS') and m['a'][1] > 3}   # roof braces RB land on these posts
+BACKPOST = {round(m['a'][0], 3) for m in M if m['mark'] in ('PM', 'PS', 'PB') and m['a'][1] > 3}   # roof braces RB land on these posts
 XN = list(GX.values()); JX = sorted(set([round(x, 3) for x in XN[1:-1]] + [round((a_ + b_) / 2, 3) for a_, b_ in zip(XN[:-1], XN[1:])]))
 for x in JX:
     member('FJ', 'BAR-FLOOR', 'BAR', 'joist', [x, YF, ZB], [x, YB, ZB], 'H-250x125x6x9', '', 'ASSUMED', 'floor joist along y, extended fin plates to the chord webs')

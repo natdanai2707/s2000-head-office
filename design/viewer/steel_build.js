@@ -68,3 +68,37 @@ export function oldFrameCutter(oldf) {
     return cut;
   };
 }
+/** Expanded metal mesh (SketchUp "Metal_Pattern_F" texture, lost in the lite DAE): diamond openings cut in the fragment shader
+ *  from world coordinates (no UVs in geo.bin), so the panel reads as a see-through mesh. Diamond 60 x 30 mm, strand ~ 22 %. */
+export function expandedMesh(mat) {
+  mat.color = new THREE.Color(0x3a3d42); mat.metalness = 0.6; mat.roughness = 0.45; mat.side = THREE.DoubleSide; mat.transparent = false;
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;')
+      .replace('void main() {', `void main() {
+  vec3 an = abs(vWN); vec2 uv = an.x > an.z ? (an.x > an.y ? vWP.zy : vWP.xz) : (an.z > an.y ? vWP.xy : vWP.xz);
+  vec2 q = vec2(uv.x / 0.060, uv.y / 0.030); q.x += 0.5 * floor(q.y);
+  float d = abs(fract(q.x) - 0.5) + abs(fract(q.y) - 0.5);
+  if (d < 0.39) discard;`);
+  };
+  mat.customProgramCacheKey = () => 'expanded-mesh'; return mat;
+}
+/** Furniture (design/tools/furniture.py -> model/furniture.json): boxes merged into one mesh per material. Returns a Group;
+ *  each mesh carries userData.furn = {sets} for picking, and the merged non-indexed geometry doubles as walk collision. */
+export function buildFurniture(d, matOpts = {}) {
+  const grp = new THREE.Group(), by = {};
+  for (const s of d.sets) for (const p of s.parts) (by[p.m] = by[p.m] || []).push(p);
+  for (const [m, parts] of Object.entries(by)) {
+    const pos = [], nor = [];
+    for (const p of parts) {
+      const b = new THREE.BoxGeometry(p.s[0], p.s[2], p.s[1]).toNonIndexed(); b.translate(p.c[0], p.c[2], -p.c[1]);
+      pos.push(...b.getAttribute('position').array); nor.push(...b.getAttribute('normal').array);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    const c = d.colors[m] || [0.6, 0.6, 0.6];
+    const mat = new THREE.MeshStandardMaterial(Object.assign({ color: new THREE.Color(c[0], c[1], c[2]), roughness: m === 'walnut' || m === 'oak' ? 0.55 : 0.8, metalness: m === 'frame' ? 0.4 : 0.0 }, matOpts));
+    const me = new THREE.Mesh(g, mat); me.castShadow = true; me.receiveShadow = true; me.userData.furn = { m, n: d.sets.length }; grp.add(me);
+  }
+  return grp;
+}

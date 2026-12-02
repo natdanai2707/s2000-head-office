@@ -3,18 +3,18 @@
   "BP1": {
    "title": "Base plate C1/C2/C3/C4, pinned, 4-M20 anchors",
    "demand": {
-    "Pu": 303.3,
+    "Pu": 331.7,
     "Vu": 0.0,
     "uplift": 0
    },
    "calc": [
-    "Pu 303 kN, Vu 0 kN (envelope at C1, factored)",
-    "plate 300x300: phiPp = 0.65 x 0.85 x 24.0 x 90000 = 1193 kN -> u 0.25",
-    "m 79, n 90, lambda n' 20 -> l 90 mm; t req = l sqrt(2Pu/(0.9 Fy B N)) = 15.7 mm -> PL25",
-    "shear: friction 0.4 Pu = 121 kN > Vu; anchors 4-M20 phiRv x 0.8 = 280 kN (u 0.00)",
+    "Pu 332 kN, Vu 0 kN (envelope at C1, factored)",
+    "plate 300x300: phiPp = 0.65 x 0.85 x 24.0 x 90000 = 1193 kN -> u 0.28",
+    "m 79, n 90, lambda n' 21 -> l 90 mm; t req = l sqrt(2Pu/(0.9 Fy B N)) = 16.5 mm -> PL25",
+    "shear: friction 0.4 Pu = 133 kN > Vu; anchors 4-M20 phiRv x 0.8 = 280 kN (u 0.00)",
     "weld column to plate fillet 8 all round, phiRw = 1.22 kN/mm x 840 mm = 1026 kN > Pu bearing (milled end)"
    ],
-   "util": 0.63,
+   "util": 0.66,
    "parts_txt": "PL25x300x300, 4-M20x500 anchor (hooked, SS400) + nuts + PL washers 60x60x8, grout 30 mm"
   },
   "BP2": {
@@ -94,7 +94,7 @@
   "PB1": {
    "title": "Chord bearing on RC pier: base plate on grout, PL16 stool, cap bolted to the chord bottom flange (pier 10/A slotted)",
    "demand": {
-    "Pu": 724.0,
+    "Pu": 723.8,
     "Hu": 44.8
    },
    "calc": [
@@ -109,12 +109,12 @@
   "TN1": {
    "title": "Truss node (shop): posts and diagonals fillet welded all round to the chord flange; web stiffener on the outer side, extended fin plate of the joist on the inner side",
    "demand": {
-    "N_diag": 436.6,
-    "N_post": 165.8
+    "N_diag": 436.5,
+    "N_post": 190.7
    },
    "calc": [
     "diagonal N max 437 kN; fillet 6 all round L = 1006 mm x 0.85 (skew) -> phiRn = 784 kN (u 0.56)",
-    "post N max 166 kN; milled bearing + fillet 6 all round",
+    "post N max 191 kN; milled bearing + fillet 6 all round",
     "chord web J10-2 local yielding: (5k + lb) Fy tw = 685 kN; J10-3 crippling: 0.75 x 0.8 tw2 [1 + 3 lb/d (tw/tf)^1.5] sqrt(E Fy tf/tw) = 739 kN -> no stiffener needed (u 0.64); joist extended fin plate on the inner side adds stiffness"
    ],
    "util": 0.64,
@@ -123,16 +123,16 @@
   "SP1": {
    "title": "Chord field splice at x 10.3: flange covers (outer + 2 inner) + 2 web plates, M20 10.9 double shear",
    "demand": {
-    "N": 340.8,
-    "M": 138.6
+    "N": 345.1,
+    "M": 142.9
    },
    "calc": [
-    "chord envelope N 341 kN, M 139 kNm (conservative)",
-    "flange force = N Af/A + M/(h-tf) = 609 kN",
-    "4-M20 10.9 per flange side, double shear: 861 kN (u 0.71)",
+    "chord envelope N 345 kN, M 143 kNm (conservative)",
+    "flange force = N Af/A + M/(h-tf) = 626 kN",
+    "4-M20 10.9 per flange side, double shear: 861 kN (u 0.73)",
     "web 2 x PL8, 2 x 2-M20 each side"
    ],
-   "util": 0.71,
+   "util": 0.73,
    "parts_txt": "per flange PL12x200x380 + 2 x PL12x75, web 2 x PL8; 24 bolts M20 10.9"
   },
   "FP1": {
@@ -234,19 +234,19 @@
   "CC1": {
    "title": "Column C1 / C4 top: cap plate PL20 bolted to the back chord bottom flange (4-M20), chord stiffeners above from TN1 / FP1",
    "demand": {
-    "Pu": 303.3
+    "Pu": 331.7
    },
    "calc": [
-    "Pu 303 kN in bearing (milled column end on PL20); 4-M20 8.8 for location / uplift 584 kN",
+    "Pu 332 kN in bearing (milled column end on PL20); 4-M20 8.8 for location / uplift 584 kN",
     "chord web local yielding J10-2: (5k + N) Fy tw = 627 kN + stiffeners 0.9 Fy As = 379 kN"
    ],
-   "util": 0.3,
+   "util": 0.33,
    "parts_txt": "PL20 cap (col B + 60), 4-M20 8.8, fillet 8 all round"
   },
   "EV1": {
    "title": "End wall X brace EV to corner node: gusset PL8 welded to chord and post, M16",
    "demand": {
-    "N": 45.8
+    "N": 45.7
    },
    "calc": [
     "N 46 kN -> 1-M16 8.8: 56 kN (u 0.82); net section of the angle in the member check (U 0.6)"
@@ -257,24 +257,59 @@
   "AD1": {
    "title": "Annex diagonal AD: gusset PL8 at the top chord node (outer side) and at the bracket tip, M16",
    "demand": {
-    "N": 36.6
+    "N": 38.3
    },
    "calc": [
-    "N 37 kN -> 1-M16 8.8: 56 kN (u 0.65); net section of the angle in the member check (U 0.6)"
+    "N 38 kN -> 1-M16 8.8: 56 kN (u 0.68); net section of the angle in the member check (U 0.6)"
    ],
-   "util": 0.65,
+   "util": 0.68,
    "parts_txt": "PL8x150x150 gussets, 1-M16 per end"
   },
   "RB1": {
    "title": "Bar roof X brace RB 80 mm under the 5 deg joists: gusset PL8 welded under the chord / to the back post, M16",
    "demand": {
-    "N": 60.7
+    "N": 57.3
    },
    "calc": [
-    "N 61 kN -> 2-M16 8.8: 112 kN (u 0.54); net section of the angle in the member check (U 0.6)"
+    "N 57 kN -> 2-M16 8.8: 112 kN (u 0.51); net section of the angle in the member check (U 0.6)"
    ],
-   "util": 0.54,
+   "util": 0.51,
    "parts_txt": "PL8x150x150 gussets, 2-M16 per end"
+  },
+  "DH1": {
+   "title": "Door-head chord IC to the main posts: extended end plate PL20, 8-M20 8.8 (moment), post stiffeners PL10 x 2",
+   "demand": {
+    "Mu": 7.7,
+    "Vu": 47.5
+   },
+   "calc": [
+    "Mu 7.7 kNm: tension bolts 4-M20 x lever 200 mm = 117 kNm (u 0.07); Vu 48 kN on 4 lower bolts 350 kN",
+    "end plate PL20 x (B+40) x (H+200), fillet 8 all round; column web stiffeners PL10 at both flanges"
+   ],
+   "util": 0.14,
+   "parts_txt": "PL20 extended end plate, 8-M20 8.8, 4 x PL10 stiffeners"
+  },
+  "DH2": {
+   "title": "Rigid post PV to the bottom chord and to IC: complete-penetration welded flanges + fillet web, chord stiffeners PL10 (moment)",
+   "demand": {
+    "Mu": 3.6
+   },
+   "calc": [
+    "Mu 3.6 kNm <= full-strength weld = member plastic moment 33 kNm (u 0.11); chord flange stiffeners PL10 under each PV flange"
+   ],
+   "util": 0.11,
+   "parts_txt": "CJP flange welds, fillet 6 web, 4 x PL10 stiffeners per joint"
+  },
+  "DH3": {
+   "title": "Door-head band: posts PB and diagonals DB fillet welded all round to IC and the top chord (shop)",
+   "demand": {
+    "N": 41.2
+   },
+   "calc": [
+    "N 41.2 kN; fillet 6 all round H-100/125: >= 300 kN"
+   ],
+   "util": 0.14,
+   "parts_txt": "fillet 6 all round"
   },
   "CR1": {
    "title": "Rafter to eave beam: seat plate + 2-M16",
@@ -435,7 +470,7 @@
    "id": "BP1-1",
    "type": "BP1",
    "members": [
-    138
+    143
    ],
    "at": [
     17.45,
@@ -559,7 +594,7 @@
    "id": "BP1-2",
    "type": "BP1",
    "members": [
-    139
+    144
    ],
    "at": [
     9.85,
@@ -683,7 +718,7 @@
    "id": "BP1-3",
    "type": "BP1",
    "members": [
-    140
+    145
    ],
    "at": [
     9.85,
@@ -807,7 +842,7 @@
    "id": "BP1-4",
    "type": "BP1",
    "members": [
-    141
+    146
    ],
    "at": [
     17.45,
@@ -931,7 +966,7 @@
    "id": "BP1-5",
    "type": "BP1",
    "members": [
-    142
+    147
    ],
    "at": [
     1.15,
@@ -1055,7 +1090,7 @@
    "id": "BP1-6",
    "type": "BP1",
    "members": [
-    143
+    148
    ],
    "at": [
     4.05,
@@ -1179,7 +1214,7 @@
    "id": "BP1-7",
    "type": "BP1",
    "members": [
-    144
+    149
    ],
    "at": [
     6.95,
@@ -1303,7 +1338,7 @@
    "id": "BP1-8",
    "type": "BP1",
    "members": [
-    145
+    150
    ],
    "at": [
     20.35,
@@ -1427,7 +1462,7 @@
    "id": "BP1-9",
    "type": "BP1",
    "members": [
-    146
+    151
    ],
    "at": [
     23.25,
@@ -1551,7 +1586,7 @@
    "id": "BP1-10",
    "type": "BP1",
    "members": [
-    147
+    152
    ],
    "at": [
     26.15,
@@ -1675,7 +1710,7 @@
    "id": "BP1-11",
    "type": "BP1",
    "members": [
-    148
+    153
    ],
    "at": [
     9.85,
@@ -1799,7 +1834,7 @@
    "id": "BP1-12",
    "type": "BP1",
    "members": [
-    149
+    154
    ],
    "at": [
     17.45,
@@ -1923,7 +1958,7 @@
    "id": "BP2-1",
    "type": "BP2",
    "members": [
-    308
+    313
    ],
    "at": [
     -2.0,
@@ -2047,7 +2082,7 @@
    "id": "BP2-2",
    "type": "BP2",
    "members": [
-    311
+    316
    ],
    "at": [
     -2.0,
@@ -2171,7 +2206,7 @@
    "id": "BP2-3",
    "type": "BP2",
    "members": [
-    314
+    319
    ],
    "at": [
     -2.0,
@@ -2295,7 +2330,7 @@
    "id": "BP2-4",
    "type": "BP2",
    "members": [
-    317
+    322
    ],
    "at": [
     -2.0,
@@ -2419,7 +2454,7 @@
    "id": "BP2-5",
    "type": "BP2",
    "members": [
-    320
+    325
    ],
    "at": [
     -2.0,
@@ -2543,7 +2578,7 @@
    "id": "BP2-6",
    "type": "BP2",
    "members": [
-    329
+    334
    ],
    "at": [
     29.3,
@@ -2667,7 +2702,7 @@
    "id": "BP2-7",
    "type": "BP2",
    "members": [
-    332
+    337
    ],
    "at": [
     29.3,
@@ -2791,7 +2826,7 @@
    "id": "BP2-8",
    "type": "BP2",
    "members": [
-    335
+    340
    ],
    "at": [
     29.3,
@@ -2915,7 +2950,7 @@
    "id": "BP2-9",
    "type": "BP2",
    "members": [
-    338
+    343
    ],
    "at": [
     29.3,
@@ -3039,7 +3074,7 @@
    "id": "BP2-10",
    "type": "BP2",
    "members": [
-    341
+    346
    ],
    "at": [
     29.3,
@@ -3163,7 +3198,7 @@
    "id": "KP2-1",
    "type": "KP2",
    "members": [
-    308
+    313
    ],
    "at": [
     -2.0,
@@ -3287,7 +3322,7 @@
    "id": "KP2-2",
    "type": "KP2",
    "members": [
-    311
+    316
    ],
    "at": [
     -2.0,
@@ -3411,7 +3446,7 @@
    "id": "KP2-3",
    "type": "KP2",
    "members": [
-    314
+    319
    ],
    "at": [
     -2.0,
@@ -3535,7 +3570,7 @@
    "id": "KP2-4",
    "type": "KP2",
    "members": [
-    317
+    322
    ],
    "at": [
     -2.0,
@@ -3659,7 +3694,7 @@
    "id": "KP2-5",
    "type": "KP2",
    "members": [
-    320
+    325
    ],
    "at": [
     -2.0,
@@ -3783,7 +3818,7 @@
    "id": "KP2-6",
    "type": "KP2",
    "members": [
-    329
+    334
    ],
    "at": [
     29.3,
@@ -3907,7 +3942,7 @@
    "id": "KP2-7",
    "type": "KP2",
    "members": [
-    332
+    337
    ],
    "at": [
     29.3,
@@ -4031,7 +4066,7 @@
    "id": "KP2-8",
    "type": "KP2",
    "members": [
-    335
+    340
    ],
    "at": [
     29.3,
@@ -4155,7 +4190,7 @@
    "id": "KP2-9",
    "type": "KP2",
    "members": [
-    338
+    343
    ],
    "at": [
     29.3,
@@ -4279,7 +4314,7 @@
    "id": "KP2-10",
    "type": "KP2",
    "members": [
-    341
+    346
    ],
    "at": [
     29.3,
@@ -4403,7 +4438,7 @@
    "id": "KP3-1",
    "type": "KP3",
    "members": [
-    310
+    315
    ],
    "at": [
     -2.0,
@@ -4485,7 +4520,7 @@
    "id": "KP3-2",
    "type": "KP3",
    "members": [
-    310
+    315
    ],
    "at": [
     -3.6,
@@ -4567,7 +4602,7 @@
    "id": "KP3-3",
    "type": "KP3",
    "members": [
-    313
+    318
    ],
    "at": [
     -2.0,
@@ -4649,7 +4684,7 @@
    "id": "KP3-4",
    "type": "KP3",
    "members": [
-    313
+    318
    ],
    "at": [
     -3.6,
@@ -4731,7 +4766,7 @@
    "id": "KP3-5",
    "type": "KP3",
    "members": [
-    316
+    321
    ],
    "at": [
     -2.0,
@@ -4813,7 +4848,7 @@
    "id": "KP3-6",
    "type": "KP3",
    "members": [
-    316
+    321
    ],
    "at": [
     -3.6,
@@ -4895,7 +4930,7 @@
    "id": "KP3-7",
    "type": "KP3",
    "members": [
-    319
+    324
    ],
    "at": [
     -2.0,
@@ -4977,7 +5012,7 @@
    "id": "KP3-8",
    "type": "KP3",
    "members": [
-    319
+    324
    ],
    "at": [
     -3.6,
@@ -5059,7 +5094,7 @@
    "id": "KP3-9",
    "type": "KP3",
    "members": [
-    322
+    327
    ],
    "at": [
     -2.0,
@@ -5141,7 +5176,7 @@
    "id": "KP3-10",
    "type": "KP3",
    "members": [
-    322
+    327
    ],
    "at": [
     -3.6,
@@ -5223,7 +5258,7 @@
    "id": "KP3-11",
    "type": "KP3",
    "members": [
-    331
+    336
    ],
    "at": [
     29.3,
@@ -5305,7 +5340,7 @@
    "id": "KP3-12",
    "type": "KP3",
    "members": [
-    331
+    336
    ],
    "at": [
     30.9,
@@ -5387,7 +5422,7 @@
    "id": "KP3-13",
    "type": "KP3",
    "members": [
-    334
+    339
    ],
    "at": [
     29.3,
@@ -5469,7 +5504,7 @@
    "id": "KP3-14",
    "type": "KP3",
    "members": [
-    334
+    339
    ],
    "at": [
     30.9,
@@ -5551,7 +5586,7 @@
    "id": "KP3-15",
    "type": "KP3",
    "members": [
-    337
+    342
    ],
    "at": [
     29.3,
@@ -5633,7 +5668,7 @@
    "id": "KP3-16",
    "type": "KP3",
    "members": [
-    337
+    342
    ],
    "at": [
     30.9,
@@ -5715,7 +5750,7 @@
    "id": "KP3-17",
    "type": "KP3",
    "members": [
-    340
+    345
    ],
    "at": [
     29.3,
@@ -5797,7 +5832,7 @@
    "id": "KP3-18",
    "type": "KP3",
    "members": [
-    340
+    345
    ],
    "at": [
     30.9,
@@ -5879,7 +5914,7 @@
    "id": "KP3-19",
    "type": "KP3",
    "members": [
-    343
+    348
    ],
    "at": [
     29.3,
@@ -5961,7 +5996,7 @@
    "id": "KP3-20",
    "type": "KP3",
    "members": [
-    343
+    348
    ],
    "at": [
     30.9,
@@ -6043,8 +6078,8 @@
    "id": "KP1-1",
    "type": "KP1",
    "members": [
-    323,
-    309
+    328,
+    314
    ],
    "at": [
     -0.44,
@@ -6126,8 +6161,8 @@
    "id": "KP1-2",
    "type": "KP1",
    "members": [
-    323,
-    312
+    328,
+    317
    ],
    "at": [
     -0.44,
@@ -6209,8 +6244,8 @@
    "id": "KP1-3",
    "type": "KP1",
    "members": [
-    323,
-    315
+    328,
+    320
    ],
    "at": [
     -0.44,
@@ -6292,8 +6327,8 @@
    "id": "KP1-4",
    "type": "KP1",
    "members": [
-    323,
-    318
+    328,
+    323
    ],
    "at": [
     -0.44,
@@ -6375,8 +6410,8 @@
    "id": "KP1-5",
    "type": "KP1",
    "members": [
-    323,
-    321
+    328,
+    326
    ],
    "at": [
     -0.44,
@@ -6458,8 +6493,8 @@
    "id": "KP1-6",
    "type": "KP1",
    "members": [
-    324,
-    309
+    329,
+    314
    ],
    "at": [
     -1.648,
@@ -6541,8 +6576,8 @@
    "id": "KP1-7",
    "type": "KP1",
    "members": [
-    324,
-    312
+    329,
+    317
    ],
    "at": [
     -1.648,
@@ -6624,8 +6659,8 @@
    "id": "KP1-8",
    "type": "KP1",
    "members": [
-    324,
-    315
+    329,
+    320
    ],
    "at": [
     -1.648,
@@ -6707,8 +6742,8 @@
    "id": "KP1-9",
    "type": "KP1",
    "members": [
-    324,
-    318
+    329,
+    323
    ],
    "at": [
     -1.648,
@@ -6790,8 +6825,8 @@
    "id": "KP1-10",
    "type": "KP1",
    "members": [
-    324,
-    321
+    329,
+    326
    ],
    "at": [
     -1.648,
@@ -6873,8 +6908,8 @@
    "id": "KP1-11",
    "type": "KP1",
    "members": [
-    325,
-    309
+    330,
+    314
    ],
    "at": [
     -2.856,
@@ -6956,8 +6991,8 @@
    "id": "KP1-12",
    "type": "KP1",
    "members": [
-    325,
-    312
+    330,
+    317
    ],
    "at": [
     -2.856,
@@ -7039,8 +7074,8 @@
    "id": "KP1-13",
    "type": "KP1",
    "members": [
-    325,
-    315
+    330,
+    320
    ],
    "at": [
     -2.856,
@@ -7122,8 +7157,8 @@
    "id": "KP1-14",
    "type": "KP1",
    "members": [
-    325,
-    318
+    330,
+    323
    ],
    "at": [
     -2.856,
@@ -7205,8 +7240,8 @@
    "id": "KP1-15",
    "type": "KP1",
    "members": [
-    325,
-    321
+    330,
+    326
    ],
    "at": [
     -2.856,
@@ -7288,8 +7323,8 @@
    "id": "KP1-16",
    "type": "KP1",
    "members": [
-    326,
-    309
+    331,
+    314
    ],
    "at": [
     -4.064,
@@ -7371,8 +7406,8 @@
    "id": "KP1-17",
    "type": "KP1",
    "members": [
-    326,
-    312
+    331,
+    317
    ],
    "at": [
     -4.064,
@@ -7454,8 +7489,8 @@
    "id": "KP1-18",
    "type": "KP1",
    "members": [
-    326,
-    315
+    331,
+    320
    ],
    "at": [
     -4.064,
@@ -7537,8 +7572,8 @@
    "id": "KP1-19",
    "type": "KP1",
    "members": [
-    326,
-    318
+    331,
+    323
    ],
    "at": [
     -4.064,
@@ -7620,8 +7655,8 @@
    "id": "KP1-20",
    "type": "KP1",
    "members": [
-    326,
-    321
+    331,
+    326
    ],
    "at": [
     -4.064,
@@ -7703,8 +7738,8 @@
    "id": "KP1-21",
    "type": "KP1",
    "members": [
-    327,
-    309
+    332,
+    314
    ],
    "at": [
     -5.272,
@@ -7786,8 +7821,8 @@
    "id": "KP1-22",
    "type": "KP1",
    "members": [
-    327,
-    312
+    332,
+    317
    ],
    "at": [
     -5.272,
@@ -7869,8 +7904,8 @@
    "id": "KP1-23",
    "type": "KP1",
    "members": [
-    327,
-    315
+    332,
+    320
    ],
    "at": [
     -5.272,
@@ -7952,8 +7987,8 @@
    "id": "KP1-24",
    "type": "KP1",
    "members": [
-    327,
-    318
+    332,
+    323
    ],
    "at": [
     -5.272,
@@ -8035,8 +8070,8 @@
    "id": "KP1-25",
    "type": "KP1",
    "members": [
-    327,
-    321
+    332,
+    326
    ],
    "at": [
     -5.272,
@@ -8118,8 +8153,8 @@
    "id": "KP1-26",
    "type": "KP1",
    "members": [
-    328,
-    309
+    333,
+    314
    ],
    "at": [
     -6.48,
@@ -8201,8 +8236,8 @@
    "id": "KP1-27",
    "type": "KP1",
    "members": [
-    328,
-    312
+    333,
+    317
    ],
    "at": [
     -6.48,
@@ -8284,8 +8319,8 @@
    "id": "KP1-28",
    "type": "KP1",
    "members": [
-    328,
-    315
+    333,
+    320
    ],
    "at": [
     -6.48,
@@ -8367,8 +8402,8 @@
    "id": "KP1-29",
    "type": "KP1",
    "members": [
-    328,
-    318
+    333,
+    323
    ],
    "at": [
     -6.48,
@@ -8450,8 +8485,8 @@
    "id": "KP1-30",
    "type": "KP1",
    "members": [
-    328,
-    321
+    333,
+    326
    ],
    "at": [
     -6.48,
@@ -8533,8 +8568,8 @@
    "id": "KP1-31",
    "type": "KP1",
    "members": [
-    344,
-    330
+    349,
+    335
    ],
    "at": [
     27.67,
@@ -8616,8 +8651,8 @@
    "id": "KP1-32",
    "type": "KP1",
    "members": [
-    344,
-    333
+    349,
+    338
    ],
    "at": [
     27.67,
@@ -8699,8 +8734,8 @@
    "id": "KP1-33",
    "type": "KP1",
    "members": [
-    344,
-    336
+    349,
+    341
    ],
    "at": [
     27.67,
@@ -8782,8 +8817,8 @@
    "id": "KP1-34",
    "type": "KP1",
    "members": [
-    344,
-    339
+    349,
+    344
    ],
    "at": [
     27.67,
@@ -8865,8 +8900,8 @@
    "id": "KP1-35",
    "type": "KP1",
    "members": [
-    344,
-    342
+    349,
+    347
    ],
    "at": [
     27.67,
@@ -8948,8 +8983,8 @@
    "id": "KP1-36",
    "type": "KP1",
    "members": [
-    345,
-    330
+    350,
+    335
    ],
    "at": [
     28.892,
@@ -9031,8 +9066,8 @@
    "id": "KP1-37",
    "type": "KP1",
    "members": [
-    345,
-    333
+    350,
+    338
    ],
    "at": [
     28.892,
@@ -9114,8 +9149,8 @@
    "id": "KP1-38",
    "type": "KP1",
    "members": [
-    345,
-    336
+    350,
+    341
    ],
    "at": [
     28.892,
@@ -9197,8 +9232,8 @@
    "id": "KP1-39",
    "type": "KP1",
    "members": [
-    345,
-    339
+    350,
+    344
    ],
    "at": [
     28.892,
@@ -9280,8 +9315,8 @@
    "id": "KP1-40",
    "type": "KP1",
    "members": [
-    345,
-    342
+    350,
+    347
    ],
    "at": [
     28.892,
@@ -9363,8 +9398,8 @@
    "id": "KP1-41",
    "type": "KP1",
    "members": [
-    346,
-    330
+    351,
+    335
    ],
    "at": [
     30.114,
@@ -9446,8 +9481,8 @@
    "id": "KP1-42",
    "type": "KP1",
    "members": [
-    346,
-    333
+    351,
+    338
    ],
    "at": [
     30.114,
@@ -9529,8 +9564,8 @@
    "id": "KP1-43",
    "type": "KP1",
    "members": [
-    346,
-    336
+    351,
+    341
    ],
    "at": [
     30.114,
@@ -9612,8 +9647,8 @@
    "id": "KP1-44",
    "type": "KP1",
    "members": [
-    346,
-    339
+    351,
+    344
    ],
    "at": [
     30.114,
@@ -9695,8 +9730,8 @@
    "id": "KP1-45",
    "type": "KP1",
    "members": [
-    346,
-    342
+    351,
+    347
    ],
    "at": [
     30.114,
@@ -9778,8 +9813,8 @@
    "id": "KP1-46",
    "type": "KP1",
    "members": [
-    347,
-    330
+    352,
+    335
    ],
    "at": [
     31.336,
@@ -9861,8 +9896,8 @@
    "id": "KP1-47",
    "type": "KP1",
    "members": [
-    347,
-    333
+    352,
+    338
    ],
    "at": [
     31.336,
@@ -9944,8 +9979,8 @@
    "id": "KP1-48",
    "type": "KP1",
    "members": [
-    347,
-    336
+    352,
+    341
    ],
    "at": [
     31.336,
@@ -10027,8 +10062,8 @@
    "id": "KP1-49",
    "type": "KP1",
    "members": [
-    347,
-    339
+    352,
+    344
    ],
    "at": [
     31.336,
@@ -10110,8 +10145,8 @@
    "id": "KP1-50",
    "type": "KP1",
    "members": [
-    347,
-    342
+    352,
+    347
    ],
    "at": [
     31.336,
@@ -10193,8 +10228,8 @@
    "id": "KP1-51",
    "type": "KP1",
    "members": [
-    348,
-    330
+    353,
+    335
    ],
    "at": [
     32.558,
@@ -10276,8 +10311,8 @@
    "id": "KP1-52",
    "type": "KP1",
    "members": [
-    348,
-    333
+    353,
+    338
    ],
    "at": [
     32.558,
@@ -10359,8 +10394,8 @@
    "id": "KP1-53",
    "type": "KP1",
    "members": [
-    348,
-    336
+    353,
+    341
    ],
    "at": [
     32.558,
@@ -10442,8 +10477,8 @@
    "id": "KP1-54",
    "type": "KP1",
    "members": [
-    348,
-    339
+    353,
+    344
    ],
    "at": [
     32.558,
@@ -10525,8 +10560,8 @@
    "id": "KP1-55",
    "type": "KP1",
    "members": [
-    348,
-    342
+    353,
+    347
    ],
    "at": [
     32.558,
@@ -10608,8 +10643,8 @@
    "id": "KP1-56",
    "type": "KP1",
    "members": [
-    349,
-    330
+    354,
+    335
    ],
    "at": [
     33.78,
@@ -10691,8 +10726,8 @@
    "id": "KP1-57",
    "type": "KP1",
    "members": [
-    349,
-    333
+    354,
+    338
    ],
    "at": [
     33.78,
@@ -10774,8 +10809,8 @@
    "id": "KP1-58",
    "type": "KP1",
    "members": [
-    349,
-    336
+    354,
+    341
    ],
    "at": [
     33.78,
@@ -10857,8 +10892,8 @@
    "id": "KP1-59",
    "type": "KP1",
    "members": [
-    349,
-    339
+    354,
+    344
    ],
    "at": [
     33.78,
@@ -10940,8 +10975,8 @@
    "id": "KP1-60",
    "type": "KP1",
    "members": [
-    349,
-    342
+    354,
+    347
    ],
    "at": [
     33.78,
@@ -11023,7 +11058,7 @@
    "id": "BP3-1",
    "type": "BP3",
    "members": [
-    165
+    170
    ],
    "at": [
     9.57,
@@ -11147,7 +11182,7 @@
    "id": "BP3-2",
    "type": "BP3",
    "members": [
-    166
+    171
    ],
    "at": [
     17.68,
@@ -11271,8 +11306,8 @@
    "id": "CR12-1",
    "type": "CR12",
    "members": [
-    156,
-    167
+    161,
+    172
    ],
    "at": [
     9.59,
@@ -11388,8 +11423,8 @@
    "id": "CR12-2",
    "type": "CR12",
    "members": [
-    157,
-    167
+    162,
+    172
    ],
    "at": [
     9.59,
@@ -11505,8 +11540,8 @@
    "id": "CR12-3",
    "type": "CR12",
    "members": [
-    158,
-    167
+    163,
+    172
    ],
    "at": [
     9.59,
@@ -11622,8 +11657,8 @@
    "id": "CR12-4",
    "type": "CR12",
    "members": [
-    159,
-    168
+    164,
+    173
    ],
    "at": [
     17.713,
@@ -11739,8 +11774,8 @@
    "id": "CR12-5",
    "type": "CR12",
    "members": [
-    160,
-    168
+    165,
+    173
    ],
    "at": [
     17.713,
@@ -11856,8 +11891,8 @@
    "id": "CR12-6",
    "type": "CR12",
    "members": [
-    161,
-    168
+    166,
+    173
    ],
    "at": [
     17.713,
@@ -11973,8 +12008,8 @@
    "id": "CR12-7",
    "type": "CR12",
    "members": [
-    162,
-    168
+    167,
+    173
    ],
    "at": [
     17.713,
@@ -12090,8 +12125,8 @@
    "id": "CR12-8",
    "type": "CR12",
    "members": [
-    163,
-    167
+    168,
+    172
    ],
    "at": [
     9.59,
@@ -14402,7 +14437,7 @@
     43
    ],
    "at": [
-    20.35,
+    26.15,
     6.05,
     3.443
    ],
@@ -14426,7 +14461,7 @@
     43
    ],
    "at": [
-    20.35,
+    26.15,
     6.05,
     7.043
    ],
@@ -14450,7 +14485,7 @@
     44
    ],
    "at": [
-    17.45,
+    23.25,
     6.05,
     3.443
    ],
@@ -14474,7 +14509,7 @@
     44
    ],
    "at": [
-    20.35,
+    26.15,
     6.05,
     7.043
    ],
@@ -14498,7 +14533,7 @@
     45
    ],
    "at": [
-    20.35,
+    26.15,
     6.05,
     7.043
    ],
@@ -14520,150 +14555,6 @@
    "type": "TN1",
    "members": [
     45
-   ],
-   "at": [
-    23.25,
-    6.05,
-    3.443
-   ],
-   "parts": [
-    {
-     "kind": "weld",
-     "mark": "fillet 6 mm",
-     "a": 6,
-     "L": 1006
-    }
-   ],
-   "note": "",
-   "kg_plates": 0,
-   "n_bolts": 0,
-   "weld_mm": 1006
-  },
-  {
-   "id": "TN1-75",
-   "type": "TN1",
-   "members": [
-    46
-   ],
-   "at": [
-    26.15,
-    6.05,
-    3.443
-   ],
-   "parts": [
-    {
-     "kind": "weld",
-     "mark": "fillet 6 mm",
-     "a": 6,
-     "L": 1006
-    }
-   ],
-   "note": "",
-   "kg_plates": 0,
-   "n_bolts": 0,
-   "weld_mm": 1006
-  },
-  {
-   "id": "TN1-76",
-   "type": "TN1",
-   "members": [
-    46
-   ],
-   "at": [
-    26.15,
-    6.05,
-    7.043
-   ],
-   "parts": [
-    {
-     "kind": "weld",
-     "mark": "fillet 6 mm",
-     "a": 6,
-     "L": 1006
-    }
-   ],
-   "note": "",
-   "kg_plates": 0,
-   "n_bolts": 0,
-   "weld_mm": 1006
-  },
-  {
-   "id": "TN1-77",
-   "type": "TN1",
-   "members": [
-    47
-   ],
-   "at": [
-    23.25,
-    6.05,
-    3.443
-   ],
-   "parts": [
-    {
-     "kind": "weld",
-     "mark": "fillet 6 mm",
-     "a": 6,
-     "L": 1006
-    }
-   ],
-   "note": "",
-   "kg_plates": 0,
-   "n_bolts": 0,
-   "weld_mm": 1006
-  },
-  {
-   "id": "TN1-78",
-   "type": "TN1",
-   "members": [
-    47
-   ],
-   "at": [
-    26.15,
-    6.05,
-    7.043
-   ],
-   "parts": [
-    {
-     "kind": "weld",
-     "mark": "fillet 6 mm",
-     "a": 6,
-     "L": 1006
-    }
-   ],
-   "note": "",
-   "kg_plates": 0,
-   "n_bolts": 0,
-   "weld_mm": 1006
-  },
-  {
-   "id": "TN1-79",
-   "type": "TN1",
-   "members": [
-    48
-   ],
-   "at": [
-    26.15,
-    6.05,
-    7.043
-   ],
-   "parts": [
-    {
-     "kind": "weld",
-     "mark": "fillet 6 mm",
-     "a": 6,
-     "L": 1006
-    }
-   ],
-   "note": "",
-   "kg_plates": 0,
-   "n_bolts": 0,
-   "weld_mm": 1006
-  },
-  {
-   "id": "TN1-80",
-   "type": "TN1",
-   "members": [
-    48
    ],
    "at": [
     29.05,
@@ -17383,7 +17274,7 @@
    "id": "FP1-1",
    "type": "FP1",
    "members": [
-    49
+    56
    ],
    "at": [
     -0.3,
@@ -17471,7 +17362,7 @@
    "id": "FP1-2",
    "type": "FP1",
    "members": [
-    49
+    56
    ],
    "at": [
     -0.3,
@@ -17559,7 +17450,7 @@
    "id": "FP1-3",
    "type": "FP1",
    "members": [
-    52
+    59
    ],
    "at": [
     1.15,
@@ -17647,7 +17538,7 @@
    "id": "FP1-4",
    "type": "FP1",
    "members": [
-    52
+    59
    ],
    "at": [
     1.15,
@@ -17735,7 +17626,7 @@
    "id": "FP1-5",
    "type": "FP1",
    "members": [
-    54
+    61
    ],
    "at": [
     2.6,
@@ -17823,7 +17714,7 @@
    "id": "FP1-6",
    "type": "FP1",
    "members": [
-    54
+    61
    ],
    "at": [
     2.6,
@@ -17911,7 +17802,7 @@
    "id": "FP1-7",
    "type": "FP1",
    "members": [
-    57
+    64
    ],
    "at": [
     4.05,
@@ -17999,7 +17890,7 @@
    "id": "FP1-8",
    "type": "FP1",
    "members": [
-    57
+    64
    ],
    "at": [
     4.05,
@@ -18087,7 +17978,7 @@
    "id": "FP1-9",
    "type": "FP1",
    "members": [
-    59
+    66
    ],
    "at": [
     5.5,
@@ -18175,7 +18066,7 @@
    "id": "FP1-10",
    "type": "FP1",
    "members": [
-    59
+    66
    ],
    "at": [
     5.5,
@@ -18263,7 +18154,7 @@
    "id": "FP1-11",
    "type": "FP1",
    "members": [
-    62
+    69
    ],
    "at": [
     6.95,
@@ -18351,7 +18242,7 @@
    "id": "FP1-12",
    "type": "FP1",
    "members": [
-    62
+    69
    ],
    "at": [
     6.95,
@@ -18439,7 +18330,7 @@
    "id": "FP1-13",
    "type": "FP1",
    "members": [
-    64
+    71
    ],
    "at": [
     8.4,
@@ -18527,7 +18418,7 @@
    "id": "FP1-14",
    "type": "FP1",
    "members": [
-    64
+    71
    ],
    "at": [
     8.4,
@@ -18615,7 +18506,7 @@
    "id": "FP1-15",
    "type": "FP1",
    "members": [
-    67
+    74
    ],
    "at": [
     9.85,
@@ -18703,7 +18594,7 @@
    "id": "FP1-16",
    "type": "FP1",
    "members": [
-    67
+    74
    ],
    "at": [
     9.85,
@@ -18791,7 +18682,7 @@
    "id": "FP1-17",
    "type": "FP1",
    "members": [
-    69
+    76
    ],
    "at": [
     10.75,
@@ -18879,7 +18770,7 @@
    "id": "FP1-18",
    "type": "FP1",
    "members": [
-    69
+    76
    ],
    "at": [
     10.75,
@@ -18967,7 +18858,7 @@
    "id": "FP1-19",
    "type": "FP1",
    "members": [
-    72
+    79
    ],
    "at": [
     11.65,
@@ -19055,7 +18946,7 @@
    "id": "FP1-20",
    "type": "FP1",
    "members": [
-    72
+    79
    ],
    "at": [
     11.65,
@@ -19143,7 +19034,7 @@
    "id": "FP1-21",
    "type": "FP1",
    "members": [
-    75
+    82
    ],
    "at": [
     13.1,
@@ -19231,7 +19122,7 @@
    "id": "FP1-22",
    "type": "FP1",
    "members": [
-    75
+    82
    ],
    "at": [
     13.1,
@@ -19319,7 +19210,7 @@
    "id": "FP1-23",
    "type": "FP1",
    "members": [
-    78
+    85
    ],
    "at": [
     14.55,
@@ -19407,7 +19298,7 @@
    "id": "FP1-24",
    "type": "FP1",
    "members": [
-    78
+    85
    ],
    "at": [
     14.55,
@@ -19495,7 +19386,7 @@
    "id": "FP1-25",
    "type": "FP1",
    "members": [
-    81
+    88
    ],
    "at": [
     16.0,
@@ -19583,7 +19474,7 @@
    "id": "FP1-26",
    "type": "FP1",
    "members": [
-    81
+    88
    ],
    "at": [
     16.0,
@@ -19671,7 +19562,7 @@
    "id": "FP1-27",
    "type": "FP1",
    "members": [
-    84
+    91
    ],
    "at": [
     17.45,
@@ -19759,7 +19650,7 @@
    "id": "FP1-28",
    "type": "FP1",
    "members": [
-    84
+    91
    ],
    "at": [
     17.45,
@@ -19847,7 +19738,7 @@
    "id": "FP1-29",
    "type": "FP1",
    "members": [
-    86
+    93
    ],
    "at": [
     18.9,
@@ -19935,7 +19826,7 @@
    "id": "FP1-30",
    "type": "FP1",
    "members": [
-    86
+    93
    ],
    "at": [
     18.9,
@@ -20023,7 +19914,7 @@
    "id": "FP1-31",
    "type": "FP1",
    "members": [
-    89
+    95
    ],
    "at": [
     20.35,
@@ -20111,7 +20002,7 @@
    "id": "FP1-32",
    "type": "FP1",
    "members": [
-    89
+    95
    ],
    "at": [
     20.35,
@@ -20199,7 +20090,7 @@
    "id": "FP1-33",
    "type": "FP1",
    "members": [
-    91
+    97
    ],
    "at": [
     21.8,
@@ -20287,7 +20178,7 @@
    "id": "FP1-34",
    "type": "FP1",
    "members": [
-    91
+    97
    ],
    "at": [
     21.8,
@@ -20375,7 +20266,7 @@
    "id": "FP1-35",
    "type": "FP1",
    "members": [
-    94
+    99
    ],
    "at": [
     23.25,
@@ -20463,7 +20354,7 @@
    "id": "FP1-36",
    "type": "FP1",
    "members": [
-    94
+    99
    ],
    "at": [
     23.25,
@@ -20551,7 +20442,7 @@
    "id": "FP1-37",
    "type": "FP1",
    "members": [
-    96
+    101
    ],
    "at": [
     24.7,
@@ -20639,7 +20530,7 @@
    "id": "FP1-38",
    "type": "FP1",
    "members": [
-    96
+    101
    ],
    "at": [
     24.7,
@@ -20727,7 +20618,7 @@
    "id": "FP1-39",
    "type": "FP1",
    "members": [
-    99
+    104
    ],
    "at": [
     26.15,
@@ -20815,7 +20706,7 @@
    "id": "FP1-40",
    "type": "FP1",
    "members": [
-    99
+    104
    ],
    "at": [
     26.15,
@@ -20903,7 +20794,7 @@
    "id": "FP1-41",
    "type": "FP1",
    "members": [
-    101
+    106
    ],
    "at": [
     27.6,
@@ -20991,7 +20882,7 @@
    "id": "FP1-42",
    "type": "FP1",
    "members": [
-    101
+    106
    ],
    "at": [
     27.6,
@@ -21079,7 +20970,7 @@
    "id": "FP2-1",
    "type": "FP2",
    "members": [
-    50
+    57
    ],
    "at": [
     -0.3,
@@ -21167,7 +21058,7 @@
    "id": "FP2-2",
    "type": "FP2",
    "members": [
-    53
+    60
    ],
    "at": [
     1.15,
@@ -21255,7 +21146,7 @@
    "id": "FP2-3",
    "type": "FP2",
    "members": [
-    55
+    62
    ],
    "at": [
     2.6,
@@ -21343,7 +21234,7 @@
    "id": "FP2-4",
    "type": "FP2",
    "members": [
-    58
+    65
    ],
    "at": [
     4.05,
@@ -21431,7 +21322,7 @@
    "id": "FP2-5",
    "type": "FP2",
    "members": [
-    60
+    67
    ],
    "at": [
     5.5,
@@ -21519,7 +21410,7 @@
    "id": "FP2-6",
    "type": "FP2",
    "members": [
-    63
+    70
    ],
    "at": [
     6.95,
@@ -21607,7 +21498,7 @@
    "id": "FP2-7",
    "type": "FP2",
    "members": [
-    65
+    72
    ],
    "at": [
     8.4,
@@ -21695,7 +21586,7 @@
    "id": "FP2-8",
    "type": "FP2",
    "members": [
-    68
+    75
    ],
    "at": [
     9.85,
@@ -21783,7 +21674,7 @@
    "id": "FP2-9",
    "type": "FP2",
    "members": [
-    70
+    77
    ],
    "at": [
     10.75,
@@ -21871,7 +21762,7 @@
    "id": "FP2-10",
    "type": "FP2",
    "members": [
-    73
+    80
    ],
    "at": [
     11.65,
@@ -21959,7 +21850,7 @@
    "id": "FP2-11",
    "type": "FP2",
    "members": [
-    76
+    83
    ],
    "at": [
     13.1,
@@ -22047,7 +21938,7 @@
    "id": "FP2-12",
    "type": "FP2",
    "members": [
-    79
+    86
    ],
    "at": [
     14.55,
@@ -22135,7 +22026,7 @@
    "id": "FP2-13",
    "type": "FP2",
    "members": [
-    82
+    89
    ],
    "at": [
     16.0,
@@ -22223,7 +22114,7 @@
    "id": "FP2-14",
    "type": "FP2",
    "members": [
-    85
+    92
    ],
    "at": [
     17.45,
@@ -22311,7 +22202,7 @@
    "id": "FP2-15",
    "type": "FP2",
    "members": [
-    87
+    94
    ],
    "at": [
     18.9,
@@ -22399,7 +22290,7 @@
    "id": "FP2-16",
    "type": "FP2",
    "members": [
-    90
+    96
    ],
    "at": [
     20.35,
@@ -22487,7 +22378,7 @@
    "id": "FP2-17",
    "type": "FP2",
    "members": [
-    92
+    98
    ],
    "at": [
     21.8,
@@ -22575,7 +22466,7 @@
    "id": "FP2-18",
    "type": "FP2",
    "members": [
-    95
+    100
    ],
    "at": [
     23.25,
@@ -22663,7 +22554,7 @@
    "id": "FP2-19",
    "type": "FP2",
    "members": [
-    97
+    102
    ],
    "at": [
     24.7,
@@ -22751,7 +22642,7 @@
    "id": "FP2-20",
    "type": "FP2",
    "members": [
-    100
+    105
    ],
    "at": [
     26.15,
@@ -22839,7 +22730,7 @@
    "id": "FP2-21",
    "type": "FP2",
    "members": [
-    102
+    107
    ],
    "at": [
     27.6,
@@ -22927,7 +22818,7 @@
    "id": "HG3-1",
    "type": "HG3",
    "members": [
-    53,
+    60,
     37
    ],
    "at": [
@@ -23016,12 +22907,12 @@
    "id": "HG3-2",
    "type": "HG3",
    "members": [
-    58,
+    65,
     15
    ],
    "at": [
     4.061,
-    5.956,
+    5.95,
     6.454
    ],
    "parts": [
@@ -23030,7 +22921,7 @@
      "mark": "FIN",
      "c": [
       4.061,
-      5.9562,
+      5.95,
       6.454
      ],
      "u": [
@@ -23048,17 +22939,17 @@
       0.0,
       0.0
      ],
-     "w": 188,
+     "w": 200,
      "h": 150,
      "t": 10,
-     "kg": 2.21
+     "kg": 2.35
     },
     {
      "kind": "bolt",
      "mark": "M16x45 8.8",
      "c": [
       4.05,
-      5.9125,
+      5.9,
       6.424
      ],
      "axis": [
@@ -23076,7 +22967,7 @@
      "mark": "M16x45 8.8",
      "c": [
       4.05,
-      5.9125,
+      5.9,
       6.484
      ],
      "axis": [
@@ -23097,7 +22988,7 @@
     }
    ],
    "note": "",
-   "kg_plates": 2.21,
+   "kg_plates": 2.35,
    "n_bolts": 2,
    "weld_mm": 300
   },
@@ -23105,7 +22996,7 @@
    "id": "HG3-3",
    "type": "HG3",
    "members": [
-    63,
+    70,
     40
    ],
    "at": [
@@ -23194,12 +23085,12 @@
    "id": "HG3-4",
    "type": "HG3",
    "members": [
-    68,
+    75,
     20
    ],
    "at": [
     9.861,
-    5.956,
+    5.95,
     6.454
    ],
    "parts": [
@@ -23208,7 +23099,7 @@
      "mark": "FIN",
      "c": [
       9.861,
-      5.9562,
+      5.95,
       6.454
      ],
      "u": [
@@ -23226,17 +23117,17 @@
       0.0,
       0.0
      ],
-     "w": 188,
+     "w": 200,
      "h": 150,
      "t": 10,
-     "kg": 2.21
+     "kg": 2.35
     },
     {
      "kind": "bolt",
      "mark": "M16x45 8.8",
      "c": [
       9.85,
-      5.9125,
+      5.9,
       6.424
      ],
      "axis": [
@@ -23254,7 +23145,7 @@
      "mark": "M16x45 8.8",
      "c": [
       9.85,
-      5.9125,
+      5.9,
       6.484
      ],
      "axis": [
@@ -23275,7 +23166,7 @@
     }
    ],
    "note": "",
-   "kg_plates": 2.21,
+   "kg_plates": 2.35,
    "n_bolts": 2,
    "weld_mm": 300
   },
@@ -23283,12 +23174,12 @@
    "id": "HG3-5",
    "type": "HG3",
    "members": [
-    85,
+    92,
     21
    ],
    "at": [
     17.461,
-    5.956,
+    5.95,
     6.454
    ],
    "parts": [
@@ -23297,7 +23188,7 @@
      "mark": "FIN",
      "c": [
       17.461,
-      5.9562,
+      5.95,
       6.454
      ],
      "u": [
@@ -23315,17 +23206,17 @@
       0.0,
       0.0
      ],
-     "w": 188,
+     "w": 200,
      "h": 150,
      "t": 10,
-     "kg": 2.21
+     "kg": 2.35
     },
     {
      "kind": "bolt",
      "mark": "M16x45 8.8",
      "c": [
       17.45,
-      5.9125,
+      5.9,
       6.424
      ],
      "axis": [
@@ -23343,7 +23234,7 @@
      "mark": "M16x45 8.8",
      "c": [
       17.45,
-      5.9125,
+      5.9,
       6.484
      ],
      "axis": [
@@ -23364,7 +23255,7 @@
     }
    ],
    "note": "",
-   "kg_plates": 2.21,
+   "kg_plates": 2.35,
    "n_bolts": 2,
    "weld_mm": 300
   },
@@ -23372,12 +23263,101 @@
    "id": "HG3-6",
    "type": "HG3",
    "members": [
-    90,
-    43
+    94,
+    47
+   ],
+   "at": [
+    18.911,
+    5.975,
+    6.454
+   ],
+   "parts": [
+    {
+     "kind": "plate",
+     "mark": "FIN",
+     "c": [
+      18.911,
+      5.975,
+      6.454
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "n": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "w": 150,
+     "h": 150,
+     "t": 10,
+     "kg": 1.77
+    },
+    {
+     "kind": "bolt",
+     "mark": "M16x45 8.8",
+     "c": [
+      18.9,
+      5.95,
+      6.424
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 16,
+     "L": 45,
+     "grade": "8.8",
+     "kg": 0.096
+    },
+    {
+     "kind": "bolt",
+     "mark": "M16x45 8.8",
+     "c": [
+      18.9,
+      5.95,
+      6.484
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 16,
+     "L": 45,
+     "grade": "8.8",
+     "kg": 0.096
+    },
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 300
+    }
+   ],
+   "note": "",
+   "kg_plates": 1.77,
+   "n_bolts": 2,
+   "weld_mm": 300
+  },
+  {
+   "id": "HG3-7",
+   "type": "HG3",
+   "members": [
+    96,
+    48
    ],
    "at": [
     20.361,
-    5.969,
+    5.975,
     6.454
    ],
    "parts": [
@@ -23386,7 +23366,7 @@
      "mark": "FIN",
      "c": [
       20.361,
-      5.9688,
+      5.975,
       6.454
      ],
      "u": [
@@ -23404,17 +23384,17 @@
       0.0,
       0.0
      ],
-     "w": 162,
+     "w": 150,
      "h": 150,
      "t": 10,
-     "kg": 1.91
+     "kg": 1.77
     },
     {
      "kind": "bolt",
      "mark": "M16x45 8.8",
      "c": [
       20.35,
-      5.9375,
+      5.95,
       6.424
      ],
      "axis": [
@@ -23432,7 +23412,7 @@
      "mark": "M16x45 8.8",
      "c": [
       20.35,
-      5.9375,
+      5.95,
       6.484
      ],
      "axis": [
@@ -23453,20 +23433,109 @@
     }
    ],
    "note": "",
-   "kg_plates": 1.91,
+   "kg_plates": 1.77,
    "n_bolts": 2,
    "weld_mm": 300
   },
   {
-   "id": "HG3-7",
+   "id": "HG3-8",
    "type": "HG3",
    "members": [
-    95,
+    98,
+    49
+   ],
+   "at": [
+    21.811,
+    5.975,
+    6.454
+   ],
+   "parts": [
+    {
+     "kind": "plate",
+     "mark": "FIN",
+     "c": [
+      21.811,
+      5.975,
+      6.454
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "n": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "w": 150,
+     "h": 150,
+     "t": 10,
+     "kg": 1.77
+    },
+    {
+     "kind": "bolt",
+     "mark": "M16x45 8.8",
+     "c": [
+      21.8,
+      5.95,
+      6.424
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 16,
+     "L": 45,
+     "grade": "8.8",
+     "kg": 0.096
+    },
+    {
+     "kind": "bolt",
+     "mark": "M16x45 8.8",
+     "c": [
+      21.8,
+      5.95,
+      6.484
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 16,
+     "L": 45,
+     "grade": "8.8",
+     "kg": 0.096
+    },
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 300
+    }
+   ],
+   "note": "",
+   "kg_plates": 1.77,
+   "n_bolts": 2,
+   "weld_mm": 300
+  },
+  {
+   "id": "HG3-9",
+   "type": "HG3",
+   "members": [
+    100,
     16
    ],
    "at": [
     23.261,
-    5.956,
+    5.95,
     6.454
    ],
    "parts": [
@@ -23475,7 +23544,7 @@
      "mark": "FIN",
      "c": [
       23.261,
-      5.9562,
+      5.95,
       6.454
      ],
      "u": [
@@ -23493,17 +23562,17 @@
       0.0,
       0.0
      ],
-     "w": 188,
+     "w": 200,
      "h": 150,
      "t": 10,
-     "kg": 2.21
+     "kg": 2.35
     },
     {
      "kind": "bolt",
      "mark": "M16x45 8.8",
      "c": [
       23.25,
-      5.9125,
+      5.9,
       6.424
      ],
      "axis": [
@@ -23521,7 +23590,7 @@
      "mark": "M16x45 8.8",
      "c": [
       23.25,
-      5.9125,
+      5.9,
       6.484
      ],
      "axis": [
@@ -23542,16 +23611,16 @@
     }
    ],
    "note": "",
-   "kg_plates": 2.21,
+   "kg_plates": 2.35,
    "n_bolts": 2,
    "weld_mm": 300
   },
   {
-   "id": "HG3-8",
+   "id": "HG3-10",
    "type": "HG3",
    "members": [
-    100,
-    46
+    105,
+    43
    ],
    "at": [
     26.161,
@@ -23639,7 +23708,7 @@
    "id": "HG1-1",
    "type": "HG1",
    "members": [
-    51
+    58
    ],
    "at": [
     -0.3,
@@ -23719,7 +23788,7 @@
    "id": "HG2-1",
    "type": "HG2",
    "members": [
-    51
+    58
    ],
    "at": [
     -0.3,
@@ -23807,7 +23876,7 @@
    "id": "HG1-2",
    "type": "HG1",
    "members": [
-    56
+    63
    ],
    "at": [
     2.6,
@@ -23887,7 +23956,7 @@
    "id": "HG2-2",
    "type": "HG2",
    "members": [
-    56
+    63
    ],
    "at": [
     2.6,
@@ -23975,7 +24044,7 @@
    "id": "HG1-3",
    "type": "HG1",
    "members": [
-    61
+    68
    ],
    "at": [
     5.5,
@@ -24055,7 +24124,7 @@
    "id": "HG2-3",
    "type": "HG2",
    "members": [
-    61
+    68
    ],
    "at": [
     5.5,
@@ -24143,7 +24212,7 @@
    "id": "HG1-4",
    "type": "HG1",
    "members": [
-    66
+    73
    ],
    "at": [
     8.4,
@@ -24223,7 +24292,7 @@
    "id": "HG2-4",
    "type": "HG2",
    "members": [
-    66
+    73
    ],
    "at": [
     8.4,
@@ -24311,7 +24380,7 @@
    "id": "HG1-5",
    "type": "HG1",
    "members": [
-    71
+    78
    ],
    "at": [
     10.75,
@@ -24391,7 +24460,7 @@
    "id": "HG2-5",
    "type": "HG2",
    "members": [
-    71
+    78
    ],
    "at": [
     10.75,
@@ -24479,7 +24548,7 @@
    "id": "HG1-6",
    "type": "HG1",
    "members": [
-    74
+    81
    ],
    "at": [
     11.65,
@@ -24559,7 +24628,7 @@
    "id": "HG2-6",
    "type": "HG2",
    "members": [
-    74
+    81
    ],
    "at": [
     11.65,
@@ -24647,7 +24716,7 @@
    "id": "HG1-7",
    "type": "HG1",
    "members": [
-    77
+    84
    ],
    "at": [
     13.1,
@@ -24727,7 +24796,7 @@
    "id": "HG2-7",
    "type": "HG2",
    "members": [
-    77
+    84
    ],
    "at": [
     13.1,
@@ -24815,7 +24884,7 @@
    "id": "HG1-8",
    "type": "HG1",
    "members": [
-    80
+    87
    ],
    "at": [
     14.55,
@@ -24895,7 +24964,7 @@
    "id": "HG2-8",
    "type": "HG2",
    "members": [
-    80
+    87
    ],
    "at": [
     14.55,
@@ -24983,7 +25052,7 @@
    "id": "HG1-9",
    "type": "HG1",
    "members": [
-    83
+    90
    ],
    "at": [
     16.0,
@@ -25063,7 +25132,7 @@
    "id": "HG2-9",
    "type": "HG2",
    "members": [
-    83
+    90
    ],
    "at": [
     16.0,
@@ -25151,10 +25220,10 @@
    "id": "HG1-10",
    "type": "HG1",
    "members": [
-    88
+    103
    ],
    "at": [
-    18.9,
+    24.7,
     6.05,
     6.896
    ],
@@ -25163,7 +25232,7 @@
      "kind": "plate",
      "mark": "ST",
      "c": [
-      18.9,
+      24.7,
       6.097,
       7.043
      ],
@@ -25191,7 +25260,7 @@
      "kind": "plate",
      "mark": "ST",
      "c": [
-      18.9,
+      24.7,
       6.003,
       7.043
      ],
@@ -25231,10 +25300,10 @@
    "id": "HG2-10",
    "type": "HG2",
    "members": [
-    88
+    103
    ],
    "at": [
-    18.9,
+    24.7,
     5.95,
     6.454
    ],
@@ -25243,7 +25312,7 @@
      "kind": "plate",
      "mark": "FIN",
      "c": [
-      18.9,
+      24.7,
       5.95,
       6.454
      ],
@@ -25271,7 +25340,7 @@
      "kind": "bolt",
      "mark": "M16x45 8.8",
      "c": [
-      18.9,
+      24.7,
       5.94,
       6.424
      ],
@@ -25289,7 +25358,7 @@
      "kind": "bolt",
      "mark": "M16x45 8.8",
      "c": [
-      18.9,
+      24.7,
       5.94,
       6.484
      ],
@@ -25319,343 +25388,7 @@
    "id": "HG1-11",
    "type": "HG1",
    "members": [
-    93
-   ],
-   "at": [
-    21.8,
-    6.05,
-    6.896
-   ],
-   "parts": [
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      21.8,
-      6.097,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      21.8,
-      6.003,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
-    },
-    {
-     "kind": "weld",
-     "mark": "fillet 6 mm",
-     "a": 6,
-     "L": 400
-    }
-   ],
-   "note": "",
-   "kg_plates": 3.64,
-   "n_bolts": 0,
-   "weld_mm": 400
-  },
-  {
-   "id": "HG2-11",
-   "type": "HG2",
-   "members": [
-    93
-   ],
-   "at": [
-    21.8,
-    5.95,
-    6.454
-   ],
-   "parts": [
-    {
-     "kind": "plate",
-     "mark": "FIN",
-     "c": [
-      21.8,
-      5.95,
-      6.454
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 100,
-     "h": 150,
-     "t": 10,
-     "kg": 1.18
-    },
-    {
-     "kind": "bolt",
-     "mark": "M16x45 8.8",
-     "c": [
-      21.8,
-      5.94,
-      6.424
-     ],
-     "axis": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "d": 16,
-     "L": 45,
-     "grade": "8.8",
-     "kg": 0.096
-    },
-    {
-     "kind": "bolt",
-     "mark": "M16x45 8.8",
-     "c": [
-      21.8,
-      5.94,
-      6.484
-     ],
-     "axis": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "d": 16,
-     "L": 45,
-     "grade": "8.8",
-     "kg": 0.096
-    },
-    {
-     "kind": "weld",
-     "mark": "fillet 6 mm",
-     "a": 6,
-     "L": 300
-    }
-   ],
-   "note": "",
-   "kg_plates": 1.18,
-   "n_bolts": 2,
-   "weld_mm": 300
-  },
-  {
-   "id": "HG1-12",
-   "type": "HG1",
-   "members": [
-    98
-   ],
-   "at": [
-    24.7,
-    6.05,
-    6.896
-   ],
-   "parts": [
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      24.7,
-      6.097,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
-    },
-    {
-     "kind": "plate",
-     "mark": "ST",
-     "c": [
-      24.7,
-      6.003,
-      7.043
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 86,
-     "h": 270,
-     "t": 10,
-     "kg": 1.82
-    },
-    {
-     "kind": "weld",
-     "mark": "fillet 6 mm",
-     "a": 6,
-     "L": 400
-    }
-   ],
-   "note": "",
-   "kg_plates": 3.64,
-   "n_bolts": 0,
-   "weld_mm": 400
-  },
-  {
-   "id": "HG2-12",
-   "type": "HG2",
-   "members": [
-    98
-   ],
-   "at": [
-    24.7,
-    5.95,
-    6.454
-   ],
-   "parts": [
-    {
-     "kind": "plate",
-     "mark": "FIN",
-     "c": [
-      24.7,
-      5.95,
-      6.454
-     ],
-     "u": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "v": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "n": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "w": 100,
-     "h": 150,
-     "t": 10,
-     "kg": 1.18
-    },
-    {
-     "kind": "bolt",
-     "mark": "M16x45 8.8",
-     "c": [
-      24.7,
-      5.94,
-      6.424
-     ],
-     "axis": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "d": 16,
-     "L": 45,
-     "grade": "8.8",
-     "kg": 0.096
-    },
-    {
-     "kind": "bolt",
-     "mark": "M16x45 8.8",
-     "c": [
-      24.7,
-      5.94,
-      6.484
-     ],
-     "axis": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "d": 16,
-     "L": 45,
-     "grade": "8.8",
-     "kg": 0.096
-    },
-    {
-     "kind": "weld",
-     "mark": "fillet 6 mm",
-     "a": 6,
-     "L": 300
-    }
-   ],
-   "note": "",
-   "kg_plates": 1.18,
-   "n_bolts": 2,
-   "weld_mm": 300
-  },
-  {
-   "id": "HG1-13",
-   "type": "HG1",
-   "members": [
-    103
+    108
    ],
    "at": [
     27.6,
@@ -25732,10 +25465,10 @@
    "weld_mm": 400
   },
   {
-   "id": "HG2-13",
+   "id": "HG2-11",
    "type": "HG2",
    "members": [
-    103
+    108
    ],
    "at": [
     27.6,
@@ -26527,7 +26260,7 @@
    "id": "FP4-1",
    "type": "FP4",
    "members": [
-    114
+    119
    ],
    "at": [
     17.45,
@@ -26615,7 +26348,7 @@
    "id": "FP4-2",
    "type": "FP4",
    "members": [
-    115
+    120
    ],
    "at": [
     17.45,
@@ -26703,7 +26436,7 @@
    "id": "FP4-3",
    "type": "FP4",
    "members": [
-    117
+    122
    ],
    "at": [
     20.35,
@@ -26791,7 +26524,7 @@
    "id": "FP4-4",
    "type": "FP4",
    "members": [
-    118
+    123
    ],
    "at": [
     20.35,
@@ -26879,7 +26612,7 @@
    "id": "FP4-5",
    "type": "FP4",
    "members": [
-    120
+    125
    ],
    "at": [
     23.25,
@@ -26967,7 +26700,7 @@
    "id": "FP4-6",
    "type": "FP4",
    "members": [
-    121
+    126
    ],
    "at": [
     23.25,
@@ -27055,7 +26788,7 @@
    "id": "FP4-7",
    "type": "FP4",
    "members": [
-    123
+    128
    ],
    "at": [
     26.15,
@@ -27143,7 +26876,7 @@
    "id": "FP4-8",
    "type": "FP4",
    "members": [
-    124
+    129
    ],
    "at": [
     26.15,
@@ -27231,7 +26964,7 @@
    "id": "FP3-1",
    "type": "FP3",
    "members": [
-    114
+    119
    ],
    "at": [
     17.45,
@@ -27319,7 +27052,7 @@
    "id": "FP3-2",
    "type": "FP3",
    "members": [
-    115
+    120
    ],
    "at": [
     17.45,
@@ -27407,7 +27140,7 @@
    "id": "FP3-3",
    "type": "FP3",
    "members": [
-    117
+    122
    ],
    "at": [
     20.35,
@@ -27495,7 +27228,7 @@
    "id": "FP3-4",
    "type": "FP3",
    "members": [
-    118
+    123
    ],
    "at": [
     20.35,
@@ -27583,7 +27316,7 @@
    "id": "FP3-5",
    "type": "FP3",
    "members": [
-    120
+    125
    ],
    "at": [
     23.25,
@@ -27671,7 +27404,7 @@
    "id": "FP3-6",
    "type": "FP3",
    "members": [
-    121
+    126
    ],
    "at": [
     23.25,
@@ -27759,7 +27492,7 @@
    "id": "FP3-7",
    "type": "FP3",
    "members": [
-    123
+    128
    ],
    "at": [
     26.15,
@@ -27847,7 +27580,7 @@
    "id": "FP3-8",
    "type": "FP3",
    "members": [
-    124
+    129
    ],
    "at": [
     26.15,
@@ -27935,7 +27668,7 @@
    "id": "CC1-1",
    "type": "CC1",
    "members": [
-    140
+    145
    ],
    "at": [
     9.85,
@@ -28059,7 +27792,7 @@
    "id": "CC1-2",
    "type": "CC1",
    "members": [
-    141
+    146
    ],
    "at": [
     17.45,
@@ -28183,7 +27916,7 @@
    "id": "CC1-3",
    "type": "CC1",
    "members": [
-    142
+    147
    ],
    "at": [
     1.15,
@@ -28307,7 +28040,7 @@
    "id": "CC1-4",
    "type": "CC1",
    "members": [
-    143
+    148
    ],
    "at": [
     4.05,
@@ -28431,7 +28164,7 @@
    "id": "CC1-5",
    "type": "CC1",
    "members": [
-    144
+    149
    ],
    "at": [
     6.95,
@@ -28555,7 +28288,7 @@
    "id": "CC1-6",
    "type": "CC1",
    "members": [
-    145
+    150
    ],
    "at": [
     20.35,
@@ -28679,7 +28412,7 @@
    "id": "CC1-7",
    "type": "CC1",
    "members": [
-    146
+    151
    ],
    "at": [
     23.25,
@@ -28803,7 +28536,7 @@
    "id": "CC1-8",
    "type": "CC1",
    "members": [
-    147
+    152
    ],
    "at": [
     26.15,
@@ -28927,7 +28660,7 @@
    "id": "EV1-1",
    "type": "EV1",
    "members": [
-    109
+    114
    ],
    "at": [
     -1.75,
@@ -28997,7 +28730,7 @@
    "id": "EV1-2",
    "type": "EV1",
    "members": [
-    109
+    114
    ],
    "at": [
     -1.75,
@@ -29067,7 +28800,7 @@
    "id": "EV1-3",
    "type": "EV1",
    "members": [
-    110
+    115
    ],
    "at": [
     -1.75,
@@ -29137,7 +28870,7 @@
    "id": "EV1-4",
    "type": "EV1",
    "members": [
-    110
+    115
    ],
    "at": [
     -1.75,
@@ -29207,7 +28940,7 @@
    "id": "EV1-5",
    "type": "EV1",
    "members": [
-    111
+    116
    ],
    "at": [
     29.05,
@@ -29277,7 +29010,7 @@
    "id": "EV1-6",
    "type": "EV1",
    "members": [
-    111
+    116
    ],
    "at": [
     29.05,
@@ -29347,7 +29080,7 @@
    "id": "EV1-7",
    "type": "EV1",
    "members": [
-    112
+    117
    ],
    "at": [
     29.05,
@@ -29417,7 +29150,7 @@
    "id": "EV1-8",
    "type": "EV1",
    "members": [
-    112
+    117
    ],
    "at": [
     29.05,
@@ -29487,7 +29220,7 @@
    "id": "AD1-1",
    "type": "AD1",
    "members": [
-    116
+    121
    ],
    "at": [
     17.45,
@@ -29557,7 +29290,7 @@
    "id": "AD1-2",
    "type": "AD1",
    "members": [
-    116
+    121
    ],
    "at": [
     17.45,
@@ -29627,7 +29360,7 @@
    "id": "AD1-3",
    "type": "AD1",
    "members": [
-    119
+    124
    ],
    "at": [
     20.35,
@@ -29697,7 +29430,7 @@
    "id": "AD1-4",
    "type": "AD1",
    "members": [
-    119
+    124
    ],
    "at": [
     20.35,
@@ -29767,7 +29500,7 @@
    "id": "AD1-5",
    "type": "AD1",
    "members": [
-    122
+    127
    ],
    "at": [
     23.25,
@@ -29837,7 +29570,7 @@
    "id": "AD1-6",
    "type": "AD1",
    "members": [
-    122
+    127
    ],
    "at": [
     23.25,
@@ -29907,7 +29640,7 @@
    "id": "AD1-7",
    "type": "AD1",
    "members": [
-    125
+    130
    ],
    "at": [
     26.15,
@@ -29977,7 +29710,7 @@
    "id": "AD1-8",
    "type": "AD1",
    "members": [
-    125
+    130
    ],
    "at": [
     26.15,
@@ -30047,7 +29780,7 @@
    "id": "RB1-1",
    "type": "RB1",
    "members": [
-    130
+    135
    ],
    "at": [
     -1.575,
@@ -30135,7 +29868,7 @@
    "id": "RB1-2",
    "type": "RB1",
    "members": [
-    130
+    135
    ],
    "at": [
     3.875,
@@ -30223,7 +29956,7 @@
    "id": "RB1-3",
    "type": "RB1",
    "members": [
-    131
+    136
    ],
    "at": [
     -1.575,
@@ -30311,7 +30044,7 @@
    "id": "RB1-4",
    "type": "RB1",
    "members": [
-    131
+    136
    ],
    "at": [
     3.875,
@@ -30399,7 +30132,7 @@
    "id": "RB1-5",
    "type": "RB1",
    "members": [
-    132
+    137
    ],
    "at": [
     17.625,
@@ -30487,7 +30220,7 @@
    "id": "RB1-6",
    "type": "RB1",
    "members": [
-    132
+    137
    ],
    "at": [
     23.075,
@@ -30575,7 +30308,7 @@
    "id": "RB1-7",
    "type": "RB1",
    "members": [
-    133
+    138
    ],
    "at": [
     17.625,
@@ -30663,7 +30396,7 @@
    "id": "RB1-8",
    "type": "RB1",
    "members": [
-    133
+    138
    ],
    "at": [
     23.075,
@@ -30751,7 +30484,7 @@
    "id": "RB1-9",
    "type": "RB1",
    "members": [
-    134
+    139
    ],
    "at": [
     23.425,
@@ -30839,7 +30572,7 @@
    "id": "RB1-10",
    "type": "RB1",
    "members": [
-    134
+    139
    ],
    "at": [
     28.875,
@@ -30927,7 +30660,7 @@
    "id": "RB1-11",
    "type": "RB1",
    "members": [
-    135
+    140
    ],
    "at": [
     23.425,
@@ -31015,7 +30748,7 @@
    "id": "RB1-12",
    "type": "RB1",
    "members": [
-    135
+    140
    ],
    "at": [
     28.875,
@@ -31100,10 +30833,890 @@
    "weld_mm": 300
   },
   {
+   "id": "DH1-1",
+   "type": "DH1",
+   "members": [
+    46
+   ],
+   "at": [
+    17.55,
+    6.05,
+    6.0
+   ],
+   "parts": [
+    {
+     "kind": "plate",
+     "mark": "EP",
+     "c": [
+      17.55,
+      6.05,
+      6.0
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "n": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "w": 190,
+     "h": 350,
+     "t": 20,
+     "kg": 10.44
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      17.55,
+      5.995,
+      5.875
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      17.55,
+      5.995,
+      5.9583
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      17.55,
+      5.995,
+      6.0417
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      17.55,
+      5.995,
+      6.125
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      17.55,
+      6.105,
+      5.875
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      17.55,
+      6.105,
+      5.9583
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      17.55,
+      6.105,
+      6.0417
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      17.55,
+      6.105,
+      6.125
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "weld",
+     "mark": "fillet 8 mm",
+     "a": 8,
+     "L": 600
+    }
+   ],
+   "note": "",
+   "kg_plates": 10.44,
+   "n_bolts": 8,
+   "weld_mm": 600
+  },
+  {
+   "id": "DH1-2",
+   "type": "DH1",
+   "members": [
+    46
+   ],
+   "at": [
+    23.15,
+    6.05,
+    6.0
+   ],
+   "parts": [
+    {
+     "kind": "plate",
+     "mark": "EP",
+     "c": [
+      23.15,
+      6.05,
+      6.0
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "n": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "w": 190,
+     "h": 350,
+     "t": 20,
+     "kg": 10.44
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      23.15,
+      5.995,
+      5.875
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      23.15,
+      5.995,
+      5.9583
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      23.15,
+      5.995,
+      6.0417
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      23.15,
+      5.995,
+      6.125
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      23.15,
+      6.105,
+      5.875
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      23.15,
+      6.105,
+      5.9583
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      23.15,
+      6.105,
+      6.0417
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "bolt",
+     "mark": "M20x70 8.8",
+     "c": [
+      23.15,
+      6.105,
+      6.125
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "d": 20,
+     "L": 70,
+     "grade": "8.8",
+     "kg": 0.233
+    },
+    {
+     "kind": "weld",
+     "mark": "fillet 8 mm",
+     "a": 8,
+     "L": 600
+    }
+   ],
+   "note": "",
+   "kg_plates": 10.44,
+   "n_bolts": 8,
+   "weld_mm": 600
+  },
+  {
+   "id": "DH2-1",
+   "type": "DH2",
+   "members": [
+    54
+   ],
+   "at": [
+    19.05,
+    6.05,
+    3.59
+   ],
+   "parts": [
+    {
+     "kind": "plate",
+     "mark": "ST",
+     "c": [
+      18.9875,
+      6.097,
+      3.443
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "n": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "w": 86,
+     "h": 270,
+     "t": 10,
+     "kg": 1.82
+    },
+    {
+     "kind": "plate",
+     "mark": "ST",
+     "c": [
+      19.1125,
+      6.003,
+      3.443
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "n": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "w": 86,
+     "h": 270,
+     "t": 10,
+     "kg": 1.82
+    },
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 250
+    }
+   ],
+   "note": "",
+   "kg_plates": 3.64,
+   "n_bolts": 0,
+   "weld_mm": 250
+  },
+  {
+   "id": "DH2-2",
+   "type": "DH2",
+   "members": [
+    54
+   ],
+   "at": [
+    19.05,
+    6.05,
+    6.0
+   ],
+   "parts": [
+    {
+     "kind": "plate",
+     "mark": "ST",
+     "c": [
+      18.9875,
+      6.097,
+      7.043
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "n": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "w": 86,
+     "h": 270,
+     "t": 10,
+     "kg": 1.82
+    },
+    {
+     "kind": "plate",
+     "mark": "ST",
+     "c": [
+      19.1125,
+      6.003,
+      7.043
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "n": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "w": 86,
+     "h": 270,
+     "t": 10,
+     "kg": 1.82
+    },
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 250
+    }
+   ],
+   "note": "",
+   "kg_plates": 3.64,
+   "n_bolts": 0,
+   "weld_mm": 250
+  },
+  {
+   "id": "DH2-3",
+   "type": "DH2",
+   "members": [
+    55
+   ],
+   "at": [
+    21.35,
+    6.05,
+    3.59
+   ],
+   "parts": [
+    {
+     "kind": "plate",
+     "mark": "ST",
+     "c": [
+      21.2875,
+      6.097,
+      3.443
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "n": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "w": 86,
+     "h": 270,
+     "t": 10,
+     "kg": 1.82
+    },
+    {
+     "kind": "plate",
+     "mark": "ST",
+     "c": [
+      21.4125,
+      6.003,
+      3.443
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "n": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "w": 86,
+     "h": 270,
+     "t": 10,
+     "kg": 1.82
+    },
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 250
+    }
+   ],
+   "note": "",
+   "kg_plates": 3.64,
+   "n_bolts": 0,
+   "weld_mm": 250
+  },
+  {
+   "id": "DH2-4",
+   "type": "DH2",
+   "members": [
+    55
+   ],
+   "at": [
+    21.35,
+    6.05,
+    6.0
+   ],
+   "parts": [
+    {
+     "kind": "plate",
+     "mark": "ST",
+     "c": [
+      21.2875,
+      6.097,
+      7.043
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "n": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "w": 86,
+     "h": 270,
+     "t": 10,
+     "kg": 1.82
+    },
+    {
+     "kind": "plate",
+     "mark": "ST",
+     "c": [
+      21.4125,
+      6.003,
+      7.043
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "n": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "w": 86,
+     "h": 270,
+     "t": 10,
+     "kg": 1.82
+    },
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 250
+    }
+   ],
+   "note": "",
+   "kg_plates": 3.64,
+   "n_bolts": 0,
+   "weld_mm": 250
+  },
+  {
+   "id": "DH3-1",
+   "type": "DH3",
+   "members": [
+    47
+   ],
+   "at": [
+    18.9,
+    6.05,
+    6.0
+   ],
+   "parts": [
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 600
+    }
+   ],
+   "note": "",
+   "kg_plates": 0,
+   "n_bolts": 0,
+   "weld_mm": 600
+  },
+  {
+   "id": "DH3-2",
+   "type": "DH3",
+   "members": [
+    48
+   ],
+   "at": [
+    20.35,
+    6.05,
+    6.0
+   ],
+   "parts": [
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 600
+    }
+   ],
+   "note": "",
+   "kg_plates": 0,
+   "n_bolts": 0,
+   "weld_mm": 600
+  },
+  {
+   "id": "DH3-3",
+   "type": "DH3",
+   "members": [
+    49
+   ],
+   "at": [
+    21.8,
+    6.05,
+    6.0
+   ],
+   "parts": [
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 600
+    }
+   ],
+   "note": "",
+   "kg_plates": 0,
+   "n_bolts": 0,
+   "weld_mm": 600
+  },
+  {
+   "id": "DH3-4",
+   "type": "DH3",
+   "members": [
+    50
+   ],
+   "at": [
+    17.45,
+    6.05,
+    6.0
+   ],
+   "parts": [
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 600
+    }
+   ],
+   "note": "",
+   "kg_plates": 0,
+   "n_bolts": 0,
+   "weld_mm": 600
+  },
+  {
+   "id": "DH3-5",
+   "type": "DH3",
+   "members": [
+    51
+   ],
+   "at": [
+    20.35,
+    6.05,
+    6.0
+   ],
+   "parts": [
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 600
+    }
+   ],
+   "note": "",
+   "kg_plates": 0,
+   "n_bolts": 0,
+   "weld_mm": 600
+  },
+  {
+   "id": "DH3-6",
+   "type": "DH3",
+   "members": [
+    52
+   ],
+   "at": [
+    20.35,
+    6.05,
+    6.0
+   ],
+   "parts": [
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 600
+    }
+   ],
+   "note": "",
+   "kg_plates": 0,
+   "n_bolts": 0,
+   "weld_mm": 600
+  },
+  {
+   "id": "DH3-7",
+   "type": "DH3",
+   "members": [
+    53
+   ],
+   "at": [
+    23.25,
+    6.05,
+    6.0
+   ],
+   "parts": [
+    {
+     "kind": "weld",
+     "mark": "fillet 6 mm",
+     "a": 6,
+     "L": 600
+    }
+   ],
+   "note": "",
+   "kg_plates": 0,
+   "n_bolts": 0,
+   "weld_mm": 600
+  },
+  {
    "id": "CR1-1",
    "type": "CR1",
    "members": [
-    177
+    182
    ],
    "at": [
     17.51,
@@ -31185,7 +31798,7 @@
    "id": "CR1-2",
    "type": "CR1",
    "members": [
-    178
+    183
    ],
    "at": [
     9.79,
@@ -31267,7 +31880,7 @@
    "id": "CR1-3",
    "type": "CR1",
    "members": [
-    179
+    184
    ],
    "at": [
     17.51,
@@ -31349,7 +31962,7 @@
    "id": "CR1-4",
    "type": "CR1",
    "members": [
-    180
+    185
    ],
    "at": [
     9.79,
@@ -31431,7 +32044,7 @@
    "id": "CR1-5",
    "type": "CR1",
    "members": [
-    181
+    186
    ],
    "at": [
     17.51,
@@ -31513,7 +32126,7 @@
    "id": "CR1-6",
    "type": "CR1",
    "members": [
-    182
+    187
    ],
    "at": [
     9.79,
@@ -31595,7 +32208,7 @@
    "id": "CR2-1",
    "type": "CR2",
    "members": [
-    170
+    175
    ],
    "at": [
     13.656,
@@ -31741,7 +32354,7 @@
    "id": "CR2-2",
    "type": "CR2",
    "members": [
-    172
+    177
    ],
    "at": [
     13.656,
@@ -31887,7 +32500,7 @@
    "id": "CR2-3",
    "type": "CR2",
    "members": [
-    174
+    179
    ],
    "at": [
     13.656,
@@ -32033,7 +32646,7 @@
    "id": "CR2-4",
    "type": "CR2",
    "members": [
-    176
+    181
    ],
    "at": [
     13.656,
@@ -32179,7 +32792,7 @@
    "id": "CR2-5",
    "type": "CR2",
    "members": [
-    178
+    183
    ],
    "at": [
     13.656,
@@ -32325,7 +32938,7 @@
    "id": "CR2-6",
    "type": "CR2",
    "members": [
-    180
+    185
    ],
    "at": [
     13.656,
@@ -32471,7 +33084,7 @@
    "id": "CR2-7",
    "type": "CR2",
    "members": [
-    182
+    187
    ],
    "at": [
     13.656,
@@ -32617,8 +33230,8 @@
    "id": "CR3-1",
    "type": "CR3",
    "members": [
-    193,
-    170
+    198,
+    175
    ],
    "at": [
     9.843,
@@ -32700,8 +33313,8 @@
    "id": "CR3-2",
    "type": "CR3",
    "members": [
-    193,
-    172
+    198,
+    177
    ],
    "at": [
     9.843,
@@ -32783,8 +33396,8 @@
    "id": "CR3-3",
    "type": "CR3",
    "members": [
-    193,
-    174
+    198,
+    179
    ],
    "at": [
     9.843,
@@ -32866,8 +33479,8 @@
    "id": "CR3-4",
    "type": "CR3",
    "members": [
-    193,
-    176
+    198,
+    181
    ],
    "at": [
     9.843,
@@ -32949,8 +33562,8 @@
    "id": "CR3-5",
    "type": "CR3",
    "members": [
-    193,
-    178
+    198,
+    183
    ],
    "at": [
     9.843,
@@ -33032,8 +33645,8 @@
    "id": "CR3-6",
    "type": "CR3",
    "members": [
-    193,
-    180
+    198,
+    185
    ],
    "at": [
     9.843,
@@ -33115,8 +33728,8 @@
    "id": "CR3-7",
    "type": "CR3",
    "members": [
-    193,
-    182
+    198,
+    187
    ],
    "at": [
     9.843,
@@ -33198,8 +33811,8 @@
    "id": "CR3-8",
    "type": "CR3",
    "members": [
-    195,
-    170
+    200,
+    175
    ],
    "at": [
     10.856,
@@ -33281,8 +33894,8 @@
    "id": "CR3-9",
    "type": "CR3",
    "members": [
-    195,
-    172
+    200,
+    177
    ],
    "at": [
     10.856,
@@ -33364,8 +33977,8 @@
    "id": "CR3-10",
    "type": "CR3",
    "members": [
-    195,
-    174
+    200,
+    179
    ],
    "at": [
     10.856,
@@ -33447,8 +34060,8 @@
    "id": "CR3-11",
    "type": "CR3",
    "members": [
-    195,
-    176
+    200,
+    181
    ],
    "at": [
     10.856,
@@ -33530,8 +34143,8 @@
    "id": "CR3-12",
    "type": "CR3",
    "members": [
-    195,
-    178
+    200,
+    183
    ],
    "at": [
     10.856,
@@ -33613,8 +34226,8 @@
    "id": "CR3-13",
    "type": "CR3",
    "members": [
-    195,
-    180
+    200,
+    185
    ],
    "at": [
     10.856,
@@ -33696,8 +34309,8 @@
    "id": "CR3-14",
    "type": "CR3",
    "members": [
-    195,
-    182
+    200,
+    187
    ],
    "at": [
     10.856,
@@ -33779,8 +34392,8 @@
    "id": "CR3-15",
    "type": "CR3",
    "members": [
-    197,
-    170
+    202,
+    175
    ],
    "at": [
     11.968,
@@ -33862,8 +34475,8 @@
    "id": "CR3-16",
    "type": "CR3",
    "members": [
-    197,
-    172
+    202,
+    177
    ],
    "at": [
     11.968,
@@ -33945,8 +34558,8 @@
    "id": "CR3-17",
    "type": "CR3",
    "members": [
-    197,
-    174
+    202,
+    179
    ],
    "at": [
     11.968,
@@ -34028,8 +34641,8 @@
    "id": "CR3-18",
    "type": "CR3",
    "members": [
-    197,
-    176
+    202,
+    181
    ],
    "at": [
     11.968,
@@ -34111,8 +34724,8 @@
    "id": "CR3-19",
    "type": "CR3",
    "members": [
-    197,
-    178
+    202,
+    183
    ],
    "at": [
     11.968,
@@ -34194,8 +34807,8 @@
    "id": "CR3-20",
    "type": "CR3",
    "members": [
-    197,
-    180
+    202,
+    185
    ],
    "at": [
     11.968,
@@ -34277,8 +34890,8 @@
    "id": "CR3-21",
    "type": "CR3",
    "members": [
-    197,
-    182
+    202,
+    187
    ],
    "at": [
     11.968,
@@ -34360,8 +34973,8 @@
    "id": "CR3-22",
    "type": "CR3",
    "members": [
-    199,
-    170
+    204,
+    175
    ],
    "at": [
     13.081,
@@ -34443,8 +35056,8 @@
    "id": "CR3-23",
    "type": "CR3",
    "members": [
-    199,
-    172
+    204,
+    177
    ],
    "at": [
     13.081,
@@ -34526,8 +35139,8 @@
    "id": "CR3-24",
    "type": "CR3",
    "members": [
-    199,
-    174
+    204,
+    179
    ],
    "at": [
     13.081,
@@ -34609,8 +35222,8 @@
    "id": "CR3-25",
    "type": "CR3",
    "members": [
-    199,
-    176
+    204,
+    181
    ],
    "at": [
     13.081,
@@ -34692,8 +35305,8 @@
    "id": "CR3-26",
    "type": "CR3",
    "members": [
-    199,
-    178
+    204,
+    183
    ],
    "at": [
     13.081,
@@ -34775,8 +35388,8 @@
    "id": "CR3-27",
    "type": "CR3",
    "members": [
-    199,
-    180
+    204,
+    185
    ],
    "at": [
     13.081,
@@ -34858,8 +35471,8 @@
    "id": "CR3-28",
    "type": "CR3",
    "members": [
-    199,
-    182
+    204,
+    187
    ],
    "at": [
     13.081,
@@ -34941,8 +35554,8 @@
    "id": "CR3-29",
    "type": "CR3",
    "members": [
-    201,
-    169
+    206,
+    174
    ],
    "at": [
     14.22,
@@ -35024,8 +35637,8 @@
    "id": "CR3-30",
    "type": "CR3",
    "members": [
-    201,
-    171
+    206,
+    176
    ],
    "at": [
     14.22,
@@ -35107,8 +35720,8 @@
    "id": "CR3-31",
    "type": "CR3",
    "members": [
-    201,
-    173
+    206,
+    178
    ],
    "at": [
     14.22,
@@ -35190,8 +35803,8 @@
    "id": "CR3-32",
    "type": "CR3",
    "members": [
-    201,
-    175
+    206,
+    180
    ],
    "at": [
     14.22,
@@ -35273,8 +35886,8 @@
    "id": "CR3-33",
    "type": "CR3",
    "members": [
-    201,
-    177
+    206,
+    182
    ],
    "at": [
     14.22,
@@ -35356,8 +35969,8 @@
    "id": "CR3-34",
    "type": "CR3",
    "members": [
-    201,
-    179
+    206,
+    184
    ],
    "at": [
     14.22,
@@ -35439,8 +36052,8 @@
    "id": "CR3-35",
    "type": "CR3",
    "members": [
-    201,
-    181
+    206,
+    186
    ],
    "at": [
     14.22,
@@ -35522,8 +36135,8 @@
    "id": "CR3-36",
    "type": "CR3",
    "members": [
-    203,
-    169
+    208,
+    174
    ],
    "at": [
     15.332,
@@ -35605,8 +36218,8 @@
    "id": "CR3-37",
    "type": "CR3",
    "members": [
-    203,
-    171
+    208,
+    176
    ],
    "at": [
     15.332,
@@ -35688,8 +36301,8 @@
    "id": "CR3-38",
    "type": "CR3",
    "members": [
-    203,
-    173
+    208,
+    178
    ],
    "at": [
     15.332,
@@ -35771,8 +36384,8 @@
    "id": "CR3-39",
    "type": "CR3",
    "members": [
-    203,
-    175
+    208,
+    180
    ],
    "at": [
     15.332,
@@ -35854,8 +36467,8 @@
    "id": "CR3-40",
    "type": "CR3",
    "members": [
-    203,
-    177
+    208,
+    182
    ],
    "at": [
     15.332,
@@ -35937,8 +36550,8 @@
    "id": "CR3-41",
    "type": "CR3",
    "members": [
-    203,
-    179
+    208,
+    184
    ],
    "at": [
     15.332,
@@ -36020,8 +36633,8 @@
    "id": "CR3-42",
    "type": "CR3",
    "members": [
-    203,
-    181
+    208,
+    186
    ],
    "at": [
     15.332,
@@ -36103,8 +36716,8 @@
    "id": "CR3-43",
    "type": "CR3",
    "members": [
-    205,
-    169
+    210,
+    174
    ],
    "at": [
     16.444,
@@ -36186,8 +36799,8 @@
    "id": "CR3-44",
    "type": "CR3",
    "members": [
-    205,
-    171
+    210,
+    176
    ],
    "at": [
     16.444,
@@ -36269,8 +36882,8 @@
    "id": "CR3-45",
    "type": "CR3",
    "members": [
-    205,
-    173
+    210,
+    178
    ],
    "at": [
     16.444,
@@ -36352,8 +36965,8 @@
    "id": "CR3-46",
    "type": "CR3",
    "members": [
-    205,
-    175
+    210,
+    180
    ],
    "at": [
     16.444,
@@ -36435,8 +37048,8 @@
    "id": "CR3-47",
    "type": "CR3",
    "members": [
-    205,
-    177
+    210,
+    182
    ],
    "at": [
     16.444,
@@ -36518,8 +37131,8 @@
    "id": "CR3-48",
    "type": "CR3",
    "members": [
-    205,
-    179
+    210,
+    184
    ],
    "at": [
     16.444,
@@ -36601,8 +37214,8 @@
    "id": "CR3-49",
    "type": "CR3",
    "members": [
-    205,
-    181
+    210,
+    186
    ],
    "at": [
     16.444,
@@ -36684,8 +37297,8 @@
    "id": "CR3-50",
    "type": "CR3",
    "members": [
-    207,
-    169
+    212,
+    174
    ],
    "at": [
     17.398,
@@ -36767,8 +37380,8 @@
    "id": "CR3-51",
    "type": "CR3",
    "members": [
-    207,
-    171
+    212,
+    176
    ],
    "at": [
     17.398,
@@ -36850,8 +37463,8 @@
    "id": "CR3-52",
    "type": "CR3",
    "members": [
-    207,
-    173
+    212,
+    178
    ],
    "at": [
     17.398,
@@ -36933,8 +37546,8 @@
    "id": "CR3-53",
    "type": "CR3",
    "members": [
-    207,
-    175
+    212,
+    180
    ],
    "at": [
     17.398,
@@ -37016,8 +37629,8 @@
    "id": "CR3-54",
    "type": "CR3",
    "members": [
-    207,
-    177
+    212,
+    182
    ],
    "at": [
     17.398,
@@ -37099,8 +37712,8 @@
    "id": "CR3-55",
    "type": "CR3",
    "members": [
-    207,
-    179
+    212,
+    184
    ],
    "at": [
     17.398,
@@ -37182,8 +37795,8 @@
    "id": "CR3-56",
    "type": "CR3",
    "members": [
-    207,
-    181
+    212,
+    186
    ],
    "at": [
     17.398,
@@ -37265,8 +37878,8 @@
    "id": "CR4-1",
    "type": "CR4",
    "members": [
-    165,
-    167
+    170,
+    172
    ],
    "at": [
     9.57,
@@ -37390,8 +38003,8 @@
    "id": "CR4-2",
    "type": "CR4",
    "members": [
-    166,
-    168
+    171,
+    173
    ],
    "at": [
     17.68,
@@ -37515,7 +38128,7 @@
    "id": "CR5-1",
    "type": "CR5",
    "members": [
-    228
+    233
    ],
    "at": [
     13.618,
@@ -37551,7 +38164,7 @@
    "id": "CR5-2",
    "type": "CR5",
    "members": [
-    229
+    234
    ],
    "at": [
     10.003,
@@ -37587,7 +38200,7 @@
    "id": "CR5-3",
    "type": "CR5",
    "members": [
-    230
+    235
    ],
    "at": [
     13.618,
@@ -37623,7 +38236,7 @@
    "id": "CR5-4",
    "type": "CR5",
    "members": [
-    231
+    236
    ],
    "at": [
     10.003,
@@ -37659,7 +38272,7 @@
    "id": "CR5-5",
    "type": "CR5",
    "members": [
-    232
+    237
    ],
    "at": [
     13.618,
@@ -37695,7 +38308,7 @@
    "id": "CR5-6",
    "type": "CR5",
    "members": [
-    233
+    238
    ],
    "at": [
     10.003,
@@ -37731,7 +38344,7 @@
    "id": "CR5-7",
    "type": "CR5",
    "members": [
-    234
+    239
    ],
    "at": [
     13.618,
@@ -37767,7 +38380,7 @@
    "id": "CR5-8",
    "type": "CR5",
    "members": [
-    235
+    240
    ],
    "at": [
     10.003,
@@ -37803,7 +38416,7 @@
    "id": "CR5-9",
    "type": "CR5",
    "members": [
-    236
+    241
    ],
    "at": [
     17.309,
@@ -37839,7 +38452,7 @@
    "id": "CR5-10",
    "type": "CR5",
    "members": [
-    237
+    242
    ],
    "at": [
     13.678,
@@ -37875,7 +38488,7 @@
    "id": "CR5-11",
    "type": "CR5",
    "members": [
-    238
+    243
    ],
    "at": [
     17.309,
@@ -37911,7 +38524,7 @@
    "id": "CR5-12",
    "type": "CR5",
    "members": [
-    239
+    244
    ],
    "at": [
     13.678,
@@ -37947,7 +38560,7 @@
    "id": "CR5-13",
    "type": "CR5",
    "members": [
-    240
+    245
    ],
    "at": [
     17.309,
@@ -37983,7 +38596,7 @@
    "id": "CR5-14",
    "type": "CR5",
    "members": [
-    241
+    246
    ],
    "at": [
     13.678,
@@ -38019,7 +38632,7 @@
    "id": "CR5-15",
    "type": "CR5",
    "members": [
-    242
+    247
    ],
    "at": [
     17.309,
@@ -38055,7 +38668,7 @@
    "id": "CR5-16",
    "type": "CR5",
    "members": [
-    243
+    248
    ],
    "at": [
     13.678,
@@ -38091,7 +38704,7 @@
    "id": "CR5-17",
    "type": "CR5",
    "members": [
-    244
+    249
    ],
    "at": [
     17.308,
@@ -38127,7 +38740,7 @@
    "id": "CR5-18",
    "type": "CR5",
    "members": [
-    245
+    250
    ],
    "at": [
     13.679,
@@ -38163,7 +38776,7 @@
    "id": "CR5-19",
    "type": "CR5",
    "members": [
-    246
+    251
    ],
    "at": [
     17.308,
@@ -38199,7 +38812,7 @@
    "id": "CR5-20",
    "type": "CR5",
    "members": [
-    247
+    252
    ],
    "at": [
     13.679,
@@ -38235,7 +38848,7 @@
    "id": "CR5-21",
    "type": "CR5",
    "members": [
-    248
+    253
    ],
    "at": [
     13.617,
@@ -38271,7 +38884,7 @@
    "id": "CR5-22",
    "type": "CR5",
    "members": [
-    249
+    254
    ],
    "at": [
     10.004,
@@ -38307,7 +38920,7 @@
    "id": "CR5-23",
    "type": "CR5",
    "members": [
-    250
+    255
    ],
    "at": [
     13.617,
@@ -38343,7 +38956,7 @@
    "id": "CR5-24",
    "type": "CR5",
    "members": [
-    251
+    256
    ],
    "at": [
     10.004,
@@ -38379,8 +38992,8 @@
    "id": "CR6-1",
    "type": "CR6",
    "members": [
-    139,
-    150
+    144,
+    155
    ],
    "at": [
     9.85,
@@ -38504,8 +39117,8 @@
    "id": "CR6-2",
    "type": "CR6",
    "members": [
-    148,
-    150
+    153,
+    155
    ],
    "at": [
     9.85,
@@ -38629,8 +39242,8 @@
    "id": "CR6-3",
    "type": "CR6",
    "members": [
-    138,
-    151
+    143,
+    156
    ],
    "at": [
     17.45,
@@ -38754,8 +39367,8 @@
    "id": "CR6-4",
    "type": "CR6",
    "members": [
-    149,
-    151
+    154,
+    156
    ],
    "at": [
     17.45,
@@ -38879,7 +39492,7 @@
    "id": "CR7-1",
    "type": "CR7",
    "members": [
-    156
+    161
    ],
    "at": [
     9.94,
@@ -38961,7 +39574,7 @@
    "id": "CR7-2",
    "type": "CR7",
    "members": [
-    157
+    162
    ],
    "at": [
     9.94,
@@ -39043,7 +39656,7 @@
    "id": "CR7-3",
    "type": "CR7",
    "members": [
-    158
+    163
    ],
    "at": [
     9.94,
@@ -39125,7 +39738,7 @@
    "id": "CR7-4",
    "type": "CR7",
    "members": [
-    159
+    164
    ],
    "at": [
     17.36,
@@ -39207,7 +39820,7 @@
    "id": "CR7-5",
    "type": "CR7",
    "members": [
-    160
+    165
    ],
    "at": [
     17.36,
@@ -39289,7 +39902,7 @@
    "id": "CR7-6",
    "type": "CR7",
    "members": [
-    161
+    166
    ],
    "at": [
     17.36,
@@ -39371,7 +39984,7 @@
    "id": "CR7-7",
    "type": "CR7",
    "members": [
-    162
+    167
    ],
    "at": [
     17.36,
@@ -39453,7 +40066,7 @@
    "id": "CR7-8",
    "type": "CR7",
    "members": [
-    163
+    168
    ],
    "at": [
     9.94,
@@ -39535,7 +40148,7 @@
    "id": "CR7-9",
    "type": "CR7",
    "members": [
-    164
+    169
    ],
    "at": [
     13.65,
@@ -39617,11 +40230,11 @@
    "id": "CR10-1",
    "type": "CR10",
    "members": [
-    150
+    155
    ],
    "at": [
     9.85,
-    6.144,
+    6.156,
     3.99
    ],
    "parts": [
@@ -39630,7 +40243,7 @@
      "mark": "EP",
      "c": [
       9.85,
-      6.1435,
+      6.156,
       3.99
      ],
      "u": [
@@ -39658,7 +40271,7 @@
      "mark": "M20x50 8.8",
      "c": [
       9.78,
-      6.1435,
+      6.156,
       3.84
      ],
      "axis": [
@@ -39676,7 +40289,7 @@
      "mark": "M20x50 8.8",
      "c": [
       9.78,
-      6.1435,
+      6.156,
       4.14
      ],
      "axis": [
@@ -39694,7 +40307,7 @@
      "mark": "M20x50 8.8",
      "c": [
       9.92,
-      6.1435,
+      6.156,
       3.84
      ],
      "axis": [
@@ -39712,7 +40325,7 @@
      "mark": "M20x50 8.8",
      "c": [
       9.92,
-      6.1435,
+      6.156,
       4.14
      ],
      "axis": [
@@ -39741,11 +40354,11 @@
    "id": "CR10-2",
    "type": "CR10",
    "members": [
-    151
+    156
    ],
    "at": [
     17.45,
-    6.144,
+    6.156,
     3.99
    ],
    "parts": [
@@ -39754,7 +40367,7 @@
      "mark": "EP",
      "c": [
       17.45,
-      6.1435,
+      6.156,
       3.99
      ],
      "u": [
@@ -39782,7 +40395,7 @@
      "mark": "M20x50 8.8",
      "c": [
       17.38,
-      6.1435,
+      6.156,
       3.84
      ],
      "axis": [
@@ -39800,7 +40413,7 @@
      "mark": "M20x50 8.8",
      "c": [
       17.38,
-      6.1435,
+      6.156,
       4.14
      ],
      "axis": [
@@ -39818,7 +40431,7 @@
      "mark": "M20x50 8.8",
      "c": [
       17.52,
-      6.1435,
+      6.156,
       3.84
      ],
      "axis": [
@@ -39836,7 +40449,7 @@
      "mark": "M20x50 8.8",
      "c": [
       17.52,
-      6.1435,
+      6.156,
       4.14
      ],
      "axis": [
@@ -39865,7 +40478,7 @@
    "id": "CR11-1",
    "type": "CR11",
    "members": [
-    167
+    172
    ],
    "at": [
     9.59,
@@ -39953,7 +40566,7 @@
    "id": "CR11-2",
    "type": "CR11",
    "members": [
-    168
+    173
    ],
    "at": [
     17.713,
@@ -40041,7 +40654,7 @@
    "id": "CR8-1",
    "type": "CR8",
    "members": [
-    169
+    174
    ],
    "at": [
     17.51,
@@ -40187,7 +40800,7 @@
    "id": "CR8-2",
    "type": "CR8",
    "members": [
-    170
+    175
    ],
    "at": [
     9.79,
@@ -40333,7 +40946,7 @@
    "id": "CR8-3",
    "type": "CR8",
    "members": [
-    171
+    176
    ],
    "at": [
     17.51,
@@ -40479,7 +41092,7 @@
    "id": "CR8-4",
    "type": "CR8",
    "members": [
-    172
+    177
    ],
    "at": [
     9.79,
@@ -40625,7 +41238,7 @@
    "id": "CR8-5",
    "type": "CR8",
    "members": [
-    173
+    178
    ],
    "at": [
     17.51,
@@ -40771,7 +41384,7 @@
    "id": "CR8-6",
    "type": "CR8",
    "members": [
-    174
+    179
    ],
    "at": [
     9.79,
@@ -40917,7 +41530,7 @@
    "id": "CR8-7",
    "type": "CR8",
    "members": [
-    175
+    180
    ],
    "at": [
     17.51,
@@ -41063,7 +41676,7 @@
    "id": "CR8-8",
    "type": "CR8",
    "members": [
-    176
+    181
    ],
    "at": [
     9.79,
@@ -41209,7 +41822,7 @@
    "id": "CR9-1",
    "type": "CR9",
    "members": [
-    183
+    188
    ],
    "at": [
     17.36,
@@ -41291,7 +41904,7 @@
    "id": "CR9-2",
    "type": "CR9",
    "members": [
-    183
+    188
    ],
    "at": [
     16.36,
@@ -41373,7 +41986,7 @@
    "id": "CR9-3",
    "type": "CR9",
    "members": [
-    184
+    189
    ],
    "at": [
     9.94,
@@ -41455,7 +42068,7 @@
    "id": "CR9-4",
    "type": "CR9",
    "members": [
-    184
+    189
    ],
    "at": [
     10.94,
@@ -41537,7 +42150,7 @@
    "id": "CR9-5",
    "type": "CR9",
    "members": [
-    185
+    190
    ],
    "at": [
     17.36,
@@ -41619,7 +42232,7 @@
    "id": "CR9-6",
    "type": "CR9",
    "members": [
-    185
+    190
    ],
    "at": [
     16.36,
@@ -41701,7 +42314,7 @@
    "id": "CR9-7",
    "type": "CR9",
    "members": [
-    186
+    191
    ],
    "at": [
     9.94,
@@ -41783,7 +42396,7 @@
    "id": "CR9-8",
    "type": "CR9",
    "members": [
-    186
+    191
    ],
    "at": [
     10.94,
@@ -41865,7 +42478,7 @@
    "id": "CR9-9",
    "type": "CR9",
    "members": [
-    187
+    192
    ],
    "at": [
     17.36,
@@ -41947,7 +42560,7 @@
    "id": "CR9-10",
    "type": "CR9",
    "members": [
-    187
+    192
    ],
    "at": [
     16.36,
@@ -42029,7 +42642,7 @@
    "id": "CR9-11",
    "type": "CR9",
    "members": [
-    188
+    193
    ],
    "at": [
     9.94,
@@ -42111,7 +42724,7 @@
    "id": "CR9-12",
    "type": "CR9",
    "members": [
-    188
+    193
    ],
    "at": [
     10.94,
@@ -42193,7 +42806,7 @@
    "id": "CR9-13",
    "type": "CR9",
    "members": [
-    189
+    194
    ],
    "at": [
     17.36,
@@ -42275,7 +42888,7 @@
    "id": "CR9-14",
    "type": "CR9",
    "members": [
-    189
+    194
    ],
    "at": [
     16.36,
@@ -42357,7 +42970,7 @@
    "id": "CR9-15",
    "type": "CR9",
    "members": [
-    190
+    195
    ],
    "at": [
     9.94,
@@ -42439,7 +43052,7 @@
    "id": "CR9-16",
    "type": "CR9",
    "members": [
-    190
+    195
    ],
    "at": [
     10.94,
@@ -42521,7 +43134,7 @@
    "id": "CR5-25",
    "type": "CR5",
    "members": [
-    252
+    257
    ],
    "at": [
     13.721,
@@ -42567,7 +43180,7 @@
    "id": "CR5-26",
    "type": "CR5",
    "members": [
-    253
+    258
    ],
    "at": [
     13.721,
@@ -42613,7 +43226,7 @@
    "id": "CR5-27",
    "type": "CR5",
    "members": [
-    254
+    259
    ],
    "at": [
     17.289,
@@ -42659,7 +43272,7 @@
    "id": "CR5-28",
    "type": "CR5",
    "members": [
-    255
+    260
    ],
    "at": [
     17.289,
@@ -42705,7 +43318,7 @@
    "id": "CR5-29",
    "type": "CR5",
    "members": [
-    256
+    261
    ],
    "at": [
     10.012,
@@ -42751,7 +43364,7 @@
    "id": "CR5-30",
    "type": "CR5",
    "members": [
-    257
+    262
    ],
    "at": [
     10.012,
@@ -42797,7 +43410,7 @@
    "id": "CR5-31",
    "type": "CR5",
    "members": [
-    258
+    263
    ],
    "at": [
     9.991,
@@ -42843,7 +43456,7 @@
    "id": "CR5-32",
    "type": "CR5",
    "members": [
-    259
+    264
    ],
    "at": [
     9.991,
@@ -42889,7 +43502,7 @@
    "id": "CR5-33",
    "type": "CR5",
    "members": [
-    260
+    265
    ],
    "at": [
     9.991,
@@ -42935,7 +43548,7 @@
    "id": "CR5-34",
    "type": "CR5",
    "members": [
-    261
+    266
    ],
    "at": [
     9.991,
@@ -42981,7 +43594,7 @@
    "id": "CR5-35",
    "type": "CR5",
    "members": [
-    262
+    267
    ],
    "at": [
     9.991,
@@ -43027,7 +43640,7 @@
    "id": "CR5-36",
    "type": "CR5",
    "members": [
-    263
+    268
    ],
    "at": [
     9.991,
@@ -43073,7 +43686,7 @@
    "id": "CR5-37",
    "type": "CR5",
    "members": [
-    264
+    269
    ],
    "at": [
     17.309,
@@ -43119,7 +43732,7 @@
    "id": "CR5-38",
    "type": "CR5",
    "members": [
-    265
+    270
    ],
    "at": [
     17.309,
@@ -43165,7 +43778,7 @@
    "id": "CR5-39",
    "type": "CR5",
    "members": [
-    266
+    271
    ],
    "at": [
     9.991,
@@ -43211,7 +43824,7 @@
    "id": "CR5-40",
    "type": "CR5",
    "members": [
-    267
+    272
    ],
    "at": [
     9.991,
@@ -43257,7 +43870,7 @@
    "id": "CR5-41",
    "type": "CR5",
    "members": [
-    268
+    273
    ],
    "at": [
     9.991,
@@ -43303,7 +43916,7 @@
    "id": "CR5-42",
    "type": "CR5",
    "members": [
-    269
+    274
    ],
    "at": [
     9.991,
@@ -43349,7 +43962,7 @@
    "id": "CR5-43",
    "type": "CR5",
    "members": [
-    270
+    275
    ],
    "at": [
     17.309,
@@ -43395,7 +44008,7 @@
    "id": "CR5-44",
    "type": "CR5",
    "members": [
-    271
+    276
    ],
    "at": [
     17.309,
@@ -43441,7 +44054,7 @@
    "id": "CR5-45",
    "type": "CR5",
    "members": [
-    272
+    277
    ],
    "at": [
     17.309,
@@ -43487,7 +44100,7 @@
    "id": "CR5-46",
    "type": "CR5",
    "members": [
-    273
+    278
    ],
    "at": [
     17.309,
@@ -43533,7 +44146,7 @@
    "id": "CR5-47",
    "type": "CR5",
    "members": [
-    274
+    279
    ],
    "at": [
     17.309,
@@ -43579,7 +44192,7 @@
    "id": "CR5-48",
    "type": "CR5",
    "members": [
-    275
+    280
    ],
    "at": [
     17.309,
@@ -43625,7 +44238,7 @@
    "id": "CR5-49",
    "type": "CR5",
    "members": [
-    276
+    281
    ],
    "at": [
     17.309,
@@ -43671,7 +44284,7 @@
    "id": "CR5-50",
    "type": "CR5",
    "members": [
-    277
+    282
    ],
    "at": [
     17.309,
@@ -43717,7 +44330,7 @@
    "id": "CR5-51",
    "type": "CR5",
    "members": [
-    278
+    283
    ],
    "at": [
     17.309,
@@ -43763,7 +44376,7 @@
    "id": "CR5-52",
    "type": "CR5",
    "members": [
-    279
+    284
    ],
    "at": [
     17.309,
@@ -43809,7 +44422,7 @@
    "id": "CR5-53",
    "type": "CR5",
    "members": [
-    280
+    285
    ],
    "at": [
     17.309,
@@ -43855,7 +44468,7 @@
    "id": "CR5-54",
    "type": "CR5",
    "members": [
-    281
+    286
    ],
    "at": [
     17.309,
@@ -43901,7 +44514,7 @@
    "id": "CR5-55",
    "type": "CR5",
    "members": [
-    282
+    287
    ],
    "at": [
     9.991,
@@ -43947,7 +44560,7 @@
    "id": "CR5-56",
    "type": "CR5",
    "members": [
-    283
+    288
    ],
    "at": [
     9.991,
@@ -43993,7 +44606,7 @@
    "id": "CR5-57",
    "type": "CR5",
    "members": [
-    284
+    289
    ],
    "at": [
     9.991,
@@ -44039,7 +44652,7 @@
    "id": "CR5-58",
    "type": "CR5",
    "members": [
-    285
+    290
    ],
    "at": [
     9.991,
@@ -44085,7 +44698,7 @@
    "id": "CR5-59",
    "type": "CR5",
    "members": [
-    286
+    291
    ],
    "at": [
     13.612,
@@ -44131,7 +44744,7 @@
    "id": "CR5-60",
    "type": "CR5",
    "members": [
-    287
+    292
    ],
    "at": [
     13.612,
@@ -44177,7 +44790,7 @@
    "id": "CR5-61",
    "type": "CR5",
    "members": [
-    288
+    293
    ],
    "at": [
     13.612,
@@ -44223,7 +44836,7 @@
    "id": "CR5-62",
    "type": "CR5",
    "members": [
-    289
+    294
    ],
    "at": [
     13.612,
@@ -44269,7 +44882,7 @@
    "id": "CR5-63",
    "type": "CR5",
    "members": [
-    290
+    295
    ],
    "at": [
     13.612,
@@ -44315,7 +44928,7 @@
    "id": "CR5-64",
    "type": "CR5",
    "members": [
-    291
+    296
    ],
    "at": [
     13.612,
@@ -44361,7 +44974,7 @@
    "id": "CR5-65",
    "type": "CR5",
    "members": [
-    292
+    297
    ],
    "at": [
     13.612,
@@ -44407,7 +45020,7 @@
    "id": "CR5-66",
    "type": "CR5",
    "members": [
-    293
+    298
    ],
    "at": [
     13.612,
@@ -44453,7 +45066,7 @@
    "id": "CR5-67",
    "type": "CR5",
    "members": [
-    294
+    299
    ],
    "at": [
     13.689,
@@ -44499,7 +45112,7 @@
    "id": "CR5-68",
    "type": "CR5",
    "members": [
-    295
+    300
    ],
    "at": [
     17.292,
@@ -44545,7 +45158,7 @@
    "id": "CR5-69",
    "type": "CR5",
    "members": [
-    296
+    301
    ],
    "at": [
     17.292,
@@ -44591,7 +45204,7 @@
    "id": "CR5-70",
    "type": "CR5",
    "members": [
-    297
+    302
    ],
    "at": [
     13.689,
@@ -44637,7 +45250,7 @@
    "id": "CR5-71",
    "type": "CR5",
    "members": [
-    298
+    303
    ],
    "at": [
     13.689,
@@ -44683,7 +45296,7 @@
    "id": "CR5-72",
    "type": "CR5",
    "members": [
-    299
+    304
    ],
    "at": [
     17.292,
@@ -44729,7 +45342,7 @@
    "id": "CR5-73",
    "type": "CR5",
    "members": [
-    300
+    305
    ],
    "at": [
     17.292,
@@ -44775,7 +45388,7 @@
    "id": "CR5-74",
    "type": "CR5",
    "members": [
-    301
+    306
    ],
    "at": [
     13.689,
@@ -44821,7 +45434,7 @@
    "id": "CR5-75",
    "type": "CR5",
    "members": [
-    302
+    307
    ],
    "at": [
     10.01,
@@ -44867,7 +45480,7 @@
    "id": "CR5-76",
    "type": "CR5",
    "members": [
-    303
+    308
    ],
    "at": [
     10.01,
@@ -44913,7 +45526,7 @@
    "id": "CR5-77",
    "type": "CR5",
    "members": [
-    304
+    309
    ],
    "at": [
     10.01,
@@ -44959,7 +45572,7 @@
    "id": "CR5-78",
    "type": "CR5",
    "members": [
-    305
+    310
    ],
    "at": [
     10.01,
@@ -45005,7 +45618,7 @@
    "id": "SS1-1",
    "type": "SS1",
    "members": [
-    354
+    359
    ],
    "at": [
     14.85,
@@ -45123,7 +45736,7 @@
    "id": "SS1-2",
    "type": "SS1",
    "members": [
-    354
+    359
    ],
    "at": [
     15.55,
@@ -45241,7 +45854,7 @@
    "id": "SS2-1",
    "type": "SS2",
    "members": [
-    354
+    359
    ],
    "at": [
     10.05,
@@ -45387,7 +46000,7 @@
    "id": "SS2-2",
    "type": "SS2",
    "members": [
-    354
+    359
    ],
    "at": [
     11.45,
@@ -45533,7 +46146,7 @@
    "id": "SS3-1",
    "type": "SS3",
    "members": [
-    352
+    357
    ],
    "at": [
     14.565,
@@ -45557,7 +46170,7 @@
    "id": "SS3-2",
    "type": "SS3",
    "members": [
-    356
+    361
    ],
    "at": [
     14.042,
@@ -45581,7 +46194,7 @@
    "id": "SS3-3",
    "type": "SS3",
    "members": [
-    360
+    365
    ],
    "at": [
     14.327,
@@ -45605,7 +46218,7 @@
    "id": "SS3-4",
    "type": "SS3",
    "members": [
-    364
+    369
    ],
    "at": [
     13.37,
@@ -45629,7 +46242,7 @@
    "id": "SS3-5",
    "type": "SS3",
    "members": [
-    368
+    373
    ],
    "at": [
     13.002,
@@ -45653,7 +46266,7 @@
    "id": "SS3-6",
    "type": "SS3",
    "members": [
-    372
+    377
    ],
    "at": [
     13.72,
@@ -45677,7 +46290,7 @@
    "id": "SS3-7",
    "type": "SS3",
    "members": [
-    376
+    381
    ],
    "at": [
     12.628,
@@ -45701,7 +46314,7 @@
    "id": "SS3-8",
    "type": "SS3",
    "members": [
-    380
+    385
    ],
    "at": [
     11.908,
@@ -45725,7 +46338,7 @@
    "id": "SS3-9",
    "type": "SS3",
    "members": [
-    384
+    389
    ],
    "at": [
     12.26,
@@ -45749,7 +46362,7 @@
    "id": "SS3-10",
    "type": "SS3",
    "members": [
-    388
+    393
    ],
    "at": [
     11.583,
@@ -45773,7 +46386,7 @@
    "id": "SS3-11",
    "type": "SS3",
    "members": [
-    392
+    397
    ],
    "at": [
     11.052,
@@ -45797,7 +46410,7 @@
    "id": "SS3-12",
    "type": "SS3",
    "members": [
-    396
+    401
    ],
    "at": [
     10.863,
@@ -45821,7 +46434,7 @@
    "id": "SS3-13",
    "type": "SS3",
    "members": [
-    400
+    405
    ],
    "at": [
     10.665,
@@ -45845,7 +46458,7 @@
    "id": "SS3-14",
    "type": "SS3",
    "members": [
-    404
+    409
    ],
    "at": [
     10.733,
@@ -45869,7 +46482,7 @@
    "id": "SS3-15",
    "type": "SS3",
    "members": [
-    408
+    413
    ],
    "at": [
     11.295,
@@ -45893,7 +46506,7 @@
    "id": "SS3-16",
    "type": "SS3",
    "members": [
-    413
+    418
    ],
    "at": [
     14.749,
@@ -45917,7 +46530,7 @@
    "id": "SS3-17",
    "type": "SS3",
    "members": [
-    417
+    422
    ],
    "at": [
     14.875,
@@ -45941,7 +46554,7 @@
    "id": "SS3-18",
    "type": "SS3",
    "members": [
-    421
+    426
    ],
    "at": [
     14.937,
@@ -45965,7 +46578,7 @@
    "id": "MS1-1",
    "type": "MS1",
    "members": [
-    428
+    433
    ],
    "at": [
     10.9,
@@ -46083,7 +46696,7 @@
    "id": "MS1-2",
    "type": "MS1",
    "members": [
-    430
+    435
    ],
    "at": [
     10.9,
@@ -46229,7 +46842,7 @@
    "id": "MS1-3",
    "type": "MS1",
    "members": [
-    431
+    436
    ],
    "at": [
     10.9,

@@ -40,6 +40,7 @@ def dgroup(m):
     if k in ('PM', 'PS') and m['group'] == 'BAR' and m['a'][1] < 3: return 'V-F'        # all front verticals one section (seen through the glass)
     if k in ('PM', 'PS'): return k + '-B'
     if k == 'DG': return 'DG-F' if m['a'][1] < 3 else 'DG-B'
+    if k in ('PV', 'PB', 'IC', 'DB'): return k
     if k == 'RF': return 'RF-P' if m.get('portal') else 'RF-S'
     if k == 'CP' and abs(m['a'][0] - 13.65) < 1: return 'CP-R'
     return k
@@ -53,6 +54,10 @@ CAND = {
     'PM-B': (H('150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15', '350x350x12x19'), True),
     'PS-B': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14'), True),
     'DG-F': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15'), True),
+    'IC': (H('150x150x7x10', '175x175x7.5x11', '200x200x8x12'), True),          # underside >= +5.90 over the door heads: depth <= 200
+    'PV': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15'), True),
+    'PB': (H('100x100x6x8', '125x125x6.5x9', '150x150x7x10', '175x175x7.5x11'), True),
+    'DB': (H('100x100x6x8', '125x125x6.5x9', '150x150x7x10'), True),
     'DG-B': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12', '250x250x9x14', '300x300x10x15'), True),
     'XB': (H('200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13', '450x200x9x14', '500x200x10x16'), True),
     'XT': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9', '350x175x7x11', '400x200x8x13'), True),
@@ -112,6 +117,7 @@ XS = [-1.75, 1.15, 4.05, 6.95, 9.85, 11.65, 14.55, 17.45, 20.35, 23.25, 26.15, 2
 XM = [-1.75, 4.05, 9.85, 11.65, 17.45, 23.25, 29.05]
 YF, YB, ZB, ZT = 0.15, 6.05, 3.39, 6.99
 ZRB = round(7.02 - math.tan(math.radians(5.0)) * (YB - YF) - 0.05, 3)    # roof joist centre at the back hanger foot (rev E6)
+ZIC = 6.00                                                                # door-head chord, back bay 17.45-23.25 (rev F)
 YJ = [0.15, 1.625, 3.10, 4.575, 6.05]
 def module_len(x):
     for a, b in zip(XM[:-1], XM[1:]):
@@ -128,10 +134,17 @@ def bar_model():
         a, b = np.array(m['a']), np.array(m['b'])
         if m['role'] == 'chord':
             xs = [-1.90] + XS + [29.20]
+            extra = [19.05, 21.35] if a[1] > 3 and a[2] < 5 else []          # rigid posts PV of the door-head bay land on the back bottom chord
             for x0, x1 in zip(xs[:-1], xs[1:]):
-                ids = F.add([x0, a[1], a[2]], [x1, a[1], a[2]], s, [0, 0, 1], m['id'], nseg=2)
+                pts = sorted({x0, (x0 + x1) / 2, x1} | {e for e in extra if x0 < e < x1}); ids = []
+                for p0, p1 in zip(pts[:-1], pts[1:]): ids += F.add([p0, a[1], a[2]], [p1, a[1], a[2]], s, [0, 0, 1], m['id'], nseg=1)
                 for i in ids: F.el[i].update(Lx=x1 - x0, Ly=(x1 - x0) / 2, Lb=(x1 - x0) / 2)      # joists at every node and mid-panel brace the chords
                 EL[m['id']] += ids; lines[m['mark']] += ids
+        elif m['role'] == 'door-head chord':                # rigid to the main posts (moment end plates), nodes at every post / band node
+            xs = sorted({17.45, 18.90, 19.05, 20.35, 21.35, 21.80, 23.25}); ids = []
+            for x0, x1 in zip(xs[:-1], xs[1:]): ids += F.add([x0, YB, ZIC], [x1, YB, ZIC], s, [0, 0, 1], m['id'], nseg=1)
+            for i in ids: F.el[i].update(Lx=5.8, Ly=1.6, Lb=1.6)
+            EL[m['id']] += ids
         elif m['role'] == 'hanger':                         # roof joist hanger under the back ring: welded at the top (fixed), joist pinned at its foot
             ids = F.add(a, b, s, [1, 0, 0], m['id'], nseg=1)
             for i in ids: F.el[i].update(Lx=2 * m['L'], Ly=2 * m['L'], Lb=m['L'])
@@ -144,9 +157,11 @@ def bar_model():
         elif m['role'] in ('post', 'diagonal'):
             d = b - a; v = np.cross(d, [0, 1, 0]); v = v / np.linalg.norm(v)
             if m['mark'] == 'AP': v = np.array([0, 1.0, 0])
-            if m['role'] == 'post' and m['mark'] in ('PM', 'PS') and a[1] > 3:      # back post: node at the roof joist end (+ZRB), joist + roof brace land here
-                lo, hi = (a, b) if a[2] < b[2] else (b, a); mid = np.array([lo[0], lo[1], ZRB])
-                ids = F.add(lo, mid, s, v, m['id'], nseg=2) + F.add(mid, hi, s, v, m['id'], nseg=1)
+            if m['role'] == 'post' and m['mark'] in ('PM', 'PS', 'PB', 'PV') and a[1] > 3:   # back post: nodes at the roof joist end (+ZRB) and the door-head chord (+ZIC)
+                lo, hi = (a, b) if a[2] < b[2] else (b, a)
+                cuts = sorted(z for z in ([ZRB] + ([ZIC] if any(abs(lo[0] - xi) < 0.01 for xi in (17.45, 23.25)) else [])) if lo[2] + 0.05 < z < hi[2] - 0.05)
+                zs = [lo[2]] + cuts + [hi[2]]; ids = []
+                for z0, z1 in zip(zs[:-1], zs[1:]): ids += F.add([lo[0], lo[1], z0], [lo[0], lo[1], z1], s, v, m['id'], nseg=1 if z1 - z0 < 1.0 else 2)
             else: ids = F.add(a, b, s, v, m['id'], nseg=2, rel=(True, True) if m['mark'] == 'AP' else None)
             for i in ids: F.el[i].update(Lx=m['L'], Ly=m['L'], Lb=m['L'])
             EL[m['id']] += ids
@@ -248,7 +263,7 @@ def run_bar():
         for x, Lc in ((-1.75, 5.80), (29.05, 5.80)):
             dcheck(f'front cantilever tip x {x} (L {Lc}) {cn}', ['RING', 'DG-F', 'V-F'], u[nd([x, YF, ZB])][2], 2 * Lc / (360 if live else 240), cn)
         for x, Lc in ((-1.75, 11.60), (29.05, 11.60)):
-            dcheck(f'back cantilever tip x {x} (L {Lc}) {cn}', ['RING', 'DG-B', 'PS-B'], u[nd([x, YB, ZB])][2], 2 * Lc / (360 if live else 240), cn)
+            dcheck(f'back cantilever tip x {x} (L {Lc}) {cn}', ['RING', 'DG-B', 'PS-B', 'PV', 'IC'], u[nd([x, YB, ZB])][2], 2 * Lc / (360 if live else 240), cn)
         mid = u[nd([14.55, YF, ZB])][2] - (u[nd([4.05, YF, ZB])][2] + u[nd([23.25, YF, ZB])][2]) / 2
         dcheck(f'front span 19.20 mid {cn}', ['RING', 'DG-F'], mid, 19.2 / (360 if live else 240), cn)
         mid = u[nd([11.65, YB, ZB])][2] - (u[nd([9.85, YB, ZB])][2] + u[nd([17.45, YB, ZB])][2]) / 2

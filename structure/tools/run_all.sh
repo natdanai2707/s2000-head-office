@@ -14,6 +14,7 @@ python3 ifc_check.py         # out/IFC_CHECK.md
 python3 bom.py               # out/S2000_HQ_steel_BOM.xlsx
 python3 web_export.py        # ../../model/steel.json (viewer layer)
 python3 old_frames.py        # ../../model/old_frames.json: architect members the BIM replaces (viewer hides them)
+python3 ../../design/tools/furniture.py   # ../../model/furniture.json: tables + chairs, clash-checked vs DAE + BIM steel
 python3 clash.py             # out/CLASH_REPORT.md
 python3 dxf_export.py        # out/*.dxf
 python3 drawings.py          # drawings/*.pdf, S-xxx.png

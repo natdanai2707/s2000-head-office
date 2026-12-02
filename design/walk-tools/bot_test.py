@@ -43,6 +43,15 @@ with sync_playwright() as p:
     r = run(js); rec('บันไดวน ถึงชั้น 2', abs(r[2] - F2) < 0.05, f"จบที่ ({r[0]:.2f},{r[1]:.2f}) ระดับ +{r[2]:.2f}")
     r = run(f"S2K_WALK.teleport({cx},-2.55,0,3.2); S2K_WALK.walkTo({cx},{cy - 6})")
     rec("ราวนอกบันไดวน (เริ่มกลางบันได)", r[1] > -2.9 and r[2] > 1.0, f"หยุดที่ ({r[0]:.2f},{r[1]:.2f}) ระดับ +{r[2]:.2f}")
+    # 3. every room can be entered: flood fill from the main entrance with the walker's collision (both floors, stairs, outside)
+    import yaml
+    P_ = yaml.safe_load(open(os.path.join(ROOT, 'design', 'params.yaml')))
+    pts = run("S2K_WALK.reach(13.6, 2.2, 0.15, [-9, 37, -9, 34], 0.35)")
+    for fl, rooms, zf in (('1F', P_['rooms_1f'], 0.59), ('2F', P_['rooms_2f'], 3.69)):
+        for nm, r_ in rooms.items():
+            x0, x1, y0, y1 = r_[0] + 0.4, r_[1] - 0.4, r_[2] + 0.4, r_[3] - 0.4
+            hit = [q for q in pts if x0 <= q[0] <= x1 and y0 <= q[1] <= y1 and zf - 0.75 < q[2] < zf + 0.45]   # 1F rooms sit on +0.59 slab or +0.00 concrete (Water System)
+            rec(f"เข้าห้อง {nm} ({fl})", len(hit) > 0, f"{len(hit)} จุดในห้อง จาก {len(pts)} จุดที่เดินถึง")
     b.close()
 srv.shutdown()
 rep = f"# BOT REPORT (walk mode)\n\nสรุป: {'ผ่านทุกข้อ' if not fails else f'ไม่ผ่าน {fails} ข้อ'} จาก {len(rows)} ข้อ\n\n| ทดสอบ | ผล | รายละเอียด |\n|---|---|---|\n" + '\n'.join(rows) + '\n'

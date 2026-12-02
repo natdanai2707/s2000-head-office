@@ -20,6 +20,16 @@ def cut(m):
     a, b = np.array(m['a']), np.array(m['b']); L = m['L']; d = (b - a) / max(L, 1e-9)
     r = m['role']; mk = m['mark']
     if m['group'] == 'BAR':
+        if mk in ('PV', 'PB', 'IC', 'DB'):        # door-head bay 17.45-23.25 back (rev F)
+            hic = sec(next(x for x in M if x['mark'] == 'IC')['profile'])['H'] / 1000; zic = 6.00; ztc = 7.19 - CH['TC2']
+            if mk == 'PV': return np.array([a[0], a[1], 3.59]), np.array([b[0], b[1], zic - hic / 2]), 'square both ends, full-strength welds to the chord and IC (rigid)'
+            if mk == 'PB': return np.array([a[0], a[1], zic + hic / 2]), np.array([b[0], b[1], ztc]), 'square both ends, fillet welded all round'
+            if mk == 'IC':
+                hp = sec(next(x for x in M if x['mark'] == 'PM' and x['a'][1] > 3)['profile'])['H'] / 1000
+                return a + d * (hp / 2 + 0.020), b - d * (hp / 2 + 0.020), 'square, extended end plates PL20 to the post flanges (moment)'
+            lo, hi = (a, b) if a[2] < b[2] else (b, a); dd = (hi - lo) / np.linalg.norm(hi - lo)
+            p0 = lo + dd * ((zic + hic / 2 + GAP - lo[2]) / dd[2]); p1 = lo + dd * ((ztc - GAP - lo[2]) / dd[2])
+            return p0, p1, f'mitre {math.degrees(math.asin(abs(dd[2]))):.1f} deg both ends'
         if mk in ('PM', 'PS'):
             zb, zt = faces(a[1]); return np.array([a[0], a[1], zb]), np.array([b[0], b[1], zt]), 'square both ends, milled'
         if mk == 'DG':
@@ -35,7 +45,7 @@ def cut(m):
             return a + d * off, b - d * off, 'square both ends, bolted to extended fin plates (no cope)'
         if mk == 'RJ':                      # rev E6: 5 deg to the back, top +7.02 at the front chord web line, hanger HG at the back
             Hb = sec(m['profile'])['H'] / 1000; sl = math.tan(math.radians(5.0)); zt = lambda y: 7.02 - sl * (y - 0.15)
-            po = next((x for x in M if x['mark'] in ('PM', 'PS') and x['a'][1] > 3 and abs(x['a'][0] - a[0]) < 0.01), None)
+            po = next((x for x in M if x['mark'] in ('PM', 'PS', 'PB') and x['a'][1] > 3 and abs(x['a'][0] - a[0]) < 0.01), None)
             hb = sec(po['profile'])['B'] / 1000 if po else sec(next(x for x in M if x['mark'] == 'HG')['profile'])['B'] / 1000
             y0 = 0.15 + BCW / 2 + 0.010; y1 = 6.05 - hb / 2 - 0.010
             return np.array([a[0], y0, zt(y0) - Hb / 2]), np.array([a[0], y1, zt(y1) - Hb / 2]), ('square both ends (5 deg), front: extended fin plate on the chord web, back: ' + ('extended fin plate on the back post web' if po else 'fin plate on hanger HG'))

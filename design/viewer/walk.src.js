@@ -3,17 +3,18 @@
 // the architect's old frame (model/old_frames.json) is neither drawn nor collided, except the spiral treads (walkable).
 //
 // furniture/sanitary/fence/factory/tree. Doors are never blockers (the wall builder already cuts the opening to the door height).
+import OPENINGS from './openings.json';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
-import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter } from './steel_build.js';
+import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture } from './steel_build.js';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const V = window.S2K_VERSION || 'dev';
 const qs = new URLSearchParams(location.search);
 const BASE = 'model/';
-const EYE = 1.60, RADIUS = 0.28, STEP = 0.40, SPEED = 1.5, RUN = 3.2;
+const EYE = 1.60, RADIUS = 0.28, STEP = 0.65, SPEED = 2.6, RUN = 5.5;   // STEP 0.65: the SketchUp model has no step at the exterior doors (0.44-0.59 drop)
 const WALK = new Set(['slab', 'stair', 'site', 'parking']);
 const BLOCK = new Set(['wall', 'steel', 'glass', 'window', 'guard', 'structure_rc', 'steel_placeholder', 'furniture', 'sanitary', 'fence', 'factory', 'tree']);
 const L2T = (x, y, z) => new THREE.Vector3(x, z, -y);          // local -> three
@@ -36,17 +37,18 @@ sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
 Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 300 }); sun.shadow.bias = -0.0004;
 scene.add(sun, sun.target);
 
-let walkMesh, blockMesh, META;
+let walkMesh, blockMesh, steelMesh = null, META;
 const P = new THREE.Vector3();      // feet position (three space)
 let yaw = 0, pitch = 0, vy = 0;
 const ray = new THREE.Raycaster();
 
 async function load() {
-  const [geo, bin, meta, steel, pv, oldf] = await Promise.all([
+  const [geo, bin, meta, steel, pv, oldf, furn] = await Promise.all([
     fetch(`${BASE}geo.json?v=${V}`).then(r => r.json()), fetch(`${BASE}geo.bin?v=${V}`).then(r => r.arrayBuffer()),
     fetch(`${BASE}objects.json?v=${V}`).then(r => r.json()),
     fetch(`${BASE}steel.json?v=${V}`).then(r => r.json()).catch(() => null), fetch(`${BASE}pv.json?v=${V}`).then(r => r.json()).catch(() => null),
-    fetch(`${BASE}old_frames.json?v=${V}`).then(r => r.json()).catch(() => ({ hide: [], narrow_only: [] }))]);
+    fetch(`${BASE}old_frames.json?v=${V}`).then(r => r.json()).catch(() => ({ hide: [], narrow_only: [] })),
+    fetch(`${BASE}furniture.json?v=${V}`).then(r => r.json()).catch(() => null)]);
   META = meta;
   // Phase 4: the architect's old steel frame is replaced by the designed BIM steel (same rule as /model/: structure/tools/old_frames.py)
   const faceObj = [];
@@ -60,7 +62,8 @@ async function load() {
       transparent: glass || mesh, opacity: glass ? 0.3 : mesh ? 0.55 : 1, depthWrite: !(glass || mesh), side: geo.doublesided ? THREE.FrontSide : THREE.DoubleSide,
       emissive: m.emit ? new THREE.Color(...m.color).multiplyScalar(m.emit) : new THREE.Color(0) });
   }
-  const wg = [], bg = [];
+  for (const k of Object.keys(mats)) if (k.startsWith('Metal_Pattern_F')) expandedMesh(mats[k]);   // see-through expanded metal
+  const wg = [], bg = [], sg = [];
   geo.chunks.forEach((ch, ci) => {
     const q = new Uint16Array(bin, ch.p, ch.n * 3); const pos = new Float32Array(ch.n * 3);
     for (let i = 0; i < ch.n; i++) {
@@ -88,13 +91,15 @@ async function load() {
       it.mesh.castShadow = it.kind === 'member'; it.mesh.receiveShadow = true; scene.add(it.mesh);
       if (it.kind === 'member' && !/stair/i.test(it.data.g)) {
         it.mesh.updateMatrixWorld(true); const gc = it.mesh.geometry.clone().applyMatrix4(it.mesh.matrixWorld);
-        if (gc) { const ni = gc.index ? gc.toNonIndexed() : gc; const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', ni.getAttribute('position')); bg.push(g2); }
+        if (gc) { const ni = gc.index ? gc.toNonIndexed() : gc; const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', ni.getAttribute('position')); sg.push(g2); }
       }
     }
   }
   if (pv) scene.add(buildPV(pv, new THREE.MeshStandardMaterial({ color: 0x0f2a5c, roughness: 0.25, metalness: 0.4 })));
+  // furniture: drawn, and an obstacle with the low rays (a chair seat is never a step)
+  if (furn) { const fg = buildFurniture(furn); scene.add(fg); fg.children.forEach(me => { const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', me.geometry.getAttribute('position')); sg.push(g2); }); }
   const mk = (arr) => { const g = mergeGeometries(arr); g.computeBoundsTree(); const m = new THREE.Mesh(g); m.visible = false; return m; };
-  walkMesh = mk(wg); blockMesh = mk(bg);
+  walkMesh = mk(wg); blockMesh = mk(bg); if (sg.length) steelMesh = mk(sg);
   document.getElementById('status').remove();
 }
 
@@ -105,10 +110,20 @@ function floorAt(x, z, fromY) {          // highest walkable surface below fromY
   const h = ray.intersectObject(walkMesh, false);
   return h.length ? h[0].point.y : -100;
 }
+// door openings from the drawing (params doors_1f/2f): hits inside them are ignored, so a door leaf or an uncut wall never seals a room
+const inOpening = (p) => { const x = p.x, y = -p.z, z = p.y;
+  for (const o of OPENINGS) { if (z < o.z0 || z > o.z1) continue;
+    const u = o.ax === 'x' ? x : y, v = o.ax === 'x' ? y : x;
+    if (Math.abs(u - o.c) < 0.40 && v > o.a && v < o.b) return true; }
+  return false; };
 function blocked(from, dir, dist) {
   for (const hgt of [STEP + 0.05, 1.0, 1.7]) {
+    ray.set(new THREE.Vector3(from.x, from.y + hgt, from.z), dir); ray.far = dist + RADIUS; ray.firstHitOnly = false;
+    if (ray.intersectObject(blockMesh, false).some(h => !inOpening(h.point))) return true;
+  }
+  if (steelMesh) for (const hgt of [0.15, 0.45, 1.0, 1.7]) {      // steel is never a step: low rays too (a diagonal at knee height blocks)
     ray.set(new THREE.Vector3(from.x, from.y + hgt, from.z), dir); ray.far = dist + RADIUS; ray.firstHitOnly = true;
-    if (ray.intersectObject(blockMesh, false).length) return true;
+    if (ray.intersectObject(steelMesh, false).length) return true;
   }
   return false;
 }
@@ -158,7 +173,7 @@ export const SPOTS = {   // [x, y, yaw deg (0 = toward the factory / +y), label,
   f2: [10.75, 3.0, 0, 'ชานชั้น 2', 3.7], ceo: [26.0, 4.5, 180, 'CEO 30', 3.7], meeting: [4.0, 3.5, 90, 'ห้องประชุม 2F', 3.7],
   eng: [4.0, 10.0, 0, 'Engineering', 0.6], factory: [13.6, 28.0, 180, 'ฝั่งโรงงาน', 0],
 };
-const clock = new THREE.Clock();
+const clock = new THREE.Clock(); let camY = null;
 load().then(() => {
   const s = qs.get('spot') || 'start'; const sp = SPOTS[s] || SPOTS.start; teleport(sp[0], sp[1], sp[2], sp[4]);
   const box = document.getElementById('spots');
@@ -171,7 +186,9 @@ load().then(() => {
     const side = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + jx;
     if (keys.KeyQ) yaw += 1.6 * dt; if (keys.KeyE) yaw -= 1.6 * dt;
     step(dt, fwd, side, keys.ShiftLeft || keys.ShiftRight);
-    cam.position.set(P.x, P.y + EYE, P.z); cam.rotation.set(pitch, yaw, 0);
+    // smooth eye height: glide up and down stairs instead of jumping riser by riser
+    if (camY === null || Math.abs(P.y - camY) > 1.2) camY = P.y; else camY += (P.y - camY) * Math.min(1, dt * 6);
+    cam.position.set(P.x, camY + EYE, P.z); cam.rotation.set(pitch, yaw, 0);
     const l = T2L(P); document.getElementById('pos').textContent = `x ${l[0].toFixed(1)}  y ${l[1].toFixed(1)}  ระดับ +${l[2].toFixed(2)}`;
     renderer.render(scene, cam);
   });
@@ -181,6 +198,43 @@ addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.up
 // ---------------------------------------------------------------- bot API (design/walk-tools/bot_test.py)
 window.S2K_WALK = {
   teleport, pos: () => T2L(P),
+  probe(x, y, z, dx, dy) {   // which collision mesh stops a step from (x,y) toward (dx,dy): [mesh, height, local hit]
+    const t = L2T(x, y, 0), d = L2T(dx, dy, 0).normalize(), res = [];
+    for (const [nm, mesh, hs] of [['block', blockMesh, [STEP + 0.05, 1.0, 1.7]], ['steel', steelMesh, [0.15, 0.45, 1.0, 1.7]]]) {
+      if (!mesh) continue;
+      for (const hg of hs) { ray.set(new THREE.Vector3(t.x, z + hg, t.z), d); ray.far = 1.0; ray.firstHitOnly = true;
+        const hit = ray.intersectObject(mesh, false); if (hit.length) res.push([nm, hg, T2L(hit[0].point).map(v => +v.toFixed(2)), +hit[0].distance.toFixed(2)]); }
+    }
+    const f = floorAt(t.x, t.z, z + STEP + 0.05); res.push(['floor', +f.toFixed(2)]); return res;
+  },
+  floors(box, h, zs) {        // floor levels found on a grid: [[x, y, z], ...] for every z in zs present at that point (within 0.12)
+    const out = [];
+    for (let x = box[0]; x <= box[1]; x += h) for (let y = box[2]; y <= box[3]; y += h) {
+      const t = L2T(x, y, 0);
+      for (const z of zs) { const f = floorAt(t.x, t.z, z + 0.3); if (Math.abs(f - z) < 0.12) out.push([+x.toFixed(2), +y.toFixed(2), z]); }
+    }
+    return out;
+  },
+  reach(x0, y0, z0, box, h = 0.35, maxStates = 60000) {   // flood fill with the walker's own collision (stairs included); returns visited local points
+    const key = (x, y, z) => `${Math.round(x / h)},${Math.round(y / h)},${Math.round(z * 3)}`;
+    const seen = new Set(), out = [], q = [];
+    const t0 = L2T(x0, y0, 0); P.set(t0.x, z0, t0.z); P.y = floorAt(P.x, P.z, z0 + STEP + 0.05);
+    q.push([x0, y0, P.y]); seen.add(key(x0, y0, P.y));
+    while (q.length && out.length < maxStates) {
+      const [x, y, z] = q.shift(); out.push([+x.toFixed(2), +y.toFixed(2), +z.toFixed(2)]);
+      for (const [dx, dy] of [[h, 0], [-h, 0], [0, h], [0, -h]]) {
+        const nx = x + dx, ny = y + dy; if (nx < box[0] || nx > box[1] || ny < box[2] || ny > box[3]) continue;
+        const t = L2T(x, y, 0); P.set(t.x, z, t.z); let ok = true;
+        for (let k = 0; k < 4 && ok; k++) {                    // 4 sub-steps, then settle on the floor (stairs, small drops)
+          const d = L2T(dx / 4, dy / 4, 0); ok = tryMove(d.x, d.z);
+          if (ok) { const f = floorAt(P.x, P.z, P.y + STEP + 0.05); if (f < -50 || P.y - f > 1.0) ok = false; else P.y = f; }
+        }
+        if (!ok) continue;
+        const kk = key(nx, ny, P.y); if (seen.has(kk)) continue; seen.add(kk); q.push([nx, ny, P.y]);
+      }
+    }
+    return out;
+  },
   walkTo(x, y, maxSteps = 2000) {           // straight walk toward a local point, 1/30 s steps, returns final local pos
     let last = 0, stuck = 0;
     for (let i = 0; i < maxSteps; i++) {

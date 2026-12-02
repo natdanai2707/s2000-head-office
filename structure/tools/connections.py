@@ -246,7 +246,7 @@ if hgs:
       demand=dict(Vu=round(Rj, 1)), calc=[f'Vu {Rj:.1f} kN -> 2-M16 8.8: {2 * min(phiRv(16), phiRbr(16, 6)):.0f} kN (u {Rj / (2 * min(phiRv(16), phiRbr(16, 6))):.2f})'],
       util=round(Rj / (2 * min(phiRv(16), phiRbr(16, 6))), 2), parts_txt='PL10 extended fin plate, 2-M16 8.8, fillet 6 both sides')
     for j in [j for j in M if j['mark'] == 'RJ']:
-        po = next((q for q in M if q['mark'] in ('PM', 'PS') and q['a'][1] > 3 and abs(q['a'][0] - j['a'][0]) < 0.01), None)
+        po = next((q for q in M if q['mark'] in ('PM', 'PS', 'PB') and q['a'][1] > 3 and abs(q['a'][0] - j['a'][0]) < 0.01), None)
         if not po: continue
         bp = sec(po['profile'])['B'] / 1000; x = j['a'][0]; zf = j['b'][2]; q = [x + 0.011, 6.05 - bp / 4 - 0.05, zf]
         inst('HG3', [j['id'], po['id']], q, [plate(q, Y, Z, round(bp * 500 + 100), 150, 10, 'FIN')] + bolts([x, 6.05 - bp / 2 - 0.05, zf], Y, Z, X, 1, 2, 0, 60, 16, 45, '8.8') + [weld(6, 300)])
@@ -291,6 +291,29 @@ for tag, mk, plane, ttl in (('EV1', 'EV', 'yz', 'End wall X brace EV to corner n
             if plane == 'roof': q = np.array([q[0], q[1], 7.02 - math.tan(math.radians(5.0)) * (q[1] - 0.15) - 0.05 - 0.08])     # brace plane under the joists
             inst(tag, [m['id']], q, gusset(q, dv, v_, nb, 16, 150, 8, 'GP'))
 
+# DH1-DH3: door-head bay 17.45-23.25 on the back line (rev F): IC rigid to the main posts, rigid posts PV, band posts PB + diagonals DB
+ics = [m for m in M if m['mark'] == 'IC']
+if ics:
+    ic = ics[0]; sic = sec(ic['profile']); Mi = env(ic['id'])['M']; Vi = env(ic['id'])['V']
+    lev = (sic['H'] + 50) / 1000; Rt4 = 4 * phiRt(20); Mcap = Rt4 * lev
+    T('DH1', title='Door-head chord IC to the main posts: extended end plate PL20, 8-M20 8.8 (moment), post stiffeners PL10 x 2', demand=dict(Mu=round(Mi, 1), Vu=round(Vi, 1)),
+      calc=[f'Mu {Mi:.1f} kNm: tension bolts 4-M20 x lever {lev * 1000:.0f} mm = {Mcap:.0f} kNm (u {Mi / Mcap:.2f}); Vu {Vi:.0f} kN on 4 lower bolts {4 * phiRv(20):.0f} kN',
+            'end plate PL20 x (B+40) x (H+200), fillet 8 all round; column web stiffeners PL10 at both flanges'],
+      util=round(max(Mi / Mcap, Vi / (4 * phiRv(20))), 2), parts_txt='PL20 extended end plate, 8-M20 8.8, 4 x PL10 stiffeners')
+    for p in (ic['a'], ic['b']):
+        q = [p[0] + (0.10 if p[0] < 20 else -0.10), p[1], p[2]]
+        inst('DH1', [ic['id']], q, [plate(q, Y, Z, round(sic['B'] + 40), round(sic['H'] + 200), 20, 'EP')] + bolts(q, Y, Z, X, 2, 4, round(sic['B']) - 40, round(sic['H'] + 100) / 3, 20, 70) + [weld(8, 2 * (sic['B'] + sic['H']))])
+    pvs = [m for m in M if m['mark'] == 'PV']; Mp = max(env(m['id'])['M'] for m in pvs); spv = sec(pvs[0]['profile'])
+    Mpl = 0.9 * FY * spv['Zx'] * 1e-6 if 'Zx' in spv else 0.9 * FY * spv['Sx'] * 1.12 * 1e-6
+    T('DH2', title='Rigid post PV to the bottom chord and to IC: complete-penetration welded flanges + fillet web, chord stiffeners PL10 (moment)', demand=dict(Mu=round(Mp, 1)),
+      calc=[f'Mu {Mp:.1f} kNm <= full-strength weld = member plastic moment {Mpl:.0f} kNm (u {Mp / Mpl:.2f}); chord flange stiffeners PL10 under each PV flange'],
+      util=round(Mp / Mpl, 2), parts_txt='CJP flange welds, fillet 6 web, 4 x PL10 stiffeners per joint')
+    for m in pvs:
+        for z in (3.59, 6.00): inst('DH2', [m['id']], [m['a'][0], m['a'][1], z], [stiffener(m['a'][0] - spv['B'] / 2000, m['a'][1], z > 5, 1), stiffener(m['a'][0] + spv['B'] / 2000, m['a'][1], z > 5, -1), weld(6, 2 * spv['H'])])
+    dbs = [m for m in M if m['mark'] in ('DB', 'PB')]; Nb = max(max(env(m['id'])['Nt'], env(m['id'])['Nc']) for m in dbs)
+    T('DH3', title='Door-head band: posts PB and diagonals DB fillet welded all round to IC and the top chord (shop)', demand=dict(N=round(Nb, 1)),
+      calc=[f'N {Nb:.1f} kN; fillet 6 all round H-100/125: >= 300 kN'], util=round(Nb / 300, 2), parts_txt='fillet 6 all round')
+    for m in dbs: inst('DH3', [m['id']], m['a'], [weld(6, 600)])
 # ====================================================================== 5 COMMON ROOF, CARPORTS, G1
 simple = [
     ('CR1', 'RF', 'Rafter to eave beam: seat plate + 2-M16', 'PL10x150x200 seat welded to EB, 2-M16 8.8', 0.35),
