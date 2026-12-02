@@ -31,7 +31,9 @@ def tris(ci):
     idx = np.frombuffer(BIN, np.uint32 if ch['b'] else np.uint16, ch['c'], ch['i']); return v[idx].reshape(-1, 3, 3)
 CH = {}
 def in_building(c): return -2.5 <= c[0] <= 30.2 and -0.6 <= c[1] <= 25.0
-meas = collections.defaultdict(float)
+meas = collections.defaultdict(float); GLP = collections.defaultdict(float)
+_R = [(0, 7.9, 3.6, 23.6), (17.3, 27.3, 5.85, 22.6), (7.9, 17.3, 5.85, 23.6)]
+def in_plan(q): return any(a < q[0] < b and c_ < q[1] < d for a, b, c_, d in _R)
 PLASTER = {'material_27', 'material', 'material_28'}          # grey plaster family on the walls
 for ob in O['objects']:
     if ob['id'] in OLD or ob['name'].startswith('instance_2434'): continue      # replaced steel, existing factory
@@ -40,8 +42,16 @@ for ob in O['objects']:
         T = CH[ci][a:a + n]; ch = G['chunks'][ci]; mat = ch['k'].split('#')[0]
         nr = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); ar = np.linalg.norm(nr, axis=1) / 2; nz = nr[:, 2] / (2 * ar + 1e-12); c = T.mean(1)
         inb = np.array([in_building(p) for p in c]); vert = np.abs(nz) < 0.3
-        if ch['ty'] == 'glass' and mat != 'PolyCarbonate': meas['glass_faces'] += float(ar[inb & vert].sum())
-        if ch['ty'] == 'wall' and mat in PLASTER: meas['plaster_faces'] += float(ar[inb & vert].sum())
+        if ch['ty'] == 'glass' and mat != 'PolyCarbonate':
+            meas['glass_faces'] += float(ar[inb & vert].sum())
+            for t in np.where(inb & vert)[0]:                      # pane = thin box, every face drawn in both windings: one winding, one face per pane
+                n = nr[t] / (2 * ar[t]); ax = 0 if abs(n[0]) > abs(n[1]) else 1
+                if n[ax] > 0: GLP[(ob['name'], ax, round(float(c[t][ax]), 3))] += float(ar[t])
+        if ch['ty'] == 'wall' and mat in PLASTER:
+            meas['plaster_faces'] += float(ar[inb & vert].sum())
+            for t in np.where(inb & vert)[0]:                      # side of a wall: its outward winding looks outside the footprint -> exterior
+                n = nr[t] / (2 * ar[t]); q = c[t] + n * 0.4
+                meas['plaster_ext' if not in_plan(q) else 'plaster_inw'] += float(ar[t]) / 2
         if mat.startswith('Metal_Pattern_F'): meas['mesh_faces'] += float(ar[inb & vert].sum())
 def obj_dims(name):
     ob = next(o for o in O['objects'] if o['name'] == name)
@@ -50,7 +60,16 @@ def obj_dims(name):
 clad = sum(float(np.prod(obj_dims(f'group_426/group_{g}')[1:])) for g in (507, 508, 509, 510, 511, 512, 521, 527, 528))      # bar 2F outer wall panels 0.3 thick
 part2 = sum(float(np.prod(obj_dims(f'group_426/group_{g}')[1:])) for g in (517, 518, 519, 524, 525, 526, 529))              # bar 2F partitions / core walls 0.1
 carport_sheet = sum(float(np.prod(obj_dims(f'{p}/Component_367/group_670')[1:])) for p in ('instance_2658', 'instance_2686'))
-meas.update(mesh_m2=meas['mesh_faces'] / 2, glass_m2=meas['glass_faces'] / 2, bar_cladding_m2=clad, bar_partition_m2=part2, carport_sheet_m2=carport_sheet)
+_pan = collections.defaultdict(list)
+for (nm, ax, off), a in GLP.items(): _pan[(nm, ax)].append((off, a))
+glass_true = 0.0
+for v in _pan.values():                                            # front + back face of a pane (< 30 mm apart) counted once
+    v.sort(); grp = []
+    for off, a in v:
+        if grp and off - grp[-1][-1][0] <= 0.03: grp[-1].append((off, a))
+        else: grp.append([(off, a)])
+    glass_true += sum(max(a for _, a in g_) for g_ in grp)
+meas.update(mesh_m2=meas['mesh_faces'] / 2, glass_m2=glass_true, bar_cladding_m2=clad, bar_partition_m2=part2, carport_sheet_m2=carport_sheet)
 
 # ------------------------------------------------------------------ schedule quantities (PRELIM 3 drawings)
 def area(r): return (r[1] - r[0]) * (r[3] - r[2])
@@ -68,7 +87,8 @@ fp = P['footprint']; LW, RW = fp['left_wing'], fp['right_wing']; WA = fp['water'
 wing_roof = (LW['x1'] - LW['x0']) * (LW['y1'] - LW['y0']) + (RW['x1'] - RW['x0']) * (RW['y1'] - RW['y0']) + (WA['x1'] - WA['x0']) * (WA['y1'] - WA['y0'])
 slab_on_grade = room1 + area(R1['Common Space']) + area(R1['Water System'])
 ext_len = 2 * ((LW['x1'] - LW['x0']) + (LW['y1'] - LW['y0'])) + 2 * ((RW['x1'] - RW['x0']) + (RW['y1'] - RW['y0'])) + 2 * (WA['x1'] - WA['x0'])
-wall_total = meas['plaster_faces'] / 2; wall_ext = min(wall_total, ext_len * 3.6); wall_int = wall_total - wall_ext
+# walls (fixed 2 Dec 2026: each wall face is drawn in both windings; the old /2 counted every wall twice)
+wall_ext = meas['plaster_ext']; plaster_in = meas['plaster_inw']; wall_int = (plaster_in - wall_ext) / 2      # one side of the partitions
 bar_roof = 30.5 * 5.25 / math.cos(math.radians(5)); cr_roof = 8.06 / math.cos(math.radians(5)) * 26.98; skylight = 22.5
 deck = next(m for m in M if m['mark'] == 'DK1'); deck_m2 = deck['L'] * deck['width']
 battens_kg = sum(m['L'] for m in M if m['mark'] == 'BT') * 23.5 / 6
@@ -85,6 +105,7 @@ C1, C2, C3, C4, C5, C6 = ('1 งานเตรียมการและงา
 S_S2K = 'อัตรา S-2000 ใบเสนอราคา SA69-10/304-R6 (28 พ.ย. 2569)'
 S_NAIL = S_SK + ' ตะปูตอกไม้ 3" 51.40 บ./กก.'
 S_TANK = 'ราคาตลาดถังสแตนเลส 2,000 ลิตร 13,265-16,900 บาท (buildmate.co.th, moderntankshop.com, 2tank.com)'
+S_GL = 'กระจกเทมเปอร์ใส 6 มม. 110 บ./ตร.ฟุต ก่อน VAT (wazzadu.com); ติดตั้งแล้ว 1,800-2,400 บ./ตร.ม. (av-house65.com 2025)'
 S_XM = 'เหล็กฉีก XS-42 4x8 ฟุต 12.2 กก./แผ่น (vrsteel.com) x ~30 บ./กก. + กรอบ ' + A
 n_ft = math.ceil(slab_on_grade / 20) + cols_rc                    # wing grid ~4.5 x 4.5 + steel column / pier bases
 piles = n_ft * 2 + 2 * 2                                          # 2 piles per footing, piers 4
@@ -138,13 +159,13 @@ add(C4, s, 'หลังคาเมทัลชีท 0.47 มม. โรงจ
 add(C4, s, 'แผ่นโพลีคาร์บอเนต skylight', skylight, 'm2', 900, 110, 'DAE PolyCarbonate', A, S_W480)
 add(C4, s, 'รางน้ำซ่อน bar + รางน้ำโถงกลาง + ท่อลง 6 จุด', 30.5 + 2 * 27 + 6 * 2.7, 'm', 1200, 250, 'แบบ rev E6 + DAE Component_437', A, A)
 add(C4, s, 'กันซึมพื้นหลังคา ค.ส.ล. ปีก (polyurethane membrane)', wing_roof, 'm2', 380, 90, 'params footprint', A, A)
-add(C4, s, 'แผงระแนงอลูมิเนียม (louver) clerestory', 2 * 17.4 * 2.8 + 7.5 * 2.8, 'm2', 2200, 250, 'DAE group_553/556', A, A)
+add(C4, s, 'louver เมทัลชีท clerestory (บานเกล็ดพับ Z + โครงเหล็กตัวซี)', 2 * 17.4 * 2.8 + 7.5 * 2.8, 'm2', 306.5 / 0.83 * 1.4 + 5 * 22.4 / 0.83, (40 * 1.4 + 5 * 12) / 0.83, 'DAE group_553/556 (Surf: ใช้เมทัลชีท แทนอลูมิเนียม)', 'ต้นทุน S-2000 TRIMDEK 306.5 x 1.4 (ระยะพับ) + โครง C 5 กก./ตร.ม. / 0.83 (ต้นทุน/ขาย งานเหล็ก) ' + A, A)
 s = '4.2 งานผนัง'
 add(C4, s, 'ผนังก่ออิฐมวลเบา 0.20 ม. ภายนอก (ปีก)', wall_ext, 'm2', 420, 102, f'เส้นรอบปีก {ext_len:.1f} ม. x 3.6 ม.', A + ' บล็อก 20 ซม. + ปูนก่อ', S_W480 + ' (0.20 ม.)')
 add(C4, s, 'ผนังก่ออิฐมวลเบา 0.10 ม. ภายใน', wall_int, 'm2', 240, 76, 'DAE ผิวฉาบผนัง / 2 - ผนังนอก (rev G: ผนังจัดซื้อ/วิศวกรรม ออก)', A + ' บล็อก 10 ซม. + ปูนก่อ', S_W480 + ' (0.10 ม.)')
 add(C4, s, 'เสาเอ็น คานทับหลัง ค.ส.ล.', (wall_ext + wall_int) * 0.6, 'm', 120, 95, A + ' 0.6 ม./ตร.ม.ผนัง', A, A)
-add(C4, s, 'ฉาบปูนภายนอก', wall_ext, 'm2', 70, 109, 'ผนังนอก 1 ด้าน', A + ' ปูนฉาบสำเร็จรูป', S_W480)
-add(C4, s, 'ฉาบปูนภายใน', wall_ext + 2 * wall_int, 'm2', 60, 96, 'ผนังใน 2 ด้าน + ผนังนอกด้านใน', A, S_W480)
+add(C4, s, 'ฉาบปูนภายนอก', wall_ext, 'm2', 70, 109, 'DAE ผิวผนังด้านนอกอาคาร', A + ' ปูนฉาบสำเร็จรูป', S_W480)
+add(C4, s, 'ฉาบปูนภายใน', plaster_in, 'm2', 60, 96, 'DAE ผิวผนังด้านในอาคาร (ผนังใน 2 ด้าน + ผนังนอกด้านใน)', A, S_W480)
 add(C4, s, 'ผนังห้องน้ำบุกระเบื้องเซรามิค สูง 2.40 ม.', 55 * 2.4, 'm2', 280, 184, A + ' เส้นรอบห้องน้ำ ~55 ม.', A, S_W480)
 add(C4, s, 'ผนังภายนอกชั้น 2 bar: แผงหุ้มอลูมิเนียมคอมโพสิต/เมทัลชีท พร้อมโครงคร่าว', meas['bar_cladding_m2'], 'm2', 1500, 250, 'DAE group_507..528 (หนา 0.3)', A, A)
 add(C4, s, 'ผนังเบา ยิปซัม 2 ด้าน ชั้น 2 bar', meas['bar_partition_m2'], 'm2', 380, 133, 'DAE group_517..529 (หนา 0.1)', S_SK + ' ยิปซัม 9 มม. 144.86/แผ่น + โครง ' + A, S_W480)
@@ -164,13 +185,13 @@ add(C4, s, 'ฝ้ายิปซัมกันชื้น ห้องน้�
 add(C4, s, 'ฝ้าภายนอกใต้ bar (ไฟเบอร์ซีเมนต์ 8 มม. + โครง)', 31.1 * 6.25 - 2 * 3.95 * 2.65, 'm2', 280, 99, 'bar 31.1x6.25 - ห้องผู้จัดการใต้ bar', S_SK + ' ไม้อัดซีเมนต์ 8 มม. 427.10/แผ่น + โครง', S_W480)
 s = '4.5 งานประตู หน้าต่าง กระจก'
 gl = meas['glass_m2']
-add(C4, s, 'ผนังกระจก/หน้าต่าง กรอบอลูมิเนียม กระจกเทมเปอร์ 10 มม. (รวมหน้าต่างใหม่ rev G)', gl, 'm2', 4500, 21 * 10.764, 'DAE ผิวกระจก / 2', S_AL + ' (ใช้ 4,500)', S_W480 + ' 10-12 มม. 21 บ./ตร.ฟ.')
+add(C4, s, 'ผนังกระจก/หน้าต่าง กรอบอลูมิเนียม 2"x4" กระจกเทมเปอร์ใส 6 มม. (รวมหน้าต่างใหม่ rev G)', gl, 'm2', 110 * 10.764 + 900, 400, 'DAE แผ่นกระจก (นับแผ่นละ 1 ด้าน)', S_GL + ' + กรอบอลูมิเนียม 900/ตร.ม. ' + A, A + ' ติดตั้ง 400/ตร.ม.')
 add(C4, s, 'ประตูไม้อัดยาง 0.80x2.00 + วงกบไม้เนื้อแข็ง + อุปกรณ์', n_wood, 'ชุด', 887.85 + 1028.04 + 1800, 103 * 1.6 + 77 * 1.6 + 103, 'ตารางประตู (บานจริงใน SketchUp)', S_SK + ' + อุปกรณ์ ' + A, S_W480 + ' 2.5.2-2.5.4')
 add(C4, s, 'ประตูกระจกกรอบอลูมิเนียม บานเดี่ยว (ห้องทำงาน)', n_glass_door, 'ชุด', 14000, 1200, 'ตารางประตู (บานจริงใน SketchUp)', A, A)
 add(C4, s, 'ประตูกระจกกรอบอลูมิเนียม บานคู่ ภายนอก', n_ext_doors, 'ชุด', 28000, 2000, f'DAE ประตู {n_dae_doors} - ตาราง {len(doors)}', A, A)
 s = '4.6 งานสี'
 add(C4, s, 'ทาสีน้ำอะครีลิค ภายนอก (รองพื้น + 2 เที่ยว)', wall_ext + 31.1 * 6.25, 'm2', 528.04 / 3.785 / 8 * 3 + 578.50 / 3.785 / 10, 35, 'ผนังนอก + ฝ้าใต้ bar', S_SK + ' TOA E100 ภายนอก', S_W480 + ' 2.8.1')
-add(C4, s, 'ทาสีน้ำอะครีลิค ภายใน (ผนัง + ฝ้า)', wall_ext + 2 * wall_int + room1 + room2, 'm2', 383.18 / 3.785 / 8 * 3 + 578.50 / 3.785 / 10, 31, 'ผนังใน + ฝ้า', S_SK + ' TOA E100 ภายใน', S_W480 + ' 2.8.1')
+add(C4, s, 'ทาสีน้ำอะครีลิค ภายใน (ผนัง + ฝ้า)', plaster_in + room1 + room2, 'm2', 383.18 / 3.785 / 8 * 3 + 578.50 / 3.785 / 10, 31, 'ผนังใน + ฝ้า', S_SK + ' TOA E100 ภายใน', S_W480 + ' 2.8.1')
 s = '4.7 งานภายนอก'
 add(C4, s, 'ทางเท้า ลานหน้าอาคาร ขั้นบันไดหน้า (คอนกรีต + ผิวทรายล้าง)', 11.4 * 2.25 + 60, 'm2', 650, 150, 'params steps_front + ' + A, A, A)
 add(C4, s, 'รั้วหน้า ผนังทึบ 0.90 + ตะแกรงเหล็ก ถึง 2.00 ม.', P['site']['x1'] - P['site']['x0'], 'm', 2600, 900, 'params fence (หน้าที่ดิน)', A, A)
