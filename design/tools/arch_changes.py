@@ -14,10 +14,10 @@ def apply(key, V):
 
 # ------------------------------------------------------------------------------------------------------------------------------
 # 2 Dec 2026 (Surf, walk-mode review):
-#  (a) the stair handrail on the void side doubles the mesh guard it runs beside: the right-hand handrail + posts of the main stair go
-#      (tread instances of group_276, x 11.60-11.76); the mesh wall's own top rail is the guard there.
+#  (a) the stair handrails double the mesh guards they run beside (Surf, twice): both handrails + posts of the main stair go
+#      (tread / landing instances of group_276, x 10.03-10.16 and 11.60-11.76, incl. the top tie instance_1596 and landing rails 1593/1597).
 #  (b) the wall between Procurement and Engineering goes (group_219 east of the storage partition x 3.75); end cap at x 3.75.
-#  (c) windows to the main road: Manager R. 1 + 2 (front wall group_230, y 3.61-3.81) and Accounting (front wall group_275, y 5.9-6.2),
+#  (c) windows to the main road: Manager R. 1 + 2 (front wall group_230, y 3.61-3.81) and Accounting (front wall group_275, y 5.9-6.2; 2 windows in the bays between columns C4),
 #      sill +0.80, head +2.40 over the floor +0.59 [ASSUMED sizes], aluminium frame 50 mm + clear glass like the office glass walls.
 #      The 8 tall cabinets on the Accounting front wall (group_565 Component_428 x 20.26-27.10) move to the east wall (back at x 27.10).
 #  (d) Water System: walls and end louvers removed (group_273, group_266, louver blades instance_1653..1659); the tanks stand in the open:
@@ -28,7 +28,7 @@ HANDRAIL = r'^group_211/group_276/instance_15(2[89]|[3-9]\d)$'          # tread 
 def _boxes():
     W = []
     for x0, x1 in ((0.80, 3.40), (4.60, 7.20)): W.append(('group_230', (x0, x1, 3.55, 3.87, 1.39, 2.99), 'y', 3.71))
-    for x0, x1 in ((20.00, 21.90), (22.35, 24.25), (24.70, 26.60)): W.append(('group_275', (x0, x1, 5.84, 6.26, 1.39, 2.99), 'y', 6.05))
+    for x0, x1 in ((20.75, 22.85), (23.65, 25.75)): W.append(('group_275', (x0, x1, 5.84, 6.26, 1.39, 2.99), 'y', 6.05))   # between columns C4 x 20.35 / 23.25 / 26.15
     return W
 WINDOWS = _boxes()
 CUTS = [('group_219', (3.75, 7.85, 14.85, 15.15, 0.50, 3.50))] + [(k, b) for k, b, _, _ in WINDOWS]
@@ -66,8 +66,8 @@ def apply_all(key, V):
     """apply() + 2 Dec changes. Returns V (possibly empty)."""
     V = apply(key, V); key = key.replace('SketchUp/', '')
     if any(_re.search(p, key + '/') or _re.search(p, key) for p in REMOVE): return V[:0]
-    if _re.search(HANDRAIL, key):
-        c = V.mean(1); V = V[~((c[:, 0] > 11.60) & (c[:, 0] < 11.76))]
+    if _re.search(HANDRAIL, key) and not key.endswith(('instance_1566', 'instance_1594')):   # both handrails + posts (x 10.07-10.12 and 11.67-11.72); treads, nosings, supports stay
+        c = V.mean(1); V = V[~(((c[:, 0] > 11.60) & (c[:, 0] < 11.76)) | ((c[:, 0] > 10.03) & (c[:, 0] < 10.16)))]
     if _re.search(CAB, key + '/'): V = _move_cabinet(V)
     for k, b in CUTS:
         if key.endswith('/' + k) or key == k: V = subtract_box(V, b)
