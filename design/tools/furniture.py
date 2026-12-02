@@ -101,53 +101,54 @@ SETS = []; DROP = []
 def place(name, room, zf, parts):
     why = clash(parts) or ('door zone' if in_door(parts, zf) else None)
     (DROP if why else SETS).append(dict(name=name, room=room, z=zf, parts=parts, why=why))
-# office bench: desks 1.4 x 0.7 back to back with a screen, a task chair at each desk
-def bench(room, zf, x0, n, yc, sides=(-1, 1), dw=1.4, dd=0.7):
+# Layout = Studio US plan PRELIM 3 (1F p8, 2F p9 furniture, read off the plan at ~27 px/m; Surf 2 Dec 2026: "match the plan").
+# office cluster: 2 columns x n rows of desks back to back (long side along y), a task chair at the outer side of every desk, low screen on the spine
+def cluster(room, zf, cx, y0, n=4, dw=0.80, dl=1.10):
     for i in range(n):
-        cx = x0 + (i + 0.5) * dw
-        for sd in sides:
-            y0, y1 = (yc, yc + dd) if sd > 0 else (yc - dd, yc)
-            p = desk(cx - dw / 2 + 0.01, cx + dw / 2 - 0.01, y0, y1, zf)
-            p += chair(cx, yc + sd * (dd + 0.35), zf, (0, -sd))
-            place(f'workstation {room} {i + 1}{"N" if sd > 0 else "S"}', room, zf, p)
-        if len(sides) == 2: place(f'screen {room} {i + 1}', room, zf, [bx('screen', cx - dw / 2 + 0.02, cx + dw / 2 - 0.02, yc - 0.015, yc + 0.015, zf + 0.75, zf + 1.15)])
-bench('Engineering Office', F1, 1.20, 4, 8.60); bench('Engineering Office', F1, 1.20, 4, 11.30); bench('Engineering Office', F1, 1.20, 4, 14.85, sides=(-1,))
-bench('Accounting Office', F1, 20.40, 4, 8.05); bench('Accounting Office', F1, 20.40, 4, 10.80); bench('Accounting Office', F1, 20.40, 4, 13.15, sides=(-1,))
-bench('Procurement Office', F1, 4.0, 2, 15.30, sides=(1,))
-# meeting tables with chairs all round
-def meeting(room, zf, cx, cy, lx, ly, top='walnut', ends=True):
-    p = desk(cx - lx / 2, cx + lx / 2, cy - ly / 2, cy + ly / 2, zf, top=top, legs='post'); n = max(1, int(lx / 0.75))
+        yc = y0 + (i + 0.5) * dl
+        for sd in (-1, 1):
+            xa, xb = (cx, cx + dw) if sd > 0 else (cx - dw, cx)
+            p = desk(xa + 0.005, xb - 0.005, yc - dl / 2 + 0.01, yc + dl / 2 - 0.01, zf)
+            p += chair(cx + sd * (dw + 0.36), yc, zf, (-sd, 0))
+            place(f'workstation {room} x{cx:.1f} {i + 1}{"E" if sd > 0 else "W"}', room, zf, p)
+    place(f'screen {room} x{cx:.1f}', room, zf, [bx('screen', cx - 0.015, cx + 0.015, y0 + 0.03, y0 + n * dl - 0.03, zf + 0.75, zf + 1.12)])
+cluster('Engineering Office', F1, 3.10, 7.70); cluster('Engineering Office', F1, 6.00, 7.70)        # plan: 2 clusters x 8 desks
+cluster('Accounting Office', F1, 21.35, 8.05); cluster('Accounting Office', F1, 25.00, 8.05)        # plan: 2 clusters x 8 desks
+# procurement: desks along the south side (plan), chairs facing them
+for i, cx in enumerate((4.45, 5.85)):
+    place(f'workstation Procurement Office {i + 1}', 'Procurement Office', F1, desk(cx - 0.69, cx + 0.69, 15.30, 16.00, F1) + chair(cx, 16.35, F1, (0, -1)))
+# meeting tables
+def meeting(room, zf, cx, cy, lx, ly, top='walnut', sides=(-1, 1), ends=(-1, 1), n=None):
+    p = desk(cx - lx / 2, cx + lx / 2, cy - ly / 2, cy + ly / 2, zf, top=top, legs='post'); n = n or max(1, int(lx / 0.66))
     for i in range(n):
         xx = cx - lx / 2 + (i + 0.5) * lx / n
-        for sd in (-1, 1): p += chair(xx, cy + sd * (ly / 2 + 0.38), zf, (0, -sd), 'exec')
-    if ends:
-        for sd in (-1, 1): p += chair(cx + sd * (lx / 2 + 0.38), cy, zf, (-sd, 0), 'exec')
-    place(f'meeting table {room}', room, zf, p)
-meeting('Meeting R. 1F', F1, 3.95, 21.80, 4.2, 1.3)
-meeting('Meeting R. 2F', F2, 3.60, 3.55, 6.0, 1.5)
-# CEO rooms (2F): ONE desk per room (Surf 2 Dec): desk, executive chair on the glass side, 2 guest chairs; a sofa on the far side from the door
-def office(room, zf, x0, x1, y0, y1, dy, dw=1.8, dd=0.8, sofa=True, cx=None):
-    cx = cx if cx is not None else (x0 + x1) / 2 - (0.6 if sofa else 0)
-    p = desk(cx - dw / 2, cx + dw / 2, dy - dd / 2, dy + dd / 2, zf, top='walnut')
-    p += chair(cx, dy - dd / 2 - 0.42, zf, (0, 1), 'exec')
-    for sx in (-0.45, 0.45): p += chair(cx + sx, dy + dd / 2 + 0.45, zf, (0, -1), 'guest')
+        for sd in sides: p += chair(xx, cy + sd * (ly / 2 + 0.38), zf, (0, -sd), 'exec')
+    for sd in ends: p += chair(cx + sd * (lx / 2 + 0.38), cy, zf, (-sd, 0), 'exec')
+    place(f'meeting table {room} x{cx:.1f}', room, zf, p)
+meeting('Meeting R. 1F', F1, 5.00, 21.50, 4.40, 0.90, sides=(-1,), ends=(), n=5)                   # plan: table + 5 chairs on the door side
+meeting('Meeting R. 2F', F2, 1.80, 3.57, 4.00, 1.00, n=6, ends=(-1,))                               # plan: 2 tables x 12 + an end chair each
+meeting('Meeting R. 2F', F2, 6.30, 3.57, 4.00, 1.00, n=6, ends=(1,))
+# CEO rooms (2F), plan: sofa against the west wall facing east, 2 guest chairs, desk with its long side along y, executive chair east of it
+def ceo(room, x0, dl=1.80, sy=(1.45, 3.05)):
+    zf = F2; dx = x0 + 3.45
+    p = desk(dx - 0.375, dx + 0.375, 2.40 - dl / 2, 2.40 + dl / 2, zf, top='walnut')
+    p += chair(dx + 0.80, 2.40, zf, (-1, 0), 'exec')
+    for yy in (2.00, 2.80): p += chair(dx - 0.85, yy, zf, (1, 0), 'guest')
     place(f'desk {room}', room, zf, p)
-    if sofa:
-        place(f'sofa {room}', room, zf, [bx('sofa', x1 - 1.40, x1 - 0.60, y0 + 0.55, y0 + 2.55, zf, zf + 0.42), bx('sofa', x1 - 0.80, x1 - 0.60, y0 + 0.55, y0 + 2.55, zf + 0.42, zf + 0.80)])
-office('CEO R. 20 A', F2, 11.5, 17.2, 0.9, 4.6, 2.45)
-office('CEO R. 20 B', F2, 17.2, 23.0, 0.9, 4.6, 2.45)
-office('CEO R. 30', F2, 23.0, 29.2, 0.9, 6.25, 2.65, dw=2.0, cx=26.0)
-office('Manager R. 1', F1, 0.0, 3.95, 3.6, 6.25, 4.95, dw=1.4, dd=0.7, sofa=False, cx=2.05)
-office('Manager R. 2', F1, 3.95, 7.9, 3.6, 6.25, 4.95, dw=1.4, dd=0.7, sofa=False, cx=6.95)
-# common space: two long tables with chairs (build_model drawing layout)
-for k, cx in enumerate((12.6, 14.9)):
-    for j, (ya, yb) in enumerate(((16.3, 19.0), (19.3, 22.0))):
-        p = desk(cx - 0.45, cx + 0.45, ya, yb, F1, top='oak', legs='post')
-        for yy in np.arange(ya + 0.4, yb - 0.2, 0.65):
-            for sd in (-1, 1): p += chair(cx + sd * 0.80, yy, F1, (-sd, 0), 'guest')
-        place(f'long table Common Space {k + 1}{"ab"[j]}', 'Common Space', F1, p)
-# storage shelf (the pantry keeps the DAE cabinets)
-place('shelf Storage R.', 'Storage R.', F1, [bx('frame', 1.30, 3.20, 15.15, 15.60, F1, F1 + 2.0)])
+    place(f'sofa {room}', room, zf, [bx('sofa', x0 + 0.40, x0 + 1.20, sy[0], sy[1], zf, zf + 0.42), bx('sofa', x0 + 0.40, x0 + 0.60, sy[0], sy[1], zf + 0.42, zf + 0.80)])
+ceo('CEO R. 20 A', 11.50); ceo('CEO R. 20 B', 17.20); ceo('CEO R. 30', 23.15, dl=2.0, sy=(1.90, 3.60))
+# manager rooms (1F), plan: desk long side along y, executive chair on the west, 2 guest chairs on the east
+def manager(room, dx, gx):
+    p = desk(dx - 0.35, dx + 0.35, 4.65 - 0.70, 4.65 + 0.70, F1, top='walnut') + chair(dx - 0.72, 4.65, F1, (1, 0), 'exec')
+    for yy in (4.30, 5.00): p += chair(gx, yy, F1, (-1, 0), 'guest')
+    place(f'desk {room}', room, F1, p)
+manager('Manager R. 1', 1.90, 2.60); manager('Manager R. 2', 5.85, 6.60)
+# common space: two long tables (plan: 6 pairs of seats each side)
+for k, cx in enumerate((12.90, 15.15)):
+    p = desk(cx - 0.45, cx + 0.45, 16.20, 21.10, F1, top='oak', legs='post')
+    for yy in np.linspace(16.60, 20.70, 6):
+        for sd in (-1, 1): p += chair(cx + sd * 0.80, yy, F1, (-sd, 0), 'guest')
+    place(f'long table Common Space {k + 1}', 'Common Space', F1, p)
 # ------------------------------------------------------------------ output
 COL = dict(desk=[0.93, 0.93, 0.91], walnut=[0.42, 0.29, 0.20], oak=[0.78, 0.64, 0.45], frame=[0.17, 0.18, 0.20], fabric=[0.24, 0.26, 0.30],
            screen=[0.55, 0.62, 0.58], sofa=[0.55, 0.57, 0.60])
