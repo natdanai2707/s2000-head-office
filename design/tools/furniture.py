@@ -112,7 +112,7 @@ def cluster(room, zf, cx, y0, n=4, dw=0.80, dl=1.10):
             p += chair(cx + sd * (dw + 0.36), yc, zf, (-sd, 0))
             place(f'workstation {room} x{cx:.1f} {i + 1}{"E" if sd > 0 else "W"}', room, zf, p)
     place(f'screen {room} x{cx:.1f}', room, zf, [bx('screen', cx - 0.015, cx + 0.015, y0 + 0.03, y0 + n * dl - 0.03, zf + 0.75, zf + 1.12)])
-cluster('Engineering Office', F1, 3.10, 7.70); cluster('Engineering Office', F1, 6.00, 7.70)        # plan: 2 clusters x 8 desks
+cluster('Engineering Office', F1, 2.55, 8.35); cluster('Engineering Office', F1, 5.45, 8.35)        # plan: 2 clusters x 8 desks, centred in the room (Surf 2 Dec)
 cluster('Accounting Office', F1, 21.35, 8.05); cluster('Accounting Office', F1, 25.00, 8.05)        # plan: 2 clusters x 8 desks
 # procurement: desks along the south side (plan), chairs facing them
 for i, cx in enumerate((4.45, 5.85)):
@@ -125,7 +125,7 @@ def meeting(room, zf, cx, cy, lx, ly, top='walnut', sides=(-1, 1), ends=(-1, 1),
         for sd in sides: p += chair(xx, cy + sd * (ly / 2 + 0.38), zf, (0, -sd), 'exec')
     for sd in ends: p += chair(cx + sd * (lx / 2 + 0.38), cy, zf, (-sd, 0), 'exec')
     place(f'meeting table {room} x{cx:.1f}', room, zf, p)
-meeting('Meeting R. 1F', F1, 5.00, 21.50, 4.40, 0.90, sides=(-1,), ends=(), n=5)                   # plan: table + 5 chairs on the door side
+meeting('Meeting R. 1F', F1, 4.20, 21.50, 4.40, 1.00, n=5)                   # plan table, chairs all round (Surf 2 Dec)
 meeting('Meeting R. 2F', F2, 1.80, 3.57, 4.00, 1.00, n=6, ends=(-1,))                               # plan: 2 tables x 12 + an end chair each
 meeting('Meeting R. 2F', F2, 6.30, 3.57, 4.00, 1.00, n=6, ends=(1,))
 # CEO rooms (2F), plan: sofa against the west wall facing east, 2 guest chairs, desk with its long side along y, executive chair east of it

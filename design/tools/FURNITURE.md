@@ -1,29 +1,29 @@
 # Furniture layer
 
-51 sets placed, 0 dropped (clash or door zone), ~104 chairs.
+51 sets placed, 0 dropped (clash or door zone), ~111 chairs.
 
 Layout from the room plan (params.yaml) and the drawing furniture; the SketchUp furniture was stripped from the lite DAE.
 
 | set | room | result |
 |---|---|---|
-| workstation Engineering Office x3.1 1W | Engineering Office | placed |
-| workstation Engineering Office x3.1 1E | Engineering Office | placed |
-| workstation Engineering Office x3.1 2W | Engineering Office | placed |
-| workstation Engineering Office x3.1 2E | Engineering Office | placed |
-| workstation Engineering Office x3.1 3W | Engineering Office | placed |
-| workstation Engineering Office x3.1 3E | Engineering Office | placed |
-| workstation Engineering Office x3.1 4W | Engineering Office | placed |
-| workstation Engineering Office x3.1 4E | Engineering Office | placed |
-| screen Engineering Office x3.1 | Engineering Office | placed |
-| workstation Engineering Office x6.0 1W | Engineering Office | placed |
-| workstation Engineering Office x6.0 1E | Engineering Office | placed |
-| workstation Engineering Office x6.0 2W | Engineering Office | placed |
-| workstation Engineering Office x6.0 2E | Engineering Office | placed |
-| workstation Engineering Office x6.0 3W | Engineering Office | placed |
-| workstation Engineering Office x6.0 3E | Engineering Office | placed |
-| workstation Engineering Office x6.0 4W | Engineering Office | placed |
-| workstation Engineering Office x6.0 4E | Engineering Office | placed |
-| screen Engineering Office x6.0 | Engineering Office | placed |
+| workstation Engineering Office x2.5 1W | Engineering Office | placed |
+| workstation Engineering Office x2.5 1E | Engineering Office | placed |
+| workstation Engineering Office x2.5 2W | Engineering Office | placed |
+| workstation Engineering Office x2.5 2E | Engineering Office | placed |
+| workstation Engineering Office x2.5 3W | Engineering Office | placed |
+| workstation Engineering Office x2.5 3E | Engineering Office | placed |
+| workstation Engineering Office x2.5 4W | Engineering Office | placed |
+| workstation Engineering Office x2.5 4E | Engineering Office | placed |
+| screen Engineering Office x2.5 | Engineering Office | placed |
+| workstation Engineering Office x5.5 1W | Engineering Office | placed |
+| workstation Engineering Office x5.5 1E | Engineering Office | placed |
+| workstation Engineering Office x5.5 2W | Engineering Office | placed |
+| workstation Engineering Office x5.5 2E | Engineering Office | placed |
+| workstation Engineering Office x5.5 3W | Engineering Office | placed |
+| workstation Engineering Office x5.5 3E | Engineering Office | placed |
+| workstation Engineering Office x5.5 4W | Engineering Office | placed |
+| workstation Engineering Office x5.5 4E | Engineering Office | placed |
+| screen Engineering Office x5.5 | Engineering Office | placed |
 | workstation Accounting Office x21.4 1W | Accounting Office | placed |
 | workstation Accounting Office x21.4 1E | Accounting Office | placed |
 | workstation Accounting Office x21.4 2W | Accounting Office | placed |
@@ -44,7 +44,7 @@ Layout from the room plan (params.yaml) and the drawing furniture; the SketchUp 
 | screen Accounting Office x25.0 | Accounting Office | placed |
 | workstation Procurement Office 1 | Procurement Office | placed |
 | workstation Procurement Office 2 | Procurement Office | placed |
-| meeting table Meeting R. 1F x5.0 | Meeting R. 1F | placed |
+| meeting table Meeting R. 1F x4.2 | Meeting R. 1F | placed |
 | meeting table Meeting R. 2F x1.8 | Meeting R. 2F | placed |
 | meeting table Meeting R. 2F x6.3 | Meeting R. 2F | placed |
 | desk CEO R. 20 A | CEO R. 20 A | placed |
