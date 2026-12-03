@@ -7,6 +7,7 @@ npx esbuild app.src.js --bundle --minify --format=iife --outfile=../../model/app
 sed "s/__VER__/$VER/g" index.html > ../../model/index.html
 echo "viewer built, version $VER"
 python3 ../tools/walk_openings.py
+python3 ../tools/plan_labels.py
 npx esbuild walk.src.js --bundle --minify --format=iife --outfile=../../walk.js --log-level=warning
 sed "s/__VER__/$VER/g" walk.html > ../../index.html
 echo "walk built, version $VER"

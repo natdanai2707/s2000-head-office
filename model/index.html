@@ -6,6 +6,8 @@ html,body{margin:0;height:100%;background:#cfdbe6;overflow:hidden;font-family:sy
 .panel{position:fixed;display:flex;flex-wrap:wrap;gap:4px;z-index:2}
 #title{top:10px;left:10px;font-weight:600;font-size:14px;background:rgba(14,24,44,.85);padding:6px 10px}
 #views{top:44px;left:10px;right:10px}
+button[data-plan]{background:rgba(196,92,14,.92);border-color:#e5731a}
+button[data-plan].on{background:#f2f0ea;color:#0e182c}
 #layers{left:10px;right:10px;bottom:52px}
 #cutbox{left:10px;right:10px;bottom:10px;align-items:center;background:rgba(14,24,44,.8);padding:6px 10px;font-size:13px}
 #cutbox input{flex:1}
@@ -18,11 +20,11 @@ button.on{background:#f2f0ea;color:#0e182c;border-color:#f2f0ea}
 #status{position:fixed;inset:0;display:grid;place-items:center;font-size:14px;color:#333;pointer-events:none}
 </style></head><body>
 <div id="app"></div>
-<div id="title" class="panel">S-2000 HEAD OFFICE · โมเดล 3D · PRELIM 3 · 2612030628</div>
+<div id="title" class="panel">S-2000 HEAD OFFICE · โมเดล 3D · PRELIM 3 · 2612030804</div>
 <div id="views" class="panel"></div>
 <div id="layers" class="panel"></div>
 <div id="info" class="panel"></div>
 <div id="cutbox" class="panel"><button id="cut1">ชั้น 1</button><button id="cut2">ชั้น 2</button>ตัดระดับ <input id="cut" type="range" min="0.5" max="10" step=".05" value="10"> <span id="cutv">ไม่ตัด</span><button id="measure">วัดระยะ</button></div>
 <div id="status">กำลังโหลดโมเดล…</div>
-<script>window.S2K_VERSION='2612030628'</script>
-<script src="app.js?v=2612030628"></script></body></html>
+<script>window.S2K_VERSION='2612030804'</script>
+<script src="app.js?v=2612030804"></script></body></html>

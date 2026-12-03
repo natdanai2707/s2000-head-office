@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture, perforatedSteel, chainLink } from './steel_build.js';
+import { labelLayer, machineItems } from './labels.js';
 
 const V = window.S2K_VERSION || 'dev';
 const qs = new URLSearchParams(location.search);
@@ -43,6 +44,10 @@ scene.background = new THREE.Color(0xbcd3ea);
 const cam = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.3, 2000);   // near 0.3: depth precision (no flicker)
 const ctl = new OrbitControls(cam, renderer.domElement);
 ctl.enableDamping = true;
+// floor plans: orthographic top view, local +y (to the factory) up the screen
+const ocam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400); ocam.up.set(0, 0, -1);
+const octl = new OrbitControls(ocam, renderer.domElement); octl.enableRotate = false; octl.screenSpacePanning = true; octl.enabled = false;
+let ACTIVE = cam, PLAN = null, LBL = null, LAB = null;
 scene.add(new THREE.HemisphereLight(0xeef4ff, 0xa09a90, 2.0));
 scene.add(new THREE.AmbientLight(0xffffff, 0.6));
 // sun: afternoon, from the west (+y local = factory side), high (Hat Yai ~7 N)
@@ -141,11 +146,12 @@ function setView(k) {
   cam.position.copy(T(...v.pos)); ctl.target.copy(T(...v.tgt)); ctl.update();
 }
 
-load().then(({ meta, faceObj, groups }) => {
+load().then(async ({ meta, faceObj, groups }) => {
+  const info = ui('info');
   // views
   const vbox = ui('views');
   for (const [k, v] of Object.entries(VIEWS)) {
-    const b = document.createElement('button'); b.textContent = v.th; b.onclick = () => setView(k); vbox.appendChild(b);
+    const b = document.createElement('button'); b.textContent = v.th; b.onclick = () => { exitPlan(); setView(k); }; vbox.appendChild(b);
   }
   // layers
   const lbox = ui('layers');
@@ -200,15 +206,51 @@ load().then(({ meta, faceObj, groups }) => {
   ui('cut1').onclick = () => { cut.value = 2.6; setCut(2.6); };
   ui('cut2').onclick = () => { cut.value = 5.6; setCut(5.6); };
   if (qs.has('cut')) { cut.value = qs.get('cut'); setCut(+qs.get('cut')); }
+  // ---- floor plans (model/labels.json from design/tools/plan_labels.py) + machine labels
+  LBL = labelLayer();
+  LAB = await fetch(`labels.json?v=${V}`).then(r => r.json()).catch(() => null);
+  const pbox = ui('views'); const pfirst = pbox.firstChild; const PB = {};
+  const mLabels3D = () => LBL.set(LAB && !hidden.has('machine') ? machineItems(LAB, 45) : []);
+  const fitPlan = () => {
+    // fit w x h into the screen between the top buttons and the bottom bars; the plan centre sits in the middle of that band
+    const p = LAB.plans[PLAN], W = innerWidth, H = innerHeight, top = ui('views').getBoundingClientRect().bottom + 8, bot = H - ui('layers').getBoundingClientRect().top + 8;
+    const s = Math.max(p.w / W, p.h / Math.max(120, H - top - bot)), dy = (top - bot) / 2 * s;
+    Object.assign(ocam, { left: -W / 2 * s, right: W / 2 * s, top: H / 2 * s + dy, bottom: -H / 2 * s + dy }); ocam.updateProjectionMatrix();
+  };
+  window.S2K_PLAN = (k) => {
+    const p = LAB.plans[k]; PLAN = k; ACTIVE = ocam; ctl.enabled = false; octl.enabled = true; ocam.zoom = 1; fitPlan();
+    ocam.position.copy(T(p.c[0], p.c[1], 80)); octl.target.copy(T(p.c[0], p.c[1], 0)); ocam.lookAt(octl.target); octl.update();
+    cut.value = p.cut; setCut(p.cut); sun.castShadow = false;
+    for (const [q, b] of Object.entries(PB)) b.className = q === k ? 'on' : '';
+    if (p.fl === 'F') {
+      if (hidden.has('machine')) LB.machine(true);
+      LBL.set(machineItems(LAB));
+      info.innerHTML = '<b>เครื่องจักรในโรงงาน</b> (แปลน BP.01-12-69)<br>' + LAB.legend.map(l => `<b style="color:#e5731a">${l.no}</b> ${l.n} × ${l.q}`).join('<br>') + `<br>รวม ${LAB.legend.reduce((a, l) => a + l.q, 0)} เครื่อง · เครน 5 ตัน 4 ตัว (ไม่ได้ทำโมเดล)`;
+    } else {
+      LBL.set(LAB.rooms.filter(r => r.fl === p.fl).map(r => ({ x: r.x, y: r.y, z: r.z, cls: 'room', html: `${r.n}${r.a ? `<small>${r.a} ตร.ม.</small>` : ''}` })));
+      info.innerHTML = `<b>${p.th}</b><br>ตัดระดับ +${p.cut.toFixed(2)} · ลากเพื่อเลื่อน · scroll/pinch ซูม`;
+    }
+  };
+  function exitPlan() {
+    if (!PLAN) return; PLAN = null; ACTIVE = cam; ctl.enabled = true; octl.enabled = false; sun.castShadow = true;
+    cut.value = 10; setCut(10); info.innerHTML = ''; for (const b of Object.values(PB)) b.className = ''; mLabels3D();
+  }
+  window.S2K_EXIT_PLAN = exitPlan;
+  if (LAB) {
+    for (const [k, p] of Object.entries(LAB.plans)) { const b = document.createElement('button'); b.textContent = p.th; b.onclick = () => window.S2K_PLAN(k); b.dataset.plan = 1; pbox.insertBefore(b, pfirst); PB[k] = b; }
+    const b3 = document.createElement('button'); b3.textContent = '3D'; b3.onclick = exitPlan; b3.dataset.plan = 1; pbox.insertBefore(b3, pfirst);
+    mLabels3D(); if (LB.machine) { const o = LB.machine; LB.machine = (show) => { o(show); if (!PLAN) mLabels3D(); }; ui('layers').querySelectorAll('button').forEach(b => { if (b.textContent === TYPE_TH.machine) b.onclick = () => LB.machine(hidden.has('machine')); }); }
+    addEventListener('resize', () => { if (PLAN) fitPlan(); });
+  }
   // pick + measure
-  const info = ui('info'); info.onclick = () => { info.innerHTML = ''; }; const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
+  info.onclick = () => { info.innerHTML = ''; }; const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
   let measuring = false, pts = [], mline = null;
   ui('measure').onclick = (e) => { measuring = !measuring; e.target.className = measuring ? 'on' : ''; pts = []; if (mline) scene.remove(mline); info.textContent = measuring ? 'คลิกจุดที่ 1' : ''; };
   let down = null;
   renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
   renderer.domElement.addEventListener('pointerup', e => {
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
-    ndc.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ndc, cam);
+    ndc.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ndc, ACTIVE);
     const hits = ray.intersectObjects(scene.children.filter(o => (o.isMesh || o.isGroup) && o.visible), true).filter(h => h.point.y <= clip.constant + 1e-3);
     if (!hits.length) return;
     const visHits = hits.filter(x => { let o = x.object; while (o) { if (!o.visible) return false; o = o.parent; } return true; });
@@ -236,10 +278,11 @@ load().then(({ meta, faceObj, groups }) => {
       `จุด x ${loc[0].toFixed(2)} y ${loc[1].toFixed(2)} z ${loc[2].toFixed(2)}${extra ? '<br>' + extra : ''}`;
   });
   setView(qs.get('view') || 'p11');
+  if (qs.has('plan') && LAB) window.S2K_PLAN(qs.get('plan'));
   if (qs.has('cam')) { const c = qs.get('cam').split(',').map(Number); cam.position.copy(T(c[0], c[1], c[2])); ctl.target.copy(T(c[3], c[4], c[5])); ctl.update(); }
   if (SHOT) document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
   window.S2K_READY = true;
 });
 
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
-renderer.setAnimationLoop(() => { ctl.update(); renderer.render(scene, cam); });
+renderer.setAnimationLoop(() => { (ACTIVE === cam ? ctl : octl).update(); renderer.render(scene, ACTIVE); if (LBL) LBL.update(ACTIVE); });

@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture, perforatedSteel, chainLink } from './steel_build.js';
+import { labelLayer, machineItems } from './labels.js';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
@@ -171,7 +172,7 @@ cv.addEventListener('touchend', e => { for (const t of e.changedTouches) {
 export const SPOTS = {   // [x, y, yaw deg (0 = toward the factory / +y), label, floor level]
   start: [13.0, -6.5, 0, 'หน้าบันไดวน', 0], entrance: [13.6, 2.2, 0, 'ทางเข้าหลัก', 0.15], common: [13.6, 15.0, 180, 'กลางโถง', 0.6],
   f2: [10.75, 3.0, 0, 'ชานชั้น 2', 3.7], ceo: [26.0, 4.5, 180, 'CEO 30', 3.7], meeting: [4.0, 3.5, 90, 'ห้องประชุม 2F', 3.7],
-  eng: [4.0, 10.0, 0, 'Engineering', 0.6], factory: [13.6, 28.0, 180, 'ฝั่งโรงงาน', 0],
+  eng: [4.0, 10.0, 0, 'Engineering', 0.6], factory: [13.6, 28.0, 180, 'ฝั่งโรงงาน', 0], fab: [6.0, 47.5, 0, 'ในโรงงาน', 0.1],
 };
 const clock = new THREE.Clock(); let camY = null;
 load().then(() => {
@@ -179,6 +180,8 @@ load().then(() => {
   const box = document.getElementById('spots');
   for (const [k, v] of Object.entries(SPOTS)) { const b = document.createElement('button'); b.textContent = v[3]; b.onclick = () => teleport(v[0], v[1], v[2], v[4]); box.appendChild(b); }
   if (qs.has('shot')) document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+  const LBL = labelLayer();
+  fetch(`${BASE}labels.json?v=${V}`).then(r => r.json()).then(d => LBL.set(machineItems(d, 28))).catch(() => {});
   window.S2K_READY = true;
   renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), 0.05);
@@ -190,7 +193,7 @@ load().then(() => {
     if (camY === null || Math.abs(P.y - camY) > 1.2) camY = P.y; else camY += (P.y - camY) * Math.min(1, dt * 6);
     cam.position.set(P.x, camY + EYE, P.z); cam.rotation.set(pitch, yaw, 0);
     const l = T2L(P); document.getElementById('pos').textContent = `x ${l[0].toFixed(1)}  y ${l[1].toFixed(1)}  ระดับ +${l[2].toFixed(2)}`;
-    renderer.render(scene, cam);
+    renderer.render(scene, cam); LBL.update(cam);
   });
 });
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });

@@ -114,7 +114,7 @@ def extra():
     out.append(('arch/booster_pump', 'Concrete_Reflective_A01_2m', np.array(_box(24.4, 25.8, 23.1, 24.1, zb, zb + 0.15))))
     out.append(('arch/booster_pump', pump, np.array(_box(24.55, 25.65, 23.25, 23.95, zb + 0.15, zb + 0.75))))
     out.append(('arch/booster_pump', st, np.array(_cyl(25.1, 23.6, 0.20, zb + 0.75, zb + 1.35, 16))))
-    out += water_yard_fence() + factory_machines()
+    out += water_yard_fence() + factory_machines() + factory_mid_columns()
     return out
 
 # ---------------- (e) water tank yard: steel frame + chain-link mesh on the 3 open sides (x 17.30-27.30, y 22.60-24.60), gate 1.0 m on the north side
@@ -181,8 +181,8 @@ MACHINES = [
     (15, 'pipe roller 3', 360.99, 657.00, 1.20, 1.00, 1.30, 'blue'),
     (15, 'pipe roller 2', 363.99, 657.00, 1.20, 1.00, 1.30, 'blue'),
     (15, 'pipe roller 1', 367.59, 657.00, 1.20, 1.00, 1.30, 'blue'),
-    (16, 'air compressor 1', 311.80, 642.26, 1.20, 0.60, 1.10, 'blue'),
-    (16, 'air compressor 2', 356.80, 642.26, 1.20, 0.60, 1.10, 'blue'),
+    (16, 'air compressor 1', 311.80, 642.15, 1.20, 0.55, 1.10, 'blue'),                  # beside the grid-B column (DWG outline 0.89 x 0.32)
+    (16, 'air compressor 2', 356.80, 642.15, 1.20, 0.55, 1.10, 'blue'),
 ] + [(17, f'welding machine {i * 5 + j + 1}', x + (j - 2) * 0.80, 641.00, 0.50, 0.70, 0.80, 'yellow')
      for i, x in enumerate((319.32, 334.32, 349.32, 364.32)) for j in range(5)]          # 20 welders, 5 at each of the 4 stations
 def factory_machines():
@@ -200,4 +200,20 @@ def factory_machines():
             out.append((key, MC['blue'], np.array(_box(x - sx / 2 + 0.3, x + sx / 2 - 2.3, y - 0.15, y + 0.15, FZ + 1.00, FZ + 1.25))))
         else:
             out.append((key, MC[col], np.array(_box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, FZ, FZ + h))))
+    return out
+
+# ---------------- (g) factory middle row of columns on grid B (y 53.60) at every grid line, same section and height as the existing
+# grid-B columns at grids 1, 11, 13 (instance_2435/2472/2436: 300 x 300, +0.11 .. +9.87). DWG shows a column at every grid on B.
+TH = {1: 'เครื่องตัด LASER', 2: 'เครื่องตัด HACO', 3: 'เครื่องพับ', 4: 'เครื่องตัด CNC แก๊ส 2', 5: 'เครื่องตัด CNC แก๊ส 1', 6: 'เครื่องม้วนแผ่นเหล็ก/สแตนเลส',
+      7: 'เครื่องกลึง', 8: 'เครื่องพับ 8 ฟุต', 9: 'สว่านเจาะแขนเรเดียล', 10: 'เครื่องตัด/ปั๊มรูเอนกประสงค์', 11: 'เครื่องเลื่อยสายพาน', 12: 'สว่านแท่น',
+      13: 'เครื่อง Milling', 14: 'เครื่องไส', 15: 'เครื่องม้วนแป๊ป', 16: 'เครื่องปั๊มลม', 17: 'ตู้เชื่อม'}
+def factory_mid_columns():
+    out = []; y = 53.60; z0, z1 = 0.114, 9.874; b, tf, tw = 0.15, 0.015, 0.010
+    for g in range(1, 13):
+        if g in (10,): continue                                              # grid 11 (index 10) already has one
+        x = -28.35 + 7.5 * g
+        if g == 12: continue                                                 # grid 13 = gable column, already there
+        H = _box(x - b, x + b, y - b, y - b + tf, z0, z1) + _box(x - b, x + b, y + b - tf, y + b, z0, z1) + _box(x - tw / 2, x + tw / 2, y - b + tf, y + b - tf, z0, z1)
+        H += _box(x - 0.25, x + 0.25, y - 0.25, y + 0.25, z0 - 0.02, z0 + 0.0)          # base plate
+        out.append((f'factory/instance_2434_gridB_col_{g + 1}', '__Color_M07_4', np.array(H)))
     return out

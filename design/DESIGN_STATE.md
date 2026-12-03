@@ -176,6 +176,9 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 - Water tank yard (x 17.30-27.30, y 22.60-24.60): steel frame (posts □50 @ ≤2.5 m, 3 rails □40, building steel colour) + galvanised chain-link mesh, height 2.40 [ASSUMED], on the 3 open sides. Gate 1.0 x 2.1 m on the factory side (x 25.60-26.60), classed as a door so walk mode passes it. `arch_changes.water_yard_fence()`; viewers cut 50 mm diamonds into `chain_link_mesh` (`steel_build.js chainLink`).
 - Factory machinery from the DWG `S2000…_BP.01-12-69.dwg` (sheet แปลนพื้นชั้นที่1, metres, grid 1-13 @7.5 x A-C @20): 17 machine types, 49 units incl. 20 welders. DWG → model: x − 325.14, y − 589.06, no rotation. Sizes from the DWG outlines where drawn, else typical [ASSUMED]. `arch_changes.MACHINES` / `factory_machines()`; layer "เครื่องจักร" (type `machine`).
 - The existing factory (instance_2434) now has its own layer "โรงงานเดิม" (type `factory`; was mis-keyed to instance_944). Hide it to see the machines.
+- Factory grid B (y 53.60): a column at every grid line, like the side rows (H 300x300, +0.11..+9.87, base plate); 10 added to the existing 3 (`arch_changes.factory_mid_columns`). Compressors moved 0.11 m off the new columns, as in the DWG.
+- Machine labels (number + Thai name) in /model/ (within 45 m) and walk mode (within 28 m), walk spot "ในโรงงาน". `design/tools/plan_labels.py` -> `model/labels.json` (run by bundle.sh).
+- /model/ floor-plan buttons: แปลนออฟฟิศ ชั้น 1 (cut +2.00), ชั้น 2 (cut +5.20) with room names + areas, แปลนโรงงาน (cut +3.20) with machine labels and the machine list; orthographic top view, pan/zoom; "3D" returns. URL `?plan=office1|office2|factory`.
 - 4 overhead cranes 5 t (CRANE 5 TONS 1-4 in the DWG) not modelled.
 - BOQ: fence 13.9 m + gate added in section 4 (rates [ASSUMED], no installed price found online). Cost budget 12,521,427 incl. VAT (14,492 /m² on 864).
 
