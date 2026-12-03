@@ -1,10 +1,11 @@
 # Old DAE frames hidden by the BIM layer
 
-159 hidden, 57 steel-coloured objects kept (architecture).
+159 hidden, 58 steel-coloured objects kept (architecture).
 
 | object | PCA box (m) | z | decision |
 |---|---|---|---|
-| group_426/group_430/group_431 | [0.02, 0.15, 1.5] | 3.52..3.67 | spiral stair (the BIM spiral is the same mesh) |
+| arch/water_yard_fence | [2.35, 2.58, 10.11] | 0.00..2.54 | architecture (wall / slab / louver / fascia / sheet): kept |
+| group_426/group_430/group_431 | [0.01, 0.15, 1.5] | 3.52..3.67 | spiral stair (the BIM spiral is the same mesh) |
 | group_426/group_430/group_432 | [0.13, 0.29, 0.44] | 0.39..0.69 | spiral stair (the BIM spiral is the same mesh) |
 | group_426/group_430/instance_1669 | [0.51, 1.68, 1.74] | 0.69..2.34 | spiral stair (the BIM spiral is the same mesh) |
 | group_426/group_430/instance_1670 | [0.51, 1.68, 1.74] | 1.04..2.69 | spiral stair (the BIM spiral is the same mesh) |
@@ -106,7 +107,7 @@
 | group_551/group_556/instance_1785 | [0.04, 0.27, 7.52] | 4.46..4.70 | architecture (wall / slab / louver / fascia / sheet): kept |
 | group_551/group_556/instance_1786 | [0.04, 0.27, 7.52] | 5.03..5.27 | architecture (wall / slab / louver / fascia / sheet): kept |
 | group_551/group_556/instance_1787 | [0.04, 0.27, 7.52] | 6.74..6.98 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_551/group_558 | [0.13, 0.14, 2.6] | 4.19..6.79 | old clerestory end post |
+| group_551/group_558 | [0.1, 0.12, 2.6] | 4.19..6.79 | old clerestory end post |
 | group_551/group_559 | [0.1, 0.11, 2.6] | 4.19..6.79 | old clerestory end post |
 | group_551/group_560/instance_1788 | [0.11, 4.0, 26.98] | 7.14..7.58 | roof sheet + old purlins: narrow faces only |
 | group_551/group_560/instance_1789 | [0.11, 2.27, 6.08] | 7.29..7.58 | roof sheet + old purlins: narrow faces only |
@@ -131,7 +132,7 @@
 | group_551/group_560/instance_1808 | [0.4, 0.43, 27.12] | 6.79..7.18 | old purlin |
 | group_551/group_560/instance_1809 | [0.03, 0.06, 26.98] | 7.10..7.15 | old purlin |
 | group_551/group_560/instance_1810 | [0.03, 0.06, 26.98] | 7.11..7.16 | old purlin |
-| group_551/group_561 | [0.12, 0.62, 7.32] | 6.99..7.58 | architecture (wall / slab / louver / fascia / sheet): kept |
+| group_551/group_561 | [0.11, 0.62, 7.32] | 6.99..7.58 | architecture (wall / slab / louver / fascia / sheet): kept |
 | group_551/instance_1828/Component_1586 | [0.1, 0.15, 2.91] | 4.19..7.11 | measured as a BIM member |
 | group_551/instance_1829/Component_1587 | [0.1, 0.15, 2.92] | 4.19..7.11 | measured as a BIM member |
 | group_551/instance_1830/Component_1588 | [0.1, 0.15, 2.91] | 4.19..7.11 | measured as a BIM member |

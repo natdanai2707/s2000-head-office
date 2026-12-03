@@ -106,7 +106,8 @@ def classify_obj(key, parts):
     h = ext[2]; a, b = sorted(ext[:2])
     repeated = DEFCOUNT.get(key.split('/')[-1], 0) >= 8          # rows of identical units are cabinets, not doors
     if 1.9 < h < 2.7 and a < 0.45 and 0.6 < b < 2.0 and mn[2] > 0.0 and not repeated: return 'door', mn, mx
-    if 'instance_944' in key: return 'factory', mn, mx
+    if 'instance_2434' in key: return 'factory', mn, mx                 # the existing factory shell (its own layer)
+    if key.startswith('factory_machines/'): return 'machine', mn, mx     # machinery from the factory layout DWG
     return None, mn, mx
 
 def tri_type(V, mid, objtype, key):
@@ -114,9 +115,9 @@ def tri_type(V, mid, objtype, key):
     name = MINFO.get(mid, {}).get('name', '')
     glass = MINFO.get(mid, {}).get('alpha', 1) < 0.5
     out = np.empty(len(V), object)
-    if objtype in ('door', 'factory'):
+    if objtype in ('door', 'factory', 'machine'):
         out[:] = objtype
-        if objtype == 'factory': out[nz > 0.7] = 'slab'
+        if objtype == 'factory': out[(nz > 0.7) & (V[:, :, 2].max(1) < 1.0)] = 'slab'      # floor only; the roof hides with the shell
         return out
     if glass:
         out[:] = 'glass'; return out

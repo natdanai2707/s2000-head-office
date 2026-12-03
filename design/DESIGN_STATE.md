@@ -172,6 +172,13 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 - Room areas: 12 rooms differ > 5% from the architect's table (scaled plan vs table numbers, e.g. Accounting 62.8 vs 70, Document 4.0 vs 7). Model follows the drawn plan.
 - Comparison renders: `design/compare/compare_p11..p24.jpg`.
 
+## Rev H (2026-12-03): water tank yard fence + factory machinery
+- Water tank yard (x 17.30-27.30, y 22.60-24.60): steel frame (posts □50 @ ≤2.5 m, 3 rails □40, building steel colour) + galvanised chain-link mesh, height 2.40 [ASSUMED], on the 3 open sides. Gate 1.0 x 2.1 m on the factory side (x 25.60-26.60), classed as a door so walk mode passes it. `arch_changes.water_yard_fence()`; viewers cut 50 mm diamonds into `chain_link_mesh` (`steel_build.js chainLink`).
+- Factory machinery from the DWG `S2000…_BP.01-12-69.dwg` (sheet แปลนพื้นชั้นที่1, metres, grid 1-13 @7.5 x A-C @20): 17 machine types, 49 units incl. 20 welders. DWG → model: x − 325.14, y − 589.06, no rotation. Sizes from the DWG outlines where drawn, else typical [ASSUMED]. `arch_changes.MACHINES` / `factory_machines()`; layer "เครื่องจักร" (type `machine`).
+- The existing factory (instance_2434) now has its own layer "โรงงานเดิม" (type `factory`; was mis-keyed to instance_944). Hide it to see the machines.
+- 4 overhead cranes 5 t (CRANE 5 TONS 1-4 in the DWG) not modelled.
+- BOQ: fence 13.9 m + gate added in section 4 (rates [ASSUMED], no installed price found online). Cost budget 12,521,427 incl. VAT (14,492 /m² on 864).
+
 ## Known gaps for later phases
 - Mesh screen around the main stair (p24) not modelled. Bar end wall sign plates are plain white panels, no logo.
 - Viewer lighting: NeutralToneMapping exposure 1.2, hemisphere 2.0, ambient 0.6, sun from the factory side. Phase 2 lightmap should match the PDF brightness.

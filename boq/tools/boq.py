@@ -82,7 +82,7 @@ wet = sum(area(r) for nm, r in list(R1.items()) + list(R2.items()) if r[5] == 't
 aircon = sum(area(r) for nm, r in list(R1.items()) + list(R2.items()) if r[5] in ('terrazzo', 'carpet') and not nm.startswith(('Corridor', 'Storage', 'Landing')))
 gfa = room1 + area(R1['Common Space']) + area(R1['Water System']) + room2
 doors = P['doors_1f'] + P['doors_2f']; n_glass_door = sum(1 for d in doors if d[5].startswith('glass')); n_wood = len(doors) - n_glass_door
-n_dae_doors = sum(1 for o in O['objects'] if o['type'] == 'door'); n_ext_doors = max(0, n_dae_doors - len(doors))
+n_dae_doors = sum(1 for o in O['objects'] if o['type'] == 'door' and not o['name'].startswith('arch/water_yard')); n_ext_doors = max(0, n_dae_doors - len(doors))   # the yard gate is priced in the fence line
 fp = P['footprint']; LW, RW = fp['left_wing'], fp['right_wing']; WA = fp['water']
 wing_roof = (LW['x1'] - LW['x0']) * (LW['y1'] - LW['y0']) + (RW['x1'] - RW['x0']) * (RW['y1'] - RW['y0']) + (WA['x1'] - WA['x0']) * (WA['y1'] - WA['y0'])
 slab_on_grade = room1 + area(R1['Common Space']) + area(R1['Water System'])
@@ -197,6 +197,8 @@ add(C4, s, 'ทางเท้า ลานหน้าอาคาร ขั้
 add(C4, s, 'ราวกันตกเหล็ก โถงชั้น 2 + บันไดวน (บันไดหลักไม่มีราว rev G)', 30, 'm', 2500, 400, A, A, A)
 add(C4, s, 'ป้ายตัวอักษร S 2000 (5 ตัว สูง 1.6 ม.) + ป้ายผนังท้าย', 1, 'Job.', 150000, 30000, 'params letters', A, A)
 add(C4, s, 'จัดสวนภายในอาคาร: ดินปลูก ต้นไม้ กระบะต้นไม้โถงกลาง 1.4x5.2 ม. (ภายนอกไม่ทำ)', 1, 'Job.', 25000, 5000, A, A, A)
+add(C4, s, 'รั้วลานถังน้ำ: โครงเหล็ก □50/□40 ทาสี + ตาข่ายถักชุบกัลวาไนซ์ สูง 2.40 ม.', 13.9, 'm', 600, 250, 'DAE arch/water_yard_fence: ด้านหลัง 10.0 - ประตู 1.1 + ข้าง 2.0 x 2', '[ASSUMED] เหล็กกล่อง ~9.5 กก./ม. x 35 + ตาข่ายถัก 2.4 ตร.ม. x 90 (HomePro ตาข่ายทอ 2x10 ม.)', '[ASSUMED]')
+add(C4, s, 'ประตูรั้วลานถังน้ำ บานเดี่ยว 1.0 x 2.1 ม. โครงเหล็ก + ตาข่ายถัก พร้อมบานพับ กลอน', 1, 'set', 4500, 1500, 'DAE arch/water_yard_gate', '[ASSUMED]', '[ASSUMED]')
 # ---- 5 electrical (no MEP design yet: allowances per m2 GFA)
 s = '5.1 ไฟฟ้ากำลังและแสงสว่าง'
 add(C5, s, 'ระบบไฟฟ้า แสงสว่าง เต้ารับ ตู้ MDB/DB สายเมน (ไม่รวมหม้อแปลง)', gfa, 'm2', 750, 350, 'GFA', A + ' ยังไม่มีแบบระบบ', A)

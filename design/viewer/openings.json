@@ -428,5 +428,15 @@
   "z1": 2.744,
   "room": "65/instance_2088/Component_427",
   "fl": "DAE"
+ },
+ {
+  "ax": "y",
+  "c": 24.6,
+  "a": 25.64,
+  "b": 26.56,
+  "z0": -0.55,
+  "z1": 2.35,
+  "room": "arch/water_yard_gate",
+  "fl": "DAE"
  }
 ]

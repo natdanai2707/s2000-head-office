@@ -7,7 +7,7 @@ import OPENINGS from './openings.json';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
-import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture, perforatedSteel } from './steel_build.js';
+import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture, perforatedSteel, chainLink } from './steel_build.js';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
@@ -16,7 +16,7 @@ const qs = new URLSearchParams(location.search);
 const BASE = 'model/';
 const EYE = 1.60, RADIUS = 0.28, STEP = 0.65, SPEED = 2.6, RUN = 5.5;   // STEP 0.65: the SketchUp model has no step at the exterior doors (0.44-0.59 drop)
 const WALK = new Set(['slab', 'stair', 'site', 'parking']);
-const BLOCK = new Set(['wall', 'steel', 'glass', 'window', 'guard', 'structure_rc', 'steel_placeholder', 'furniture', 'sanitary', 'fence', 'factory', 'tree']);
+const BLOCK = new Set(['wall', 'steel', 'glass', 'window', 'guard', 'structure_rc', 'steel_placeholder', 'furniture', 'sanitary', 'fence', 'factory', 'machine', 'tree']);
 const L2T = (x, y, z) => new THREE.Vector3(x, z, -y);          // local -> three
 const T2L = (v) => [v.x, -v.z, v.y];
 
@@ -62,7 +62,7 @@ async function load() {
       transparent: glass || mesh, opacity: glass ? 0.3 : mesh ? 0.55 : 1, depthWrite: !(glass || mesh), side: geo.doublesided ? THREE.FrontSide : THREE.DoubleSide,
       emissive: m.emit ? new THREE.Color(...m.color).multiplyScalar(m.emit) : new THREE.Color(0) });
   }
-  for (const k of Object.keys(mats)) if (k.startsWith('Metal_Pattern_F')) expandedMesh(mats[k]); else if (k.startsWith('Metal_Pattern_B')) perforatedSteel(mats[k]);   // see-through expanded metal
+  for (const k of Object.keys(mats)) if (k.startsWith('Metal_Pattern_F')) expandedMesh(mats[k]); else if (k.startsWith('Metal_Pattern_B')) perforatedSteel(mats[k]); else if (k.startsWith('chain_link_mesh')) chainLink(mats[k]);   // see-through expanded metal
   const wg = [], bg = [], sg = [];
   geo.chunks.forEach((ch, ci) => {
     const q = new Uint16Array(bin, ch.p, ch.n * 3); const pos = new Float32Array(ch.n * 3);

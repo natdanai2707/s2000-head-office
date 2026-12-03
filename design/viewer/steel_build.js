@@ -84,6 +84,21 @@ export function expandedMesh(mat) {
   };
   mat.customProgramCacheKey = () => 'expanded-mesh'; return mat;
 }
+/** Chain-link fence mesh (water tank yard): galvanised wire, 50 mm diamonds cut in the fragment shader from world coordinates. */
+export function chainLink(mat) {
+  mat.color = new THREE.Color(0x9ca2a8); mat.metalness = 0.5; mat.roughness = 0.45; mat.side = THREE.DoubleSide; mat.transparent = false;
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;')
+      .replace('void main() {', `void main() {
+  vec3 an = abs(vWN); vec2 uv = an.x > an.z ? (an.x > an.y ? vWP.zy : vWP.xz) : (an.z > an.y ? vWP.xy : vWP.xz);
+  vec2 q = vec2(uv.x + uv.y, uv.x - uv.y) / 0.0707;
+  vec2 f = abs(fract(q) - 0.5);
+  if (min(f.x, f.y) > 0.07) discard;`);
+  };
+  mat.customProgramCacheKey = () => 'chain-link'; return mat;
+}
 /** Furniture (design/tools/furniture.py -> model/furniture.json): boxes merged into one mesh per material. Returns a Group;
  *  each mesh carries userData.furn = {sets} for picking, and the merged non-indexed geometry doubles as walk collision. */
 export function buildFurniture(d, matOpts = {}) {

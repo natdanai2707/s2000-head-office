@@ -1,7 +1,7 @@
 // S-2000 Head Office 3D viewer (orbit, level cut, layers, measure, metadata). Source of model/app.js (esbuild).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture, perforatedSteel } from './steel_build.js';
+import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture, perforatedSteel, chainLink } from './steel_build.js';
 
 const V = window.S2K_VERSION || 'dev';
 const qs = new URLSearchParams(location.search);
@@ -9,7 +9,7 @@ const SHOT = qs.has('shot');
 const T = (x, y, z) => new THREE.Vector3(x, z, -y);           // local (x along road, y to factory, z up) -> three
 
 const TYPE_TH = {
-  site: 'พื้นที่', tree: 'ต้นไม้', fence: 'รั้ว', factory: 'โรงงานเดิม', parking: 'ที่จอด', slab: 'พื้น', wall: 'ผนัง', glass: 'กระจก', window: 'หน้าต่าง', door: 'ประตู',
+  site: 'พื้นที่', tree: 'ต้นไม้', fence: 'รั้ว', factory: 'โรงงานเดิม', machine: 'เครื่องจักร', parking: 'ที่จอด', slab: 'พื้น', wall: 'ผนัง', glass: 'กระจก', window: 'หน้าต่าง', door: 'ประตู',
   stair: 'บันได', guard: 'ราวกันตก', roof: 'หลังคา', ceiling: 'ฝ้า', steel_placeholder: 'เหล็ก (ชั่วคราว)', steel: 'โครงเหล็ก', structure_rc: 'เสา/ผนัง ค.ส.ล.',
   furniture: 'เฟอร์นิเจอร์', sanitary: 'สุขภัณฑ์', sign: 'ป้าย S 2000'
 };
@@ -71,7 +71,7 @@ async function load() {
       emissive: m.emit ? new THREE.Color(...m.color).multiplyScalar(m.emit) : new THREE.Color(0),
     });
   }
-  for (const k of Object.keys(mats)) if (k.startsWith('Metal_Pattern_F')) expandedMesh(mats[k]); else if (k.startsWith('Metal_Pattern_B')) perforatedSteel(mats[k]);   // see-through expanded metal
+  for (const k of Object.keys(mats)) if (k.startsWith('Metal_Pattern_F')) expandedMesh(mats[k]); else if (k.startsWith('Metal_Pattern_B')) perforatedSteel(mats[k]); else if (k.startsWith('chain_link_mesh')) chainLink(mats[k]);   // see-through expanded metal
   const faceObj = [];
   meta.objects.forEach(o => o.ranges.forEach(([ci, a, c]) => {
     const arr = faceObj[ci] || (faceObj[ci] = []);

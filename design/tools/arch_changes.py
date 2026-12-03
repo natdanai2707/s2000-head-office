@@ -114,4 +114,90 @@ def extra():
     out.append(('arch/booster_pump', 'Concrete_Reflective_A01_2m', np.array(_box(24.4, 25.8, 23.1, 24.1, zb, zb + 0.15))))
     out.append(('arch/booster_pump', pump, np.array(_box(24.55, 25.65, 23.25, 23.95, zb + 0.15, zb + 0.75))))
     out.append(('arch/booster_pump', st, np.array(_cyl(25.1, 23.6, 0.20, zb + 0.75, zb + 1.35, 16))))
+    out += water_yard_fence() + factory_machines()
+    return out
+
+# ---------------- (e) water tank yard: steel frame + chain-link mesh on the 3 open sides (x 17.30-27.30, y 22.60-24.60), gate 1.0 m on the north side
+MESH = dict(name='chain_link_mesh', color=[0.66, 0.68, 0.70], alpha=1.0)     # viewers cut 50 mm diamonds into it (steel_build.js chainLink)
+FENCE_H = 2.40                                                               # [ASSUMED] fence height
+def water_yard_fence():
+    out = []; X0, X1, Y0, Y1 = 17.30, 27.30, 22.60, 24.60; z0, z1 = 0.14, 0.14 + FENCE_H; p, r = 0.025, 0.020   # posts 50x50, rails 40x40
+    G0, G1 = 25.60, 26.60                                                    # gate opening on the north side (towards the factory)
+    fr, me = [], []
+    def post(x, y): return _box(x - p, x + p, y - p, y + p, 0.0, z1)
+    def run(ax, c, a, b):                                                    # rails + mesh along one straight run between posts
+        q = []
+        for zr in (z0 + 0.05, (z0 + z1) / 2, z1 - 0.03):
+            q += _box(a, b, c - r, c + r, zr - r, zr + r) if ax == 'y' else _box(c - r, c + r, a, b, zr - r, zr + r)
+        m = _quad((a, c, z0 + 0.05), (b, c, z0 + 0.05), (b, c, z1 - 0.03), (a, c, z1 - 0.03)) if ax == 'y' else \
+            _quad((c, a, z0 + 0.05), (c, b, z0 + 0.05), (c, b, z1 - 0.03), (c, a, z1 - 0.03))
+        return q, m
+    for x in (X0, 19.80, 22.30, 24.80, G0 - 0.05, G1 + 0.05, X1): fr += post(x, Y1)
+    fr += post(X0, Y0 + p) + post(X1, Y0 + p)
+    for ax, c, a, b in (('y', Y1, X0, 24.80), ('y', Y1, 24.80, G0 - 0.05), ('y', Y1, G1 + 0.05, X1), ('x', X0, Y0, Y1), ('x', X1, Y0, Y1)):
+        q, m = run(ax, c, a, b); fr += q; me += m
+    out.append(('arch/water_yard_fence', '__Color_M07_4', np.array(fr)))
+    out.append(('arch/water_yard_fence', MESH, np.array(me)))
+    # gate leaf: frame 40x40 + mesh; 1.0 x 2.1 m, so import_dae classes it as a door and walk mode lets you through
+    g0, g1, gz0, gz1 = G0 + 0.01, G1 - 0.01, z0 + 0.06, z0 + 2.16
+    gf = _box(g0, g0 + 2 * r, Y1 - r, Y1 + r, gz0, gz1) + _box(g1 - 2 * r, g1, Y1 - r, Y1 + r, gz0, gz1) \
+       + _box(g0, g1, Y1 - r, Y1 + r, gz0, gz0 + 2 * r) + _box(g0, g1, Y1 - r, Y1 + r, gz1 - 2 * r, gz1)
+    out.append(('arch/water_yard_gate', '__Color_M07_4', np.array(gf)))
+    out.append(('arch/water_yard_gate', MESH, np.array(_quad((g0, Y1, gz0), (g1, Y1, gz0), (g1, Y1, gz1), (g0, Y1, gz1)))))
+    return out
+
+# ---------------- (f) factory machinery from the machine layout drawing (S2000 ... _BP.01-12-69.dwg, sheet 'แปลนพื้นชั้นที่1', metres)
+# DWG -> model: grid 1 x 296.79 -> -28.35, grid B y 642.66 -> 53.60 (columns of the existing factory, instance_2434). No rotation, no mirror.
+DWG_DX, DWG_DY, FZ = -325.14, -589.06, 0.10                                   # factory slab top +0.10
+MC = dict(green=dict(name='machine_green', color=[0.27, 0.45, 0.36], alpha=1.0), white=dict(name='machine_white', color=[0.88, 0.89, 0.90], alpha=1.0),
+          steel=dict(name='machine_steel', color=[0.30, 0.31, 0.33], alpha=1.0), yellow=dict(name='machine_yellow', color=[0.88, 0.70, 0.12], alpha=1.0),
+          blue=dict(name='machine_blue', color=[0.12, 0.30, 0.60], alpha=1.0))
+# (no., name, DWG centre x, y, size along x, along y, height, colour); sizes from the DWG outlines where drawn, else typical [ASSUMED]
+MACHINES = [
+    (1, 'laser cutter', 323.80, 658.60, 9.00, 2.80, 1.90, 'white'),
+    (2, 'shear HACO', 348.29, 659.47, 4.00, 2.00, 2.10, 'green'),
+    (3, 'press brake', 354.54, 659.47, 4.50, 2.00, 2.35, 'green'),
+    (4, 'CNC gas cutter 2', 315.49, 645.81, 6.00, 4.00, 0.75, 'steel'),
+    (5, 'CNC gas cutter 1', 329.49, 645.81, 6.00, 4.00, 0.75, 'steel'),
+    (6, 'plate roller 1', 342.30, 645.71, 1.02, 3.80, 1.50, 'green'),
+    (6, 'plate roller 2', 351.30, 645.71, 1.02, 3.80, 1.50, 'green'),
+    (6, 'plate roller 3', 360.30, 645.71, 1.02, 3.80, 1.50, 'green'),
+    (7, 'lathe 4', 299.66, 660.35, 2.60, 0.90, 1.30, 'green'),
+    (7, 'lathe 3', 302.89, 660.40, 2.60, 0.90, 1.30, 'green'),
+    (7, 'lathe 2', 306.13, 660.49, 2.60, 0.90, 1.30, 'green'),
+    (7, 'lathe 1', 309.36, 660.49, 2.60, 0.90, 1.30, 'green'),
+    (8, 'press brake 8 ft', 314.50, 659.50, 3.00, 1.50, 2.30, 'green'),
+    (9, 'radial drill', 298.00, 645.15, 1.00, 2.00, 2.40, 'green'),
+    (10, 'punch shear AMADA', 302.10, 644.50, 1.40, 0.90, 1.80, 'blue'),
+    (10, 'punch shear KY@WA', 305.60, 644.50, 1.40, 0.90, 1.80, 'blue'),
+    (10, 'punch shear AS', 311.10, 654.53, 0.80, 1.40, 1.80, 'blue'),
+    (11, 'band saw 1', 308.60, 644.50, 2.20, 0.90, 1.30, 'blue'),
+    (11, 'band saw AS', 314.00, 655.90, 2.20, 0.90, 1.30, 'blue'),
+    (12, 'drill press BP', 310.90, 658.30, 0.60, 0.90, 1.80, 'green'),
+    (12, 'drill press AS', 310.90, 656.75, 0.60, 0.90, 1.80, 'green'),
+    (13, 'milling 1', 303.51, 655.46, 1.60, 1.40, 2.00, 'green'),
+    (13, 'milling 2', 300.81, 655.46, 1.60, 1.40, 2.00, 'green'),
+    (14, 'shaper', 298.43, 655.20, 0.90, 1.60, 1.60, 'green'),
+    (15, 'pipe roller 3', 360.99, 657.00, 1.20, 1.00, 1.30, 'blue'),
+    (15, 'pipe roller 2', 363.99, 657.00, 1.20, 1.00, 1.30, 'blue'),
+    (15, 'pipe roller 1', 367.59, 657.00, 1.20, 1.00, 1.30, 'blue'),
+    (16, 'air compressor 1', 311.80, 642.26, 1.20, 0.60, 1.10, 'blue'),
+    (16, 'air compressor 2', 356.80, 642.26, 1.20, 0.60, 1.10, 'blue'),
+] + [(17, f'welding machine {i * 5 + j + 1}', x + (j - 2) * 0.80, 641.00, 0.50, 0.70, 0.80, 'yellow')
+     for i, x in enumerate((319.32, 334.32, 349.32, 364.32)) for j in range(5)]          # 20 welders, 5 at each of the 4 stations
+def factory_machines():
+    out = []
+    for no, name, cx, cy, sx, sy, h, col in MACHINES:
+        x, y = cx + DWG_DX, cy + DWG_DY; key = f"factory_machines/m{no:02d}_{name.replace(' ', '_').replace('@', 'a')}"
+        if no in (4, 5):                                                     # CNC cutting table + yellow gantry across it
+            out.append((key, MC['steel'], np.array(_box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, FZ, FZ + h))))
+            g = _box(x - 1.20, x - 0.70, y - sy / 2 - 0.40, y - sy / 2 - 0.10, FZ, FZ + 1.60) + _box(x - 1.20, x - 0.70, y + sy / 2 + 0.10, y + sy / 2 + 0.40, FZ, FZ + 1.60) \
+              + _box(x - 1.20, x - 0.70, y - sy / 2 - 0.40, y + sy / 2 + 0.40, FZ + 1.30, FZ + 1.60)
+            out.append((key, MC['yellow'], np.array(g)))
+        elif no == 1:                                                        # laser: bed + enclosure housing at one end
+            out.append((key, MC['white'], np.array(_box(x - sx / 2, x + sx / 2 - 2.0, y - sy / 2, y + sy / 2, FZ, FZ + 1.00))))
+            out.append((key, MC['white'], np.array(_box(x + sx / 2 - 2.0, x + sx / 2, y - sy / 2, y + sy / 2, FZ, FZ + h))))
+            out.append((key, MC['blue'], np.array(_box(x - sx / 2 + 0.3, x + sx / 2 - 2.3, y - 0.15, y + 0.15, FZ + 1.00, FZ + 1.25))))
+        else:
+            out.append((key, MC[col], np.array(_box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, FZ, FZ + h))))
     return out
