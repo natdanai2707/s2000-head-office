@@ -221,10 +221,22 @@ add(C6, s, 'ฐานรองถัง ค.ส.ล. 1.5x1.5x0.15', 3 * 1.5 * 1.
 add(C6, s, 'ชุดปั๊มน้ำเพิ่มแรงดัน ปั๊มคู่สลับทำงาน ถังแรงดัน ตู้ควบคุม', 1, 'ชุด', 65000, 8000, A, A + ' ไม่พบราคาชุดปั๊มคู่ ต้องขอใบเสนอราคา', A)
 for x in L: x['mat_amt'] = round(x['qty'] * x['mat'], 2); x['lab_amt'] = round(x['qty'] * x['lab'], 2); x['amt'] = round(x['mat_amt'] + x['lab_amt'], 2)
 SEP = [x for x in L if x['sub'].startswith('5.4')]; L = [x for x in L if x not in SEP]       # Surf 3 Dec: solar is a separate budget
+for x in SEP: x.update(desc=x['desc'] + ' (งบที่ตั้งไว้)', qty=1, unit='Job.', mat=500000, lab=0, mat_amt=500000, lab_amt=0, amt=500000)   # Surf: budget 500,000
 pre = sum(x['amt'] for x in L)
 add(C1, '1.1 งานเตรียมพื้นที่', 'ค่าดำเนินการหน้างาน สำนักงานสนาม นั่งร้าน ประกันภัย (6% ของค่างานอื่น)', 1, 'Job.', round(pre * 0.06 * 0.5, 2), round(pre * 0.06 * 0.5, 2), '6% ' + A, A, A)
 x = L[-1]; x['mat_amt'] = x['mat']; x['lab_amt'] = x['lab']; x['amt'] = x['mat'] + x['lab']
 L.sort(key=lambda x: (x['cat'], x['sub']))
+def cap_electrical(L, share=0.15):
+    """Surf 3 Dec 2026: electrical <= 15% of the building budget (direct cost): scale the electrical lines down if needed"""
+    e = sum(x['amt'] for x in L if x['cat'].startswith('5')); o = sum(x['amt'] for x in L) - e; lim = share / (1 - share) * o
+    if e > lim:
+        k = lim / e
+        for x in L:
+            if x['cat'].startswith('5'):
+                x['mat'] = round(x['mat'] * k, 2); x['lab'] = round(x['lab'] * k, 2); x['mat_amt'] = round(x['qty'] * x['mat'], 2); x['lab_amt'] = round(x['qty'] * x['lab'], 2); x['amt'] = x['mat_amt'] + x['lab_amt']
+                x['l_src'] += f' (ลดตามเพดาน 15% x {k:.3f})'
+    return e, lim
+cap_electrical(L)
 cats = collections.OrderedDict()
 for x in L: cats.setdefault(x['cat'], 0.0); cats[x['cat']] += x['amt']
 direct = sum(cats.values())

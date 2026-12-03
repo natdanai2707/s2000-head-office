@@ -131,6 +131,13 @@ for x in B['lines']:
     else: MK(d.split()[0])
 L = out
 for x in L: x['mat_amt'] = round(x['qty'] * x['mat'], 2); x['lab_amt'] = round(x['qty'] * x['lab'], 2); x['amt'] = round(x['mat_amt'] + x['lab_amt'], 2)
+import importlib.util as _u
+e5 = sum(x['amt'] for x in L if x['cat'].startswith('5')); o5 = sum(x['amt'] for x in L) - e5; lim5 = 0.15 / 0.85 * o5
+if e5 > lim5:                                                     # Surf 3 Dec 2026: electrical <= 15% of the building budget
+    for x in L:
+        if x['cat'].startswith('5'):
+            k = lim5 / e5; x['mat'] *= k; x['lab'] *= k; x['m_src'] += f' (ลดตามเพดาน 15% x {k:.3f})'
+    for x in L: x['mat_amt'] = round(x['qty'] * x['mat'], 2); x['lab_amt'] = round(x['qty'] * x['lab'], 2); x['amt'] = round(x['mat_amt'] + x['lab_amt'], 2)
 cats = collections.OrderedDict()
 for x in L: cats.setdefault(x['cat'], 0.0); cats[x['cat']] += x['amt']
 direct = sum(cats.values()); cont = direct * 0.05; vat = (direct + cont) * 0.07; total = direct + cont + vat
@@ -142,6 +149,7 @@ json.dump(dict(lines=L, summary=SUM, library=libout), open(os.path.join(ROOT, 'c
 xl = os.path.join(ROOT, 'cost', 'out', 'S2000_HQ_cost_budget.xlsx')
 subprocess.run(['python3', os.path.join(ROOT, 'boq', 'tools', 'xlsx_s2k.py')], check=True,
                env=dict(os.environ, BOQ_IN=os.path.join(ROOT, 'cost', 'out', 'cost_budget.json'), BOQ_OUT=xl, BOQ_MODE='cost'))
+print('electrical share', round(sum(x['amt'] for x in L if x['cat'].startswith('5')) / direct * 100, 1), '%')
 print('separate (not in total):', [(x['desc'][:30], round(x['amt'])) for x in sep])
 print(f'cost direct {direct:,.0f}  contingency {cont:,.0f}  VAT {vat:,.0f}  total {total:,.0f}  ({total / sell["gfa"]:,.0f} /m2)  vs sell estimate {sell["total"]:,.0f}')
 for k, v in cats.items(): print(f'  {k:40s} cost {v:13,.0f}   sell-estimate {sell["cats"][k]:13,.0f}  {v / sell["cats"][k] * 100:5.1f}%')
