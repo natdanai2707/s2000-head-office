@@ -44,7 +44,6 @@ for x in B['lines']:
         a = lib(r'สำนักงานสนาม')[0] + lib(r'ไฟฟ้าชั่วคราว')[0] + lib(r'^นั่งร้าน$')[0] + lib(r'^ค่าเครื่องจักร$', files={'P3'})[0] + lib(r'^ค่าขนส่ง$', files={'P3'})[0]
         x = dict(x, desc='สำนักงานสนาม ที่พักคนงาน ไฟฟ้า-น้ำชั่วคราว นั่งร้าน ค่าเครื่องจักร ค่าขนส่ง')
         put(x, a, 0, 'P3,P5', 'ผลรวมต้นทุนงานเดิม: สำนักงานสนาม 50,000 + ไฟ/น้ำชั่วคราว 50,000 + นั่งร้าน + เครื่องจักร/ขนส่ง (อาคาร 3)')
-        x2 = dict(x, desc='ผู้ควบคุมงาน วิศวกร + โฟร์แมน 8 เดือน [ASSUMED]', qty=8, unit='เดือน'); put(x2, 0, 60000, 'ตลาด', '[ASSUMED] 60,000/เดือน')
     elif d.startswith('ขุดดินฐานราก'): L_(r'^ดินขุด-ดินถม$', 'ดินขุด-ดินถม', unit='คิว')
     elif d.startswith('ถมดินกลับ'): L_(r'^งานถม$', 'งานถม (ใช้ดินเดิม: ค่าแรงอย่างเดียว)', k_m=0)
     elif d.startswith('ทรายถมใต้พื้น') or d.startswith('ทรายหยาบรอง'): L_(r'^ทรายหยาบ', 'ทรายหยาบ', unit='คิว')
@@ -93,7 +92,7 @@ for x in B['lines']:
     elif d.startswith('ผนังตะแกรงเหล็กฉีก'): L_(r'ค่าแรงประกอบติดตั้งราวกันตก', 'ค่าแรงประกอบราวกันตก/ม. ใช้ต่อ ตร.ม.; วัสดุตลาด', keep_m=True)
     elif d.startswith('พื้นกระเบื้องแกรนิตโต้'): L_(r'^F\d-ปูกระเบื้องแกรนิตโต้ \((SUPER WHITE|GREY)\)', 'แกรนิตโต้ 60x60')
     elif d.startswith('พื้นกระเบื้องเซรามิคกันลื่น'): L_(r'^F7-ปูกระเบื้องแกรนิตโต้ ผิวหยาบ ขนาด 0\.60x0\.60 (m|เมตร)', 'แกรนิตโต้ผิวหยาบ (พื้นห้องน้ำ)')
-    elif d.startswith('พื้นโถงกลาง'): L_(r'กระเบื้องพื้นลายไม้', 'กระเบื้องลายไม้ 0.10x0.60 (อาคาร 3) แทน SPC')
+    elif d.startswith('พื้นโถงกลาง'): L_(r'^F\d-ปูกระเบื้องแกรนิตโต้ \((SUPER WHITE|GREY)\)', 'แกรนิตโต้ 60x60')
     elif d.startswith('พื้นขัดมัน'): L_(r'^F1 พื้นขัดเรียบ$', 'พื้นขัดเรียบ (ค่าแรง)')
     elif d.startswith('ฝ้ายิปซัม 9 มม. ฉาบเรียบ'): L_(r'^C1-ฝ้าเพดาน ยิปซัมบอร์ด', 'ฝ้า C1 ยิปซัม C-LINE')
     elif d.startswith('ฝ้ายิปซัมกันชื้น'): L_(r'^C2-ฝ้าเพดาน ยิปซัมบอร์ด กันน้ำ', 'ฝ้า C2 ยิปซัมกันน้ำ')
@@ -135,13 +134,15 @@ for x in L: x['mat_amt'] = round(x['qty'] * x['mat'], 2); x['lab_amt'] = round(x
 cats = collections.OrderedDict()
 for x in L: cats.setdefault(x['cat'], 0.0); cats[x['cat']] += x['amt']
 direct = sum(cats.values()); cont = direct * 0.05; vat = (direct + cont) * 0.07; total = direct + cont + vat
+sep = [dict(desc=x['desc'], amt=x['amt']) for x in B['lines'] if False] + B['summary'].get('separate', [])
 sell = B['summary']; libout = [dict(r, file=r['code']) for r in LIB]
 SUM = dict(direct=direct, cats=cats, contingency=cont, vat=vat, total=total, ratio=RATIO, used=dict(used), sell_total=sell['total'], sell_cats=sell['cats'],
-           adds=[('เงินสำรองระยะออกแบบ (Contingency)', 0.05, cont)], before_vat=direct + cont, gfa=sell['gfa'], date=sell['date'])
+           adds=[('เงินสำรองระยะออกแบบ (Contingency)', 0.05, cont)], before_vat=direct + cont, gfa=sell['gfa'], usable=sell.get('usable'), date=sell['date'], separate=sep)
 json.dump(dict(lines=L, summary=SUM, library=libout), open(os.path.join(ROOT, 'cost', 'out', 'cost_budget.json'), 'w'), ensure_ascii=False, indent=1, default=float)
 xl = os.path.join(ROOT, 'cost', 'out', 'S2000_HQ_cost_budget.xlsx')
 subprocess.run(['python3', os.path.join(ROOT, 'boq', 'tools', 'xlsx_s2k.py')], check=True,
                env=dict(os.environ, BOQ_IN=os.path.join(ROOT, 'cost', 'out', 'cost_budget.json'), BOQ_OUT=xl, BOQ_MODE='cost'))
+print('separate (not in total):', [(x['desc'][:30], round(x['amt'])) for x in sep])
 print(f'cost direct {direct:,.0f}  contingency {cont:,.0f}  VAT {vat:,.0f}  total {total:,.0f}  ({total / sell["gfa"]:,.0f} /m2)  vs sell estimate {sell["total"]:,.0f}')
 for k, v in cats.items(): print(f'  {k:40s} cost {v:13,.0f}   sell-estimate {sell["cats"][k]:13,.0f}  {v / sell["cats"][k] * 100:5.1f}%')
 mk = [x for x in L if x['ref'] == 'ตลาด']; print('market-rate lines', len(mk), f'{sum(x["amt"] for x in mk):,.0f}')

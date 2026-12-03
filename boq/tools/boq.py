@@ -176,7 +176,7 @@ add(C4, s, 'เทปูนทรายปรับระดับ (ใต้ว
 add(C4, s, 'พื้นกระเบื้องแกรนิตโต้ 60x60 (ห้องทำงาน ทางเดิน โถงชั้น 2)', fl['terrazzo'], 'm2', 450, 228, 'ตารางห้อง (terrazzo)', A, S_W480 + ' 2.4.8 24"')
 add(C4, s, 'พื้นกระเบื้องเซรามิคกันลื่น ห้องน้ำ', fl['tile'], 'm2', 300, 161, 'ตารางห้อง (tile)', A, S_W480 + ' 2.4.6')
 add(C4, s, 'พื้นพรมแผ่น ห้องประชุม ห้องผู้บริหารชั้น 2', fl['carpet'], 'm2', 650, 103, 'ตารางห้อง (carpet)', A, S_W480 + ' 2.4.15')
-add(C4, s, 'พื้นโถงกลาง (ไวนิล SPC/ลามิเนต สีส้มตามแบบ)', fl['wood'], 'm2', 650, 72, 'ตารางห้อง (wood)', A, S_W480 + ' 2.4.14')
+add(C4, s, 'พื้นโถงกลาง กระเบื้องแกรนิตโต้ 60x60 (Surf: กระเบื้องทั้งหมด)', fl['wood'], 'm2', 450, 228, 'ตารางห้อง (common space)', A, S_W480 + ' 2.4.8 24"')
 add(C4, s, 'พื้นขัดมัน ลานถังน้ำ', fl.get('concrete', 0), 'm2', 0, 96, 'ตารางห้อง', '-', S_W480)
 add(C4, s, 'บันไดหลัก ลูกนอนเหล็กแผ่นเจาะรู + ชานพัก (โครงในงานเหล็ก)', 18 * 1.5 * 0.28 + 1.5 * 1.2, 'm2', 1200, 310, 'params stair_main', A, A)
 s = '4.4 งานฝ้าเพดาน'
@@ -194,10 +194,9 @@ add(C4, s, 'ทาสีน้ำอะครีลิค ภายนอก (�
 add(C4, s, 'ทาสีน้ำอะครีลิค ภายใน (ผนัง + ฝ้า)', plaster_in + room1 + room2, 'm2', 383.18 / 3.785 / 8 * 3 + 578.50 / 3.785 / 10, 31, 'ผนังใน + ฝ้า', S_SK + ' TOA E100 ภายใน', S_W480 + ' 2.8.1')
 s = '4.7 งานภายนอก'
 add(C4, s, 'ทางเท้า ลานหน้าอาคาร ขั้นบันไดหน้า (คอนกรีต + ผิวทรายล้าง)', 11.4 * 2.25 + 60, 'm2', 650, 150, 'params steps_front + ' + A, A, A)
-add(C4, s, 'รั้วหน้า ผนังทึบ 0.90 + ตะแกรงเหล็ก ถึง 2.00 ม.', P['site']['x1'] - P['site']['x0'], 'm', 2600, 900, 'params fence (หน้าที่ดิน)', A, A)
 add(C4, s, 'ราวกันตกเหล็ก โถงชั้น 2 + บันไดวน (บันไดหลักไม่มีราว rev G)', 30, 'm', 2500, 400, A, A, A)
 add(C4, s, 'ป้ายตัวอักษร S 2000 (5 ตัว สูง 1.6 ม.) + ป้ายผนังท้าย', 1, 'Job.', 150000, 30000, 'params letters', A, A)
-add(C4, s, 'งานภูมิสถาปัตย์ ปลูกหญ้า ต้นไม้ กระถางต้นไม้', 1, 'Job.', 120000, 40000, A, A, A)
+add(C4, s, 'จัดสวนภายในอาคาร: ดินปลูก ต้นไม้ กระบะต้นไม้โถงกลาง 1.4x5.2 ม. (ภายนอกไม่ทำ)', 1, 'Job.', 25000, 5000, A, A, A)
 # ---- 5 electrical (no MEP design yet: allowances per m2 GFA)
 s = '5.1 ไฟฟ้ากำลังและแสงสว่าง'
 add(C5, s, 'ระบบไฟฟ้า แสงสว่าง เต้ารับ ตู้ MDB/DB สายเมน (ไม่รวมหม้อแปลง)', gfa, 'm2', 750, 350, 'GFA', A + ' ยังไม่มีแบบระบบ', A)
@@ -221,6 +220,7 @@ add(C6, s, 'ถังเก็บน้ำสแตนเลส 304 ขนาด
 add(C6, s, 'ฐานรองถัง ค.ส.ล. 1.5x1.5x0.15', 3 * 1.5 * 1.5 * 0.15 + 1.4 * 1.0 * 0.15, 'm3', 2597.20, 522, '3 ถัง + ฐานปั๊ม', S_SK, S_W480)
 add(C6, s, 'ชุดปั๊มน้ำเพิ่มแรงดัน ปั๊มคู่สลับทำงาน ถังแรงดัน ตู้ควบคุม', 1, 'ชุด', 65000, 8000, A, A + ' ไม่พบราคาชุดปั๊มคู่ ต้องขอใบเสนอราคา', A)
 for x in L: x['mat_amt'] = round(x['qty'] * x['mat'], 2); x['lab_amt'] = round(x['qty'] * x['lab'], 2); x['amt'] = round(x['mat_amt'] + x['lab_amt'], 2)
+SEP = [x for x in L if x['sub'].startswith('5.4')]; L = [x for x in L if x not in SEP]       # Surf 3 Dec: solar is a separate budget
 pre = sum(x['amt'] for x in L)
 add(C1, '1.1 งานเตรียมพื้นที่', 'ค่าดำเนินการหน้างาน สำนักงานสนาม นั่งร้าน ประกันภัย (6% ของค่างานอื่น)', 1, 'Job.', round(pre * 0.06 * 0.5, 2), round(pre * 0.06 * 0.5, 2), '6% ' + A, A, A)
 x = L[-1]; x['mat_amt'] = x['mat']; x['lab_amt'] = x['lab']; x['amt'] = x['mat'] + x['lab']
@@ -232,9 +232,13 @@ FAC = [('เงินสำรองระยะออกแบบ (Contingency)
 run = direct; adds = []
 for nm, f in FAC: v = run * f; adds.append((nm, f, v)); run += v
 vat = run * 0.07; total = run + vat
-SUM = dict(date=datetime.date.today().isoformat(), direct=direct, cats=cats, adds=adds, before_vat=run, vat=vat, total=total, gfa=gfa, per_m2=total / gfa,
+# usable area (พื้นที่ใช้สอยรวม) the usual way: every floor under the roof to the outer faces, carports excluded (architect: 863)
+UA = dict(f1_rooms=room1 + area(R1['Common Space']) + area(R1['Water System']), f2_bar=31.1 * 6.25, f2_core=(27.05 - 17.35) * (8.10 - 6.25), f1_under_bar=31.1 * 3.6)
+usable = sum(UA.values())
+SUM = dict(date=datetime.date.today().isoformat(), direct=direct, cats=cats, adds=adds, before_vat=run, vat=vat, total=total, gfa=usable, gfa_rooms=gfa, usable=UA, per_m2=total / usable,
+           separate=[dict(desc=x['desc'], amt=x['amt'], mat=x['mat'], lab=x['lab'], qty=x['qty'], unit=x['unit']) for x in SEP],
            steel_kg=BOM['total_kg'])
 json.dump(dict(quantities=QS, lines=L, summary=SUM), open(os.path.join(OUT, 'boq.json'), 'w'), ensure_ascii=False, indent=1, default=float)
-print(f'GFA {gfa:.1f} m2 direct {direct:,.0f} total incl VAT {total:,.0f} ({total / gfa:,.0f} /m2)')
+print(f'usable {usable:.1f} m2 (rooms {gfa:.1f}) direct {direct:,.0f} total incl VAT {total:,.0f} ({total / usable:,.0f} /m2)  separate solar {sum(x["amt"] for x in SEP):,.0f}')
 for k, v in cats.items(): print(f'  {k:45s} {v:13,.0f} {v / direct * 100:5.1f}%')
 print('quantities', {k: (round(v, 1) if isinstance(v, float) else v) for k, v in QS.items() if k not in ('floor',)}, QS['floor'])
