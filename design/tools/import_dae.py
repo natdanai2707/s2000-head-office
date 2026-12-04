@@ -219,10 +219,15 @@ def coplanar_pass(items, step=0.2, tol=0.004, shift=0.006):
     return pairs
 _cp = coplanar_pass(ITEMS)
 print('coplanar overlaps fixed:', len(_cp), 'object pairs,', round(sum(_cp.values()) * 0.04, 1), 'm2')
+# existing factory cladding: olive green in the SketchUp model -> aluzinc sheet (owner, 2026-12-04); colour 178/182/186 [ASSUMED]
+ALZ_RGB = [178 / 255, 182 / 255, 186 / 255]; ALZ_C = [srgb2lin(c) for c in ALZ_RGB]
+ALZ = f"aluzinc_sheet#({ALZ_C[0]}, {ALZ_C[1]}, {ALZ_C[2]})|0.45|0.5|0|0"
+MATS[ALZ] = dict(color=ALZ_C, rough=0.45, metal=0.5, glass=0, emit=0, names=['aluzinc_sheet'])
 for oi, mid, V, tt in ITEMS:
     mk_ = mkey.get(mid, DEF)
     for ty in sorted(set(tt)):
-        groups[(mk_, ty)].append((oi, V[tt == ty]))
+        mk2 = ALZ if ty == 'factory' and MATS[mk_]['names'][0] == 'material_0' else mk_
+        groups[(mk2, ty)].append((oi, V[tt == ty]))
 OCNT = collections.defaultdict(collections.Counter)
 for oi, mid, V, tt in ITEMS: OCNT[oi].update(tt)
 for o in meta:

@@ -114,7 +114,7 @@ def extra():
     out.append(('arch/booster_pump', 'Concrete_Reflective_A01_2m', np.array(_box(24.4, 25.8, 23.1, 24.1, zb, zb + 0.15))))
     out.append(('arch/booster_pump', pump, np.array(_box(24.55, 25.65, 23.25, 23.95, zb + 0.15, zb + 0.75))))
     out.append(('arch/booster_pump', st, np.array(_cyl(25.1, 23.6, 0.20, zb + 0.75, zb + 1.35, 16))))
-    out += water_yard_fence() + factory_machines() + factory_mid_columns()
+    out += water_yard_fence() + factory_machines() + factory_mid_columns() + yard_surfaces()
     return out
 
 # ---------------- (e) water tank yard: steel frame + chain-link mesh on the 3 open sides (x 17.30-27.30, y 22.60-24.60), gate 1.0 m on the north side
@@ -217,3 +217,21 @@ def factory_mid_columns():
         H += _box(x - 0.25, x + 0.25, y - 0.25, y + 0.25, z0 - 0.02, z0 + 0.0)          # base plate
         out.append((f'factory/instance_2434_gridB_col_{g + 1}', '__Color_M07_4', np.array(H)))
     return out
+
+# ---------------- yard surfaces (owner 2026-12-04): the SketchUp site ground is one tan face; split it into concrete and garden.
+# Concrete = the kerbed yard drawn on the ground (x -18.4..45.5, y -7.4..24.6) that trucks use to reach the factory.
+# Garden = a bed between the office front and the road fence (with a 3 m entry walk) and the strips outside the kerbed yard.
+# Zones read off the site drawing [ASSUMED], confirm with the owner.
+CONC = dict(name='yard_concrete', color=[0.67, 0.67, 0.65], alpha=1.0)
+GRASS = dict(name='garden_grass', color=[0.38, 0.50, 0.25], alpha=1.0)
+def _flat(x0, x1, y0, y1, z):
+    return _quad((x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z))
+def yard_surfaces():
+    zc, zg = 0.012, 0.024
+    conc = _flat(-18.4, 45.5, -7.4, 24.6, zc)
+    gr = []
+    gr += _flat(-6.8, 11.5, -7.4, -3.2, zg) + _flat(14.5, 31.2, -7.4, -3.2, zg)       # front beds, entry walk between
+    gr += _flat(-47.6, -18.4, -8.6, 24.6, zg) + _flat(-53.6, -47.6, -8.6, 18.6, zg)   # west strip (inside the rounded ground corner)
+    gr += _flat(45.5, 56.5, -8.6, 24.6, zg)                                           # east strip
+    gr += _flat(-18.4, 45.5, -8.0, -7.4, zg)                                          # strip along the road fence
+    return [('arch/yard_concrete', CONC, np.array(conc)), ('arch/garden', GRASS, np.array(gr))]

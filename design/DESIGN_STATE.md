@@ -194,3 +194,5 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 - Sections: overview, site, front, 1F and 2F plans, hall, budget (12.52 M incl. VAT, 14,492 per m2), factory machine plan, 17 machine types / 49 units, 6 production zones, 4 decisions.
 - Images rendered from the viewer: `?plan=factory&shot=1&lb=num` shows machine numbers only (new `lb=num` URL option).
 - Viewer `?elev=front|back|left|right` gives an orthographic office elevation (near/far clipped to the office). Deck cut to pictures only: plans, elevations, 3D, price.
+- Existing factory cladding: olive `material_0` faces of type factory -> `aluzinc_sheet` (178/182/186 [ASSUMED]) in import_dae.py. Office faces using material_0 unchanged.
+- Yard surfaces (arch_changes.yard_surfaces): concrete over the kerbed yard x -18.4..45.5, y -7.4..24.6; garden beds in front of the office (3 m entry walk at x 11.5..14.5), strip along the road fence, and strips outside the kerbed yard. Zones [ASSUMED], not in BOQ.
