@@ -29,6 +29,6 @@ legend = [dict(no=k, n=v[0], q=v[1]) for k, v in legend.items()]
 json.dump(dict(rooms=rooms, machines=mach, legend=legend, plans=dict(
     office1=dict(th='แปลนออฟฟิศ ชั้น 1', c=[13.4, 11.6], w=34, h=29, cut=2.0, fl='1F'),
     office2=dict(th='แปลนออฟฟิศ ชั้น 2', c=[13.6, 4.5], w=34, h=10, cut=5.2, fl='2F'),
-    factory=dict(th='แปลนโรงงาน', c=[16.65, 53.6], w=104, h=44, cut=3.2, fl='F'))),
+    factory=dict(th='แปลนโรงงาน', c=[16.65 + A.SITE_DX, 53.6], w=104, h=44, cut=3.2, fl='F'))),
     open(os.path.join(ROOT, 'model', 'labels.json'), 'w'), ensure_ascii=False, indent=0)
 print('labels', len(rooms), 'rooms', len(mach), 'machines', sum(l['q'] for l in legend), 'units')

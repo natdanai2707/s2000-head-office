@@ -172,7 +172,7 @@ cv.addEventListener('touchend', e => { for (const t of e.changedTouches) {
 export const SPOTS = {   // [x, y, yaw deg (0 = toward the factory / +y), label, floor level]
   start: [13.0, -6.5, 0, 'หน้าบันไดวน', 0], entrance: [13.6, 2.2, 0, 'ทางเข้าหลัก', 0.15], common: [13.6, 15.0, 180, 'กลางโถง', 0.6],
   f2: [10.75, 3.0, 0, 'ชานชั้น 2', 3.7], ceo: [26.0, 4.5, 180, 'CEO 30', 3.7], meeting: [4.0, 3.5, 90, 'ห้องประชุม 2F', 3.7],
-  eng: [4.0, 10.0, 0, 'Engineering', 0.6], factory: [13.6, 28.0, 180, 'ฝั่งโรงงาน', 0], fab: [6.0, 47.5, 0, 'ในโรงงาน', 0.1],
+  eng: [4.0, 10.0, 0, 'Engineering', 0.6], factory: [13.6, 28.0, 180, 'ฝั่งโรงงาน', 0], fab: [21.0, 47.5, 0, 'ในโรงงาน', 0.1],
 };
 const clock = new THREE.Clock(); let camY = null;
 load().then(() => {

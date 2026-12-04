@@ -62,9 +62,24 @@ CAB = r'^group_565/instance_(209[2-9])/'
 def _move_cabinet(V):
     W = V.copy(); x, y = V[..., 0], V[..., 1]
     W[..., 0] = 27.10 - (y - 6.20); W[..., 1] = 6.85 + (x - 20.26); return W
+# 4 Dec 2026 (Surf): the office moves 15 m to the left (-x) on the site. Done by moving everything that is NOT the office +15 m in x,
+# so the office, its steel BIM, drawings and BOQ keep their coordinates. Office = the groups below (incl. its carports and pads);
+# the kerbed yard paving moves with the office (Surf); the road-fence items in group_565 stay with the site.
+SITE_DX = 15.0
+# 4 Dec 2026 (Surf): front letters on the bar posts: "2000" one post to the right (14.55/17.45/20.35/23.25 -> 17.45/20.35/23.25/26.15),
+# "S" to where the "2" was (post 6.95 -> 14.55).
+SIGN_MOVE = [(r'^group_426/group_427/group_428/', 7.60), (r'^group_426/group_427/(group_429|instance_166[678])/', 2.90)]
+OFFICE = r'^(group_565|group_426|group_551|group_211|group_64\d|instance_26(5[78]|8[6-9]|9[01]))(/|$)'
+OFFICE_NOT = r'^group_565/group_591(/|$)'
+def is_site(key):
+    key = key.replace('SketchUp/', '')
+    return not _re.search(OFFICE, key) or bool(_re.search(OFFICE_NOT, key))
 def apply_all(key, V):
-    """apply() + 2 Dec changes. Returns V (possibly empty)."""
+    """apply() + 2 Dec changes + 4 Dec site shift. Returns V (possibly empty)."""
     V = apply(key, V); key = key.replace('SketchUp/', '')
+    if is_site(key): V = V.copy(); V[..., 0] += SITE_DX; return V
+    for pat, dx in SIGN_MOVE:
+        if _re.search(pat, key + '/'): V = V.copy(); V[..., 0] += dx
     if any(_re.search(p, key + '/') or _re.search(p, key) for p in REMOVE): return V[:0]
     if _re.search(HANDRAIL, key) and not key.endswith(('instance_1566', 'instance_1594')):   # both handrails + posts (x 10.07-10.12 and 11.67-11.72); treads, nosings, supports stay
         c = V.mean(1); V = V[~(((c[:, 0] > 11.60) & (c[:, 0] < 11.76)) | ((c[:, 0] > 10.03) & (c[:, 0] < 10.16)))]
@@ -148,7 +163,7 @@ def water_yard_fence():
 
 # ---------------- (f) factory machinery from the machine layout drawing (S2000 ... _BP.01-12-69.dwg, sheet 'แปลนพื้นชั้นที่1', metres)
 # DWG -> model: grid 1 x 296.79 -> -28.35, grid B y 642.66 -> 53.60 (columns of the existing factory, instance_2434). No rotation, no mirror.
-DWG_DX, DWG_DY, FZ = -325.14, -589.06, 0.10                                   # factory slab top +0.10
+DWG_DX, DWG_DY, FZ = -325.14 + SITE_DX, -589.06, 0.10                                   # factory slab top +0.10
 MC = dict(green=dict(name='machine_green', color=[0.27, 0.45, 0.36], alpha=1.0), white=dict(name='machine_white', color=[0.88, 0.89, 0.90], alpha=1.0),
           steel=dict(name='machine_steel', color=[0.30, 0.31, 0.33], alpha=1.0), yellow=dict(name='machine_yellow', color=[0.88, 0.70, 0.12], alpha=1.0),
           blue=dict(name='machine_blue', color=[0.12, 0.30, 0.60], alpha=1.0))
@@ -211,7 +226,7 @@ def factory_mid_columns():
     out = []; y = 53.60; z0, z1 = 0.114, 9.874; b, tf, tw = 0.15, 0.015, 0.010
     for g in range(1, 13):
         if g in (10,): continue                                              # grid 11 (index 10) already has one
-        x = -28.35 + 7.5 * g
+        x = -28.35 + SITE_DX + 7.5 * g
         if g == 12: continue                                                 # grid 13 = gable column, already there
         H = _box(x - b, x + b, y - b, y - b + tf, z0, z1) + _box(x - b, x + b, y + b - tf, y + b, z0, z1) + _box(x - tw / 2, x + tw / 2, y - b + tf, y + b - tf, z0, z1)
         H += _box(x - 0.25, x + 0.25, y - 0.25, y + 0.25, z0 - 0.02, z0 + 0.0)          # base plate
@@ -219,19 +234,18 @@ def factory_mid_columns():
     return out
 
 # ---------------- yard surfaces (owner 2026-12-04): the SketchUp site ground is one tan face; split it into concrete and garden.
-# Concrete = the kerbed yard drawn on the ground (x -18.4..45.5, y -7.4..24.6) that trucks use to reach the factory.
-# Garden = a bed between the office front and the road fence (with a 3 m entry walk) and the strips outside the kerbed yard.
-# Zones read off the site drawing [ASSUMED], confirm with the owner.
+# Concrete = the kerbed yard (x -18.4..45.5, y -7.4..24.6), office coordinates: it moves with the office (Surf); the whole front
+# of the office is concrete (Surf).
+# Garden = a strip along the road fence and the ground outside the yard. Zones [ASSUMED], confirm with the owner.
 CONC = dict(name='yard_concrete', color=[0.67, 0.67, 0.65], alpha=1.0)
 GRASS = dict(name='garden_grass', color=[0.38, 0.50, 0.25], alpha=1.0)
 def _flat(x0, x1, y0, y1, z):
     return _quad((x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z))
 def yard_surfaces():
-    zc, zg = 0.012, 0.024
-    conc = _flat(-18.4, 45.5, -7.4, 24.6, zc)
+    zc, zg = 0.012, 0.024; X0, X1 = -18.4, 45.5
+    conc = _flat(X0, X1, -7.4, 24.6, zc)
     gr = []
-    gr += _flat(-6.8, 11.5, -7.4, -3.2, zg) + _flat(14.5, 31.2, -7.4, -3.2, zg)       # front beds, entry walk between
-    gr += _flat(-47.6, -18.4, -8.6, 24.6, zg) + _flat(-53.6, -47.6, -8.6, 18.6, zg)   # west strip (inside the rounded ground corner)
-    gr += _flat(45.5, 56.5, -8.6, 24.6, zg)                                           # east strip
-    gr += _flat(-18.4, 45.5, -8.0, -7.4, zg)                                          # strip along the road fence
+    gr += _flat(-47.6 + SITE_DX, X0, -8.6, 24.6, zg) + _flat(-53.6 + SITE_DX, -47.6 + SITE_DX, -8.6, 18.6, zg)   # west (inside the rounded ground corner)
+    gr += _flat(X1, 56.5 + SITE_DX, -8.6, 24.6, zg)                                                               # east
+    gr += _flat(X0, X1, -8.0, -7.4, zg)                                                                           # strip along the road fence
     return [('arch/yard_concrete', CONC, np.array(conc)), ('arch/garden', GRASS, np.array(gr))]
