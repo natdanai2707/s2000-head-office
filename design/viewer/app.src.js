@@ -47,7 +47,7 @@ ctl.enableDamping = true;
 // floor plans: orthographic top view, local +y (to the factory) up the screen
 const ocam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400); ocam.up.set(0, 0, -1);
 const octl = new OrbitControls(ocam, renderer.domElement); octl.enableRotate = false; octl.screenSpacePanning = true; octl.enabled = false;
-let ACTIVE = cam, PLAN = null, LBL = null, LAB = null;
+let ELEV = false, ACTIVE = cam, PLAN = null, LBL = null, LAB = null;
 scene.add(new THREE.HemisphereLight(0xeef4ff, 0xa09a90, 2.0));
 scene.add(new THREE.AmbientLight(0xffffff, 0.6));
 // sun: afternoon, from the west (+y local = factory side), high (Hat Yai ~7 N)
@@ -279,10 +279,17 @@ load().then(async ({ meta, faceObj, groups }) => {
   });
   setView(qs.get('view') || 'p11');
   if (qs.has('plan') && LAB) window.S2K_PLAN(qs.get('plan'));
+  if (qs.has('elev')) {
+    // orthographic elevation of the office for drawings: front (from the road), back, left, right
+    const [cx, cy, zc] = [13.4, 11.6, 6.5], d = 80, e = { front: [0, -1, 38, 15], back: [0, 1, 38, 15], left: [-1, 0, 32, 17], right: [1, 0, 32, 17] }[qs.get('elev')] || [0, -1, 38, 15];
+    const W = innerWidth, H = innerHeight, s = Math.max(e[2] / W, 17 / H);
+    Object.assign(ocam, { left: -W / 2 * s, right: W / 2 * s, top: H / 2 * s, bottom: -H / 2 * s, near: d - e[3], far: d + e[3], zoom: 1 }); ocam.updateProjectionMatrix();  // near/far clip to the office's own depth: no boundary fence in front, no factory behind
+    ocam.up.set(0, 1, 0); ocam.position.copy(T(cx + e[0] * d, cy + e[1] * d, zc)); ocam.lookAt(T(cx, cy, zc)); ELEV = true; ACTIVE = ocam; ctl.enabled = false; LBL.set([]);
+  }
   if (qs.has('cam')) { const c = qs.get('cam').split(',').map(Number); cam.position.copy(T(c[0], c[1], c[2])); ctl.target.copy(T(c[3], c[4], c[5])); ctl.update(); }
   if (SHOT) document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
   window.S2K_READY = true;
 });
 
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
-renderer.setAnimationLoop(() => { (ACTIVE === cam ? ctl : octl).update(); renderer.render(scene, ACTIVE); if (LBL) LBL.update(ACTIVE); });
+renderer.setAnimationLoop(() => { if (!ELEV) (ACTIVE === cam ? ctl : octl).update(); renderer.render(scene, ACTIVE); if (LBL) LBL.update(ACTIVE); });

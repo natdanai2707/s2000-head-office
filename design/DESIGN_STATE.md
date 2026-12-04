@@ -193,3 +193,4 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 - Slides artifact https://claude.ai/artifact/3DFXfkjJnD8we2gu2EUv91, 13 slides, Thai, first executive presentation.
 - Sections: overview, site, front, 1F and 2F plans, hall, budget (12.52 M incl. VAT, 14,492 per m2), factory machine plan, 17 machine types / 49 units, 6 production zones, 4 decisions.
 - Images rendered from the viewer: `?plan=factory&shot=1&lb=num` shows machine numbers only (new `lb=num` URL option).
+- Viewer `?elev=front|back|left|right` gives an orthographic office elevation (near/far clipped to the office). Deck cut to pictures only: plans, elevations, 3D, price.
