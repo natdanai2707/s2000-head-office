@@ -188,3 +188,8 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 - Steel BIM done in Phase 3 (`structure/`). The DAE steel stays in the architectural model; the BIM layer is a separate toggle in /model/.
 - Pantry (9 m²) placed behind the meeting room [A15]; EE/Security room = water system strip.
 - Walk mode (Phase 2): use `model/geo.glb` only, collisions from `objects.json` metadata.
+
+## Executive deck (2026-12-04)
+- Slides artifact https://claude.ai/artifact/3DFXfkjJnD8we2gu2EUv91, 13 slides, Thai, first executive presentation.
+- Sections: overview, site, front, 1F and 2F plans, hall, budget (12.52 M incl. VAT, 14,492 per m2), factory machine plan, 17 machine types / 49 units, 6 production zones, 4 decisions.
+- Images rendered from the viewer: `?plan=factory&shot=1&lb=num` shows machine numbers only (new `lb=num` URL option).

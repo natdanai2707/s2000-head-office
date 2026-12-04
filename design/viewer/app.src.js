@@ -213,7 +213,7 @@ load().then(async ({ meta, faceObj, groups }) => {
   const mLabels3D = () => LBL.set(LAB && !hidden.has('machine') ? machineItems(LAB, 45) : []);
   const fitPlan = () => {
     // fit w x h into the screen between the top buttons and the bottom bars; the plan centre sits in the middle of that band
-    const p = LAB.plans[PLAN], W = innerWidth, H = innerHeight, top = ui('views').getBoundingClientRect().bottom + 8, bot = H - ui('layers').getBoundingClientRect().top + 8;
+    const p = LAB.plans[PLAN], W = innerWidth, H = innerHeight, rv = ui('views').getBoundingClientRect(), rl = ui('layers').getBoundingClientRect(), top = rv.height ? rv.bottom + 8 : 24, bot = rl.height ? H - rl.top + 8 : 24;
     const s = Math.max(p.w / W, p.h / Math.max(120, H - top - bot)), dy = (top - bot) / 2 * s;
     Object.assign(ocam, { left: -W / 2 * s, right: W / 2 * s, top: H / 2 * s + dy, bottom: -H / 2 * s + dy }); ocam.updateProjectionMatrix();
   };
@@ -224,7 +224,7 @@ load().then(async ({ meta, faceObj, groups }) => {
     for (const [q, b] of Object.entries(PB)) b.className = q === k ? 'on' : '';
     if (p.fl === 'F') {
       if (hidden.has('machine')) LB.machine(true);
-      LBL.set(machineItems(LAB));
+      LBL.set(qs.get('lb') === 'num' ? LAB.machines.map(m => ({ x: m.x, y: m.y, z: m.z + 0.35, html: `<b style="margin:0">${m.no}</b>` })) : machineItems(LAB));
       info.innerHTML = '<b>เครื่องจักรในโรงงาน</b> (แปลน BP.01-12-69)<br>' + LAB.legend.map(l => `<b style="color:#e5731a">${l.no}</b> ${l.n} × ${l.q}`).join('<br>') + `<br>รวม ${LAB.legend.reduce((a, l) => a + l.q, 0)} เครื่อง · เครน 5 ตัน 4 ตัว (ไม่ได้ทำโมเดล)`;
     } else {
       LBL.set(LAB.rooms.filter(r => r.fl === p.fl).map(r => ({ x: r.x, y: r.y, z: r.z, cls: 'room', html: `${r.n}${r.a ? `<small>${r.a} ตร.ม.</small>` : ''}` })));
