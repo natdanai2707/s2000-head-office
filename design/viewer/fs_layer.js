@@ -72,7 +72,7 @@ export function fsLayer(scene, data) {
         const ax = Math.abs(a[0] - b[0]) > Math.abs(a[1] - b[1]);
         const post = (p) => ax ? box(p[0] - .04, p[0] + .04, p[1] - .06, p[1] + .06, z, z + h, m) : box(p[0] - .06, p[0] + .06, p[1] - .04, p[1] + .04, z, z + h, m);
         post(a); post(b); seg(a, b, z + h - .08, z + h, .12, m); seg(a, b, z, z + h - .08, .02, mat(GREEN, .15)).userData.inf = inf; picks.push(group.children[group.children.length - 1]);
-        lbl((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z + h + .35, esc(it.n));
+        if (!it.lite) lbl((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z + h + .35, esc(it.n));
       } else if (it.t === 'louvre') {
         const [a, b] = [it.a, it.b], L = Math.hypot(b[0] - a[0], b[1] - a[1]), m = mat(0x55606e, .85);
         for (let s = .15; s < L; s += .3) { const x = a[0] + (b[0] - a[0]) * s / L, y = a[1] + (b[1] - a[1]) * s / L; if (it.gap && x > it.gap[0] && x < it.gap[1]) continue;
