@@ -103,10 +103,10 @@ tr.rec td{background:color-mix(in srgb,var(--good) 10%,transparent)}
     <div class="sheet" id="sA"><header><b id="hA"></b><span id="tA"></span></header><div class="pscroll"><div class="fig" id="pA"></div></div></div>
   </div>
   <p class="note" id="hint" style="margin:6px 0 0">ปัดแปลนซ้ายขวาเพื่อดูส่วนที่เหลือ</p>
-  <div class="info" id="info" aria-live="polite"><b>แตะห้อง หมายเลข หรือสิ่งที่ตัดออกในแปลน</b><p>จะขึ้นคำอธิบายว่าแก้อะไร เพราะอะไร ตามหลักไหน</p></div>
+  <div class="info" id="info" aria-live="polite"><b>แตะห้องหรือหมายเลขในแปลน</b><p>จะขึ้นคำอธิบายว่าแก้อะไร เพราะอะไร ตามหลักไหน</p></div>
   <div class="legend">
     <span><i style="background:#f2c14e"></i>ผู้บริหาร</span><span><i style="background:#f7dc8f"></i>ผู้จัดการ</span><span><i style="background:#cfe0f5"></i>สำนักงาน</span><span><i style="background:#ddd0f3"></i>ประชุม</span><span><i style="background:#b5e2ec"></i>ห้องน้ำ</span><span><i style="background:#f8c9a6"></i>ครัว อาหาร</span><span><i style="background:#e1ded6"></i>บริการ เก็บของ ไฟฟ้า</span><span><i style="background:#f6f0e2"></i>โถง ทางเดิน</span><span><i style="background:#8fa8c4"></i>บันได</span>
-    <span><i style="background:#fff;border:2.5px solid #1d8a4a"></i>เพิ่ม หรือย้ายมาใหม่</span><span><i style="background:#fff;border:2px dashed #d0261b"></i>ตัดออก</span><span><i style="background:#1f5fd1;border-color:#1f5fd1"></i>ลูกศร ย้ายจากที่เดิม</span><span>▲ โต๊ะ เก้าอี้ ลูกศรคือทิศที่หันหน้า</span>
+    <span><i style="background:#fff;border:2.5px solid #1d8a4a"></i>เพิ่ม หรือย้ายมาใหม่</span><span>▲ โต๊ะ เก้าอี้ ลูกศรคือทิศที่หันหน้า</span>
   </div>
 </div></section>
 
@@ -202,7 +202,7 @@ function itemSvg(it,removed){const RED='#d0261b';const add=!removed&&it.st!=='sa
  else if(t==='table')s=rect(it.r,'#d9b98a','#111',.03);
  else if(t==='tanks')s=it.pts.map(p=>`<circle cx="${p[0]}" cy="${Y(p[1])}" r=".62" fill="#fff" stroke="#111" stroke-width=".04"/>`).join('');
  else if(t==='pond')s=`<rect x="${it.r[0]}" y="${Y(it.r[3])}" width="${it.r[1]-it.r[0]}" height="${it.r[3]-it.r[2]}" rx=".6" fill="#7cc0e8" stroke="#1d8a4a" stroke-width=".12"/>`;
- else if(t==='fan'){const [cx,cy]=it.c,R=it.d/2;s=`<circle cx="${cx}" cy="${Y(cy)}" r="${R}" fill="none" stroke="#1d8a4a" stroke-width=".08" stroke-dasharray=".3 .2"/>`+[0,60,120,180,240,300].map(a=>{const q=a*Math.PI/180;return `<line x1="${cx}" y1="${Y(cy)}" x2="${cx+R*.92*Math.cos(q)}" y2="${Y(cy)+R*.92*Math.sin(q)}" stroke="#1d8a4a" stroke-width=".14"/>`}).join('')}
+ else if(t==='fan'){const [cx,cy]=it.c,R=it.d/2;s=`<circle cx="${cx}" cy="${Y(cy)}" r="${R}" fill="none" stroke="#1d8a4a" stroke-width=".08"/>`+[0,60,120,180,240,300].map(a=>{const q=a*Math.PI/180;return `<line x1="${cx}" y1="${Y(cy)}" x2="${cx+R*.92*Math.cos(q)}" y2="${Y(cy)+R*.92*Math.sin(q)}" stroke="#1d8a4a" stroke-width=".14"/>`}).join('')}
  if(t==='rect')s=rect(it.r,'none',RED,.12,da);
  if(!s)return '';
  return `<g data-i="${removed?'x':'i'}:${esc(it.id||it.n)}">${s}</g>`}
@@ -237,14 +237,14 @@ function plan(el,key){const o=O[key],vb=VB[FL],W=Math.max(el.clientWidth,560),sc
   s+=rect([11.75,17.35,6.25,9.8],'#f6f0e2','#9a9a94',.05,'stroke-dasharray=".4 .25"')+`<text x="14.55" y="${Y(8.2)}" font-size="${fs*.8}" text-anchor="middle" fill="#7a7a74">โถงสูง</text>`;
   s+=rect([-1.9,29.2,0,0.9],'#d9dde3','#111',.04)+`<text x="13.65" y="${Y(.45)+fs*.3}" font-size="${fs*.7}" text-anchor="middle" fill="#55554f">แผงหน้า bar ด้านถนน</text>`}
  else s+=`<rect x="-1.9" y="${Y(6.25)}" width="31.1" height="6.25" fill="none" stroke="#111" stroke-width=".05" stroke-dasharray=".4 .25"/><text x="-1.7" y="${Y(.35)}" font-size="${fs*.72}" fill="#55554f">แนว bar ชั้น 2 เหนือหัว</text>`;
- for(const r of rooms){const ch=!isO&&r.st!=='same';s+=`<g data-i="r:${esc(r.id)}">`+rect(r.r,KC[r.k]||'#eee',ch?'#1d8a4a':'#111',ch?.14:.04,r.st==='changed'?'stroke-dasharray=".35 .2"':'')+'</g>'}
+ for(const r of rooms){const ch=!isO&&r.st!=='same';s+=`<g data-i="r:${esc(r.id)}">`+rect(r.r,KC[r.k]||'#eee',ch?'#1d8a4a':'#111',ch?.14:.04,'')+'</g>'}
  if(FL===1&&!isO){}
  const items=o.items.filter(i=>i.fl===FL||(FL===2&&['stair','spiral','stairU','landing'].includes(i.t)&&i.fl===1));
  for(const it of items)s+=itemSvg(it,false);
- for(const it of o.removed.filter(i=>(i.fl||1)===FL||(FL===2&&['stair','spiral'].includes(i.t))))s+=itemSvg(it,true)+(it.n?`<text x="${it.r?(it.r[0]+it.r[1])/2:it.c?it.c[0]:(it.a[0]+it.b[0])/2}" y="${Y(it.r?it.r[2]:it.c?it.c[1]-it.r1:it.a[1])+fs*1.1}" font-size="${fs*.75}" text-anchor="middle" fill="#d0261b" font-weight="600">ตัด</text>`:'');
+ // removed items and move arrows are not drawn: the after sheet shows only the new plan (Surf, 6 Dec 2026)
  for(const d of o.desks.filter(d=>d.fl===FL))s+=deskSvg(d,fs);
  for(const r of rooms)s+=labelFit(r,fs);
- for(const m of o.moves.filter(m=>m.fl===FL||(FL===2&&m.n==='บันไดวน')))s+=arrow(m.a,m.b,'#1f5fd1',.09,.5).replace('<line','<line stroke-dasharray=".45 .25"');
+
  if($('ovbz').checked)s+=bzOverlay(fs);
  if($('ovfs').checked)s+=fsOverlay(fs);
  for(const m of o.marks.filter(m=>m.fl===FL))s+=marker(m,fs,isO);
@@ -279,7 +279,7 @@ function detail(){const o=O[K],isO=K==='O';
  const sh=SHOT[K]||{};$('imE').src=sh.ent||'';$('imH').src=sh.hall||'';$('shoth').textContent='ภาพ 3D '+o.name;
  $('walk').href=`https://s2000-hq.vercel.app/?fs=${K}&spot=common`;$('walk').textContent='เดินดู '+o.name+' ใน walk mode';
  document.querySelectorAll('#optseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===K));document.querySelectorAll('#bars .bar').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===K));
- $('info').innerHTML='<b>แตะห้อง หมายเลข หรือสิ่งที่ตัดออกในแปลน</b><p>จะขึ้นคำอธิบายว่าแก้อะไร เพราะอะไร ตามหลักไหน</p>'}
+ $('info').innerHTML='<b>แตะห้องหรือหมายเลขในแปลน</b><p>จะขึ้นคำอธิบายว่าแก้อะไร เพราะอะไร ตามหลักไหน</p>'}
 function setK(k){K=k;detail();draw()}
 $('optseg').innerHTML=KEYS.map(k=>`<button data-k="${k}">${k==='O'?'แบบเดิม':'Option '+k}</button>`).join('');
 $('optseg').onclick=e=>{const b=e.target.closest('button');if(b)setK(b.dataset.k)};
