@@ -11,4 +11,6 @@
 
 Start every new chat with `design/DESIGN_STATE.md`. Geometry has one source: the SketchUp DAE `design/source/S2000_HQ_lite3.dae` -> `design/tools/import_dae.py` -> `model/`. Steel: `structure/README.md` (`sh structure/tools/run_all.sh`).
 
+Feng shui round 2 (options A/B/C, waiting for a choice): `design/fengshui/`, walk mode `?fs=C`.
+
 Live: https://s2000-hq.vercel.app/ (walk) · https://s2000-hq.vercel.app/model/ (model, `?steel` for the steel layer) · https://s2000-hq.vercel.app/structure/ (steel outputs)

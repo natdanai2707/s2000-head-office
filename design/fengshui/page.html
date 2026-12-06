@@ -1,0 +1,317 @@
+<title>แปลนแก้ฮวงจุ้ย S-2000 HQ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* VOICE work: an architect's revision set for the owner, round 2
+   IDEA a drawing set: architect's sheet with red problem tags beside each option's revised sheet with yellow change tags
+   PICTURE 1F / 2F plans from the model, before and after side by side, rooms coloured by use, bagua and flying-star overlays
+   COLOUR white sheet, black ink, safety yellow #ffe600 for changes, red for problems, green for added, blue arrows for moves
+   TYPE IBM Plex Sans Thai throughout, Plex Mono for figures
+   LAYOUT verdict + score bars, switch bar, two sheets side by side (one with a before/after toggle under 900px), answers, 3D, comparison */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161616);--ink:light-dark(#111111,#ececec);--mu:light-dark(#5d5d58,#a7a7a0);--line:light-dark(#d8d8d4,#3a3a37);--soft:light-dark(#f4f4f1,#202020);--y:#ffe600;--red:#d0261b;--good:#1d8a4a;--blue:#1f5fd1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai","Leelawadee UI",Thonburi,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+h2{font-size:22px;margin:0 0 12px;line-height:1.25}
+h3{font-size:17px;margin:18px 0 6px}
+.lead{font-size:17px;max-width:72ch;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:end}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font:inherit;color:inherit;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer}
+.bar .t{height:22px;background:var(--soft);border:1px solid var(--line);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar.rec .t i{background:var(--good)}
+.bar[aria-pressed=true] b{text-decoration:underline;text-underline-offset:4px}
+.bar span:last-child{font:600 18px "IBM Plex Mono",monospace;text-align:right}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:3;padding-block:8px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;min-height:42px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.tog{display:flex;align-items:center;gap:7px;font-size:15px;min-height:42px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:#111}
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.sheets.one{grid-template-columns:minmax(0,1fr)}
+.sheet{border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:#111;display:flex;flex-direction:column}
+.sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 14px;border-bottom:1.5px solid #111}
+.sheet header b{font-size:17px}.sheet header span{font-size:13px;color:#55554f}
+.pscroll{overflow-x:auto}
+.fig{position:relative;width:100%;min-width:560px}
+.fig>svg{display:block;width:100%;height:auto}
+.fig [data-i]{cursor:pointer}
+.info{margin-top:12px;border:1.5px solid var(--ink);border-radius:6px;padding:12px 14px;background:var(--soft);min-height:64px}
+.info b{display:block;font-size:17px}.info p{margin:4px 0 0}.info i{font-style:normal;color:var(--mu);font-size:14px;display:block;margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mu);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border:1px solid #111;vertical-align:-2px;margin-right:5px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+dl.ans{margin:0;display:grid;grid-template-columns:9em minmax(0,1fr);gap:0}
+dl.ans dt,dl.ans dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+dl.ans dt{font-weight:600;padding-right:12px}
+ol.fix{list-style:none;margin:0;padding:0}
+ol.fix li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+ol.fix .n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 14px "IBM Plex Mono",monospace;border:1.5px solid #111;background:var(--y);color:#111}
+ol.fix.bad .n{background:var(--red);color:#fff;border-color:var(--red)}
+ol.fix b{display:block}ol.fix p{margin:2px 0 0;color:var(--mu);font-size:15px}
+ul.plain{margin:0;padding-left:1.2em}ul.plain li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:2px solid var(--ink);font-size:13px;color:var(--mu);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap;font-family:"IBM Plex Mono",monospace}
+td.c,th.c{text-align:center}
+tr.rec td{background:color-mix(in srgb,var(--good) 10%,transparent)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
+.dot.f{background:var(--ink)}.dot.h{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.shots figure{margin:0}.shots img{width:100%;display:block;border:1.5px solid var(--ink);border-radius:4px}
+.shots figcaption{font-size:14px;color:var(--mu);margin-top:4px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;margin-top:12px}
+.fsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);max-width:520px}
+.fsgrid div{padding:8px;border:1px solid var(--line);font-size:14px;line-height:1.35}
+.fsgrid b{font:600 20px "IBM Plex Mono",monospace;display:block}
+.fsgrid .g{background:color-mix(in srgb,var(--good) 14%,transparent)}.fsgrid .x{background:color-mix(in srgb,var(--red) 11%,transparent)}
+.note{font-size:14px;color:var(--mu);margin-top:12px;max-width:85ch}
+[hidden]{display:none!important}
+@media(max-width:900px){.top,.cols{grid-template-columns:minmax(0,1fr)}.sheets{grid-template-columns:minmax(0,1fr)}}
+#hint{display:none}
+@media(max-width:620px){#hint{display:block}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.seg button{padding:0 11px;font-size:14px}dl.ans{grid-template-columns:minmax(0,1fr)}dl.ans dd{border-top:0;padding-top:0}.shots{grid-template-columns:minmax(0,1fr)}.ctl{gap:8px 10px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>แปลนแก้ฮวงจุ้ย S-2000 HQ</h1>
+      <p class="lead" id="lead"></p>
+    </div>
+    <div class="bars" id="bars" aria-label="คะแนนฮวงจุ้ยเต็ม 100"></div>
+  </div>
+  <div class="ctl">
+    <div class="seg" role="group" aria-label="แบบ" id="optseg"></div>
+    <div class="seg" role="group" aria-label="ชั้น"><button id="f1" aria-pressed="true">ชั้น 1</button><button id="f2" aria-pressed="false">ชั้น 2</button></div>
+    <div class="seg" role="group" aria-label="ก่อนหรือหลัง" id="baseg"><button id="vb" aria-pressed="false">ก่อน</button><button id="va" aria-pressed="true">หลัง</button></div>
+    <label class="tog"><input type="checkbox" id="ovbz">ปากั้ว 8 ทิศ</label>
+    <label class="tog"><input type="checkbox" id="ovfs">ดาวเหิน ยุค 9</label>
+  </div>
+  <div class="sheets" id="sheets">
+    <div class="sheet" id="sB"><header><b>ก่อนแก้ (แบบสถาปนิก)</b><span id="tB"></span></header><div class="pscroll"><div class="fig" id="pB"></div></div></div>
+    <div class="sheet" id="sA"><header><b id="hA"></b><span id="tA"></span></header><div class="pscroll"><div class="fig" id="pA"></div></div></div>
+  </div>
+  <p class="note" id="hint" style="margin:6px 0 0">ปัดแปลนซ้ายขวาเพื่อดูส่วนที่เหลือ</p>
+  <div class="info" id="info" aria-live="polite"><b>แตะห้อง หมายเลข หรือสิ่งที่ตัดออกในแปลน</b><p>จะขึ้นคำอธิบายว่าแก้อะไร เพราะอะไร ตามหลักไหน</p></div>
+  <div class="legend">
+    <span><i style="background:#f2c14e"></i>ผู้บริหาร</span><span><i style="background:#f7dc8f"></i>ผู้จัดการ</span><span><i style="background:#cfe0f5"></i>สำนักงาน</span><span><i style="background:#ddd0f3"></i>ประชุม</span><span><i style="background:#b5e2ec"></i>ห้องน้ำ</span><span><i style="background:#f8c9a6"></i>ครัว อาหาร</span><span><i style="background:#e1ded6"></i>บริการ เก็บของ ไฟฟ้า</span><span><i style="background:#f6f0e2"></i>โถง ทางเดิน</span><span><i style="background:#8fa8c4"></i>บันได</span>
+    <span><i style="background:#fff;border:2.5px solid #1d8a4a"></i>เพิ่ม หรือย้ายมาใหม่</span><span><i style="background:#fff;border:2px dashed #d0261b"></i>ตัดออก</span><span><i style="background:#1f5fd1;border-color:#1f5fd1"></i>ลูกศร ย้ายจากที่เดิม</span><span>▲ โต๊ะ เก้าอี้ ลูกศรคือทิศที่หันหน้า</span>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 id="oname"></h2>
+  <p class="lead" id="olead"></p>
+  <div class="cols" style="margin-top:16px">
+    <div><h3>คำตอบทุกข้อที่ต้องตอบ</h3><dl class="ans" id="ans"></dl></div>
+    <div><h3 id="fixh"></h3><ol class="fix" id="fix"></ol>
+      <h3>จุดที่ยังเหลือ</h3><ul class="plain" id="remain"></ul>
+      <h3>ผลกระทบ</h3><p id="impact" style="margin:0"></p></div>
+  </div>
+  <h3>ทิศโต๊ะทำงานทุกห้อง</h3>
+  <div class="scroll"><table><thead><tr><th>ห้อง</th><th>หันหน้าไปทาง</th><th>หลังพิง</th><th>เห็นประตู</th></tr></thead><tbody id="desks"></tbody></table></div>
+  <p class="note" id="gua"></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 id="shoth">ภาพ 3D</h2>
+  <div class="shots"><figure><img id="imE" alt="มุมมองจากหน้าอาคารไปทางเข้า"><figcaption>จากลานหน้าอาคาร มองไปทางเข้า</figcaption></figure><figure><img id="imH" alt="มุมมองในโถงกลาง"><figcaption>จากท้ายโถงกลาง มองไปหน้าอาคาร</figcaption></figure></div>
+  <a class="btn" id="walk" href="https://s2000-hq.vercel.app/">เดินดูใน walk mode</a>
+  <p class="note">walk mode วาดผังแต่ละ option เป็นกล่องห้อง ผนังโปร่ง ประตูสีเขียว ของที่ตัดออกเป็นกล่องแดง ทับบนโมเดลจริง กดปุ่ม "ผังฮวงจุ้ย" มุมขวาบนเพื่อสลับแบบ แตะหมายเลขเหลืองเพื่ออ่านคำอธิบาย ผนังใหม่ยังเดินทะลุได้</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>เทียบทุก option ในหน้าเดียว</h2>
+  <div class="scroll"><table id="cmp"></table></div>
+  <h3>ตารางให้คะแนน 22 ข้อ (เต็ม 100)</h3>
+  <div class="scroll"><table id="chk"></table></div>
+  <p class="note">● ได้เต็ม ◐ ได้บางส่วน ○ ไม่ได้ น้ำหนักแต่ละข้อตั้งตามความร้ายแรง รูปทรง 40 ปากั้ว 25 ดาวเหิน 35 เป็นเกณฑ์ที่ตั้งเองในรอบนี้ ใช้เทียบ option กัน ไม่ใช่คะแนนมาตรฐาน</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div><h2>รอบก่อนพลาดตรงไหน</h2><ul class="plain" id="review"></ul></div>
+  <div><h2>สองสำนักขัดกันตรงไหน</h2><ul class="plain" id="conf"></ul></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+    <h2>ทิศของอาคาร</h2>
+    <p style="margin:0">ตรวจจากโมเดล: แกนยาวของอาคารวิ่งขนานถนน หัว bar ด้านหนึ่งไปทางหาดใหญ่คือทิศเหนือ อีกด้านไปทางสะเดาคือทิศใต้ ด้านถนนคือทิศตะวันออก ด้านโรงงานคือทิศตะวันตก ตรงกับลูกศรเหนือในแบบ PRELIM 3 และที่คุณยืนยันไว้ อาคารจึงนั่งทิศตะวันตก หันหน้าทิศตะวันออก (บ้านตุ้ย)</p>
+    <p class="note">[ASSUMED] หน้าอาคารหันตรงทิศตะวันออกช่องกลาง (82.5 ถึง 112.5 องศา) ต้องวัดเข็มทิศหน้างาน ถ้าได้ 67.5 ถึง 82.5 องศา ผังดาวเหินเปลี่ยนทั้งชุด ปากั้วแบ่ง 8 ทิศเป็นมุม 45 องศาจากกลางอาคาร ดาวเหินแบ่งอาคารเป็น 9 ช่องเท่ากัน</p>
+    <h3>ปากั้ว บ้านนั่งตะวันตก</h3>
+    <div class="scroll"><table id="bzt"></table></div>
+  </div>
+  <div>
+    <h2>ดาวเหิน ยุค 9 (2024 ถึง 2043)</h2>
+    <p style="margin:0 0 10px">นั่งตะวันตก หันตะวันออก ดาวภูเขาคือคน ดาวน้ำคือเงิน ตัวเลขใหญ่ ภูเขา น้ำ ตัวเล็กคือดาวประจำยุค</p>
+    <div class="fsgrid" id="fsg"></div>
+    <p class="note">ผังวางตามแปลน: ถนนอยู่ล่าง โรงงานอยู่บน ทิศเหนืออยู่ขวา ช่องหน้ากลางได้ภูเขา 9 น้ำ 9 (ดาวคู่ถึงหน้า) ดีที่สุดสำหรับประตูและผู้บริหาร ช่องกลางอาคาร 2 กับ 7 ควรโล่งและนิ่ง</p>
+  </div>
+</div></section>
+
+<script>
+{
+const D=/*DATA*/null;
+const SHOT=/*SHOT*/{};
+const O=D.opts, KEYS=['O','A','B','C'], REC='C';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KC={exec:'#f2c14e',mgr:'#f7dc8f',office:'#cfe0f5',meet:'#ddd0f3',wc:'#b5e2ec',food:'#f8c9a6',svc:'#e1ded6',hall:'#f6f0e2',yard:'#e4e4dc'};
+const TH={N:'เหนือ',S:'ใต้',E:'ตะวันออก (ถนน)',W:'ตะวันตก (โรงงาน)',NS:'เหนือ และ ใต้ (โต๊ะสองแถวหันหลังชนกัน)'};
+const BZ={N:'เหนือ',NE:'ตอ.เฉียงเหนือ',E:'ตะวันออก',SE:'ตอ.เฉียงใต้',S:'ใต้',SW:'ตต.เฉียงใต้',W:'ตะวันตก',NW:'ตต.เฉียงเหนือ'};
+const VB={1:[-6.2,-4.6,37.8,30.2],2:[-6.2,-4.6,37.8,14.4]};
+let K='C',FL=1,VIEW='a';
+const $=id=>document.getElementById(id);
+const Y=y=>-y;  // svg y: road at the bottom, factory at the top
+// ---------- plan
+function rect(r,f,st,sw,extra=''){return `<rect x="${r[0]}" y="${Y(r[3])}" width="${r[1]-r[0]}" height="${r[3]-r[2]}" fill="${f}" stroke="${st}" stroke-width="${sw}" ${extra}/>`}
+function arrow(a,b,col,w,hd){const ang=Math.atan2(Y(b[1])-Y(a[1]),b[0]-a[0]),L=hd||.6;const h1=[b[0]-L*Math.cos(ang-.5),Y(b[1])-L*Math.sin(ang-.5)],h2=[b[0]-L*Math.cos(ang+.5),Y(b[1])-L*Math.sin(ang+.5)];
+ return `<line x1="${a[0]}" y1="${Y(a[1])}" x2="${b[0]}" y2="${Y(b[1])}" stroke="${col}" stroke-width="${w}"/><polygon points="${b[0]},${Y(b[1])} ${h1} ${h2}" fill="${col}"/>`}
+function treads(r,up,col){let s=rect(r,col,'#111',.05);const ax=up[1];const n=9;for(let i=1;i<n;i++){if(ax==='x'){const x=r[0]+(r[1]-r[0])*i/n;s+=`<line x1="${x}" x2="${x}" y1="${Y(r[2])}" y2="${Y(r[3])}" stroke="#111" stroke-width=".03"/>`}else{const y=r[2]+(r[3]-r[2])*i/n;s+=`<line x1="${r[0]}" x2="${r[1]}" y1="${Y(y)}" y2="${Y(y)}" stroke="#111" stroke-width=".03"/>`}}
+ const c=[(r[0]+r[1])/2,(r[2]+r[3])/2],sg=up[0]==='+'?1:-1,hl=ax==='x'?(r[1]-r[0])*.38:(r[3]-r[2])*.38;
+ const a=ax==='x'?[c[0]-sg*hl,c[1]]:[c[0],c[1]-sg*hl],b=ax==='x'?[c[0]+sg*hl,c[1]]:[c[0],c[1]+sg*hl];return s+arrow(a,b,'#111',.07,.4)}
+function spiral(it,col,stc,dash){const [cx,cy]=it.c;if(it.half==='full')return `<circle cx="${cx}" cy="${Y(cy)}" r="${it.r1}" fill="${col}" stroke="${stc}" stroke-width=".08" ${dash||''}/><circle cx="${cx}" cy="${Y(cy)}" r=".18" fill="#111"/>`+[0,40,80,120,160,200,240,280,320].map(a=>{const t=a*Math.PI/180;return `<line x1="${cx}" y1="${Y(cy)}" x2="${cx+it.r1*Math.cos(t)}" y2="${Y(cy)+it.r1*Math.sin(t)}" stroke="#111" stroke-width=".03"/>`}).join('');
+ const r0=it.r0,r1=it.r1;return `<path d="M${cx+r1},${Y(cy)} A${r1} ${r1} 0 0 1 ${cx-r1},${Y(cy)} L${cx-r0},${Y(cy)} A${r0} ${r0} 0 0 0 ${cx+r0},${Y(cy)} Z" fill="${col}" stroke="${stc}" stroke-width=".08" ${dash||''}/>`}
+function door(it,col){const [a,b]=[it.a,it.b];const ax=Math.abs(a[0]-b[0])>Math.abs(a[1]-b[1]);let s=`<line x1="${a[0]}" y1="${Y(a[1])}" x2="${b[0]}" y2="${Y(b[1])}" stroke="#fff" stroke-width=".3"/>`;
+ const w=ax?b[0]-a[0]:b[1]-a[1];const legs=it.t==='door2'?[[a,w/2,1],[b,w/2,-1]]:[[a,w,1]];
+ for(const [p,l,sg] of legs){if(ax){const tip=[p[0]+sg*l,p[1]],lf=[p[0],p[1]+l];s+=`<line x1="${p[0]}" y1="${Y(p[1])}" x2="${lf[0]}" y2="${Y(lf[1])}" stroke="${col}" stroke-width=".07"/><path d="M${lf[0]},${Y(lf[1])} A${l} ${l} 0 0 ${sg>0?1:0} ${tip[0]},${Y(tip[1])}" fill="none" stroke="${col}" stroke-width=".04" stroke-dasharray=".12 .08"/>`}
+  else{const lf=[p[0]+l,p[1]];s+=`<line x1="${p[0]}" y1="${Y(p[1])}" x2="${lf[0]}" y2="${Y(lf[1])}" stroke="${col}" stroke-width=".07"/>`}}return s}
+function louver(it,col){const [a,b]=[it.a,it.b];let s='';const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=.15;t<L;t+=.32){const x=a[0]+(b[0]-a[0])*t/L,y=a[1]+(b[1]-a[1])*t/L;if(it.gap&&x>it.gap[0]&&x<it.gap[1])continue;s+=`<line x1="${x-.16}" y1="${Y(y-.16)}" x2="${x+.16}" y2="${Y(y+.16)}" stroke="${col}" stroke-width=".07"/>`}return s}
+function itemSvg(it,removed){const RED='#d0261b';const add=!removed&&it.st!=='same',col=removed?'none':add?'#1d8a4a':'#111';const da=removed?'stroke-dasharray=".35 .22"':'';const sc=removed?RED:add?'#1d8a4a':'#111',sw=removed||add?.12:.05;
+ const t=it.t;let s='';
+ if(t==='steps'){s=rect(it.r,'#e8e8e4','#111',.04);for(let k=1;k<3;k++){const y=it.r[2]+(it.r[3]-it.r[2])*k/3;s+=`<line x1="${it.r[0]}" x2="${it.r[1]}" y1="${Y(y)}" y2="${Y(y)}" stroke="#111" stroke-width=".03"/>`}}
+ else if(t==='opening')s=`<line x1="${it.a[0]}" y1="${Y(it.a[1])}" x2="${it.b[0]}" y2="${Y(it.b[1])}" stroke="${removed?RED:'#111'}" stroke-width="${removed?.14:.06}" stroke-dasharray=".5 .3"/>`;
+ else if(t==='glass')s=`<line x1="${it.a[0]}" y1="${Y(it.a[1])}" x2="${it.b[0]}" y2="${Y(it.b[1])}" stroke="#6fb3e0" stroke-width=".2"/><line x1="${it.a[0]}" y1="${Y(it.a[1])}" x2="${it.b[0]}" y2="${Y(it.b[1])}" stroke="#1d8a4a" stroke-width=".05"/>`;
+ else if(t==='door1'||t==='door2')s=removed?`<line x1="${it.a[0]}" y1="${Y(it.a[1])}" x2="${it.b[0]}" y2="${Y(it.b[1])}" stroke="${RED}" stroke-width=".18" stroke-dasharray=".25 .15"/>`:door(it,add?'#1d8a4a':'#111');
+ else if(t==='louvre')s=louver(it,add?'#1d8a4a':'#111');
+ else if(t==='stair')s=removed?rect(it.r,'none',RED,.12,da):treads(it.r,it.up,'#8fa8c4');
+ else if(t==='landing')s=rect(it.r,'#8fa8c4','#111',.05);
+ else if(t==='stairU'){const r=it.r,ym=(r[2]+r[3])/2,xl=r[0]+1.3;s=rect([r[0],xl,r[2],r[3]],'#8fa8c4','#111',.05)+treads([xl,r[1],ym,r[3]],'-x','#8fa8c4')+treads([xl,r[1],r[2],ym],'+x','#8fa8c4')}
+ else if(t==='spiral')s=removed?spiral(it,'none',RED,da):spiral(it,'#8fa8c4','#111');
+ else if(t==='planter'||t==='screen')s=rect(it.r,removed?'none':'#9fc27c',sc,add?.1:.04,da);
+ else if(t==='table')s=rect(it.r,'#d9b98a','#111',.03);
+ else if(t==='tanks')s=it.pts.map(p=>`<circle cx="${p[0]}" cy="${Y(p[1])}" r=".62" fill="#fff" stroke="#111" stroke-width=".04"/>`).join('');
+ else if(t==='pond')s=`<rect x="${it.r[0]}" y="${Y(it.r[3])}" width="${it.r[1]-it.r[0]}" height="${it.r[3]-it.r[2]}" rx=".6" fill="#7cc0e8" stroke="#1d8a4a" stroke-width=".12"/>`;
+ else if(t==='fan'){const [cx,cy]=it.c,R=it.d/2;s=`<circle cx="${cx}" cy="${Y(cy)}" r="${R}" fill="none" stroke="#1d8a4a" stroke-width=".08" stroke-dasharray=".3 .2"/>`+[0,60,120,180,240,300].map(a=>{const q=a*Math.PI/180;return `<line x1="${cx}" y1="${Y(cy)}" x2="${cx+R*.92*Math.cos(q)}" y2="${Y(cy)+R*.92*Math.sin(q)}" stroke="#1d8a4a" stroke-width=".14"/>`}).join('')}
+ if(t==='rect')s=rect(it.r,'none',RED,.12,da);
+ if(!s)return '';
+ return `<g data-i="${removed?'x':'i'}:${esc(it.id||it.n)}">${s}</g>`}
+function labelFit(r,fs){const [x0,x1,y0,y1]=r.r;const w=x1-x0,h=y1-y0;if(!r.n)return '';for(const k of [1,.86,.74]){const f=fs*k;const tw=[...r.n].filter(c=>!/[ัิ-ฺ็-๎]/.test(c)).length*.56*f;if(tw+f*.4<w&&h>f*1.3){const a=(w*h).toFixed(1);const two=h>f*3.2&&w>f*4&&r.k!=='hall';const cx=(x0+x1)/2,cy=Y((y0+y1)/2);
+ return `<text x="${cx}" y="${two?cy-f*.1:cy+f*.35}" font-size="${f}" font-weight="600" text-anchor="middle" stroke="#fff" stroke-width="${f*.2}" paint-order="stroke">${esc(r.n)}</text>`+(two?`<text x="${cx}" y="${cy+f*1.05}" font-size="${f*.82}" fill="#55554f" text-anchor="middle" stroke="#fff" stroke-width="${f*.2}" paint-order="stroke">${a} ตร.ม.</text>`:'')}}
+ // vertical name for tall narrow rooms
+ const f=fs*.8;const tw=[...r.n].filter(c=>!/[ัิ-ฺ็-๎]/.test(c)).length*.56*f;if(tw<h-.2&&w>f*1.3){const cx=(x0+x1)/2,cy=Y((y0+y1)/2);return `<text transform="translate(${cx+f*.35},${cy}) rotate(-90)" font-size="${f}" font-weight="600" text-anchor="middle">${esc(r.n)}</text>`}return ''}
+function deskSvg(d,fs){const dir={N:[1,0],S:[-1,0],E:[0,-1],W:[0,1]};let s='';const g='#0f5c33';
+ if(d.desk)s+=rect(d.desk,'#b98b5e','#111',.03);
+ if(d.cl){const [x0,x1,y0,y1]=d.desk;const cx=(x0+x1)/2;s+=arrow([cx-.05,Y(0)*0+(y0+y1)/2],[x1+.95,(y0+y1)/2],g,.09,.38)+arrow([cx+.05,(y0+y1)/2],[x0-.95,(y0+y1)/2],g,.09,.38);return s}
+ const v=dir[d.f];if(!v)return s;s+=`<circle cx="${d.x}" cy="${Y(d.y)}" r=".3" fill="${g}"/>`;s+=arrow([d.x+v[0]*.3,d.y+v[1]*.3],[d.x+v[0]*1.25,d.y+v[1]*1.25],g,.1,.38);return s}
+function bzOverlay(fs){const cx=D.cx,cy=D.cy;let s=`<clipPath id="fp${FL}"><rect x="-1.9" y="${Y(23.6)}" width="31.1" height="23.6"/></clipPath><g clip-path="url(#fp${FL})">`;const b=['N','NE','E','SE','S','SW','W','NW'];
+ b.forEach((d,i)=>{const th=i*45,a0=(th-22.5)*Math.PI/180,a1=(th+22.5)*Math.PI/180,R=40;const P=a=>[cx+R*Math.cos(a),Y(cy-R*Math.sin(a))];const g=D.bazhai[d][3];
+  s+=`<polygon points="${cx},${Y(cy)} ${P(a0)} ${P(a1)}" fill="${g>0?'rgba(29,138,74,.13)':'rgba(208,38,27,.10)'}" stroke="${g>0?'#1d8a4a':'#d0261b'}" stroke-width=".05" stroke-dasharray=".3 .2"/>`});
+ s+='</g>';b.forEach((d,i)=>{const th=i*45*Math.PI/180;let rr=FL===1?8.6:6;let x=cx+rr*1.25*Math.cos(th),y=cy-rr*Math.sin(th);if(FL===2){y=Math.max(.7,Math.min(7.5,y));if(d==='S'||d==='N'||d==='SW'||d==='NW'||d==='W')return}
+  const g=D.bazhai[d][3];s+=`<text x="${x}" y="${Y(y)}" font-size="${fs*.86}" font-weight="700" text-anchor="middle" stroke="#fff" stroke-width="${fs*.2}" paint-order="stroke" fill="${g>0?'#0f5c33':'#9a1c13'}">${esc(BZ[d]+' '+D.bazhai[d][0])}</text>`});return s}
+function fsOverlay(fs){const gx=D.gx,gy=D.gy,P=[['SE','S','SW'],['E','C','W'],['NE','N','NW']];const good={E:1,SE:1,SW:1},bad={C:1,N:1,W:1,NE:1};let s='';
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++){const p=P[i][j],st=D.fs[p];if(FL===2&&j>0&&!(j===1))continue;const r=[gx[i],gx[i+1],gy[j],gy[j+1]];
+  s+=rect(r,good[p]?'rgba(29,138,74,.12)':bad[p]?'rgba(208,38,27,.10)':'rgba(120,120,120,.06)',good[p]?'#1d8a4a':bad[p]?'#d0261b':'#777',.06,'stroke-dasharray=".4 .25"');
+  const tx=gx[i]+.3,ty=FL===2&&j===0?gy[0]+.4:gy[j+1]-.3;s+=`<text x="${tx}" y="${Y(ty)+fs*1.1}" font-size="${fs*1.15}" font-weight="700" stroke="#fff" stroke-width="${fs*.2}" paint-order="stroke" fill="${good[p]?'#0f5c33':bad[p]?'#9a1c13':'#444'}">ภ${st[0]} น${st[1]}<tspan font-size="${fs*.7}" font-weight="500"> ${st[2]}</tspan></text>`}return s}
+function marker(m,fs,bad){const r=fs*.95;return `<g data-i="m:${m.n}"><circle cx="${m.x}" cy="${Y(m.y)}" r="${r}" fill="${bad?'#d0261b':'#ffe600'}" stroke="${bad?'#fff':'#111'}" stroke-width="${fs*.12}"/><text x="${m.x}" y="${Y(m.y)+fs*.36}" font-size="${fs}" font-weight="700" text-anchor="middle" fill="${bad?'#fff':'#111'}" font-family="IBM Plex Mono,monospace">${m.n}</text></g>`}
+function plan(el,key){const o=O[key],vb=VB[FL],W=Math.max(el.clientWidth,560),sc=W/vb[2],fs=12.5/sc,isO=key==='O';
+ let s='';
+ const top=FL===1?-25.6:-9.8,bot=4.6;
+ s=`<svg viewBox="${vb[0]} ${top} ${vb[2]} ${bot-top}" role="img" aria-label="แปลนชั้น ${FL} ${esc(o.name)}" font-family="IBM Plex Sans Thai,sans-serif">`;
+ s+=`<rect x="${vb[0]}" y="${top}" width="${vb[2]}" height="${bot-top}" fill="#fff"/>`;
+ s+=`<text x="${vb[0]+.3}" y="${bot-.5}" font-size="${fs}" font-weight="600" fill="#444">ถนน (ทิศตะวันออก)</text><text x="${vb[0]+.3}" y="${top+fs*1.3}" font-size="${fs}" font-weight="600" fill="#444">โรงงาน (ทิศตะวันตก)</text>`;
+ s+=arrow([26.6,-3.6],[30.6,-3.6],'#111',.09,.5);
+ s+=`<text x="30.6" y="${3.6-fs*.7}" font-size="${fs}" font-weight="700" text-anchor="end">เหนือ (หาดใหญ่)</text>`;
+ const rooms=o.rooms.filter(r=>r.fl===FL);
+ if(FL===2){s+=`<path d="M0,${Y(8.2)} V${Y(9.8)} M7.9,${Y(6.25)} V${Y(9.8)} M19.3,${Y(6.25)} V${Y(9.8)} M27.3,${Y(8.1)} V${Y(9.8)}" stroke="#9a9a94" stroke-width=".06" stroke-dasharray=".4 .25"/>`;
+  s+=rect([11.75,17.35,6.25,9.8],'#f6f0e2','#9a9a94',.05,'stroke-dasharray=".4 .25"')+`<text x="14.55" y="${Y(8.2)}" font-size="${fs*.8}" text-anchor="middle" fill="#7a7a74">โถงสูง</text>`;
+  s+=rect([-1.9,29.2,0,0.9],'#d9dde3','#111',.04)+`<text x="13.65" y="${Y(.45)+fs*.3}" font-size="${fs*.7}" text-anchor="middle" fill="#55554f">แผงหน้า bar ด้านถนน</text>`}
+ else s+=`<rect x="-1.9" y="${Y(6.25)}" width="31.1" height="6.25" fill="none" stroke="#111" stroke-width=".05" stroke-dasharray=".4 .25"/><text x="-1.7" y="${Y(.35)}" font-size="${fs*.72}" fill="#55554f">แนว bar ชั้น 2 เหนือหัว</text>`;
+ for(const r of rooms){const ch=!isO&&r.st!=='same';s+=`<g data-i="r:${esc(r.id)}">`+rect(r.r,KC[r.k]||'#eee',ch?'#1d8a4a':'#111',ch?.14:.04,r.st==='changed'?'stroke-dasharray=".35 .2"':'')+'</g>'}
+ if(FL===1&&!isO){}
+ const items=o.items.filter(i=>i.fl===FL||(FL===2&&['stair','spiral','stairU','landing'].includes(i.t)&&i.fl===1));
+ for(const it of items)s+=itemSvg(it,false);
+ for(const it of o.removed.filter(i=>(i.fl||1)===FL||(FL===2&&['stair','spiral'].includes(i.t))))s+=itemSvg(it,true)+(it.n?`<text x="${it.r?(it.r[0]+it.r[1])/2:it.c?it.c[0]:(it.a[0]+it.b[0])/2}" y="${Y(it.r?it.r[2]:it.c?it.c[1]-it.r1:it.a[1])+fs*1.1}" font-size="${fs*.75}" text-anchor="middle" fill="#d0261b" font-weight="600">ตัด</text>`:'');
+ for(const d of o.desks.filter(d=>d.fl===FL))s+=deskSvg(d,fs);
+ for(const r of rooms)s+=labelFit(r,fs);
+ for(const m of o.moves.filter(m=>m.fl===FL||(FL===2&&m.n==='บันไดวน')))s+=arrow(m.a,m.b,'#1f5fd1',.09,.5).replace('<line','<line stroke-dasharray=".45 .25"');
+ if($('ovbz').checked)s+=bzOverlay(fs);
+ if($('ovfs').checked)s+=fsOverlay(fs);
+ for(const m of o.marks.filter(m=>m.fl===FL))s+=marker(m,fs,isO);
+ el.innerHTML=s+'</svg>';el.dataset.k=key}
+// ---------- info
+function showInfo(key,id){const o=O[key];const [t,v]=id.split(/:(.*)/s);let h='';
+ if(t==='m'){const m=o.marks.find(m=>String(m.n)===v);if(m)h=`<b>${m.n}. ${esc(m.t)}</b><p>${esc(m.d)}</p><i>หลัก: ${esc(m.p)}</i>`}
+ else if(t==='r'){const r=o.rooms.find(r=>r.id===v);if(r){const nm=r.n||'ส่วนต่อของห้องข้างเคียง';h=`<b>${esc(nm)}</b><p>${esc(r.why||(r.st==='same'||key==='O'?'อยู่ที่เดิมตามแบบสถาปนิก':''))}</p><i>${(r.r[1]-r.r[0])*(r.r[3]-r.r[2])>0?((r.r[1]-r.r[0])*(r.r[3]-r.r[2])).toFixed(1)+' ตร.ม. ':''}${key==='O'?'แบบเดิม':esc(o.name)}</i>`}}
+ else if(t==='x'){const it=o.removed.find(i=>(i.id||i.n)===v);if(it)h=`<b>ตัดออก: ${esc(it.n)}</b><p>เส้นประแดงคือของเดิมที่รื้อหรือย้าย ดูลูกศรสีน้ำเงินว่าย้ายไปไหน</p>`}
+ else if(t==='i'){const it=o.items.find(i=>i.id===v);if(it)h=`<b>${esc(it.n)}</b><p>${it.st==='same'?'ของเดิมตามแบบ':'เพิ่มหรือเปลี่ยนใน '+esc(o.name)}</p>`}
+ if(h)$('info').innerHTML=h}
+for(const el of [$('pB'),$('pA')])el.addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g)showInfo(el.dataset.k,g.dataset.i)});
+// ---------- page parts
+function draw(){const one=matchMedia('(max-width:900px)').matches,isO=K==='O';
+ $('sheets').classList.toggle('one',isO||one);$('baseg').hidden=isO||!one;
+ $('sB').hidden=!isO&&one&&VIEW!=='b';$('sA').hidden=isO||(one&&VIEW!=='a');
+ $('sB').querySelector('header b').textContent=isO?'แบบเดิม (สถาปนิก) จุดแดงคือจุดเสีย':'ก่อนแก้ (แบบสถาปนิก)';
+ $('hA').textContent='หลังแก้ '+O[K].name;$('tA').textContent=$('tB').textContent='ชั้น '+FL;
+ if(!$('sB').hidden)plan($('pB'),'O');if(!$('sA').hidden)plan($('pA'),K)}
+function detail(){const o=O[K],isO=K==='O';
+ $('oname').textContent=o.name+(K===REC?' (แนะนำ)':'')+`: ${o.score.total} คะแนน`;$('olead').textContent=(o.school?'เชื่อสำนัก: '+o.school+'. ':'')+o.lead;
+ const A=o.answers,rows=[['ประตูหลัก',A.door],['พัดลม HVLS',A.hvls],['บันไดโถงและบันไดวน',A.stairs],['ห้องน้ำ',A.wc],['ห้องต่างๆ',A.rooms],['ตัด และ เพิ่ม',A.add]];
+ $('ans').innerHTML=isO?'<dt>แบบเดิม</dt><dd>เลือก Option A, B หรือ C ด้านบนเพื่อดูคำตอบแต่ละข้อ</dd>':rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+ $('fixh').textContent=isO?'จุดเสียในแบบเดิม':'จุดที่แก้ (ตรงกับหมายเลขในแปลน)';
+ $('fix').className='fix'+(isO?' bad':'');
+ $('fix').innerHTML=o.marks.map(m=>`<li data-n="${m.n}" data-f="${m.fl}"><span class="n">${m.n}</span><div><b>${esc(m.t)} <span style="font-weight:400;color:var(--mu)">· ชั้น ${m.fl} · ${esc(m.p)}</span></b><p>${esc(m.d)}</p></div></li>`).join('');
+ $('remain').innerHTML=(o.remain||[]).map(r=>`<li>${esc(r)}</li>`).join('')||'<li>ไม่มี</li>';
+ $('impact').innerHTML=isO?'แบบตั้งต้น':`สถาปัตย์ <b>${esc(o.impact.arch)}</b>: ${esc(o.impact.arch_d)}<br>โครงสร้าง <b>${esc(o.impact.struct)}</b> (คร่าวๆ ยังไม่คำนวณ): ${esc(o.impact.struct_d)}`;
+ const seen=new Set();$('desks').innerHTML=o.desks.filter(d=>{const k=d.room+d.f;if(seen.has(k))return false;seen.add(k);return true}).map(d=>{const ex=/CEO|ผู้จัดการ/.test(d.room);
+  return `<tr><td>${esc(d.room)} <span style="color:var(--mu)">ชั้น ${d.fl}</span></td><td>${esc(TH[d.f]||d.f)}${ex?'<br><span style="color:var(--mu);font-size:13px">ถ้ากัวกลุ่มตะวันตก หันตะวันตก หลังพิงตู้ทึบหน้ากระจก</span>':''}</td><td>${esc(d.back)}</td><td>${d.cl?'เห็นจากด้านข้าง':'เห็น ประตูอยู่มุมเฉียง'}</td></tr>`}).join('');
+ $('gua').textContent=D.gua;
+ const sh=SHOT[K]||{};$('imE').src=sh.ent||'';$('imH').src=sh.hall||'';$('shoth').textContent='ภาพ 3D '+o.name;
+ $('walk').href=`https://s2000-hq.vercel.app/?fs=${K}&spot=common`;$('walk').textContent='เดินดู '+o.name+' ใน walk mode';
+ document.querySelectorAll('#optseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===K));document.querySelectorAll('#bars .bar').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===K));
+ $('info').innerHTML='<b>แตะห้อง หมายเลข หรือสิ่งที่ตัดออกในแปลน</b><p>จะขึ้นคำอธิบายว่าแก้อะไร เพราะอะไร ตามหลักไหน</p>'}
+function setK(k){K=k;detail();draw()}
+$('optseg').innerHTML=KEYS.map(k=>`<button data-k="${k}">${k==='O'?'แบบเดิม':'Option '+k}</button>`).join('');
+$('optseg').onclick=e=>{const b=e.target.closest('button');if(b)setK(b.dataset.k)};
+$('bars').innerHTML=KEYS.map(k=>{const s=O[k].score.total;return `<button class="bar${k===REC?' rec':''}" data-k="${k}"><b>${k==='O'?'แบบเดิม':'Option '+k}${k===REC?' ★':''}</b><span class="t"><i style="width:${s}%"></i></span><span>${s}</span></button>`}).join('');
+$('bars').onclick=e=>{const b=e.target.closest('.bar');if(b)setK(b.dataset.k)};
+$('fix').onclick=e=>{const li=e.target.closest('li');if(!li)return;FL=+li.dataset.f;$('f1').setAttribute('aria-pressed',FL===1);$('f2').setAttribute('aria-pressed',FL===2);VIEW='a';draw();showInfo(K==='O'?'O':K,'m:'+li.dataset.n);$('sheets').scrollIntoView({behavior:'smooth',block:'start'})};
+const press=(a,b)=>{a.setAttribute('aria-pressed','true');b.setAttribute('aria-pressed','false')};
+$('f1').onclick=e=>{FL=1;press($('f1'),$('f2'));draw()};$('f2').onclick=e=>{FL=2;press($('f2'),$('f1'));draw()};
+$('vb').onclick=()=>{VIEW='b';press($('vb'),$('va'));draw()};$('va').onclick=()=>{VIEW='a';press($('va'),$('vb'));draw()};
+$('ovbz').onchange=draw;$('ovfs').onchange=draw;
+$('lead').textContent=`แนะนำ Option C ได้ ${O.C.score.total} คะแนนจาก 100 แบบเดิมได้ ${O.O.score.total} ถ้าไม่อยากสลับห้องชั้น 2 เลือก Option B ได้ ${O.B.score.total} จุดที่สองสำนักเห็นตรงกันคือย้ายประตูหลักไปช่องเสาสุดท้ายทางทิศเหนือ และย้ายห้องน้ำไปปีกเหนือช่วงกลาง`;
+// comparison
+const sch={form:'รูปทรง',bz:'ปากั้ว',fs:'ดาวเหิน'};
+const cmpRows=[['คะแนนรวม /100',k=>`<b class="mono">${O[k].score.total}</b>`],['รูปทรง /40',k=>O[k].score.form],['ปากั้ว /25',k=>O[k].score.bz],['ดาวเหิน /35',k=>O[k].score.fs],
+ ['จุดที่แก้',k=>k==='O'?'-':O[k].marks.length+' จุด'],['จุดที่ยังเหลือ',k=>(O[k].remain||[]).length+' จุด'],['กระทบสถาปัตย์',k=>esc(O[k].impact.arch||'-')],['กระทบโครงสร้าง',k=>esc(O[k].impact.struct||'-')],
+ ['เชื่อสำนัก',k=>esc(O[k].school||'-')],['ประตูหลัก',k=>k==='O'?'เปิดโล่งกลางโถง ไม่มีบาน':k==='A'?'กลางโถง บานคู่ 2.40 เปิดเข้า':'ช่องเสาเหนือสุด บานคู่ 1.60 เปิดเข้า'],
+ ['HVLS',k=>k==='O'?'ไม่มี':k==='C'?'ไม่ใส่':'1 ตัว Ø 4.9 ม.'],['ห้องน้ำชั้น 1',k=>k==='O'||k==='A'?'มุมหลังทิศเหนือ (ทิศดี)':'ปีกเหนือช่วงกลาง (ทิศร้าย)'],
+ ['บันไดหลัก',k=>({O:'กลางโถง',A:'กลางโถง + ต้นไม้รับ',B:'หักช่วงล่าง',C:'ย้ายไปมุมหน้าทิศใต้'})[k]],['บันไดวน',k=>k==='O'||k==='A'?'หน้าทางเข้า':'หัวอาคารทิศใต้'],
+ ['ฝ่ายบัญชี',k=>({O:'ปีกเหนือช่วงหน้า',A:'ที่เดิม',B:'มุมหลังทิศเหนือ',C:'มุมหลังทิศใต้'})[k]],['CEO 30',k=>k==='C'?'กลาง bar (ดาว 9)':'หัว bar ทิศเหนือ'],['ครัว',k=>k==='C'?'ครัวจริงทิศใต้':'แพนทรี ไม่มีเตา']];
+$('cmp').innerHTML='<thead><tr><th></th>'+KEYS.map(k=>`<th${k===REC?' style="color:var(--good)"':''}>${k==='O'?'แบบเดิม':'Option '+k}${k===REC?' ★':''}</th>`).join('')+'</tr></thead><tbody>'+cmpRows.map(([a,f])=>`<tr><th>${a}</th>${KEYS.map(k=>`<td>${f(k)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+const dot=v=>v>=.99?'<span class="dot f" title="เต็ม"></span>':v>0?'<span class="dot h" title="บางส่วน"></span>':'<span class="dot" title="ไม่ได้"></span>';
+$('chk').innerHTML='<thead><tr><th>ข้อ</th><th>สำนัก</th><th class="r">เต็ม</th>'+KEYS.map(k=>`<th class="c">${k==='O'?'เดิม':k}</th>`).join('')+'</tr></thead><tbody>'+D.check.map(([id,sc,w,t])=>`<tr><td>${esc(t)}</td><td>${sch[sc]}</td><td class="r">${w}</td>${KEYS.map(k=>`<td class="c">${dot(D.score_frac[k][id])}</td>`).join('')}</tr>`).join('')+'</tbody>';
+// review, conflicts, Ba Zhai table, flying stars
+const REV=['ทิศปากั้วติดป้ายผิด 2 ช่อง อู่กุ่ยกับลิ่วซาสลับกัน ที่ถูกคือ อู่กุ่ย ตะวันออกเฉียงใต้ ลิ่วซา ใต้ และใช้ตาราง 9 ช่องแทนการแบ่ง 8 ทิศจากกลางอาคาร','ไม่ได้ใช้ดาวเหินยุค 9 เลย ทั้งที่อาคารจะใช้งานในยุค 9 (2024 ถึง 2043)','ไม่ได้แก้ทางเข้าที่เปิดโล่งไม่มีบาน และไม่ได้บอกว่าประตูหน้าตกทิศเจวี๋ยมิ่ง ร้ายที่สุดของปากั้ว','ไม่ได้ดูกัวส่วนตัว ให้ CEO ทุกห้องหันหน้าทิศใต้ ซึ่งร้ายกับคนกลุ่มตะวันตกทั้งหมด','ไม่ได้ตอบเรื่อง HVLS ครัว ห้องอาหาร ห้องไฟฟ้า server','มีแบบเดียว ไม่มีทางเลือก ไม่มีคะแนน ไม่บอกผลกระทบสถาปัตย์และโครงสร้าง','หักบันไดแล้วบอกว่าแก้ แต่บันไดยังอยู่ช่องกลางอาคาร ไม่ได้นับเป็นจุดที่เหลือ','เสนอหุ้มทแยงหน้า bar ทั้งหมด หลักอ่อน กระทบสถาปัตย์มาก รอบนี้ตัดออก','ภาพอ่านยาก: ข้อความใช้พิกัดและเลขแกน ทุกห้องที่แก้สีเหลืองเหมือนกัน ไม่มีโต๊ะ ไม่มีลูกศรย้าย ไม่มีภาพ 3D','พื้นที่ในตารางไม่ตรงกับโมเดล ฝ่ายบัญชีเดิมเขียน 72.4 ตร.ม. โมเดลวัดได้ 64.4'];
+$('review').innerHTML=REV.map(r=>`<li>${esc(r)}</li>`).join('')+'<li>รอบนี้แก้ครบทุกข้อด้านบน</li>';
+const CONF=['ประตูหน้าทิศตะวันออก: ปากั้วว่าร้ายที่สุด (เจวี๋ยมิ่ง) ดาวเหินว่าดีที่สุด (ภูเขา 9 น้ำ 9) A เชื่อดาวเหิน คงประตูกลาง B กับ C ย้ายไปช่องเสาเหนือสุด ได้ทั้งสองสำนัก','มุมหน้าทิศเหนือ (CEO 30): ปากั้วว่าดี (เหยียนเหนียน) ดาวเหินว่าร้าย (ภูเขา 5) A กับ B เชื่อปากั้ว คงห้องไว้ C เชื่อดาวเหิน ย้าย CEO 30 ไปกลาง bar','มุมหลังทิศเหนือ: ปากั้วว่าดีที่สุด ดาวเหินกลางๆ (3 กับ 6) B ใส่ฝ่ายบัญชีตามปากั้ว C ให้บัญชีไปมุมหลังทิศใต้ที่ดีทั้งสองสำนัก','บันไดวนหน้าอาคาร: รูปทรงว่าขวางทาง ดาวเหินว่าของสูงหน้าอาคารเป็นภูเขารับดาวภูเขา 9 ได้ A คงไว้ B กับ C ย้ายออก และ C ใช้สระน้ำแทน','ห้องผู้บริหารใน C: ดาวเหินดี ปากั้วร้าย แก้ด้วยทิศโต๊ะตามกัวส่วนตัว ซึ่งเป็นส่วนที่สำคัญที่สุดของปากั้ว','HVLS: รูปทรงไม่ชอบใบพัดเหนือหัวและลมแรง แต่โถงต้องการลม A กับ B ใส่ 1 ตัวเหนือทางเดิน C ไม่ใส่'];
+$('conf').innerHTML=CONF.map(r=>`<li>${esc(r)}</li>`).join('');
+$('bzt').innerHTML='<thead><tr><th>ทิศ</th><th>ชื่อ</th><th>ความหมาย</th></tr></thead><tbody>'+['NW','SW','NE','W','N','SE','S','E'].map(d=>`<tr><td>${BZ[d]}</td><td>${esc(D.bazhai[d][0])}</td><td style="color:${D.bazhai[d][3]>0?'var(--good)':'var(--red)'}">${esc(D.bazhai[d][2])}</td></tr>`).join('')+'</tbody>';
+const FSN={W:'หลังกลาง',NW:'หลังเหนือ',SW:'หลังใต้',C:'กลาง',N:'ปีกเหนือกลาง',S:'ปีกใต้กลาง',E:'หน้ากลาง',NE:'หน้าเหนือ',SE:'หน้าใต้'};
+const GD={E:'g',SE:'g',SW:'g',C:'x',N:'x',W:'x',NE:'x'};
+$('fsg').innerHTML=[['SW','W','NW'],['S','C','N'],['SE','E','NE']].flat().map(p=>`<div class="${GD[p]||''}"><b>${D.fs[p][0]} · ${D.fs[p][1]}</b>${FSN[p]} <span style="color:var(--mu)">ยุค ${D.fs[p][2]}</span></div>`).join('');
+const ro=new ResizeObserver(()=>draw());ro.observe(document.body);
+setK('C');
+}
+</script>

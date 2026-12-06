@@ -9,6 +9,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture, perforatedSteel, chainLink } from './steel_build.js';
 import { labelLayer, machineItems } from './labels.js';
+import { fsLayer } from './fs_layer.js';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
@@ -153,21 +154,23 @@ function teleport(x, y, yawDeg = 0, z) {
 const keys = {};
 addEventListener('keydown', e => keys[e.code] = true); addEventListener('keyup', e => keys[e.code] = false);
 const cv = renderer.domElement;
-cv.addEventListener('click', () => { if (!matchMedia('(pointer:coarse)').matches) cv.requestPointerLock?.(); });
+let FSL = null;
+function fsPick(cx, cy) { if (!FSL) return false; const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1), cam); return FSL.pick(r); }
+cv.addEventListener('click', (e) => { if (document.pointerLockElement !== cv && fsPick(e.clientX, e.clientY)) return; if (!matchMedia('(pointer:coarse)').matches) cv.requestPointerLock?.(); });
 addEventListener('mousemove', e => { if (document.pointerLockElement === cv) { yaw -= e.movementX * 0.0025; pitch = Math.max(-1.4, Math.min(1.4, pitch - e.movementY * 0.0025)); } });
 // touch: left half joystick, right half look
 let joy = null, look = null, jx = 0, jy = 0;
 const stick = document.getElementById('stick'), knob = document.getElementById('knob');
 cv.addEventListener('touchstart', e => { for (const t of e.changedTouches) {
   if (t.clientX < innerWidth / 2 && !joy) { joy = { id: t.identifier, x: t.clientX, y: t.clientY }; stick.style.display = 'block'; stick.style.left = (t.clientX - 50) + 'px'; stick.style.top = (t.clientY - 50) + 'px'; }
-  else if (!look) look = { id: t.identifier, x: t.clientX, y: t.clientY }; } e.preventDefault(); }, { passive: false });
+  else if (!look) look = { id: t.identifier, x: t.clientX, y: t.clientY, x0: t.clientX, y0: t.clientY, t0: performance.now() }; } e.preventDefault(); }, { passive: false });
 cv.addEventListener('touchmove', e => { for (const t of e.changedTouches) {
   if (joy && t.identifier === joy.id) { jx = Math.max(-1, Math.min(1, (t.clientX - joy.x) / 45)); jy = Math.max(-1, Math.min(1, (t.clientY - joy.y) / 45)); knob.style.transform = `translate(${jx * 30}px,${jy * 30}px)`; }
   if (look && t.identifier === look.id) { yaw -= (t.clientX - look.x) * 0.005; pitch = Math.max(-1.4, Math.min(1.4, pitch - (t.clientY - look.y) * 0.005)); look.x = t.clientX; look.y = t.clientY; } }
   e.preventDefault(); }, { passive: false });
 cv.addEventListener('touchend', e => { for (const t of e.changedTouches) {
   if (joy && t.identifier === joy.id) { joy = null; jx = jy = 0; stick.style.display = 'none'; knob.style.transform = ''; }
-  if (look && t.identifier === look.id) look = null; } });
+  if (look && t.identifier === look.id) { if (Math.hypot(t.clientX - look.x0, t.clientY - look.y0) < 8 && performance.now() - look.t0 < 350) fsPick(t.clientX, t.clientY); look = null; } } });
 
 export const SPOTS = {   // [x, y, yaw deg (0 = toward the factory / +y), label, floor level]
   start: [13.0, -6.5, 0, 'หน้าบันไดวน', 0], entrance: [13.6, 2.2, 0, 'ทางเข้าหลัก', 0.15], common: [13.6, 15.0, 180, 'กลางโถง', 0.6],
@@ -177,6 +180,14 @@ export const SPOTS = {   // [x, y, yaw deg (0 = toward the factory / +y), label,
 const clock = new THREE.Clock(); let camY = null;
 load().then(() => {
   const s = qs.get('spot') || 'start'; const sp = SPOTS[s] || SPOTS.start; teleport(sp[0], sp[1], sp[2], sp[4]);
+  if (qs.has('at')) { const a = qs.get('at').split(',').map(Number); teleport(a[0], a[1], a[2] || 0, a[3]); if (a[4]) pitch = THREE.MathUtils.degToRad(a[4]); }
+  // feng shui layout layer (design/fengshui): ?fs=O|A|B|C, buttons in #fs
+  fetch(`${BASE}fengshui.json?v=${V}`).then(r => r.json()).then(d => {
+    FSL = fsLayer(scene, d); const bx = document.getElementById('fs'); if (!bx) return;
+    const btns = [['', 'ปิด'], ['O', 'เดิม'], ['A', 'A'], ['B', 'B'], ['C', 'C']].map(([k, t]) => { const b = document.createElement('button'); b.textContent = t; b.dataset.k = k;
+      b.onclick = () => { FSL.set(k); btns.forEach(x => x.classList.toggle('on', x === b)); }; bx.appendChild(b); return b; });
+    const k0 = (qs.get('fs') || '').toUpperCase(); const b0 = btns.find(b => b.dataset.k === k0) || btns[0]; b0.click(); window.S2K_FS = true;
+  }).catch(() => {});
   const box = document.getElementById('spots');
   for (const [k, v] of Object.entries(SPOTS)) { const b = document.createElement('button'); b.textContent = v[3]; b.onclick = () => teleport(v[0], v[1], v[2], v[4]); box.appendChild(b); }
   if (qs.has('shot')) document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
@@ -193,7 +204,7 @@ load().then(() => {
     if (camY === null || Math.abs(P.y - camY) > 1.2) camY = P.y; else camY += (P.y - camY) * Math.min(1, dt * 6);
     cam.position.set(P.x, camY + EYE, P.z); cam.rotation.set(pitch, yaw, 0);
     const l = T2L(P); document.getElementById('pos').textContent = `x ${l[0].toFixed(1)}  y ${l[1].toFixed(1)}  ระดับ +${l[2].toFixed(2)}`;
-    renderer.render(scene, cam); LBL.update(cam);
+    renderer.render(scene, cam); LBL.update(cam); if (FSL) FSL.update(cam);
   });
 });
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
