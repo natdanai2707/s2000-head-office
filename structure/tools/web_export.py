@@ -95,6 +95,7 @@ for i in C['instances']:
     for p in i['parts']:
         if p['kind'] == 'plate': plates.append(dict(c=r(p['c']), u=r(p['u'], 3), v=r(p['v'], 3), s=[p['w'], p['h'], p['t']], k=i['id'], t=i['type']))
 tot = round(sum(m['kg'] for m in M if not m.get('nonstructural')) + sum(i['kg_plates'] for i in C['instances']))
-json.dump(dict(profiles=prof, members=out, plates=plates, conn={k: dict(title=v['title'], util=v['util']) for k, v in C['types'].items()}, total_kg=tot),
+json.dump(dict(profiles=prof, members=out, plates=plates, conn={k: dict(title=v['title'], util=v['util']) for k, v in C['types'].items()}, total_kg=tot,
+               label='redesign-light' if os.path.exists(os.path.join(ROOT, 'structure', 'model', 'scheme.json')) else 'Phase 3'),
           open(os.path.join(ROOT, 'model', 'steel.json'), 'w'), separators=(',', ':'))
 print('steel.json', len(out), 'members', len(plates), 'plates', f"{os.path.getsize(os.path.join(ROOT, 'model', 'steel.json')) / 1e6:.2f} MB", 'total kg', tot)

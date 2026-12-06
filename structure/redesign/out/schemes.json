@@ -464,10 +464,10 @@
    },
    "KF": {
     "opt": "C",
-    "profile": "CEL:H-175x90x5x8:1.4:0.6:1.5",
+    "profile": "CEL:H-175x90x5x8:1.4:0.7:1.5",
     "kg": 1069.8,
-    "u": 0.815,
-    "d": 0.906,
+    "u": 0.88,
+    "d": 0.918,
     "vib": null,
     "gov": "DG31 tee T + Vierendeel",
     "fab": [
@@ -1477,5 +1477,6 @@
    0.279,
    2.872
   ]
- }
+ },
+ "note_cellular": "6 Dec: cellular sections re-filtered for manufacturability (two offset cuts from one parent must not cross); KF CEL d0 0.6h -> 0.7h, same parent and weight."
 }

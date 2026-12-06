@@ -101,7 +101,7 @@ for i in C['instances']:
     m = next(x for x in M if x['id'] == i['members'][0]) if any(x['id'] == i['members'][0] for x in M) else None
     pl_by_group[GN[m['group']] if m else 'Bar 2F truss'] += i['kg_plates']
 ws = wb.active; ws.title = 'Summary'
-ws.append(['S-2000 Head Office · Phase 3 steel BOM']); ws['A1'].font = Font(bold=True, size=14)
+ws.append(['S-2000 Head Office · steel BOM' + (' · REDESIGN-LIGHT' if os.path.exists(os.path.join(ROOT, 'structure', 'model', 'scheme.json')) else ' · Phase 3')]); ws['A1'].font = Font(bold=True, size=14)
 ws.append(['Source: structure/model/members.json + connections.json (generated from S2000_HQ_lite3.dae). Weights = cut lengths x nominal kg/m (plate model, no root fillets).'])
 ws.append([]); ws.append(['Group', 'Members (kg)', 'Connection plates (kg)', 'Total (kg)'])
 for c in ws[4]: c.font = hdr; c.fill = fill
@@ -111,10 +111,37 @@ ws.append(['TOTAL steel', round(sum(grp.values()), 1), round(sum(pl_by_group.val
 ws.append([]); ws.append(['Bolts and anchors (kg)', tot_bolt]); ws.append(['Paint area (m2)', round(area, 1)]); ws.append(['Weld length (m)', round(sum(wl.values()) / 1000, 1)])
 ws.append(['BBS (rebar)', 'none: RC (piers, footings, wing structure) by others, outside the steel scope'])
 for col, w in zip('ABCD', (34, 16, 22, 14)): ws.column_dimensions[col].width = w
+# ---------- redesign-light: split rolled / plate / bolt, build-up plate nesting, shop splices, cellular cutting
+RF = os.path.join(ROOT, 'structure', 'out', 'redesign_fab.json')
+SPLIT = None
+if os.path.exists(RF):
+    rf = json.load(open(RF)); T = rf['totals']
+    bu_kg = sum(m['kg'] for m in M if m['profile'].startswith('BU:'))
+    rolled_kg = sum(m['kg'] for m in M if not m['profile'].startswith(('BU:', 'PL', 'DECK')) and m['group'] != 'SS')
+    plate_parts_kg = sum(m['kg'] for m in M if (m['profile'].startswith('PL') or m['group'] == 'SS') and not m['profile'].startswith('DECK'))
+    SPLIT = dict(rolled_kg=round(rolled_kg, 1), bu_kg=round(bu_kg, 1), bu_plate_buy_kg=T['plate_gross_kg'], plate_parts_kg=round(plate_parts_kg, 1),
+                 conn_plates_kg=round(sum(pl_by_group.values()), 1), bolts_kg=tot_bolt, plates=T['plates'])
+    ws.append([]); ws.append(['Split (redesign-light)', 'Net (kg)', 'To buy (kg)', 'Note']); [setattr(c, 'font', Font(bold=True)) for c in ws[ws.max_row]]
+    ws.append(['1 Rolled sections (H, RHS, pipe, angle, C, incl. cellular parent)', SPLIT['rolled_kg'], round(rolled_kg * (1 + WASTE), 1), f'stock bars {STOCK:.0f} m +{WASTE:.0%}'])
+    ws.append(['2 Plate: build-up members (BU, welded I)', SPLIT['bu_kg'], T['plate_gross_kg'], ', '.join(f'{v} x {k}' for k, v in T['plates'].items() if v) + ' (nesting sheet)'])
+    ws.append(['2 Plate: plate parts (spiral stair, gussets, gutters)', SPLIT['plate_parts_kg'], '', ''])
+    ws.append(['2 Plate: connection plates', SPLIT['conn_plates_kg'], '', 'cut from BU nesting remnants where t matches'])
+    ws.append(['3 Bolts and anchors', tot_bolt, '', 'see Bolts'])
+    rows = []
+    for t, v in rf['nesting'].items():
+        for i, p in enumerate(v['plates']):
+            rows.append([f'PL{t}', i + 1, p['stock'], len(p['lanes']), ' | '.join(f"w{ln['w']:g}: " + ', '.join(f'{a} {l:.0f}' for a, l in ln['pieces']) for ln in p['lanes'])[:600]])
+        rows.append([f'PL{t} total', len(v['plates']), f"net {v['net_kg']} kg / buy {v['gross_kg']} kg", f"yield {v['yield_pct']} %", ''])
+    sheet('BU nesting', ['Thickness', 'Plate no.', 'Stock', 'Lanes', 'Strips (part-flange/web segment, length mm)'], rows, [12, 8, 22, 8, 160])
+    rows = [[d['part'], d['mark'], d['profile'], d['qty'], d['L'], ', '.join(f'{x:.0f}' for x in d['splice_flange']) or '-', ', '.join(f'{x:.0f}' for x in d['splice_web']) or '-', d['kg']] for d in rf['parts']]
+    sheet('BU splices', ['Part', 'Mark', 'Profile', 'Qty', 'Cut length (mm)', 'Flange CJP splices from end A (mm)', 'Web CJP splices from end A (mm)', 'kg each'], rows, [10, 8, 22, 6, 14, 30, 30, 10],
+          ['TOTAL', '', '', sum(r[3] for r in rows), '', f"{T['shop_splices_flange']} flange", f"{T['shop_splices_web']} web", ''])
+    rows = [[k, v['parent'], v['qty'], v['h'], v['d0'], v['pitch'], v['post'], v['x1'], v['n_open'], v['cut_m'], v['weld_m']] for k, v in rf['cellular'].items()]
+    if rows: sheet('Cellular', ['Section', 'Parent (rolled)', 'Qty', 'h (mm)', 'd0 (mm)', 'Pitch (mm)', 'Post (mm)', '1st opening from end (mm)', 'Openings / beam', 'Cut m / beam', 'Weld m / beam'], rows, [30, 16, 6, 8, 8, 8, 8, 14, 10, 10, 10])
 os.makedirs(os.path.join(ROOT, 'structure', 'out'), exist_ok=True)
 wb.save(os.path.join(ROOT, 'structure', 'out', 'S2000_HQ_steel_BOM.xlsx'))
 summ = dict(total_kg=tot, members_kg=round(sum(grp.values()), 1), plates_kg=round(sum(pl_by_group.values()), 1), bolts_kg=tot_bolt, paint_m2=round(area, 1),
             weld_m=round(sum(wl.values()) / 1000, 1), by_group={g: round(grp[g] + pl_by_group[g], 1) for g in GN.values()},
-            by_section=[dict(section=k[0], L=round(v['L'], 1), kg=round(v['kg'], 1)) for k, v in bysec.items()], n_bolts=sum(bl.values()))
+            by_section=[dict(section=k[0], L=round(v['L'], 1), kg=round(v['kg'], 1)) for k, v in bysec.items()], n_bolts=sum(bl.values()), split=SPLIT)
 json.dump(summ, open(os.path.join(ROOT, 'structure', 'out', 'bom_summary.json'), 'w'), indent=1)
 print(json.dumps({k: v for k, v in summ.items() if k != 'by_section'}, indent=1))

@@ -2,12 +2,12 @@
 Reads out/opt_results.json and out/schemes.json -> out/STOP_COMPARE.png, out/STOP_3D.png, out/STOP_COMPARE.md"""
 import os, sys, json, html
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
 import xsec as X
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'out')
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 RES = json.load(open(os.path.join(OUT, 'opt_results.json'))); SCH = json.load(open(os.path.join(OUT, 'schemes.json')))
-M = json.load(open(os.path.join(ROOT, 'structure', 'model', 'members.json')))['members']
+M = json.load(open(os.path.join(ROOT, 'structure', 'redesign', 'out', 'members_baseline.json')))['members']   # baseline geometry (no XC)
 G = RES['groups']; B = RES['baseline']
 CAT = {'1 คาน 2F (FJ, annex)': ['FJ', 'AB', 'AE', 'HG'], '2 chord บน/ล่าง bar (ring)': ['RING'], '3 เสา': ['C12', 'C3', 'C4', 'EC', 'CP', 'CP-R'],
        '4 truss bar (post, diagonal, door-head, brace)': ['V-F', 'PM-B', 'PS-B', 'DG-F', 'DG-B', 'PV', 'IC', 'PB', 'DB', 'EV', 'AD', 'AP'],

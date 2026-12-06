@@ -20,7 +20,8 @@ GX, GY = D['grids']['x'], D['grids']['y']
 OUT = os.path.join(ROOT, 'structure', 'drawings'); os.makedirs(OUT, exist_ok=True)
 MM = 1 / 25.4; W, H = 420, 297
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 6, 'figure.max_open_warning': 0})
-DATE = '01/12/2026'; SHEETS = []
+DATE = '01/12/2026'; SHEETS = []; REV = 'D'
+if os.path.exists(os.path.join(ROOT, 'structure', 'model', 'scheme.json')): DATE, REV = '06/12/2026', 'E redesign-light'
 COL = dict(BAR='#1f3f75', CR='#9a3412', CP='#166534', SS='#5b21b6', MS='#86198f', CONN='#b45309')
 
 # ------------------------------------------------------------------ sheet + viewport helpers
@@ -36,7 +37,7 @@ def sheet(no, title, scale_txt):
     import textwrap
     bg.text(W - 188, 19.5, '\n'.join(textwrap.wrap(title, 36)), fontsize=6.0 if len(title) > 36 else 7.0, weight='bold', va='center'); bg.text(W - 188, 13, f'scale {scale_txt} on A3 · units mm, levels m', fontsize=5)
     bg.text(W - 128, 34, 'S-2000 Steel Fabricated Co.', fontsize=5.5); bg.text(W - 128, 30, 'steel contractor / shop drawings', fontsize=4.5)
-    bg.text(W - 128, 19, f'date {DATE}  rev D', fontsize=5.5); bg.text(W - 128, 14, 'generated: structure/tools/drawings.py', fontsize=4.2)
+    bg.text(W - 128, 19, f'date {DATE}  rev {REV}', fontsize=5.5); bg.text(W - 128, 14, 'generated: structure/tools/drawings.py', fontsize=4.2)
     bg.text(W - 31, 31, no, fontsize=13, weight='bold', ha='center', va='center'); bg.text(W - 31, 17, 'FOR APPROVAL\nnot for construction until\nsigned by licensed engineer', fontsize=4.5, ha='center', va='center', color='#b91c1c')
     SHEETS.append((no, title, fig)); return fig, bg
 def vp(fig, x, y, scale, xlim, ylim, title=None, frame=False):
@@ -465,6 +466,8 @@ table(bg, 200, 280, ['Bolt / anchor', 'Qty'], rows, [40, 12], fs=4.8)
 note(bg, 120, y2 - 8, [f"Connection plates {BOM['plates_kg']:.0f} kg, bolts {BOM['bolts_kg']:.0f} kg, welds {BOM['weld_m']:.0f} m.",
                        f"Paint area {BOM['paint_m2']:.0f} m2: zinc-rich epoxy 75 um + MIO 100 um + PU 50 um.", 'Full lists: structure/out/S2000_HQ_steel_BOM.xlsx.'], fs=5, title='TOTALS')
 
+RFP = os.path.join(ROOT, 'structure', 'out', 'redesign_fab.json')
+if os.path.exists(RFP): exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'drawings_redesign.py')).read(), 'drawings_redesign.py', 'exec'))
 # index on the cover
 bgc, xi, yi = SHEETNOTE
 yi = note(bgc, xi, yi, [f'{n}  {t}' for n, t in sheets_index()], fs=5.4, title='DRAWING INDEX')

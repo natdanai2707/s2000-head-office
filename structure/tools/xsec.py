@@ -8,7 +8,7 @@ Names:  CAS:<parent>:<e/b>        hexagonal castellated, expansion 1.5 (cut angl
         TJ:<h>:<chord>:<web>        Warren truss joist, chords RHS (top + bottom), web angles at ~45 deg
 [ASSUMED] availability: SYS thin series H-198x99, 248x124, 298x149, 346x174, 396x199, 446x199 and plate 4.5-25 mm in 4x8, 5x10, 5x20 ft."""
 import math, os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'tools'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sections as S
 RHO = 7850e-9
 E = 200e3; FY = 245.0
@@ -59,7 +59,11 @@ def castellated(name):
 def cellular(name):
     _, p, k, a, b = name.split(':'); par = S.LIB[p]; k, a, b = float(k), float(a), float(b)
     h = k * par['H']; d0 = a * h; pitch = b * d0; post = pitch - d0
-    if not (0.55 <= a <= 0.8 and 1.25 <= b <= 1.75) or h - d0 < 2 * par['tf'] + 50: return None
+    if not (0.55 <= a <= 0.8 and 1.08 <= b <= 1.75) or h - d0 < 2 * par['tf'] + 50: return None
+    # manufacturable from one parent with two offset cuts: upper tee depth + lower tee depth (shifted p/2) <= H - 4 (kerf) everywhere.
+    # Worst point is the opening edge of one tee over the opening flank of the other: h - r sqrt(1 - (b - 1)^2)
+    r = d0 / 2
+    if b >= 2 or h - r * math.sqrt(1 - (b - 1) ** 2) > par['H'] - 4: return None
     cut = 2 * (math.pi * d0 / 2 + post) / pitch                          # two offset cuts through the parent web
     weld = post / pitch * 2
     return _open(par, h, d0, pitch, post, 0.45 * d0, 'CEL', cut, weld)
@@ -125,8 +129,8 @@ def cel_names(hmax, parents=None):
         if H < 140: continue
         for k in (1.3, 1.4, 1.5):
             if k * H > hmax + 1e-6: continue
-            for a in (0.6, 0.7, 0.75):
-                for b in (1.3, 1.5):
+            for a in (0.6, 0.7, 0.75, 0.8):
+                for b in (1.1, 1.2, 1.3, 1.5):
                     n = f'CEL:{p}:{k:g}:{a:g}:{b:g}'
                     if valid(n): out.append(n)
     return out

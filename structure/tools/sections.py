@@ -63,4 +63,8 @@ def sec(name):
     if name.startswith('PL-'):
         B, t = (float(v) for v in name[3:].split('x'))
         s = _pl(B, t); s['kgm'] = round(s['A'] * 1e3 * RHO, 2); return s
-    return LIB[name]
+    if name in LIB: return LIB[name]
+    import xsec                                      # redesign-light library: BU / CAS / CEL / TJ names + SYS thin and extra RHS sizes
+    if name in LIB: return LIB[name]
+    if name.split(':')[0] in ('BU', 'CAS', 'CEL', 'TJ'): return xsec.xsec(name)
+    raise KeyError(name)

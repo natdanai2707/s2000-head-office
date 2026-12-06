@@ -130,6 +130,12 @@ for x in (17.45, 20.35, 23.25, 26.15):
     for z, zt in ((3.39, 'floor'), (6.99, 'roof')):
         member('AB', 'BAR-ANNEX', 'BAR', 'bracket', [x, YB, z], [x, 8.05, z], 'H-200x100x5.5x8', '', 'ASSUMED', f'annex {zt} bracket 2.0 m (pinned, fin plate)')
     member('AD', 'BAR-ANNEX', 'BAR', 'brace', [x, YB, ZT], [x, 8.05, ZB], 'L-65x65x6', '', 'ASSUMED', 'annex diagonal: top chord node to bottom bracket tip (triangulates the pinned brackets)')
+if os.path.exists(os.path.join(ROOT, 'structure', 'model', 'scheme.json')) and not os.environ.get('S2K_BASELINE'):
+    # redesign-light: bar cross-frames at x 17.45 / 23.25, one diagonal each (2F floor front -> roof back, tension under gravity), inside the
+    # 300 thick steel partitions between the CEO rooms (DAE group_511 / group_512). Stops the bar section racking under the hanging annex
+    # (baseline: back top chord +29 mm outward, annex tip 19.3 mm > 2L/240 = 16.7 mm).
+    for x in (17.45, 23.25):
+        member('XC', 'BAR-XFRAME', 'BAR', 'brace', [x, YF, ZB], [x, YB, ZT], 'RHS-100x50x3.2', '', 'ASSUMED', 'bar cross-frame diagonal in the CEO room partition (redesign-light)')
 for x in (17.45, 20.35, 23.25, 26.15):
     member('AP', 'BAR-ANNEX', 'BAR', 'post', [x, 8.05, ZB], [x, 8.05, ZT], 'RHS-100x100x4.5', '', 'ASSUMED', 'annex tip post inside the annex wall, ties floor and roof brackets')
 # bar roof plane X-bracing (diaphragm for the metal roof), end modules 1-3 and 10-12

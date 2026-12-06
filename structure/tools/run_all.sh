@@ -9,6 +9,7 @@ python3 solar.py            # annual sun shading on the south roofs -> out/pv/
 python3 pv_layout.py        # 33 PV panels -> ../../model/pv.json, out/pv/PV_LAYOUT.png
 python3 connections.py       # connection design -> model/connections.json
 python3 fab.py               # cut lengths, splices, part / assembly marks
+python3 redesign_fab.py      # build-up plate strips, shop splices, 5x20 ft nesting, cellular cutting (redesign-light only)
 python3 ifc_export.py        # out/S2000_HQ_steel.ifc
 python3 ifc_check.py         # out/IFC_CHECK.md
 python3 bom.py               # out/S2000_HQ_steel_BOM.xlsx

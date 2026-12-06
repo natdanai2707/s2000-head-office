@@ -78,8 +78,8 @@ def main(only=None):
             O.BASE_U.clear(); O.BASE_U.update({h: (v['u'], v['d']) for h, v in O.run(True).items()})
         else:
             O.set_list('RING', list(O.CAND['RING'][0]) + [O.BASE['RING']], O.BASE['RING']); O.BASE_U.clear(); O.BASE_U.update(BASE_U0)
-        out = {}
-        for k in 'ABCDE':
+        out = dict(res['groups'].get(g, {})) if os.environ.get('OPT_OPTS') else {}
+        for k in os.environ.get('OPT_OPTS', 'ABCDE'):
             v = opts.get(k)
             if v is None: out[k] = dict(na='ไม่เกี่ยวข้อง / ไม่มีทางเลือกที่ต่างจาก A'); continue
             if isinstance(v, tuple): out[k] = dict(na=v[1]); continue

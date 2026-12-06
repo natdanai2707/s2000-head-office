@@ -80,6 +80,7 @@ CAND = {
     'KN': (['RHS-75x75x3.2', 'RHS-100x100x3.2', 'RHS-100x100x4.5'], True),
     'CP': (['RHS-100x100x3.2', 'RHS-125x75x3.2', 'RHS-150x100x3.2', 'RHS-150x100x4.5', 'RHS-200x100x3.2', 'RHS-200x100x4.5', 'RHS-150x150x4.5', 'RHS-200x100x6', 'RHS-250x150x4.5', 'RHS-200x200x6'], True),
     'CP-R': (['RHS-100x100x3.2', 'RHS-125x75x3.2', 'RHS-150x100x3.2', 'RHS-150x100x4.5'], True),
+    'XC': (['RHS-50x50x3.2', 'RHS-75x45x3.2', 'RHS-100x50x3.2', 'RHS-75x75x3.2', 'RHS-100x100x3.2', 'RHS-100x100x4.5'], True),   # redesign-light cross-frames
     'SB': (['RHS-100x100x3.2', 'RHS-100x100x4.5'], True), 'TR': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2'], True),
     'RU': (['C-150x50x20x3.2', 'C-150x65x20x3.2'], True),     # depth 150 fixed: sheet +0.15 above the joists (hidden gutter depth)
     'PU': (['C-100x50x20x3.2', 'C-125x50x20x3.2', 'C-150x50x20x3.2', 'C-150x65x20x3.2'], True),
@@ -99,6 +100,18 @@ for m in M:
         PROF[g] = 0
 START = {g: CAND[g][0].index(next(m['profile'] for m in M if dgroup(m) == g)) if next(m['profile'] for m in M if dgroup(m) == g) in CAND[g][0] else 0 for g in PROF}
 def P(g): return CAND[g][0][PROF[g]]
+# redesign scheme (structure/model/scheme.json, branch redesign-light): fixed profiles per group, no re-sizing, plus the extra checks
+SCHEME_F = os.path.join(ROOT, 'structure', 'model', 'scheme.json')
+SCHEME = json.load(open(SCHEME_F)) if os.path.exists(SCHEME_F) and not os.environ.get('S2K_BASELINE') else None
+BASEP = {g: CAND[g][0][START[g]] for g in PROF}     # Phase 3 baseline profile per group
+if SCHEME:
+    for g in PROF: PROF[g] = START[g]                 # groups the scheme does not name keep their baseline profile
+    for g, p in SCHEME['groups'].items():
+        if g in CAND: CAND[g] = ([p], False); PROF[g] = 0
+    for m in M:
+        if m['mark'] in SCHEME.get('members', {}) and m['profile'] != SCHEME['members'][m['mark']]:      # plate parts: weight scales with thickness
+            t0, t1 = float(m['profile'].split('x')[-1]), float(SCHEME['members'][m['mark']].split('x')[-1])
+            m['profile'] = SCHEME['members'][m['mark']]; m['kg'] = round(m['kg'] * t1 / t0, 1)
 
 R = {}                 # member id -> dict(util, gov, combo, N, M ...)
 DEF = []               # deflection checks: dict(name, group(s), value, limit, ratio)
@@ -119,6 +132,10 @@ YF, YB, ZB, ZT = 0.15, 6.05, 3.39, 6.99
 ZRB = round(7.02 - math.tan(math.radians(5.0)) * (YB - YF) - 0.05, 3)    # roof joist centre at the back hanger foot (rev E6)
 ZIC = 6.00                                                                # door-head chord, back bay 17.45-23.25 (rev F)
 YJ = [0.15, 1.625, 3.10, 4.575, 6.05]
+if SCHEME:
+    import xchecks
+    capacities = xchecks.cap2
+    check_beam = xchecks.make_check_beam(rec)
 def module_len(x):
     for a, b in zip(XM[:-1], XM[1:]):
         if a - 1e-6 <= x <= b + 1e-6: return b - a
@@ -167,7 +184,7 @@ def bar_model():
             EL[m['id']] += ids
         elif m['role'] == 'brace':
             ids = F.add(a, b, s, [0, 0, 1], m['id'], nseg=1, rel=(True, True))
-            for i in ids: F.el[i].update(Lx=m['L'] / 2, Ly=m['L'] / 2, Lb=m['L'], brace=True)
+            for i in ids: F.el[i].update(Lx=m['L'] / (1 if m['mark'] == 'XC' else 2), Ly=m['L'] / (1 if m['mark'] == 'XC' else 2), Lb=m['L'], brace=True)
             EL[m['id']] += ids
         elif m['role'] in ('bracket', 'edge beam'):
             if m['role'] == 'edge beam':
@@ -562,8 +579,8 @@ def run_secondary():
         if m['mark'] in ('SO', 'SI'):
             u = max(Mu / (0.9 * FY * Z), Vu / Vc); rec(m['id'], u, 'F11 plate flexure (helical beam x1.3)', '1.2D+1.6L', Mx=Mu, V=Vu)
         if m['mark'] in ('ST',):
-            s = sec('PL-1530x8'); Ib = 2 * 8 * 200 ** 3 / 12; Mt = (1.2 * 0.6 + 1.6 * 4.0) * 0.33 * 1.53 ** 2 / 8
-            rec(m['id'], Mt / (0.9 * FY * 2 * 8 * 200 ** 2 / 6 * 1e-9), 'F11 tread box 2x(200x8)', '1.2D+1.6L', Mx=Mt)
+            tt = float(m['profile'].split('x')[-1]); Mt = (1.2 * 0.6 + 1.6 * 4.0) * 0.33 * 1.53 ** 2 / 8
+            rec(m['id'], Mt / (0.9 * FY * 2 * tt * 200 ** 2 / 6 * 1e-9), f'F11 tread box 2x(200x{tt:g})', '1.2D+1.6L', Mx=Mt)
         if m['mark'] in ('SR', 'SL'):
             rec(m['id'], 0.25, 'nominal (bearing block / landing PL)', '-')
     dsp = 5 * amp * (wD + wS) * Lh ** 4 / (384 * E * I)
@@ -572,9 +589,13 @@ def run_secondary():
     return out
 
 # ====================================================================== SIZING LOOP
+VIBR = {}
 def run_all():
     R.clear(); DEF.clear()
     reac, env, F, U = run_bar(); extra = run_secondary()
+    import xchecks
+    v = xchecks.vibration(U, P, F, ZB, YF); VIBR.clear(); VIBR.update(v); extra['floor_vibration'] = v
+    DEF.append(dict(name='2F floor walking vibration AISC DG11 ap/g (limit 0.5 %g office) [ASSUMED beta 0.03]', groups=['FJ'], value_mm=round(float(v['ap_g']) * 100, 3), limit_mm=0.5, ratio=float(v['ratio']), combo='walking'))
     return reac, env, extra
 def fits():
     r = sec(P('RING')); clear = r['H'] - 2 * r['tf'] - 20
@@ -594,14 +615,14 @@ def group_status():
         if po in st and dg in PROF and sec(P(po))['B'] < sec(P(dg))['B']: st[po]['u'] = max(st[po]['u'], 9.99); st[po]['fit'] = False
     return st
 log = []
-for it in range(40):
+for it in range(0 if SCHEME else 40):
     reac, env, extra = run_all(); st = group_status(); changed = False
     for g, v in st.items():
         if (v['u'] > UTIL_MAX or v['d'] > 1.0) and PROF[g] < len(CAND[g][0]) - 1:
             PROF[g] += 1; changed = True; log.append(f'it{it}: {g} up -> {P(g)} (u {v["u"]:.2f}, defl {v["d"]:.2f})')
     if not changed: break
 # downsizing pass for hidden groups
-for it in range(30):
+for it in range(0 if SCHEME else 30):
     moved = False
     for g, (lst, down) in CAND.items():
         if not down or g not in PROF or PROF[g] == 0: continue
@@ -623,8 +644,8 @@ def search(groups, full=False, ranges=None):
             if best is None or w < best[0]: best = (w, combo)
     for g, i in zip(groups, best[1] if best else [keep[g] for g in groups]): PROF[g] = i
     log.append(f'search {groups}: ' + ', '.join(P(g) for g in groups) + (f' ({best[0]:.0f} kg)' if best else ' (no feasible combo, kept)'))
-search(['RING', 'FJ'], full=True, ranges={'RING': range(len(CAND['RING'][0])), 'FJ': range(len(CAND['FJ'][0]))})
-search(['KC', 'KF', 'KK']); search(['RF-P', 'CP', 'KN']); search(['G1', 'C3'])
+if not SCHEME: search(['RING', 'FJ'], full=True, ranges={'RING': range(len(CAND['RING'][0])), 'FJ': range(len(CAND['FJ'][0]))})
+if not SCHEME: search(['KC', 'KF', 'KK']); search(['RF-P', 'CP', 'KN']); search(['G1', 'C3'])
 reac, env, extra = run_all(); st = group_status()
 # write back
 for m in M:
@@ -640,7 +661,7 @@ for m in M:
     m['dgroup'] = g
 json.dump(D, open(MJ, 'w'), indent=1)
 os.makedirs(os.path.join(ROOT, 'structure', 'calc'), exist_ok=True)
-json.dump(dict(loads=Q, q_wind_design=QW, combos=COMBOS, service=SERV, groups={g: dict(profile=P(g), start=CAND[g][0][START.get(g, 0)], **v) for g, v in st.items()},
+json.dump(dict(loads=Q, q_wind_design=QW, combos=COMBOS, service=SERV, groups={g: dict(profile=P(g), start=BASEP.get(g), **v) for g, v in st.items()},
                deflections=DEF, reactions=reac, member_env=env, extra=extra, sizing_log=log,
                members={m['id']: R.get(m['id']) for m in M if m['id'] in R}),
           open(os.path.join(ROOT, 'structure', 'calc', 'results.json'), 'w'), indent=1, default=float)

@@ -117,10 +117,11 @@ async function load() {
 
 // ---------------- Phase 3 steel BIM layer (model/steel.json from structure/tools/web_export.py)
 const utilColor = (u) => u == null ? 0x9ca3af : u < 0.5 ? 0x16a34a : u < 0.75 ? 0xeab308 : u <= 0.9 ? 0xf97316 : 0xdc2626;
-let STEEL = null;
+// two steel sets: steel.json (current design) and steel_baseline.json (Phase 3 baseline, kept for comparison on branch redesign-light)
+let STEEL = null; const STEELS = {}; let STEELSET = qs.get('steelset') === 'baseline' ? 'baseline' : 'current';
 async function loadSteel() {
-  if (STEEL) return STEEL;
-  const d = await fetch(`steel.json?v=${V}`).then(r => r.json());
+  if (STEELS[STEELSET]) return (STEEL = STEELS[STEELSET]);
+  const d = await fetch(`${STEELSET === 'baseline' ? 'steel_baseline' : 'steel'}.json?v=${V}`).then(r => r.json());
   const root = new THREE.Group(); root.visible = false; scene.add(root);
   // polygonOffset: BIM steel sits a hair behind the architecture where they touch (joist tops = floor top +3.59) so the floor never flickers
   const OFS = { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 };
@@ -131,6 +132,7 @@ async function loadSteel() {
   STEEL = { root, meshes, base, d, utilMode: false,
     setUtil(on) { this.utilMode = on; for (const me of meshes) { const s = me.userData.steel; if (!s) continue;
       if (!on) { me.material = base; continue; } const c = utilColor(s.u); if (!mats.has(c)) mats.set(c, new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, clippingPlanes: [clip], side: THREE.DoubleSide, ...OFS })); me.material = mats.get(c); } } };
+  STEELS[STEELSET] = STEEL;
   return STEEL;
 }
 function steelInfo(s) {
@@ -174,9 +176,20 @@ load().then(async ({ meta, faceObj, groups }) => {
     for (const ty of Object.keys(groups)) groups[ty].forEach(m => {
       if (m.userData.posCut) { m.geometry.setAttribute('position', on ? m.userData.posCut.cut : m.userData.posCut.full); m.geometry.computeBoundingSphere(); }
     });
-    if (on) info.innerHTML = `<b>เหล็ก BIM (Phase 3)</b><br>${st.d.members.length} ชิ้น + ${st.d.plates.length} เพลท · ${(st.d.total_kg / 1000).toFixed(1)} ตัน<br>คลิกชิ้นเหล็กดูหน้าตัด ความยาว น้ำหนัก utilization`;
+    setb.style.display = on && HAS_BASE ? '' : 'none';
+    if (on) info.innerHTML = `<b>เหล็ก BIM · ${st.d.label || (STEELSET === 'baseline' ? 'แบบเดิม Phase 3' : 'Phase 3')}</b><br>${st.d.members.length} ชิ้น + ${st.d.plates.length} เพลท · ${(st.d.total_kg / 1000).toFixed(1)} ตัน<br>คลิกชิ้นเหล็กดูหน้าตัด ความยาว น้ำหนัก utilization`;
   };
   sb.onclick = () => showSteel(!(STEEL && STEEL.root.visible));
+  // baseline / redesign switch (only when model/steel_baseline.json exists)
+  const HAS_BASE = await fetch(`steel_baseline.json?v=${V}`, { method: 'HEAD' }).then(r => r.ok).catch(() => false);
+  const setb = document.createElement('button'); setb.style.display = 'none'; lbox.insertBefore(setb, ub);
+  const setLabel = () => { setb.textContent = STEELSET === 'baseline' ? 'ชุดเหล็ก: แบบเดิม' : 'ชุดเหล็ก: redesign'; setb.className = STEELSET === 'baseline' ? '' : 'on'; };
+  setLabel();
+  setb.onclick = async () => {
+    const util = STEEL && STEEL.utilMode; if (STEEL) STEEL.root.visible = false;
+    STEELSET = STEELSET === 'baseline' ? 'current' : 'baseline'; setLabel();
+    await showSteel(true); if (STEEL.utilMode !== util) STEEL.setUtil(util);
+  };
   ub.onclick = () => { STEEL.setUtil(!STEEL.utilMode); ub.className = STEEL.utilMode ? 'on' : '';
     if (STEEL.utilMode) info.innerHTML = 'utilization: <span style="color:#16a34a">■</span> &lt;0.50 <span style="color:#eab308">■</span> 0.50-0.75 <span style="color:#f97316">■</span> 0.75-0.90 <span style="color:#dc2626">■</span> &gt;0.90'; };
   // PV panels (structure/tools/pv_layout.py -> model/pv.json)
