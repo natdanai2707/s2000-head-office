@@ -541,10 +541,52 @@ for o in (B, C):
         .replace('ห้องเก็บเอกสารบัญชีติดหน้าห้องบัญชี', 'ห้องเก็บเอกสารบัญชีชิดผนังหัวอาคาร หน้าห้องบัญชีมีโต๊ะและหน้าต่างรับติดต่อการเงินจากโถง')
         .replace('ห้องเก็บเอกสารบัญชีติดกัน', 'ห้องเก็บเอกสารบัญชีชิดผนังหัวอาคาร หน้าห้องบัญชีมีโต๊ะและหน้าต่างรับติดต่อการเงินจากโถง'))
 
+# ---- round 2m (7 Dec 2026, Surf): 2F CEO rooms span whole truss bays; no landing between CEO rooms once the front spiral is gone (B, C).
+# bar truss posts (params.yaml truss.posts): -1.75 1.19 4.13 7.06 10.00 11.50 14.425 17.35 20.275 23.20 26.125 29.05; bar ends -1.90, 29.20
+POSTS = [-1.9, 1.19, 4.13, 7.06, 10.0, 11.5, 14.425, 17.35, 20.275, 23.2, 26.125, 29.2]
+CEO_WHY = 'ผนังห้องลงแนวเสาโครงถักหน้า bar พอดี'
+# A keeps the front spiral and its landing; walls shift onto the post lines
+setroom(A, 'ceoA', r=[11.5, 17.35, 0.9, 4.6], st='changed', why=CEO_WHY); setroom(A, 'ceoB', r=[17.35, 23.2, 0.9, 4.6], st='changed', why=CEO_WHY)
+setroom(A, 'ceo30', r=[23.2, 29.2, 0.9, 6.25], st='changed', why=CEO_WHY); setroom(A, 'corr2', r=[11.5, 23.2, 4.6, 6.25])
+# B: front spiral moved to the south head, landing slot folds into CEO 20 A, the main stair lands in the corridor
+delroom(B, 'land')
+setroom(B, 'ceoA', r=[10.0, 17.35, 0.9, 4.6], st='changed', why='ช่องชานบันไดเดิมรวมเข้าห้อง CEO 20 A เพราะบันไดวนหน้าอาคารย้ายไปหัวอาคารแล้ว ' + CEO_WHY + ' 27.2 ตร.ม.')
+setroom(B, 'ceoB', r=[17.35, 23.2, 0.9, 4.6], st='changed', why=CEO_WHY + ' 21.6 ตร.ม.')
+setroom(B, 'ceo30', r=[23.2, 29.2, 0.9, 6.25], st='changed', why=CEO_WHY + ' 32.1 ตร.ม.')
+setroom(B, 'corr2', r=[-1.9, 23.2, 4.6, 6.25], st='changed', why='ทางเดินหน้าห้องตลอด bar จากบันไดวนหัวอาคารทิศใต้ถึงห้อง CEO 30 บันไดหลักขึ้นมาถึงทางเดินนี้ตรง')
+# C: same, CEO 20 A, 20 B on the south head, CEO 30 in the middle, meeting room L-shaped round the restroom corridor
+delroom(C, 'land')
+setroom(C, 'ceoA', r=[-1.9, 4.13, 0.9, 4.6], why=CEO_WHY + ' 22.3 ตร.ม.')
+setroom(C, 'ceoB', r=[4.13, 10.0, 0.9, 4.6], why=CEO_WHY + ' 21.7 ตร.ม.')
+setroom(C, 'ceo30', r=[10.0, 17.35, 0.9, 4.6], why='CEO 30 กลาง bar เหนือทางเข้า ช่องชานบันไดเดิมรวมเข้าห้อง ' + CEO_WHY + ' 27.2 ตร.ม.')
+setroom(C, 'corr2', r=[-1.9, 20.275, 4.6, 6.25])
+setroom(C, 'meet2', r=[20.275, 29.2, 0.9, 6.25])
+addroom(C, 'meet2b', 1, '', 'meet', [17.35, 20.275, 0.9, 4.6], st='moved'); setroom(C, 'meet2b', join='meet2')
+for r in C['rooms']:
+    if r['id'] == 'meet2b': r['fl'] = 2
+C['desks'] = [d for d in C['desks'] if not (d['fl'] == 2 and d['room'] == 'CEO 30')] + [D(2, 'CEO 30', 16.55, 2.75, 'S', 'ผนังกั้นห้องประชุม', desk=[15.4, 16.15, 1.85, 3.65])]
+for m in C['marks']:
+    if m['t'].startswith('CEO 30 มากลาง'): m.update(x=12.6, y=5.45)
+    if m['t'].startswith('CEO 20 A และ 20 B'): m.update(x=1.0, y=5.45)
+    if m['t'].startswith('ห้องประชุมชั้น 2 ไปหัว'): m.update(x=28.4, y=1.6)
+for o in (B, C):
+    for m in o['marks']:
+        if m['t'].startswith('ห้องน้ำชั้น 2'): m.update(x=25.4, y=8.7)
+    o['answers']['rooms'] = o['answers']['rooms'] + ' ชั้น 2 ห้อง CEO ทั้ง 3 ห้องกว้างลงช่วงเสาโครงถักพอดี ไม่มีชานบันไดคั่น เพราะบันไดวนหน้าอาคารย้ายไปแล้ว บันไดหลักขึ้นมาถึงทางเดินตรง'
+D2 = {'A': [('d2ma', 'ประตูห้องประชุม ชั้น 2 จากชานบันได', [10.0, 5.0], [10.0, 5.9], -1), ('d2a', 'ประตู CEO 20 A', [15.9, 4.6], [16.8, 4.6]),
+            ('d2c', 'ประตู CEO 30 จากทางเดิน', [23.2, 5.0], [23.2, 5.9])],
+      'B': [('d2ma', 'ประตูห้องประชุม ชั้น 2', [8.6, 4.6], [9.5, 4.6]), ('d2a', 'ประตู CEO 20 A', [15.9, 4.6], [16.8, 4.6]),
+            ('d2c', 'ประตู CEO 30 จากทางเดิน', [23.2, 5.0], [23.2, 5.9]), ('d2s', 'ประตูห้องบริการ ชั้น 2', [19.0, 6.25], [19.9, 6.25], -1)],
+      'C': [('d2a', 'ประตู CEO 20 A', [2.9, 4.6], [3.8, 4.6]), ('d2b', 'ประตู CEO 20 B', [8.7, 4.6], [9.6, 4.6]),
+            ('d2c', 'ประตู CEO 30', [15.9, 4.6], [16.8, 4.6]), ('d2m', 'ประตูห้องประชุม ชั้น 2', [18.5, 4.6], [19.4, 4.6])]}
+for k in 'ABC':
+    xs = sorted({x for r in OPTS[k]['rooms'] if r['fl'] == 2 and r['id'].startswith('ceo') for x in r['r'][:2]})
+    assert all(any(abs(x - p) < 0.01 for p in POSTS) for x in xs), (k, xs)
+
 # doors drawn on the after plan so every room shows how it is entered (lite: no 3D label in walk mode)
-def doors(o, ds):
+def doors(o, ds, fl=1):
     for d in ds:
-        id, n, a, b = d[:4]; additem(o, id=id, fl=1, t='door1', n=n, a=a, b=b, lite=True, **({'sw': d[4]} if len(d) > 4 else {}))
+        id, n, a, b = d[:4]; additem(o, id=id, fl=fl, t='door1', n=n, a=a, b=b, lite=True, **({'sw': d[4]} if len(d) > 4 else {}))
 SOUTH_DOORS = [('dm1', 'ประตูผู้จัดการ 1 จากห้องวิศวะ', [2.6, 6.15], [3.5, 6.15]), ('dm2', 'ประตูผู้จัดการ 2 จากห้องวิศวะ', [6.5, 6.15], [7.4, 6.15]),
                ('dme', 'ประตูห้องประชุมย่อย จากห้องวิศวะ', [1.4, 19.35], [2.3, 19.35]), ('dmh', 'ประตูห้องประชุมย่อย จากทางเดิน', [5.6, 19.35], [6.5, 19.35]),
                ('dst', 'ประตูห้องเก็บของ จากทางเดิน', [4.6, 18.25], [5.5, 18.25], -1), ('dpa', 'ประตูห้องครัว จากโถง', [10.0, 20.4], [10.0, 21.3], -1)]
@@ -558,6 +600,7 @@ A_DOORS = [('dad', 'ประตูห้องเก็บเอกสารบ
 doors(A, SOUTH_DOORS + A_DOORS)
 doors(B, SOUTH_DOORS + NORTH_DOORS)
 doors(C, SOUTH_DOORS + NORTH_DOORS)
+for k, ds in D2.items(): doors(OPTS[k], ds, fl=2)
 
 # short names for rooms too small for the full label
 SHORT = {'ee': 'ไฟฟ้า server', 'accdoc': 'เอกสารบัญชี', 'pantry': 'แพนทรี', 'kit': 'ครัว', 'corrS': 'ทางเดิน', 'svc': 'ไฟฟ้า', 'jan': 'แม่บ้าน', 'wccor': 'ทางเดิน'}
