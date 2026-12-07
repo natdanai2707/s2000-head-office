@@ -183,9 +183,12 @@ function treads(r,up,col){let s=rect(r,col,'#111',.05);const ax=up[1];const n=9;
 function spiral(it,col,stc,dash){const [cx,cy]=it.c;if(it.half==='full')return `<circle cx="${cx}" cy="${Y(cy)}" r="${it.r1}" fill="${col}" stroke="${stc}" stroke-width=".08" ${dash||''}/><circle cx="${cx}" cy="${Y(cy)}" r=".18" fill="#111"/>`+[0,40,80,120,160,200,240,280,320].map(a=>{const t=a*Math.PI/180;return `<line x1="${cx}" y1="${Y(cy)}" x2="${cx+it.r1*Math.cos(t)}" y2="${Y(cy)+it.r1*Math.sin(t)}" stroke="#111" stroke-width=".03"/>`}).join('');
  const r0=it.r0,r1=it.r1;return `<path d="M${cx+r1},${Y(cy)} A${r1} ${r1} 0 0 1 ${cx-r1},${Y(cy)} L${cx-r0},${Y(cy)} A${r0} ${r0} 0 0 0 ${cx+r0},${Y(cy)} Z" fill="${col}" stroke="${stc}" stroke-width=".08" ${dash||''}/>`}
 function door(it,col){const [a,b]=[it.a,it.b];const ax=Math.abs(a[0]-b[0])>Math.abs(a[1]-b[1]);let s=`<line x1="${a[0]}" y1="${Y(a[1])}" x2="${b[0]}" y2="${Y(b[1])}" stroke="#fff" stroke-width=".3"/>`;
- const w=ax?b[0]-a[0]:b[1]-a[1];const legs=it.t==='door2'?[[a,w/2,1],[b,w/2,-1]]:[[a,w,1]];
- for(const [p,l,sg] of legs){if(ax){const tip=[p[0]+sg*l,p[1]],lf=[p[0],p[1]+l];s+=`<line x1="${p[0]}" y1="${Y(p[1])}" x2="${lf[0]}" y2="${Y(lf[1])}" stroke="${col}" stroke-width=".07"/><path d="M${lf[0]},${Y(lf[1])} A${l} ${l} 0 0 ${sg>0?1:0} ${tip[0]},${Y(tip[1])}" fill="none" stroke="${col}" stroke-width=".04" stroke-dasharray=".12 .08"/>`}
-  else{const lf=[p[0]+l,p[1]];s+=`<line x1="${p[0]}" y1="${Y(p[1])}" x2="${lf[0]}" y2="${Y(lf[1])}" stroke="${col}" stroke-width=".07"/>`}}return s}
+ const W=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/W,(b[1]-a[1])/W],nn=ax?[0,1]:[1,0],sd=it.sw||(ax?Math.sign(b[0]-a[0]):1);const n=[nn[0]*sd,nn[1]*sd];
+ const legs=it.t==='door2'?[[a,u,W/2],[b,[-u[0],-u[1]],W/2]]:[[a,u,W]];
+ for(const [p,d,l] of legs){const lf=[p[0]+n[0]*l,p[1]+n[1]*l],tp=[p[0]+d[0]*l,p[1]+d[1]*l];
+  const P=[p[0],Y(p[1])],Lq=[lf[0]-P[0],Y(lf[1])-P[1]],Tq=[tp[0]-P[0],Y(tp[1])-P[1]],sw=(Lq[0]*Tq[1]-Lq[1]*Tq[0])>0?1:0;
+  s+=`<line x1="${p[0]}" y1="${Y(p[1])}" x2="${lf[0]}" y2="${Y(lf[1])}" stroke="${col}" stroke-width=".08"/><path d="M${lf[0]},${Y(lf[1])} A${l} ${l} 0 0 ${sw} ${tp[0]},${Y(tp[1])}" fill="none" stroke="${col}" stroke-width=".045" stroke-dasharray=".12 .08"/>`}
+ return s}
 function louver(it,col){const [a,b]=[it.a,it.b];let s='';const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=.15;t<L;t+=.32){const x=a[0]+(b[0]-a[0])*t/L,y=a[1]+(b[1]-a[1])*t/L;if(it.gap&&x>it.gap[0]&&x<it.gap[1])continue;s+=`<line x1="${x-.16}" y1="${Y(y-.16)}" x2="${x+.16}" y2="${Y(y+.16)}" stroke="${col}" stroke-width=".07"/>`}return s}
 function itemSvg(it,removed){const RED='#d0261b';const add=!removed&&it.st!=='same',col=removed?'none':add?'#1d8a4a':'#111';const da=removed?'stroke-dasharray=".35 .22"':'';const sc=removed?RED:add?'#1d8a4a':'#111',sw=removed||add?.12:.05;
  const t=it.t;let s='';
@@ -206,10 +209,13 @@ function itemSvg(it,removed){const RED='#d0261b';const add=!removed&&it.st!=='sa
  if(t==='rect')s=rect(it.r,'none',RED,.12,da);
  if(!s)return '';
  return `<g data-i="${removed?'x':'i'}:${esc(it.id||it.n)}">${s}</g>`}
-function labelFit(r,fs){const [x0,x1,y0,y1]=r.r;const w=x1-x0,h=y1-y0;if(!r.n)return '';for(const k of [1,.86,.74]){const f=fs*k;const tw=[...r.n].filter(c=>!/[ัิ-ฺ็-๎]/.test(c)).length*.56*f;if(tw+f*.4<w&&h>f*1.3){const a=(w*h).toFixed(1);const two=h>f*3.2&&w>f*4&&r.k!=='hall';const cx=(x0+x1)/2,cy=Y((y0+y1)/2);
- return `<text x="${cx}" y="${two?cy-f*.1:cy+f*.35}" font-size="${f}" font-weight="600" text-anchor="middle" stroke="#fff" stroke-width="${f*.2}" paint-order="stroke">${esc(r.n)}</text>`+(two?`<text x="${cx}" y="${cy+f*1.05}" font-size="${f*.82}" fill="#55554f" text-anchor="middle" stroke="#fff" stroke-width="${f*.2}" paint-order="stroke">${a} ตร.ม.</text>`:'')}}
+function labelFit(r,fs){const [x0,x1,y0,y1]=r.r;const w=x1-x0,h=y1-y0;if(!r.n||r.join)return '';const L=t=>[...t].filter(c=>!/[ัิ-ฺ็-๎]/.test(c)).length*.56;const cx=(x0+x1)/2,cy=Y((y0+y1)/2);
+ for(const nm of [r.n,r.s].filter(Boolean))for(const k of [1,.86,.74,.64]){const f=fs*k;const tw=L(nm)*f;if(tw+f*.3<w&&h>f*1.25){const a=(w*h).toFixed(1);const two=h>f*3.2&&w>f*4&&r.k!=='hall';
+ return `<text x="${cx}" y="${two?cy-f*.1:cy+f*.35}" font-size="${f}" font-weight="600" text-anchor="middle" stroke="#fff" stroke-width="${f*.2}" paint-order="stroke">${esc(nm)}</text>`+(two?`<text x="${cx}" y="${cy+f*1.05}" font-size="${f*.82}" fill="#55554f" text-anchor="middle" stroke="#fff" stroke-width="${f*.2}" paint-order="stroke">${a} ตร.ม.</text>`:'')}}
  // vertical name for tall narrow rooms
- const f=fs*.8;const tw=[...r.n].filter(c=>!/[ัิ-ฺ็-๎]/.test(c)).length*.56*f;if(tw<h-.2&&w>f*1.3){const cx=(x0+x1)/2,cy=Y((y0+y1)/2);return `<text transform="translate(${cx+f*.35},${cy}) rotate(-90)" font-size="${f}" font-weight="600" text-anchor="middle">${esc(r.n)}</text>`}return ''}
+ for(const nm of [r.n,r.s].filter(Boolean))for(const k of [.8,.64]){const f=fs*k;if(L(nm)*f<h-.2&&w>f*1.2)return `<text transform="translate(${cx+f*.35},${cy}) rotate(-90)" font-size="${f}" font-weight="600" text-anchor="middle" stroke="#fff" stroke-width="${f*.2}" paint-order="stroke">${esc(nm)}</text>`}
+ // last resort: smallest horizontal short name, even if it touches the walls
+ const nm=r.s||r.n,f=fs*.64;return `<text x="${cx}" y="${cy+f*.35}" font-size="${f}" font-weight="600" text-anchor="middle" stroke="#fff" stroke-width="${f*.2}" paint-order="stroke">${esc(nm)}</text>`}
 function deskSvg(d,fs){const dir={N:[1,0],S:[-1,0],E:[0,-1],W:[0,1]};let s='';const g='#0f5c33';
  if(d.desk)s+=rect(d.desk,'#b98b5e','#111',.03);
  if(d.cl){const [x0,x1,y0,y1]=d.desk;const cx=(x0+x1)/2;s+=arrow([cx-.05,Y(0)*0+(y0+y1)/2],[x1+.95,(y0+y1)/2],g,.09,.38)+arrow([cx+.05,(y0+y1)/2],[x0-.95,(y0+y1)/2],g,.09,.38);return s}
@@ -238,7 +244,9 @@ function plan(el,key){const o=O[key],vb=VB[FL],W=Math.max(el.clientWidth,560),sc
   s+=rect([-1.9,29.2,0,0.9],'#d9dde3','#111',.04)+`<text x="13.65" y="${Y(.45)+fs*.3}" font-size="${fs*.7}" text-anchor="middle" fill="#55554f">แผงหน้า bar ด้านถนน</text>`}
  else s+=`<rect x="-1.9" y="${Y(6.25)}" width="31.1" height="6.25" fill="none" stroke="#111" stroke-width=".05" stroke-dasharray=".4 .25"/><text x="-1.7" y="${Y(.35)}" font-size="${fs*.72}" fill="#55554f">แนว bar ชั้น 2 เหนือหัว</text>`;
  for(const r of rooms){const ch=!isO&&r.st!=='same';s+=`<g data-i="r:${esc(r.id)}">`+rect(r.r,KC[r.k]||'#eee',ch?'#1d8a4a':'#111',ch?.14:.04,'')+'</g>'}
- if(FL===1&&!isO){}
+ for(const r of rooms.filter(r=>r.join)){const p=rooms.find(q=>q.id===r.join);if(!p)continue;const a=r.r,b=p.r,c=KC[r.k]||'#eee';
+  for(const x of [a[0],a[1]])if(Math.abs(x-b[0])<.06||Math.abs(x-b[1])<.06){const lo=Math.max(a[2],b[2])+.1,hi=Math.min(a[3],b[3])-.1;if(hi>lo)s+=rect([x-.12,x+.12,lo,hi],c,'none',0)}
+  for(const y of [a[2],a[3]])if(Math.abs(y-b[2])<.06||Math.abs(y-b[3])<.06){const lo=Math.max(a[0],b[0])+.1,hi=Math.min(a[1],b[1])-.1;if(hi>lo)s+=rect([lo,hi,y-.12,y+.12],c,'none',0)}}
  const items=o.items.filter(i=>i.fl===FL||(FL===2&&['stair','spiral','stairU','landing'].includes(i.t)&&i.fl===1));
  for(const it of items)s+=itemSvg(it,false);
  // removed items and move arrows are not drawn: the after sheet shows only the new plan (Surf, 6 Dec 2026)
@@ -252,7 +260,7 @@ function plan(el,key){const o=O[key],vb=VB[FL],W=Math.max(el.clientWidth,560),sc
 // ---------- info
 function showInfo(key,id){const o=O[key];const [t,v]=id.split(/:(.*)/s);let h='';
  if(t==='m'){const m=o.marks.find(m=>String(m.n)===v);if(m)h=`<b>${m.n}. ${esc(m.t)}</b><p>${esc(m.d)}</p><i>หลัก: ${esc(m.p)}</i>`}
- else if(t==='r'){const r=o.rooms.find(r=>r.id===v);if(r){const nm=r.n||'ส่วนต่อของห้องข้างเคียง';h=`<b>${esc(nm)}</b><p>${esc(r.why||(r.st==='same'||key==='O'?'อยู่ที่เดิมตามแบบสถาปนิก':''))}</p><i>${(r.r[1]-r.r[0])*(r.r[3]-r.r[2])>0?((r.r[1]-r.r[0])*(r.r[3]-r.r[2])).toFixed(1)+' ตร.ม. ':''}${key==='O'?'แบบเดิม':esc(o.name)}</i>`}}
+ else if(t==='r'){let r=o.rooms.find(r=>r.id===v);if(r&&r.join)r=o.rooms.find(q=>q.id===r.join)||r;if(r){const nm=r.n||'ส่วนต่อของห้องข้างเคียง';h=`<b>${esc(nm)}</b><p>${esc(r.why||(r.st==='same'||key==='O'?'อยู่ที่เดิมตามแบบสถาปนิก':''))}</p><i>${(r.r[1]-r.r[0])*(r.r[3]-r.r[2])>0?((r.r[1]-r.r[0])*(r.r[3]-r.r[2])).toFixed(1)+' ตร.ม. ':''}${key==='O'?'แบบเดิม':esc(o.name)}</i>`}}
  else if(t==='x'){const it=o.removed.find(i=>(i.id||i.n)===v);if(it)h=`<b>ตัดออก: ${esc(it.n)}</b><p>เส้นประแดงคือของเดิมที่รื้อหรือย้าย ดูลูกศรสีน้ำเงินว่าย้ายไปไหน</p>`}
  else if(t==='i'){const it=o.items.find(i=>i.id===v);if(it)h=`<b>${esc(it.n)}</b><p>${it.st==='same'?'ของเดิมตามแบบ':'เพิ่มหรือเปลี่ยนใน '+esc(o.name)}</p>`}
  if(h)$('info').innerHTML=h}
