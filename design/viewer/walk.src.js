@@ -17,7 +17,8 @@ const V = window.S2K_VERSION || 'dev';
 const qs = new URLSearchParams(location.search);
 const OPT = (qs.get('m') || '').toUpperCase() === 'C' ? 'C' : '';      // ?m=C: feng shui option C model (model_c/); the current model stays at model/
 const BASE = OPT === 'C' ? 'model_c/' : 'model/';
-let OPEN = OPENINGS;                 // option C: door openings of model_c (its own doors only)
+let OPEN = OPENINGS;
+if (OPT === 'C') { const a = document.querySelector('#title a'); if (a) { a.href = '/model_c/'; a.textContent = 'โมเดล 3D แบบ C'; } }                 // option C: door openings of model_c (its own doors only)
 const EYE = 1.60, RADIUS = 0.28, STEP = 0.65, SPEED = 2.6, RUN = 5.5;   // STEP 0.65: the SketchUp model has no step at the exterior doors (0.44-0.59 drop)
 const WALK = new Set(['slab', 'stair', 'site', 'parking']);
 const BLOCK = new Set(['wall', 'steel', 'glass', 'window', 'guard', 'structure_rc', 'steel_placeholder', 'furniture', 'sanitary', 'fence', 'factory', 'machine', 'tree']);
