@@ -151,9 +151,19 @@ load().then(async ({ meta, faceObj, groups }) => {
   const info = ui('info');
   // views
   const vbox = ui('views');
+  // phone: camera views fold behind one button so they never cover the model (plan buttons stay)
+  const narrow = () => innerWidth <= 700;
+  const vt = document.createElement('button'); vt.className = 'vt'; vbox.appendChild(vt);
+  const fold = (f) => { vbox.classList.toggle('fold', f); vt.textContent = f ? 'มุมกล้อง ▾' : 'ซ่อนมุมกล้อง ▴'; };
+  vt.onclick = () => fold(!vbox.classList.contains('fold')); fold(narrow());
   for (const [k, v] of Object.entries(VIEWS)) {
-    const b = document.createElement('button'); b.textContent = v.th; b.onclick = () => { exitPlan(); setView(k); }; vbox.appendChild(b);
+    const b = document.createElement('button'); b.className = 'vw'; b.textContent = v.th; b.onclick = () => { exitPlan(); setView(k); if (narrow()) fold(true); }; vbox.appendChild(b);
   }
+  // info box: never over the model on a phone (sits just above the layer bar), tap to close
+  new MutationObserver(() => {
+    if (!info.innerHTML) return;
+    if (narrow()) { const r = ui('layers').getBoundingClientRect(); info.style.bottom = (innerHeight - r.top + 6) + 'px'; } else info.style.bottom = '';
+  }).observe(info, { childList: true, characterData: true, subtree: true });
   // layers
   const lbox = ui('layers');
   const hidden = new Set([...(qs.get('hide') || '').split(',').filter(Boolean), ...((VIEWS[qs.get('view')] || {}).hide || [])]);
@@ -169,15 +179,15 @@ load().then(async ({ meta, faceObj, groups }) => {
   // steel BIM layer
   const sb = document.createElement('button'); sb.textContent = 'เหล็ก BIM'; lbox.appendChild(sb);
   const ub = document.createElement('button'); ub.textContent = 'สี utilization'; ub.style.display = 'none'; lbox.appendChild(ub);
-  const showSteel = async (on) => {
+  const showSteel = async (on, say) => {
     const st = await loadSteel(); st.root.visible = on; sb.className = on ? 'on' : ''; ub.style.display = on ? '' : 'none';
     // every face of the architect's steel objects goes, whatever material or group it was sorted into; the existing factory stays
     for (const ty of Object.keys(groups)) groups[ty].forEach(m => {
       if (m.userData.posCut) { m.geometry.setAttribute('position', on ? m.userData.posCut.cut : m.userData.posCut.full); m.geometry.computeBoundingSphere(); }
     });
-    if (on) info.innerHTML = `<b>เหล็ก BIM (Phase 3)</b><br>${st.d.members.length} ชิ้น + ${st.d.plates.length} เพลท · ${(st.d.total_kg / 1000).toFixed(1)} ตัน<br>คลิกชิ้นเหล็กดูหน้าตัด ความยาว น้ำหนัก utilization`;
+    if (on && say) info.innerHTML = `<b>เหล็ก BIM (Phase 3)</b><br>${st.d.members.length} ชิ้น + ${st.d.plates.length} เพลท · ${(st.d.total_kg / 1000).toFixed(1)} ตัน<br>คลิกชิ้นเหล็กดูหน้าตัด ความยาว น้ำหนัก utilization`;
   };
-  sb.onclick = () => showSteel(!(STEEL && STEEL.root.visible));
+  sb.onclick = () => showSteel(!(STEEL && STEEL.root.visible), true);
   ub.onclick = () => { STEEL.setUtil(!STEEL.utilMode); ub.className = STEEL.utilMode ? 'on' : '';
     if (STEEL.utilMode) info.innerHTML = 'utilization: <span style="color:#16a34a">■</span> &lt;0.50 <span style="color:#eab308">■</span> 0.50-0.75 <span style="color:#f97316">■</span> 0.75-0.90 <span style="color:#dc2626">■</span> &gt;0.90'; };
   // PV panels (structure/tools/pv_layout.py -> model/pv.json)

@@ -13,8 +13,11 @@ button[data-plan].on{background:#f2f0ea;color:#0e182c}
 #cutbox input{flex:1}
 #info{top:auto;bottom:100px;right:10px;max-width:320px;background:rgba(14,24,44,.88);padding:8px 10px;font-size:13px;line-height:1.45}
 #info{display:block}
+#info::after{content:' ✕';opacity:.6}
+#views.fold .vw{display:none}
+#views:not(.fold) .vt{order:99}
 #info:empty{display:none}
-@media (max-width:700px){#layers{bottom:104px} #cutbox{flex-wrap:wrap;row-gap:4px} #title{font-size:12px;padding:4px 8px} #views{top:36px} #views button,#layers button{font-size:11px;padding:5px 7px} #info{bottom:auto;top:46%;left:10px;right:10px;max-width:none;font-size:12px}}
+@media (max-width:700px){#layers{bottom:104px} #cutbox{flex-wrap:wrap;row-gap:4px} #title{font-size:12px;padding:4px 8px} #views{top:36px} #views button,#layers button{font-size:11px;padding:5px 7px} #info{top:auto;left:10px;right:10px;max-width:none;font-size:12px;max-height:28vh;overflow:auto}}
 button{font:inherit;font-size:12px;color:#f2f0ea;background:rgba(14,24,44,.82);border:1px solid #3a4a66;padding:6px 9px;cursor:pointer}
 button.on{background:#f2f0ea;color:#0e182c;border-color:#f2f0ea}
 #status{position:fixed;inset:0;display:grid;place-items:center;font-size:14px;color:#333;pointer-events:none}

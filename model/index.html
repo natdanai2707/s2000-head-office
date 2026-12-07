@@ -13,18 +13,21 @@ button[data-plan].on{background:#f2f0ea;color:#0e182c}
 #cutbox input{flex:1}
 #info{top:auto;bottom:100px;right:10px;max-width:320px;background:rgba(14,24,44,.88);padding:8px 10px;font-size:13px;line-height:1.45}
 #info{display:block}
+#info::after{content:' ✕';opacity:.6}
+#views.fold .vw{display:none}
+#views:not(.fold) .vt{order:99}
 #info:empty{display:none}
-@media (max-width:700px){#layers{bottom:104px} #cutbox{flex-wrap:wrap;row-gap:4px} #title{font-size:12px;padding:4px 8px} #views{top:36px} #views button,#layers button{font-size:11px;padding:5px 7px} #info{bottom:auto;top:46%;left:10px;right:10px;max-width:none;font-size:12px}}
+@media (max-width:700px){#layers{bottom:104px} #cutbox{flex-wrap:wrap;row-gap:4px} #title{font-size:12px;padding:4px 8px} #views{top:36px} #views button,#layers button{font-size:11px;padding:5px 7px} #info{top:auto;left:10px;right:10px;max-width:none;font-size:12px;max-height:28vh;overflow:auto}}
 button{font:inherit;font-size:12px;color:#f2f0ea;background:rgba(14,24,44,.82);border:1px solid #3a4a66;padding:6px 9px;cursor:pointer}
 button.on{background:#f2f0ea;color:#0e182c;border-color:#f2f0ea}
 #status{position:fixed;inset:0;display:grid;place-items:center;font-size:14px;color:#333;pointer-events:none}
 </style></head><body>
 <div id="app"></div>
-<div id="title" class="panel">S-2000 HEAD OFFICE · โมเดล 3D · PRELIM 3 · 2612071304</div>
+<div id="title" class="panel">S-2000 HEAD OFFICE · โมเดล 3D · PRELIM 3 · 2612071340</div>
 <div id="views" class="panel"></div>
 <div id="layers" class="panel"></div>
 <div id="info" class="panel"></div>
 <div id="cutbox" class="panel"><button id="cut1">ชั้น 1</button><button id="cut2">ชั้น 2</button>ตัดระดับ <input id="cut" type="range" min="0.5" max="10" step=".05" value="10"> <span id="cutv">ไม่ตัด</span><button id="measure">วัดระยะ</button></div>
 <div id="status">กำลังโหลดโมเดล…</div>
-<script>window.S2K_VERSION='2612071304'</script>
-<script src="app.js?v=2612071304"></script></body></html>
+<script>window.S2K_VERSION='2612071340'</script>
+<script src="app.js?v=2612071340"></script></body></html>
