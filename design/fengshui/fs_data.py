@@ -576,10 +576,9 @@ for o in (B, C):
 D2 = {'A': [('d2ma', 'ประตูห้องประชุม ชั้น 2 จากชานบันได', [10.0, 5.0], [10.0, 5.9], -1), ('d2a', 'ประตู CEO 20 A', [15.9, 4.6], [16.8, 4.6]),
             ('d2c', 'ประตู CEO 30 จากทางเดิน', [23.2, 5.0], [23.2, 5.9])],
       'B': [('d2ma', 'ประตูห้องประชุม ชั้น 2', [8.6, 4.6], [9.5, 4.6]), ('d2a', 'ประตู CEO 20 A', [15.9, 4.6], [16.8, 4.6]),
-            ('d2c', 'ประตู CEO 30 จากทางเดิน', [23.2, 5.0], [23.2, 5.9]), ('d2s', 'ประตูห้อง server', [19.0, 6.25], [19.9, 6.25], -1)],
+            ('d2c', 'ประตู CEO 30 จากทางเดิน', [23.2, 5.0], [23.2, 5.9]), ('d2s', 'ประตูห้องบริการ ชั้น 2', [19.0, 6.25], [19.9, 6.25], -1)],
       'C': [('d2a', 'ประตู CEO 20 A', [2.9, 4.6], [3.8, 4.6]), ('d2b', 'ประตู CEO 20 B', [8.7, 4.6], [9.6, 4.6]),
-            ('d2c', 'ประตู CEO 30', [15.9, 4.6], [16.8, 4.6]), ('d2m', 'ประตูห้องประชุม ชั้น 2', [19.4, 4.6], [20.3, 4.6]), ('d2v', 'ประตูห้อง server', [18.0, 6.25], [18.9, 6.25], -1),
-            ('d2k', 'ประตูห้องเก็บของห้องประชุม', [24.5, 6.25], [25.4, 6.25])]}
+            ('d2c', 'ประตู CEO 30', [15.9, 4.6], [16.8, 4.6]), ('d2m', 'ประตูห้องประชุม ชั้น 2 จากปลายทางเดิน', [18.9, 4.9], [18.9, 5.8])]}
 for k in 'ABC':
     xs = sorted({x for r in OPTS[k]['rooms'] if r['fl'] == 2 and r['id'].startswith('ceo') for x in r['r'][:2]})
     assert all(any(abs(x - p) < 0.01 for p in POSTS) for x in xs), (k, xs)
@@ -606,6 +605,30 @@ C['answers']['wc'] = ('ชั้น 1 ปีกเหนือช่วงกล
 C['answers']['rooms'] += ' ห้อง server ชั้น 2 หลังทางเดินเหนือโถงทางเข้า ห้องเก็บของห้องประชุมต่อท้าย'
 SCORE['C']['B2'] = .75
 
+# ---- round 2o (7 Dec 2026, Surf sketch): C 2F meeting room takes the corridor end, restroom goes to the server slot,
+# restroom/store slots past it removed from the 2F (less structure); server back down to the 1F electrical room (B and C)
+for o in (B, C):
+    setroom(o, 'ee', n='ห้องไฟฟ้า server', why='หัวปีกเหนือเป็นห้องไฟฟ้า ตู้ MDB กับตู้ server ประตูเปิดจากโถงกลาง ไม่มีคนนั่ง ดาว 5 ไม่กระทบใคร ตู้เหล็กเป็นธาตุทองช่วยระบายดาว 5')
+    o['answers']['rooms'] = o['answers']['rooms'].replace('ห้องไฟฟ้าเข้าจากโถง (server อยู่ชั้น 2)', 'ห้องไฟฟ้า server เข้าจากโถง')
+setroom(B, 'svc2', n='ห้องบริการ ชั้น 2', why='ห้องบริการชั้น 2 ตามแบบเดิม ประตูเปิดจากทางเดินหน้าห้องผู้บริหาร')
+B['answers']['rooms'] = B['answers']['rooms'].replace(' ห้อง server อยู่ชั้น 2 ที่ห้องบริการเดิม', '')
+for id in ('srv2', 'mst2', 'wc2f', 'meet2c'): delroom(C, id)
+setroom(C, 'corr2', r=[-1.9, 18.9, 4.6, 6.25])
+addroom(C, 'meet2c', 2, '', 'meet', [18.9, 23.2, 4.6, 6.25], st='changed'); setroom(C, 'meet2c', join='meet2')
+WC2_WHY = ('ห้องน้ำผู้บริหารชั้น 2 ประตูเปิดจากทางเดินหน้าห้อง CEO ตรง เดินจาก CEO 30 ราว 2 ม. '
+           'ข้อเสีย: ห้องอยู่เหนือช่วงประตูหลักชั้น 1 (17.6 ถึง 19.2) ผิดหลักห้องน้ำไม่อยู่เหนือประตูหลัก และปากั้วตกทิศเหยียนเหนียน (ทิศดี) แก้ได้บางส่วนด้วยท่อและพื้นกันซึม ปิดประตูห้องน้ำเสมอ')
+addroom(C, 'wc2f', 2, 'ห้องน้ำ ชั้น 2', 'wc', [17.35, 20.275, 6.25, 8.1], st='moved', why=WC2_WHY)
+item(C, 'wc2fdoor').update(a=[17.45, 6.25], b=[18.35, 6.25])
+C['removed'] = [r for r in C['removed'] if 'ปีกหลังชั้น 2' not in r.get('n', '')]
+for m in C['marks']:
+    if m['t'].startswith('ห้องน้ำชั้น 2'): m.update(t='ห้องน้ำชั้น 2 ติดห้อง CEO 30', d=WC2_WHY, x=18.8, y=8.7)
+C['answers']['wc'] = ('ชั้น 1 ปีกเหนือช่วงกลางเหมือน B ประตูเปิดจากโถงกลางตรง ไม่ต้องมีทางเดิน '
+                      'ชั้น 2 ห้องน้ำผู้บริหารเปิดจากทางเดินหน้าห้อง CEO ตรง ใกล้ CEO 30 แต่อยู่เหนือช่วงประตูหลัก เสียคะแนนบางส่วน')
+C['answers']['rooms'] = C['answers']['rooms'].replace(' ห้อง server ชั้น 2 หลังทางเดินเหนือโถงทางเข้า ห้องเก็บของห้องประชุมต่อท้าย',
+    ' ห้องประชุมชั้น 2 ขยายเต็มปลายทางเดิน 60.8 ตร.ม. ปีกหลังชั้น 2 เหลือแค่ห้องน้ำผู้บริหาร ส่วนที่เหลือตัดพื้นชั้น 2 ออก')
+C['remain'] = [r for r in C['remain'] if 'ห้องน้ำชั้น 2' not in r] + ['ห้องน้ำชั้น 2 อยู่เหนือช่วงประตูหลัก (เลือกระยะเดินสั้น)']
+SCORE['C']['F6'] = .5
+
 # doors drawn on the after plan so every room shows how it is entered (lite: no 3D label in walk mode)
 def doors(o, ds, fl=1):
     for d in ds:
@@ -626,7 +649,7 @@ doors(C, SOUTH_DOORS + NORTH_DOORS)
 for k, ds in D2.items(): doors(OPTS[k], ds, fl=2)
 
 # short names for rooms too small for the full label
-SHORT = {'ee': 'ไฟฟ้า', 'srv2': 'server', 'mst2': 'เก็บของ', 'accdoc': 'เอกสารบัญชี', 'pantry': 'แพนทรี', 'kit': 'ครัว', 'corrS': 'ทางเดิน', 'svc': 'ไฟฟ้า', 'jan': 'แม่บ้าน', 'wccor': 'ทางเดิน'}
+SHORT = {'ee': 'ไฟฟ้า', 'wc2f': 'ห้องน้ำ', 'accdoc': 'เอกสารบัญชี', 'pantry': 'แพนทรี', 'kit': 'ครัว', 'corrS': 'ทางเดิน', 'svc': 'ไฟฟ้า', 'jan': 'แม่บ้าน', 'wccor': 'ทางเดิน'}
 for o in OPTS.values():
     for r in o['rooms']:
         if r['id'] in SHORT: r['s'] = SHORT[r['id']]
