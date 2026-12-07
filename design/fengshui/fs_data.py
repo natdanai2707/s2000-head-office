@@ -578,10 +578,7 @@ D2 = {'A': [('d2ma', 'ประตูห้องประชุม ชั้น
       'B': [('d2ma', 'ประตูห้องประชุม ชั้น 2', [8.6, 4.6], [9.5, 4.6]), ('d2a', 'ประตู CEO 20 A', [15.9, 4.6], [16.8, 4.6]),
             ('d2c', 'ประตู CEO 30 จากทางเดิน', [23.2, 5.0], [23.2, 5.9]), ('d2s', 'ประตูห้องบริการ ชั้น 2', [19.0, 6.25], [19.9, 6.25], -1)],
       'C': [('d2a', 'ประตู CEO 20 A', [2.9, 4.6], [3.8, 4.6]), ('d2b', 'ประตู CEO 20 B', [8.7, 4.6], [9.6, 4.6]),
-            ('d2c', 'ประตู CEO 30', [15.9, 4.6], [16.8, 4.6]), ('d2m', 'ประตูห้องประชุม ชั้น 2 จากปลายทางเดิน', [18.9, 4.9], [18.9, 5.8])]}
-for k in 'ABC':
-    xs = sorted({x for r in OPTS[k]['rooms'] if r['fl'] == 2 and r['id'].startswith('ceo') for x in r['r'][:2]})
-    assert all(any(abs(x - p) < 0.01 for p in POSTS) for x in xs), (k, xs)
+            ('d2c', 'ประตู CEO 30', [15.9, 4.6], [16.8, 4.6]), ('d2m', 'ประตูห้องประชุม ชั้น 2 จากปลายทางเดิน', [20.275, 4.9], [20.275, 5.8])]}
 
 # ---- round 2n (7 Dec 2026, Surf): server goes upstairs; executive restroom closer; (meeting room at the north head kept, reason in the reply)
 for o in (B, C):
@@ -629,6 +626,11 @@ C['answers']['rooms'] = C['answers']['rooms'].replace(' ห้อง server ช�
 C['remain'] = [r for r in C['remain'] if 'ห้องน้ำชั้น 2' not in r] + ['ห้องน้ำชั้น 2 อยู่เหนือช่วงประตูหลัก (เลือกระยะเดินสั้น)']
 SCORE['C']['F6'] = .5
 
+# ---- round 2p (7 Dec 2026, Surf): meeting room walls on truss posts too; corridor ends at post 20.275
+setroom(C, 'corr2', r=[-1.9, 20.275, 4.6, 6.25])
+setroom(C, 'meet2c', r=[20.275, 23.2, 4.6, 6.25])
+C['answers']['rooms'] = C['answers']['rooms'].replace('ห้องประชุมชั้น 2 ขยายเต็มปลายทางเดิน 60.8 ตร.ม.', 'ห้องประชุมชั้น 2 ขยายถึงปลายทางเดิน ผนังลงแนวเสา 58.6 ตร.ม.')
+
 # doors drawn on the after plan so every room shows how it is entered (lite: no 3D label in walk mode)
 def doors(o, ds, fl=1):
     for d in ds:
@@ -647,6 +649,9 @@ doors(A, SOUTH_DOORS + A_DOORS)
 doors(B, SOUTH_DOORS + NORTH_DOORS)
 doors(C, SOUTH_DOORS + NORTH_DOORS)
 for k, ds in D2.items(): doors(OPTS[k], ds, fl=2)
+for k in 'ABC':
+    xs = sorted({x for r in OPTS[k]['rooms'] if r['fl'] == 2 and r['id'].startswith(('ceo', 'meet2')) for x in r['r'][:2]})
+    assert all(any(abs(x - p) < 0.01 for p in POSTS) for x in xs), (k, xs)
 
 # short names for rooms too small for the full label
 SHORT = {'ee': 'ไฟฟ้า', 'wc2f': 'ห้องน้ำ', 'accdoc': 'เอกสารบัญชี', 'pantry': 'แพนทรี', 'kit': 'ครัว', 'corrS': 'ทางเดิน', 'svc': 'ไฟฟ้า', 'jan': 'แม่บ้าน', 'wccor': 'ทางเดิน'}
