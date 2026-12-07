@@ -631,6 +631,38 @@ setroom(C, 'corr2', r=[-1.9, 20.275, 4.6, 6.25])
 setroom(C, 'meet2c', r=[20.275, 23.2, 4.6, 6.25])
 C['answers']['rooms'] = C['answers']['rooms'].replace('ห้องประชุมชั้น 2 ขยายเต็มปลายทางเดิน 60.8 ตร.ม.', 'ห้องประชุมชั้น 2 ขยายถึงปลายทางเดิน ผนังลงแนวเสา 58.6 ตร.ม.')
 
+# ---- round 2q (7 Dec 2026, Surf): B and C have no spiral slot, so the front truss runs unbroken: 12 equal bays of 30.80 / 12 = 2.567 m
+# between end posts -1.75 and 29.05 (A keeps the original posts and the landing slot). Plan only: params.yaml truss posts / BIM not changed here.
+P12 = [-1.9] + [round(-1.75 + 30.8 / 12 * k, 3) for k in range(1, 12)] + [29.2]
+POSTS_BY = {'A': POSTS, 'B': P12, 'C': P12}
+p = dict(zip(range(13), [-1.75] + P12[1:12] + [29.05]))  # p[k] = post k
+# B: meeting 5 bays, CEO 20 A 2 bays, CEO 20 B 2 bays, CEO 30 3 bays (full depth)
+setroom(B, 'meet2', r=[-1.9, p[5], 0.9, 4.6])
+setroom(B, 'ceoA', r=[p[5], p[7], 0.9, 4.6], why='CEO 20 A 2 ช่อง truss 19.0 ตร.ม.')
+setroom(B, 'ceoB', r=[p[7], p[9], 0.9, 4.6], why='CEO 20 B 2 ช่อง truss 19.0 ตร.ม.')
+setroom(B, 'ceo30', r=[p[9], 29.2, 0.9, 6.25], why='CEO 30 3 ช่อง truss 42.0 ตร.ม. ลึกเต็ม bar')
+setroom(B, 'corr2', r=[-1.9, p[9], 4.6, 6.25])
+setroom(B, 'svc2', r=[17.35, 19.85, 6.25, 8.1]); setroom(B, 'corrW2', r=[19.85, 23.0, 6.25, 8.1])
+B['desks'] = [d for d in B['desks'] if not (d['fl'] == 2 and d['room'] == 'CEO 20 B')] + [D(2, 'CEO 20 B', 20.9, 2.4, 'S', 'ผนังกั้นห้อง CEO 30', desk=[19.73, 20.48, 1.5, 3.3])]
+item(B, 'ceoBdoor').update(a=[17.0, 4.6], b=[17.9, 4.6])
+D2['B'] = [('d2ma', 'ประตูห้องประชุม ชั้น 2', [8.6, 4.6], [9.5, 4.6]), ('d2a', 'ประตู CEO 20 A', [15.0, 4.6], [15.9, 4.6]),
+           ('d2c', 'ประตู CEO 30 จากทางเดิน', [p[9], 5.0], [p[9], 5.9]), ('d2s', 'ประตูห้องบริการ ชั้น 2', [18.2, 6.25], [19.1, 6.25], -1)]
+# C: CEO 20 A 2 bays, CEO 20 B 2 bays, CEO 30 3 bays, meeting 5 bays; corridor ends at post 8 so the restroom door stays on it
+setroom(C, 'ceoA', r=[-1.9, p[2], 0.9, 4.6], why='CEO 20 A 2 ช่อง truss หัว bar ทิศใต้ 19.6 ตร.ม.')
+setroom(C, 'ceoB', r=[p[2], p[4], 0.9, 4.6], why='CEO 20 B 2 ช่อง truss 19.0 ตร.ม.')
+setroom(C, 'ceo30', r=[p[4], p[7], 0.9, 4.6], why='CEO 30 3 ช่อง truss กลาง bar เหนือทางเข้า 28.5 ตร.ม.')
+setroom(C, 'corr2', r=[-1.9, p[8], 4.6, 6.25])
+delroom(C, 'meet2c')
+setroom(C, 'meet2', r=[p[8], 29.2, 0.9, 6.25]); setroom(C, 'meet2b', r=[p[7], p[8], 0.9, 4.6])
+C['desks'] = [d for d in C['desks'] if not (d['fl'] == 2 and d['room'] in ('CEO 30', 'CEO 20 B'))] + [
+    D(2, 'CEO 30', 15.65, 2.75, 'S', 'ผนังกั้นห้องประชุม', desk=[14.5, 15.25, 1.85, 3.65]),
+    D(2, 'CEO 20 B', 3.7, 2.75, 'N', 'ผนังกั้นห้อง CEO 20 A', desk=[4.1, 4.85, 1.85, 3.65])]
+D2['C'] = [('d2a', 'ประตู CEO 20 A', [2.2, 4.6], [3.1, 4.6]), ('d2b', 'ประตู CEO 20 B', [7.3, 4.6], [8.2, 4.6]),
+           ('d2c', 'ประตู CEO 30', [15.1, 4.6], [16.0, 4.6]), ('d2m', 'ประตูห้องประชุม ชั้น 2 จากปลายทางเดิน', [p[8], 4.9], [p[8], 5.8])]
+for o in (B, C):
+    o['answers']['rooms'] = o['answers']['rooms'].replace('ชั้น 2 ห้อง CEO ทั้ง 3 ห้องกว้างลงช่วงเสาโครงถักพอดี', 'ชั้น 2 truss หน้า bar แบ่งใหม่ 12 ช่องเท่ากัน 2.567 ม. ห้อง CEO 20 ได้ 2 ช่อง CEO 30 ได้ 3 ช่อง ห้องประชุม 5 ช่อง')
+C['answers']['rooms'] = C['answers']['rooms'].replace('ห้องประชุมชั้น 2 ขยายถึงปลายทางเดิน ผนังลงแนวเสา 58.6 ตร.ม.', 'ห้องประชุมชั้น 2 5 ช่อง truss 65.2 ตร.ม.')
+
 # doors drawn on the after plan so every room shows how it is entered (lite: no 3D label in walk mode)
 def doors(o, ds, fl=1):
     for d in ds:
@@ -651,10 +683,10 @@ doors(C, SOUTH_DOORS + NORTH_DOORS)
 for k, ds in D2.items(): doors(OPTS[k], ds, fl=2)
 for k in 'ABC':
     xs = sorted({x for r in OPTS[k]['rooms'] if r['fl'] == 2 and r['id'].startswith(('ceo', 'meet2')) for x in r['r'][:2]})
-    assert all(any(abs(x - p) < 0.01 for p in POSTS) for x in xs), (k, xs)
+    assert all(any(abs(x - q) < 0.01 for q in POSTS_BY[k]) for x in xs), (k, xs)
 
 # short names for rooms too small for the full label
-SHORT = {'ee': 'ไฟฟ้า', 'wc2f': 'ห้องน้ำ', 'accdoc': 'เอกสารบัญชี', 'pantry': 'แพนทรี', 'kit': 'ครัว', 'corrS': 'ทางเดิน', 'svc': 'ไฟฟ้า', 'jan': 'แม่บ้าน', 'wccor': 'ทางเดิน'}
+SHORT = {'ee': 'ไฟฟ้า', 'svc2': 'บริการ', 'corrW2': 'ทางเดิน', 'wc2f': 'ห้องน้ำ', 'accdoc': 'เอกสารบัญชี', 'pantry': 'แพนทรี', 'kit': 'ครัว', 'corrS': 'ทางเดิน', 'svc': 'ไฟฟ้า', 'jan': 'แม่บ้าน', 'wccor': 'ทางเดิน'}
 for o in OPTS.values():
     for r in o['rooms']:
         if r['id'] in SHORT: r['s'] = SHORT[r['id']]
