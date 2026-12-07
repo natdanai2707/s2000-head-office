@@ -56,7 +56,13 @@ def apply(name, V):
     if removed(name + ('/' if not name.endswith('/') else '')) or removed(name): return V[:0]
     for k, b in CLIPS:
         if name == k or (k.endswith('/') and name.startswith(k)): V = ac.subtract_box(V, b)
+    for pre, cx, k in SIGN_C:                       # S2000 letters centred on the bar: one per P12 post, k = 4..8 (mid letter on 13.65)
+        if (name + '/').startswith(pre): V = V.copy(); V[..., 0] += P12[k] - cx
     return V
+# letter centres after arch_changes.SIGN_MOVE -> P12 post index (7 Dec 2026, Surf: "ขยับป้าย S2000 ให้เข้ากลาง")
+SIGN_C = [('group_426/group_427/group_428/', 14.525, 4), ('group_426/group_427/group_429/', 17.455, 5),
+          ('group_426/group_427/instance_1666/', 20.36, 6), ('group_426/group_427/instance_1667/', 23.21, 7),
+          ('group_426/group_427/instance_1668/', 26.16, 8)]
 
 # ------------------------------------------------------------------ new geometry
 def _q(a, b, c, d):
