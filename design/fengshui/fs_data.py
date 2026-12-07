@@ -494,16 +494,63 @@ for o in (B, C):
     o['answers']['rooms'] = o['answers']['rooms'].replace('ห้องแม่บ้านเข้าจากโถง แยกจากห้องไฟฟ้า server ที่เข้าจากภายนอกด้านหัวอาคาร', 'ห้องไฟฟ้า server เข้าจากโถง ห้องแม่บ้านแยกที่มุมโถงข้างห้องเก็บเอกสารบัญชี')
     o['items'] = [i for i in o['items'] if i['id'] not in ('del',)]
 
+# ---- round 2l (7 Dec 2026, Surf sketch): south: kitchen back at the old pantry slot, corridor from the hall to the meeting room,
+# store in the old procurement slot, old store joins engineering. North B/C: housekeeping by the tank yard, files to the north gable wall,
+# accounting front opens to the hall with a service counter and window.
+KIT_WHY = 'ห้องครัวกลับที่แพนทรีเดิม 2.10 x 4.25 ม. 8.9 ตร.ม. ประตูเปิดจากโถง หน้าต่างบานเกล็ดหลังครัว ทิศนี้เป็นเทียนอี (ทิศดีของปากั้ว) ตามตำราเตาไฟควรกดทิศร้าย จึงแนะนำเตาไฟฟ้า ไมโครเวฟ ไม่ใช้เตาแก๊สเปลวไฟ'
+CORR_WHY = 'ทางเดินกว้าง 1.10 ม. จากโถงกลางถึงประตูห้องประชุมย่อย ผ่านหน้าห้องเก็บของ ต่อกับมุมจัดซื้อในห้องวิศวะ'
+STORE_WHY = 'ห้องเก็บของอยู่ช่องห้องจัดซื้อเดิม 4.25 x 3.15 ม. 13.4 ตร.ม. ประตูเปิดจากทางเดิน'
+ENG_WHY = 'ฝ่ายวิศวกรรมขนาดเดิม รวมห้องเก็บของเดิมเป็นมุมของฝ่ายจัดซื้อ นั่งรวมในห้องวิศวะ ห้องผู้จัดการ 2 ห้องเปิดประตูเข้าจากห้องนี้ รวม 86.2 ตร.ม.'
+MEET_WHY = 'ห้องประชุมย่อยที่เดิม ขนาดเดิม 33.6 ตร.ม. ประตู 2 บาน เข้าจากทางเดินที่ต่อจากโถงกลาง และจากมุมจัดซื้อในห้องวิศวะ อยู่ทิศเทียนอี (ดี)'
+for o in (A, B, C):
+    for id in ('eng', 'eng2', 'meet1', 'store', 'pantry', 'kit', 'corrS'): delroom(o, id)
+    addroom(o, 'eng', 1, 'ฝ่ายวิศวกรรม', 'office', [0, 7.9, 6.15, 15.1], st='same', why=ENG_WHY)
+    addroom(o, 'eng2', 1, '', 'office', [0, 3.65, 15.1, 19.35], st='changed'); setroom(o, 'eng2', join='eng')
+    addroom(o, 'store', 1, 'ห้องเก็บของ', 'svc', [3.65, 7.9, 15.1, 18.25], st='moved', why=STORE_WHY)
+    addroom(o, 'corrS', 1, 'ทางเดิน', 'hall', [3.65, 7.9, 18.25, 19.35], st='new', why=CORR_WHY); setroom(o, 'corrS', join='hall')
+    addroom(o, 'meet1', 1, 'ห้องประชุมย่อย', 'meet', [0, 7.9, 19.35, 23.6], st='same', why=MEET_WHY)
+    addroom(o, 'kit', 1, 'ห้องครัว', 'food', [7.9, 10.0, 19.35, 23.6], st='changed', why=KIT_WHY)
+    o['desks'] = [d for d in o['desks'] if not d['room'].startswith('ฝ่ายจัดซื้อ')] + [
+        D(1, 'ฝ่ายจัดซื้อ (ในห้องวิศวะ)', 0.55, 16.8, 'E', 'ผนังหัวอาคารทิศใต้', desk=[0.95, 1.55, 15.9, 17.7])]
+    for it in o['items']:
+        if it['id'] == 'pwin': it['n'] = 'หน้าต่างบานเกล็ดหลังครัว (แทนประตูหลังแพนทรีเดิม)'
+    for m in o['marks']:
+        if m['t'].startswith('ยุบห้องจัดซื้อ'): m.update(x=2.7, y=16.2, d=ENG_WHY)
+        if m['t'].startswith('ห้องประชุมย่อยเข้าได้'): m.update(x=7.2, y=22.9, d=MEET_WHY)
+    o['remain'] = [r for r in o.get('remain', []) if not r.startswith('ยังไม่มีครัว')] + ['ครัวอยู่ทิศเทียนอี (ทิศดี) ใช้เตาไฟฟ้า ไมโครเวฟ ไม่ใช้เตาแก๊ส']
+    o['answers']['rooms'] = (o['answers']['rooms'].replace('ห้องเก็บของ ห้องประชุมย่อย ขนาดเดิมที่เดิม ห้องประชุมเข้าได้ทั้งโถงและวิศวะ แพนทรีขนาดเดิมย้ายมาช่องหน้าห้องจัดซื้อเดิม',
+        'ห้องครัวกลับที่แพนทรีเดิม ห้องประชุมย่อยที่เดิม เข้าจากทางเดินที่ต่อจากโถงและจากห้องวิศวะ ห้องเก็บของอยู่ช่องห้องจัดซื้อเดิม ห้องเก็บของเดิมรวมเข้าห้องวิศวะเป็นมุมจัดซื้อ')
+        .replace(' แพนทรีไม่มีเตา ไม่มีครัวจริง', '').replace('ครัวไม่มี ใช้แพนทรีเดิมแบบไม่มีเตา ทานอาหารที่โต๊ะยาวในโถง', 'ครัวที่แพนทรีเดิม ใช้เตาไฟฟ้า')
+        .replace('ครัวไม่มี ใช้แพนทรีเดิมแบบไม่มีเตาแก๊ส (ไมโครเวฟ กาต้มน้ำ) ทานอาหารที่โต๊ะยาวในโถง', 'ครัวที่แพนทรีเดิม ใช้เตาไฟฟ้า ไมโครเวฟ'))
+ACCF_WHY = 'ด้านหน้าห้องบัญชีติดโถง ตั้งโต๊ะรับติดต่อการเงินกับหน้าต่างรับเงิน คนมาติดต่อเดินจากโถงมาถึงได้เลย ไม่ต้องเข้าห้อง'
+for o in (B, C):
+    for id in ('jan', 'acc3', 'accdoc', 'accF'): delroom(o, id)
+    addroom(o, 'accF', 1, '', 'office', [19.35, 21.65, 14.2, 17.3], st='changed', why=ACCF_WHY); setroom(o, 'accF', join='acc')
+    addroom(o, 'jan', 1, 'ห้องแม่บ้าน', 'svc', [17.3, 19.35, 19.35, 22.45], st='moved',
+            why='ห้องแม่บ้าน 6.4 ตร.ม. ติดลานถังน้ำ ประตูเปิดจากโถงกลาง ใกล้ห้องน้ำและครัว')
+    addroom(o, 'accdoc', 1, 'เก็บเอกสารบัญชี', 'svc', [22.8, 27.3, 14.2, 16.4], st='moved',
+            why='ห้องเก็บแฟ้มบัญชีชิดผนังหัวอาคารทิศเหนือ ประตูเปิดจากห้องบัญชี ด้านหน้าห้องบัญชีเลยว่างไว้ตั้งโต๊ะรับติดต่อการเงิน')
+    o['desks'] = [d for d in o['desks'] if not d['room'].startswith('ฝ่ายบัญชี')] + [
+        D(1, 'ฝ่ายบัญชี', 23.6, 19.2, 'NS', 'โต๊ะหันหลังชนกัน 2 แถว', cl=True, desk=[22.8, 24.4, 17.1, 21.3]),
+        D(1, 'ฝ่ายบัญชี', 26.1, 19.2, 'NS', 'โต๊ะหันหลังชนกัน 2 แถว', cl=True, desk=[25.3, 26.9, 17.1, 21.3]),
+        D(1, 'ฝ่ายบัญชี โต๊ะรับติดต่อ', 20.75, 15.75, 'W', 'ผนังกั้นห้องน้ำหญิง ด้านข้าง', desk=[19.5, 20.1, 14.6, 16.9])]
+    additem(o, id='accwin', fl=1, t='glass', n='หน้าต่างรับติดต่อการเงิน จากโถง', a=[19.35, 14.7], b=[19.35, 16.8])
+    for m in o['marks']:
+        if m['t'].startswith('ฝ่ายบัญชี'): m.update(x=26.4, y=21.6)
+    o['answers']['rooms'] = (o['answers']['rooms'].replace('ห้องแม่บ้านแยกที่มุมโถงข้างห้องเก็บเอกสารบัญชี', 'ห้องแม่บ้านติดลานถังน้ำ เข้าจากโถง')
+        .replace('ห้องเก็บเอกสารบัญชีติดหน้าห้องบัญชี', 'ห้องเก็บเอกสารบัญชีชิดผนังหัวอาคาร หน้าห้องบัญชีมีโต๊ะและหน้าต่างรับติดต่อการเงินจากโถง')
+        .replace('ห้องเก็บเอกสารบัญชีติดกัน', 'ห้องเก็บเอกสารบัญชีชิดผนังหัวอาคาร หน้าห้องบัญชีมีโต๊ะและหน้าต่างรับติดต่อการเงินจากโถง'))
+
 # doors drawn on the after plan so every room shows how it is entered (lite: no 3D label in walk mode)
 def doors(o, ds):
     for d in ds:
         id, n, a, b = d[:4]; additem(o, id=id, fl=1, t='door1', n=n, a=a, b=b, lite=True, **({'sw': d[4]} if len(d) > 4 else {}))
 SOUTH_DOORS = [('dm1', 'ประตูผู้จัดการ 1 จากห้องวิศวะ', [2.6, 6.15], [3.5, 6.15]), ('dm2', 'ประตูผู้จัดการ 2 จากห้องวิศวะ', [6.5, 6.15], [7.4, 6.15]),
-               ('dme', 'ประตูห้องประชุมย่อย จากห้องวิศวะ', [4.3, 19.35], [5.2, 19.35]), ('dmh', 'ประตูห้องประชุมย่อย จากโถง', [7.9, 20.5], [7.9, 21.4], -1),
-               ('dst', 'ประตูห้องเก็บของ จากห้องวิศวะ', [1.4, 15.1], [2.3, 15.1]), ('dpa', 'ประตูแพนทรี จากโถง', [7.9, 16.8], [7.9, 17.7], -1)]
+               ('dme', 'ประตูห้องประชุมย่อย จากห้องวิศวะ', [1.4, 19.35], [2.3, 19.35]), ('dmh', 'ประตูห้องประชุมย่อย จากทางเดิน', [5.6, 19.35], [6.5, 19.35]),
+               ('dst', 'ประตูห้องเก็บของ จากทางเดิน', [4.6, 18.25], [5.5, 18.25], -1), ('dpa', 'ประตูห้องครัว จากโถง', [10.0, 20.4], [10.0, 21.3], -1)]
 NORTH_DOORS = [('dee', 'ประตูห้องไฟฟ้า server จากโถง', [19.35, 6.7], [19.35, 7.6]), ('dwm', 'ประตูห้องน้ำชาย จากโถง', [19.35, 9.4], [19.35, 10.3]),
-               ('dwf', 'ประตูห้องน้ำหญิง จากโถง', [19.35, 12.25], [19.35, 13.15]), ('djn', 'ประตูห้องแม่บ้าน จากโถง', [17.3, 15.7], [17.3, 16.6]),
-               ('dad', 'ประตูห้องเก็บเอกสารบัญชี จากห้องบัญชี', [20.2, 17.3], [21.1, 17.3]), ('dac', 'ประตูห้องบัญชี จากโถง', [19.35, 18.0], [19.35, 18.9])]
+               ('dwf', 'ประตูห้องน้ำหญิง จากโถง', [19.35, 12.25], [19.35, 13.15]), ('djn', 'ประตูห้องแม่บ้าน จากโถง', [17.3, 20.4], [17.3, 21.3]),
+               ('dad', 'ประตูห้องเก็บเอกสารบัญชี จากห้องบัญชี', [24.6, 16.4], [25.5, 16.4]), ('dac', 'ประตูห้องบัญชี จากโถง', [19.35, 18.0], [19.35, 18.9])]
 A_DOORS = [('dad', 'ประตูห้องเก็บเอกสารบัญชี จากห้องบัญชี', [20.0, 12.75], [20.9, 12.75]), ('dac', 'ประตูห้องบัญชี จากโถง', [19.3, 9.5], [19.3, 10.4]),
            ('ddc', 'ประตูห้องเอกสาร จากโถง', [17.3, 15.8], [17.3, 16.7], -1), ('dw1', 'ประตูห้องน้ำ จากทางเดิน', [20.5, 17.85], [21.4, 17.85]),
            ('dsv', 'ประตูห้องไฟฟ้า server จากทางเดิน', [18.2, 19.35], [19.1, 19.35]), ('djn', 'ประตูห้องแม่บ้าน จากทางเดิน', [20.4, 19.35], [21.3, 19.35]),
@@ -513,7 +560,7 @@ doors(B, SOUTH_DOORS + NORTH_DOORS)
 doors(C, SOUTH_DOORS + NORTH_DOORS)
 
 # short names for rooms too small for the full label
-SHORT = {'ee': 'ไฟฟ้า server', 'accdoc': 'เอกสารบัญชี', 'pantry': 'แพนทรี', 'svc': 'ไฟฟ้า', 'jan': 'แม่บ้าน', 'wccor': 'ทางเดิน'}
+SHORT = {'ee': 'ไฟฟ้า server', 'accdoc': 'เอกสารบัญชี', 'pantry': 'แพนทรี', 'kit': 'ครัว', 'corrS': 'ทางเดิน', 'svc': 'ไฟฟ้า', 'jan': 'แม่บ้าน', 'wccor': 'ทางเดิน'}
 for o in OPTS.values():
     for r in o['rooms']:
         if r['id'] in SHORT: r['s'] = SHORT[r['id']]
@@ -525,8 +572,8 @@ def touch(a, b, m=0.8):
     return (abs(ox) < 0.12 and oy >= m) or (abs(oy) < 0.12 and ox >= m) or (ox >= m and oy >= m)
 def rules(o):
     rs = o['rooms']; g = lambda *ids: [r for r in rs if r['id'] in ids]
-    acc = g('acc', 'acc2', 'acc3'); doc = g('accdoc'); eng = g('eng', 'eng2', 'eng3')
-    hall1 = [r for r in rs if r['k'] == 'hall' and r['fl'] == 1 and r['id'] in ('hall',)]
+    acc = g('acc', 'acc2', 'acc3', 'accF'); doc = g('accdoc'); eng = g('eng', 'eng2', 'eng3')
+    hall1 = [r for r in rs if r['k'] == 'hall' and r['fl'] == 1]
     near = lambda x, grp: any(touch(x, e) for e in grp)
     r1 = bool(doc) and any(touch(d, a) for d in doc for a in acc)
     r2 = all(near(x, eng) and near(x, hall1) for x in g('meet1'))
@@ -540,7 +587,7 @@ def rules(o):
              for ids, a0 in SIZE_ORIG)
     return [r1, r2, r3, r4, r5, r6, r7]
 # original areas from the architect's plan: pantry 8.9, store 15.5, meeting 33.6, engineering + procurement 88.7, accounting + files 76.8
-SIZE_ORIG = [(('pantry',), 8.9), (('store', 'store2'), 15.5), (('meet1',), 33.6), (('eng', 'eng2', 'eng3'), 88.7), (('acc', 'acc2', 'acc3', 'accdoc', 'doc'), 76.8)]
+SIZE_ORIG = [(('kit',), 8.9), (('store', 'store2'), 15.5), (('meet1',), 33.6), (('eng', 'eng2', 'eng3'), 88.7), (('acc', 'acc2', 'acc3', 'accF', 'accdoc', 'doc'), 76.8)]
 def area(rs):  # rooms carved inside another room of the group count once
     inside = lambda a, b: a is not b and b['r'][0] <= a['r'][0] and a['r'][1] <= b['r'][1] and b['r'][2] <= a['r'][2] and a['r'][3] <= b['r'][3]
     return sum((r['r'][1] - r['r'][0]) * (r['r'][3] - r['r'][2]) for r in rs if not any(inside(r, q) for q in rs))
@@ -555,7 +602,8 @@ for k, o in ALL.items(): o['score'] = score(k); o['rules'] = rules(o)
 for o in ALL.values():  # parent rooms show the area of their joined parts too
     for r in o['rooms']:
         parts = [q for q in o['rooms'] if q.get('join') == r['id']]
-        if parts: r['ga'] = round(area([r] + parts), 1)
+        inner = [q for q in o['rooms'] if q is not r and q['fl'] == r['fl'] and not q.get('join') and r['r'][0] <= q['r'][0] and q['r'][1] <= r['r'][1] and r['r'][2] <= q['r'][2] and q['r'][3] <= r['r'][3]]
+        if parts or inner: r['ga'] = round(area([r] + parts) - sum((q['r'][1] - q['r'][0]) * (q['r'][3] - q['r'][2]) for q in inner), 1)
 assert all(all(ALL[k]['rules']) for k in 'ABC'), {k: ALL[k]['rules'] for k in ALL}
 
 # self-checks: sector facts used in the texts
