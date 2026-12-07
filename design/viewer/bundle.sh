@@ -6,6 +6,7 @@ VER=${VER:-$(date -u +%y%m%d%H%M)}
 npx esbuild app.src.js --bundle --minify --format=iife --outfile=../../model/app.js --log-level=warning
 sed "s/__VER__/$VER/g" index.html > ../../model/index.html
 echo "viewer built, version $VER"
+if [ -d ../../model_c ]; then cp ../../model/app.js ../../model_c/app.js; sed "s/__VER__/$VER/g; s/PRELIM 3/แบบ C ฮวงจุ้ย/" index.html > ../../model_c/index.html; fi
 python3 ../tools/walk_openings.py
 python3 ../tools/plan_labels.py
 npx esbuild walk.src.js --bundle --minify --format=iife --outfile=../../walk.js --log-level=warning

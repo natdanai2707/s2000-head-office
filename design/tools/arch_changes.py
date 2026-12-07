@@ -23,6 +23,7 @@ def apply(key, V):
 #  (d) Water System: walls and end louvers removed (group_273, group_266, louver blades instance_1653..1659); the tanks stand in the open:
 #      3 x 2,000 L stainless tanks D 1.30 x H 1.85 on the +0.14 slab + booster pump set [ASSUMED, no tank in the SketchUp model].
 import re as _re
+import option_c
 REMOVE = [r'^group_211/group_273$', r'^group_211/group_266$', r'^group_211/instance_165[3-9]/']
 HANDRAIL = r'^group_211/group_276/instance_15(2[89]|[3-9]\d)$'          # tread instances (not 1566 mesh wall, 1594 guard rail)
 def _boxes():
@@ -86,6 +87,7 @@ def apply_all(key, V):
     if _re.search(CAB, key + '/'): V = _move_cabinet(V)
     for k, b in CUTS:
         if key.endswith('/' + k) or key == k: V = subtract_box(V, b)
+    if option_c.ON: V = option_c.apply(key, V)          # feng shui option C model (model_c/ only, S2K_OPT=C)
     return V
 def _quad(a, b, c, d):                                               # both windings (the DAE is double-sided)
     a, b, c, d = map(np.array, (a, b, c, d)); return [np.array([a, b, c]), np.array([a, c, d]), np.array([a, c, b]), np.array([a, d, c])]
@@ -130,6 +132,7 @@ def extra():
     out.append(('arch/booster_pump', pump, np.array(_box(24.55, 25.65, 23.25, 23.95, zb + 0.15, zb + 0.75))))
     out.append(('arch/booster_pump', st, np.array(_cyl(25.1, 23.6, 0.20, zb + 0.75, zb + 1.35, 16))))
     out += water_yard_fence() + factory_machines() + factory_mid_columns() + yard_surfaces()
+    if option_c.ON: out = [o for o in out if not option_c.removed(o[0])] + option_c.extra()
     return out
 
 # ---------------- (e) water tank yard: steel frame + chain-link mesh on the 3 open sides (x 17.30-27.30, y 22.60-24.60), gate 1.0 m on the north side

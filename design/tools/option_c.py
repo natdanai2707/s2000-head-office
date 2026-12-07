@@ -1,0 +1,383 @@
+"""Feng shui option C as a separate 3D model (Surf 7 Dec 2026: "แก้ไขแบบ 3d เป็นอีก option คือแก้ฮวงจุ้ยแบบ C อย่าลบอันเก่า").
+model/ stays as it is. This builds model_c/ from the same DAE: arch_changes.apply_all + extra() call in here when S2K_OPT=C.
+Run: python3 design/tools/option_c.py   (import_dae.py into model_c/, then steel, furniture, old frames, viewer files)
+Layout source: design/fengshui/fs_data.py option C (rooms, doors, stair, spiral, pond, 12-bay truss).
+Geometry only. The 12-bay truss, the cut 2F annex, the new stairs and the trimmed carport are NOT analysed [ASSUMED, needs structural calc]."""
+import os, re, sys, json, shutil, subprocess
+import numpy as np
+ON = os.environ.get('S2K_OPT', '').upper() == 'C'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+F1, F2 = 0.59, 3.69                     # finished floors 1F / 2F
+H1, H2 = 3.39, 6.69                     # partition tops (into the ceiling voids, so no wall piece reads as a door leaf: h > 2.7)
+P12 = [round(-1.75 + k * 30.80 / 12, 3) for k in range(13)]   # 12 equal truss bays (round 2q)
+
+# ------------------------------------------------------------------ DAE objects removed in C (names as in model/objects.json)
+REMOVE = [
+    # south wing: old store / procurement / meeting-room walls and doors, manager walls with the old doors
+    'group_211/group_219', 'arch/procurement_wall_end', 'group_211/group_239', 'group_211/group_240', 'group_211/instance_1651',
+    'group_211/group_248', 'group_211/instance_1662', 'group_211/instance_1645', 'group_211/instance_1647',
+    'group_211/group_249/', 'group_211/group_241',
+    # pantry back door and side door (kitchen gets a door from the hall)
+    'group_211/group_265', 'group_211/group_272',
+    # north wing: hall wall with the old doors, accounting / restroom / service partitions, cubicles, cabinets, exterior end doors
+    'group_211/group_216', 'group_211/group_217', 'group_211/group_218', 'group_211/instance_1601', 'group_211/group_220',
+    'group_211/group_221', 'group_211/group_224', 'group_211/group_227', 'group_211/group_228', 'group_211/group_232',
+    'group_211/group_234', 'group_211/group_235', 'group_211/group_255', 'group_211/group_260', 'group_211/group_261',
+    'group_211/group_357', 'group_211/instance_1625', 'group_211/instance_1626', 'group_211/instance_1643', 'group_211/instance_1644',
+    'group_211/instance_1652', 'group_211/group_237', 'group_211/group_238', 'group_211/group_229', 'group_649',
+    'group_565/group_589', 'group_565/group_590', 'group_565/instance_20[4-9]\\d/', 'group_565/instance_209[2-9]/',
+    # main stair (moves to the south front corner of the hall) and the sign board on its side
+    'group_211/group_276/instance_15([2-5]\\d|6[0-5])$', 'group_211/group_276/instance_159[0-35-9]$', 'group_211/group_276/group_277', 'group_565/group_583/',
+    # front spiral (moves to the south head)
+    'group_426/group_430/',
+    # 2F: room partitions, corridor walls, room doors, CEO units, cabinets, annex partitions and end wall
+    'group_426/group_511', 'group_426/group_512', 'group_426/group_527', 'group_426/group_528', 'group_426/group_518',
+    'group_426/group_519', 'group_426/group_520', 'group_426/instance_1740/', 'group_426/instance_1743/', 'group_426/instance_1744/',
+    'group_426/instance_1745/', 'group_426/instance_1746/', 'group_426/instance_1747/', 'group_426/instance_1750/',
+    'group_565/instance_2001/', 'group_565/instance_2008/', 'group_565/instance_210[0-2]/',
+    'group_426/group_524', 'group_426/group_525', 'group_426/group_523',
+]
+_RM = [re.compile('^' + p + ('' if p.endswith(('/', '$')) else '(/|$)')) for p in REMOVE]
+# exact clipping (box cut of every triangle): mesh guard of the old stair, 2F edge rail at the new arrival, annex past x 20.275,
+# carport roof around the new spiral, 2F south end wall door
+CLIPS = [
+    ('group_211/group_276/instance_1566', (9.85, 11.95, 6.25, 15.4, 0.3, 4.75)),
+    ('group_211/group_276/instance_1566', (13.6, 16.2, 5.9, 6.5, 3.6, 4.8)),
+    ('group_211/group_276/instance_1594', (13.6, 16.2, 5.9, 6.5, 3.6, 4.8)),
+    ('group_426/group_526', (20.3, 27.6, 5.9, 8.4, 3.0, 7.5)),
+    ('group_643', (20.3, 27.6, 5.9, 8.4, 3.0, 7.5)),
+    ('group_426/group_510', (-2.0, -1.5, 4.75, 5.65, 3.69, 5.89)),
+    ('instance_2658/Component_367/', (-4.95, -1.95, 4.25, 7.25, 2.0, 3.3)),
+]
+def removed(name): return any(r.search(name) for r in _RM)
+def apply(name, V):
+    """name: object key without 'SketchUp/'; V (n,3,3). Called by arch_changes.apply_all when S2K_OPT=C."""
+    import arch_changes as ac
+    if removed(name + ('/' if not name.endswith('/') else '')) or removed(name): return V[:0]
+    for k, b in CLIPS:
+        if name == k or (k.endswith('/') and name.startswith(k)): V = ac.subtract_box(V, b)
+    return V
+
+# ------------------------------------------------------------------ new geometry
+def _q(a, b, c, d):
+    a, b, c, d = map(np.array, (a, b, c, d)); return [np.array([a, b, c]), np.array([a, c, d]), np.array([a, c, b]), np.array([a, d, c])]
+def _box(x0, x1, y0, y1, z0, z1):
+    import arch_changes as ac; return ac._box(min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1), z0, z1)
+WALL, GLASS, ALU, STEEL, MESH, DOOR, CONC, SAN = ('material_27', 'Glass_Window_Neutral', 'Aluminum_Anodized_Clear_4', '__Color_M07_4',
+                                                  'Metal_Pattern_F_bmp_5cm_2', 'Veneer_C01_120cm', 'Concrete_Reflective_A01_2m', 'Whoite_plastic')
+TREAD = 'Metal_Pattern_B_bmp_5cm'
+WATER = dict(name='pond_water', color=[0.20, 0.45, 0.62], alpha=0.85)
+OUT = []
+def add(key, mat, T):
+    if len(T): OUT.append(('option_c/' + key, mat, np.array(T).reshape(-1, 3, 3)))
+def wall(key, ax, c, a, b, z0, z1, doors=(), t=0.10, mat=WALL, head=2.10, leaf=DOOR):
+    """straight wall on line ax=c ('x': x = c, runs along y from a to b; 'y': y = c, runs along x) with door openings
+    doors = [(d0, d1)] (head z0 + head; a separate leaf per door, classed as a door by import_dae so walk mode passes)."""
+    T = []; segs = []; p = a
+    for d0, d1 in sorted(doors):
+        if d0 > p: segs.append((p, d0, z0, z1))
+        segs.append((d0, d1, z0 + head, z1)); p = d1
+    if p < b: segs.append((p, b, z0, z1))
+    for s0, s1, za, zb in segs:
+        T += _box(c - t / 2, c + t / 2, s0, s1, za, zb) if ax == 'x' else _box(s0, s1, c - t / 2, c + t / 2, za, zb)
+    add(key, mat, T)
+    for i, (d0, d1) in enumerate(sorted(doors)):
+        n = 2 if d1 - d0 > 1.3 else 1; w = (d1 - d0) / n
+        for j in range(n):
+            e0, e1 = d0 + j * w + 0.01, d0 + (j + 1) * w - 0.01
+            L = _box(c - 0.02, c + 0.02, e0, e1, z0 + 0.01, z0 + head - 0.01) if ax == 'x' else _box(e0, e1, c - 0.02, c + 0.02, z0 + 0.01, z0 + head - 0.01)
+            add(f'{key}_door{i + 1}{"ab"[j] if n > 1 else ""}', leaf, L)
+def glass(key, ax, c, a, b, z0, z1, gaps=(), mull=1.2):
+    """glass wall (alu frame + mullions about every 1.2 m) with door gaps; door leaves are glass (classed as doors)."""
+    G, F = [], []; p = a; segs = []
+    for g0, g1 in sorted(gaps):
+        if g0 > p: segs.append((p, g0))
+        p = g1
+    if p < b: segs.append((p, b))
+    f = 0.05
+    for s0, s1 in segs:
+        G += _q(*[(c, u, z) if ax == 'x' else (u, c, z) for u, z in ((s0, z0), (s1, z0), (s1, z1), (s0, z1))])
+        n = max(1, round((s1 - s0) / mull)); xs = [s0 + (s1 - s0) * k / n for k in range(n + 1)]
+        for u in xs: F += _box(c - 0.04, c + 0.04, u - f / 2, u + f / 2, z0, z1) if ax == 'x' else _box(u - f / 2, u + f / 2, c - 0.04, c + 0.04, z0, z1)
+        for z in (z0, z1 - f): F += _box(c - 0.04, c + 0.04, s0, s1, z, z + f) if ax == 'x' else _box(s0, s1, c - 0.04, c + 0.04, z, z + f)
+    add(key + '_glass', GLASS, G); add(key + '_frame', ALU, F)
+    for i, (g0, g1) in enumerate(sorted(gaps)):
+        n = 2 if g1 - g0 > 1.3 else 1; w = (g1 - g0) / n
+        for j in range(n):
+            e0, e1 = g0 + j * w + 0.01, g0 + (j + 1) * w - 0.01
+            add(f'{key}_door{i + 1}{"ab"[j] if n > 1 else ""}', GLASS, _box(c - 0.015, c + 0.015, e0, e1, z0 + 0.01, z0 + 2.69) if ax == 'x' else _box(e0, e1, c - 0.015, c + 0.015, z0 + 0.01, z0 + 2.69))
+            # door frame: own object, not a door
+            fr = _box(c - 0.03, c + 0.03, e0, e0 + 0.04, z0, z0 + 2.7) + _box(c - 0.03, c + 0.03, e1 - 0.04, e1, z0, z0 + 2.7) if ax == 'x' else \
+                 _box(e0, e0 + 0.04, c - 0.03, c + 0.03, z0, z0 + 2.7) + _box(e1 - 0.04, e1, c - 0.03, c + 0.03, z0, z0 + 2.7)
+            add(f'{key}_doorframe{i + 1}{"ab"[j] if n > 1 else ""}', ALU, fr)
+        if z1 > z0 + 2.75: G2 = _q(*[(c, u, z) if ax == 'x' else (u, c, z) for u, z in ((g0, z0 + 2.75), (g1, z0 + 2.75), (g1, z1), (g0, z1))]); add(f'{key}_transom{i + 1}', GLASS, G2)
+def mesh_panel(key, pts):
+    """vertical see-through guard panel (expanded metal) from 4 corner points, plus a steel top rail."""
+    add(key, MESH, _q(*pts))
+def flat(key, mat, x0, x1, y0, y1, z, t=0.10):
+    add(key, mat, _box(x0, x1, y0, y1, z - t, z))
+
+# ---- main stair: two flights + half landing, south front corner of the hall (x 10.05..13.65, y 6.30..8.85), arrives on a 2F landing
+SX0, SX1, SY0, SYM, SY1 = 10.05, 13.65, 6.30, 7.575, 8.85
+NR = 9; RISE = (F2 - F1) / (2 * NR); GO = 0.28; XL = SX1 - NR * GO     # landing edge x 11.13
+ZL = F1 + NR * RISE
+def main_stair():
+    for i in range(NR):                                         # lower flight: from x 13.65 going -x, y 7.6..8.85
+        z = F1 + (i + 1) * RISE; xa = SX1 - (i + 1) * GO
+        add(f'stair_main_l{i + 1:02d}', TREAD, _box(xa, xa + GO + 0.02, SYM + 0.025, SY1, z - 0.04, z))
+    flat('stair_main_landing', TREAD, SX0, XL, SY0, SY1, ZL, 0.06)
+    for i in range(NR):                                         # upper flight: from x 11.13 going +x, y 6.30..7.55
+        z = ZL + (i + 1) * RISE; xa = XL + i * GO
+        add(f'stair_main_u{i + 1:02d}', TREAD, _box(xa - 0.02, xa + GO, SY0, SYM - 0.025, z - 0.04, z))
+    flat('stair_main_top_landing', TREAD, SX1, 16.15, 6.20, SYM - 0.025, F2, 0.10)
+    zl = lambda x: F1 + (SX1 - x) / GO * RISE                  # lower flight walking line
+    zu = lambda x: ZL + (x - XL) / GO * RISE
+    mesh_panel('stair_main_guard_mid', [(XL, SYM, zl(XL)), (SX1, SYM, F1), (SX1, SYM, zu(SX1) + 1.0), (XL, SYM, zu(XL) + 1.0)])
+    mesh_panel('stair_main_guard_out', [(XL, SY1, zl(XL)), (SX1, SY1, F1), (SX1, SY1, F1 + 1.0), (XL, SY1, zl(XL) + 1.0)])
+    mesh_panel('stair_main_guard_ld1', [(SX0, SY0, ZL), (SX0, SY1, ZL), (SX0, SY1, ZL + 1.0), (SX0, SY0, ZL + 1.0)])
+    mesh_panel('stair_main_guard_ld2', [(SX0, SY1, ZL), (XL, SY1, ZL), (XL, SY1, ZL + 1.0), (SX0, SY1, ZL + 1.0)])
+    mesh_panel('stair_main_guard_t1', [(SX1, SYM, F2), (16.15, SYM, F2), (16.15, SYM, F2 + 1.1), (SX1, SYM, F2 + 1.1)])
+    mesh_panel('stair_main_guard_t2', [(16.15, 6.2, F2), (16.15, SYM, F2), (16.15, SYM, F2 + 1.1), (16.15, 6.2, F2 + 1.1)])
+    mesh_panel('guard_2f_old_arrival', [(9.99, 6.21, F2), (11.68, 6.21, F2), (11.68, 6.21, F2 + 1.0), (9.99, 6.21, F2 + 1.0)])
+
+# ---- spiral: south head, centre (-3.45, 5.75), r 1.30, 20 risers 0.14 -> 3.69, clockwise up, arrives on a landing at the 2F end door
+SC = (-3.45, 5.75); SR0, SR1, SN = 0.12, 1.30, 20; SZ0 = 0.14
+def spiral():
+    cx, cy = SC; rise = (F2 - SZ0) / SN; da = 2 * np.pi / SN
+    def P(r, a, z): return (cx + r * np.cos(a), cy + r * np.sin(a), z)
+    for i in range(SN):
+        z = SZ0 + (i + 1) * rise; a0, a1 = -(i + 1) * da - 0.02, -i * da + 0.02
+        T = []
+        for zz in (z, z - 0.04):
+            T += [np.array([P(SR0, a0, zz), P(SR1, a0, zz), P(SR1, a1, zz)]), np.array([P(SR0, a0, zz), P(SR1, a1, zz), P(SR0, a1, zz)])]
+            T += [np.array([P(SR0, a0, zz), P(SR1, a1, zz), P(SR1, a0, zz)]), np.array([P(SR0, a0, zz), P(SR0, a1, zz), P(SR1, a1, zz)])]
+        T += _q(P(SR1, a0, z - 0.04), P(SR1, a1, z - 0.04), P(SR1, a1, z), P(SR1, a0, z))
+        add(f'spiral_tread_{i + 1:02d}', TREAD, T)
+        if i >= 2:                                               # outer guard (not at the bottom entry)
+            add(f'spiral_guard_{i + 1:02d}', MESH, _q(P(SR1 + 0.02, a0, z), P(SR1 + 0.02, a1, z), P(SR1 + 0.02, a1, z + 1.0), P(SR1 + 0.02, a0, z + 1.0)))
+    import arch_changes as ac
+    add('spiral_column', STEEL, ac._cyl(cx, cy, 0.10, 0.0, F2 + 1.1, 16))
+    flat('spiral_landing', TREAD, cx, -1.90, 4.55, cy, F2, 0.08)
+    mesh_panel('spiral_landing_guard1', [(cx, 4.55, F2), (-1.92, 4.55, F2), (-1.92, 4.55, F2 + 1.1), (cx, 4.55, F2 + 1.1)])
+    mesh_panel('spiral_landing_guard2', [(cx - 0.02, 4.55, F2), (cx - 0.02, cy - 0.15, F2), (cx - 0.02, cy - 0.15, F2 + 1.1), (cx - 0.02, 4.55, F2 + 1.1)])
+    add('spiral_door_2f', DOOR, _box(-1.77, -1.73, 4.76, 5.64, F2 + 0.01, F2 + 2.15))
+
+def extra():
+    del OUT[:]
+    # ---------------- 1F south wing
+    wall('s_mgr_eng', 'y', 6.15, 0.20, 7.85, F1, H1, doors=[(2.6, 3.5), (6.5, 7.4)])
+    wall('s_store_n', 'y', 15.10, 3.65, 7.85, F1, H1)
+    wall('s_store_w', 'x', 3.65, 15.10, 19.35, F1, H1)
+    wall('s_store_s', 'y', 18.25, 3.70, 7.85, F1, H1, doors=[(4.6, 5.5)])
+    wall('s_store_e', 'x', 7.90, 15.10, 18.25, F1, H1)
+    wall('s_meet1_n', 'y', 19.35, 0.20, 7.85, F1, H1, doors=[(1.4, 2.3), (5.6, 6.5)])
+    # ---------------- kitchen (old pantry): east wall with a door from the hall, back wall closed except the window
+    wall('kit_e', 'x', 10.00, 19.35, 23.50, F1, 3.19, doors=[(20.4, 21.3)])
+    add('kit_back', WALL, _box(8.0, 8.8, 23.50, 23.60, F1, H1) + _box(8.8, 9.7, 23.50, 23.60, F1, 1.49) + _box(8.8, 9.7, 23.50, 23.60, 2.20, H1)
+        + _box(9.7, 9.95, 23.50, 23.60, F1, H1))
+    # ---------------- 1F north wing
+    wall('n_hall_a', 'x', 19.35, 6.20, 14.70, F1, H1, doors=[(6.7, 7.6), (9.4, 10.3), (12.25, 13.15)])
+    add('n_counter_sill', WALL, _box(19.30, 19.40, 14.70, 16.80, F1, 1.39) + _box(19.30, 19.40, 14.70, 16.80, 2.79, H1))
+    glass('n_counter', 'x', 19.35, 14.70, 16.80, 1.39, 2.79)
+    wall('n_hall_b', 'x', 19.35, 16.80, 22.40, F1, H1, doors=[(18.0, 18.9)])
+    wall('n_ee_wc', 'y', 8.40, 19.40, 27.10, F1, H1)
+    wall('n_wc_wc', 'y', 11.25, 19.40, 27.10, F1, H1)
+    wall('n_wc_acc', 'y', 14.15, 19.40, 27.10, F1, H1)
+    wall('n_accdoc_w', 'x', 22.80, 14.20, 16.40, F1, H1)
+    wall('n_accdoc_s', 'y', 16.40, 22.80, 27.10, F1, H1, doors=[(24.6, 25.5)])
+    wall('n_jan_n', 'y', 19.35, 17.25, 19.30, F1, H1)
+    wall('n_jan_w', 'x', 17.30, 19.40, 22.40, F1, 3.19, doors=[(20.4, 21.3)])
+    add('n_end_infill', WALL, _box(27.10, 27.30, 6.20, 6.80, F1, 3.19) + _box(27.10, 27.30, 14.20, 14.90, F1, 3.19) + _box(27.20, 27.30, 15.10, 16.75, F1, 3.19))   # old exterior end doors closed (server, accounting files)
+    # restrooms: 3 WC + basin counter in each, WC + basin on 2F [simple boxes]
+    for nm, y0, y1 in (('wcM', 8.40, 11.25), ('wcF', 11.25, 14.10)):
+        for k in range(3):
+            x = 26.60 - k * 1.20; add(f'{nm}_wc{k + 1}', SAN, _box(x - 0.20, x + 0.20, y0 + 0.40, y0 + 1.05, F1, F1 + 0.42))
+            add(f'{nm}_cub{k + 1}', WALL, _box(x - 0.62, x - 0.58, y0 + 0.05, y0 + 1.55, F1 + 0.10, F1 + 1.90))
+        add(f'{nm}_basin', SAN, _box(20.6, 22.6, y1 - 0.60, y1 - 0.05, F1 + 0.80, F1 + 0.88))
+    add('wc2f_wc', SAN, _box(19.55, 20.15, 7.40, 7.80, F2, F2 + 0.42))
+    add('wc2f_basin', SAN, _box(17.60, 18.40, 7.45, 7.95, F2 + 0.80, F2 + 0.88))
+    # ---------------- hall front: glass wall + double main door; back: glass + steel louvre band + single door to the factory
+    glass('hall_front', 'y', 5.86, 8.00, 19.25, F1, 3.19, gaps=[(17.6, 19.2)])
+    glass('hall_back', 'y', 23.55, 10.00, 17.30, F1, 3.19, gaps=[(10.2, 11.4)])
+    L = []
+    for z in np.arange(3.30, 7.0, 0.25): L += _box(10.0, 17.3, 23.50, 23.65, z, z + 0.04)
+    L += _box(10.0, 10.08, 23.50, 23.65, 3.19, 7.0) + _box(17.22, 17.30, 23.50, 23.65, 3.19, 7.0)
+    add('hall_back_louvre', STEEL, L)
+    # ---------------- pond in front (shallow, 0.30 deep water over the yard)
+    px0, px1, py0, py1 = 10.6, 16.2, -3.4, -0.8; k = 0.20
+    add('pond_kerb', CONC, _box(px0, px1, py0, py0 + k, 0.0, 0.45) + _box(px0, px1, py1 - k, py1, 0.0, 0.45)
+        + _box(px0, px0 + k, py0, py1, 0.0, 0.45) + _box(px1 - k, px1, py0, py1, 0.0, 0.45))
+    add('pond_water', WATER, _q((px0 + k, py0 + k, 0.30), (px1 - k, py0 + k, 0.30), (px1 - k, py1 - k, 0.30), (px0 + k, py1 - k, 0.30)))
+    # ---------------- stairs
+    main_stair(); spiral()
+    # ---------------- 2F: CEO rooms and meeting room walls on the 12-bay truss posts, corridor wall with doors
+    for i, x in enumerate((P12[2], P12[4], P12[7])): wall(f'f2_x{i + 1}', 'x', x, 0.92, 4.60, F2, H2)        # 3.383 / 8.517 / 16.217
+    wall('f2_corr', 'y', 4.60, -1.60, P12[8], F2, H2, doors=[(2.2, 3.1), (7.3, 8.2), (15.1, 16.0)])
+    wall('f2_meet_end', 'x', P12[8], 4.65, 6.20, F2, H2, doors=[(4.9, 5.8)])
+    # front facade infill where the old partitions / spiral landing stood (x 9.7-11.8, 17.3-17.6, 23.1-23.4)
+    for i, (a, b) in enumerate(((9.70, 11.80), (17.30, 17.60), (23.10, 23.40))):
+        add(f'f2_front_infill{i + 1}', WALL, _box(a, b, 0.80, 0.90, F2, F2 + 0.10) + _box(a, b, 0.80, 0.90, 6.69, 6.79))
+        glass(f'f2_front_glass{i + 1}', 'y', 0.85, a, b, F2 + 0.10, 6.69, mull=2.5)
+    # back wall: old core door holes closed (x 19.6-20.5, 22.2-23.1); restroom door reuses the hole at 17.6-18.5
+    add('f2_back_infill', STEEL, _box(19.6, 20.5, 6.10, 6.20, F2, 5.89) + _box(22.2, 23.1, 6.10, 6.20, F2, 5.89))
+    add('wc2f_door', DOOR, _box(17.61, 18.49, 6.13, 6.17, F2 + 0.01, F2 + 2.18))
+    # 2F annex cut at x 20.275: new end wall; the annex floor stays as the roof of the 1F electrical room
+    add('annex_end_wall', WALL, _box(20.225, 20.325, 6.20, 8.10, F2, 7.19))
+    add('annex_w_low', WALL, _box(17.35, 17.45, 6.20, 8.05, F2, 4.19))
+    for i, (a, b) in enumerate(((17.45, 18.85), (18.85, 20.225))):          # the cut annex slab reads as roof; own floor finish in 2 tiles
+        flat(f'wc2f_floor{i + 1}', CONC, a, b, 6.20, 8.00, F2 + 0.05, 0.10)    # 50 mm tile bed over the slab (< 4 m2 each: not roof)
+    return list(OUT)
+
+# ------------------------------------------------------------------ steel (geometry only) and the rest of model_c/
+def steel(src, dst):
+    s = json.load(open(src)); M = []
+    drop_marks = {'PM', 'PS', 'DG', 'FJ', 'RJ', 'HG', 'AB', 'AD', 'AP', 'AE', 'IC', 'PB', 'DB', 'PV', 'RB'}
+    for m in s['members']:
+        if m['g'] in ('Spiral stair', 'Main stair'): continue
+        if m['g'] == 'Bar 2F truss' and m['mark'] in drop_marks: continue
+        if m['g'] == 'Bar 2F truss' and m['mark'] == 'EV' and 'pc' in m and m['pc'][0]['a'][0] < 0: continue
+        if m['g'] == 'Carports' and 'pc' in m:                   # trim carport members inside the spiral well [ASSUMED detail]
+            pcs = []
+            for pc in m['pc']:
+                pcs += _clip_seg(pc, (-4.95, -1.95, 4.25, 7.25, 2.0, 3.4))
+            if not pcs: continue
+            m = dict(m, pc=pcs)
+        M.append(m)
+    nid = max(m['id'] for m in s['members']) + 1
+    def mem(mark, role, a, b, prof, w, g='Bar 2F truss (option C)'):
+        nonlocal nid
+        M.append(dict(id=nid, pos=f'{mark}C-{nid}', mark=mark, g=g, role=role, prof=prof, L=round(float(np.linalg.norm(np.subtract(b, a))), 3),
+                      src='OPTION C [ASSUMED, not analysed]', pc=[dict(a=[round(v, 3) for v in a], b=[round(v, 3) for v in b], w=w, part=f'c{nid}', asm='OPT-C', cut=0)]))
+        nid += 1
+    ZB, ZT, YF, YB = 3.59, 6.896, 0.15, 6.05; ZBn, ZTn = 3.443, 7.04
+    OPEN = (9.9, 17.4)                                            # back plane open to the hall (no back posts, as before)
+    for k, x in enumerate(P12):
+        prof = 'H-175x175x7.5x11'
+        mem('PM' if k % 2 == 0 else 'PS', 'post', [x, YF, ZB], [x, YF, ZT], prof, [1, 0, 0])
+        if not (OPEN[0] < x < OPEN[1]): mem('PM' if k % 2 == 0 else 'PS', 'post', [x, YB, ZB], [x, YB, ZT], 'H-200x200x8x12', [1, 0, 0])
+    for k in range(0, 12, 2):                                     # Lambda diagonals in every double bay: main bottom -> mid top -> main bottom
+        x0, xm, x1 = P12[k], P12[k + 1], P12[k + 2]
+        mem('DG', 'diagonal', [x0, YF, ZBn], [xm, YF, ZTn], 'H-175x175x7.5x11', [0, 1, 0]); mem('DG', 'diagonal', [xm, YF, ZTn], [x1, YF, ZBn], 'H-175x175x7.5x11', [0, 1, 0])
+        if x1 <= OPEN[0] or x0 >= 18.7:                           # back plane: not over the hall, not across the 2F restroom door
+            if x0 >= 18.7 and x0 < 19: continue                   # bay 18.783-23.917 holds the restroom door edge: posts only (Vierendeel) [ASSUMED]
+            mem('DG', 'diagonal', [x0, YB, ZBn], [xm, YB, ZTn], 'H-175x175x7.5x11', [0, 1, 0]); mem('DG', 'diagonal', [xm, YB, ZTn], [x1, YB, ZBn], 'H-175x175x7.5x11', [0, 1, 0])
+    JX = sorted(set(P12[1:-1] + [round((a + b) / 2, 3) for a, b in zip(P12[:-1], P12[1:])]))
+    sl = np.tan(np.radians(5.0))
+    for x in JX:
+        mem('FJ', 'joist', [x, 0.26, 3.468], [x, 5.94, 3.468], 'H-244x175x7x11', [0, 0, 1])
+        mem('RJ', 'joist', [x, 0.26, 6.96], [x, 5.99, 6.96 - sl * 5.73], 'H-100x100x6x8', [0, 0.0871, 0.9962])
+    for x0, x1 in ((P12[0], P12[2]), (P12[8], P12[10]), (P12[10], P12[12])):
+        mem('RB', 'brace', [x0, YF, ZTn], [x1, YB, 6.5], 'L-50x50x4', [0, 0, 1]); mem('RB', 'brace', [x0, YB, 6.5], [x1, YF, ZTn], 'L-50x50x4', [0, 0, 1])
+    # south end frame: X brace kept out of the spiral door (y 4.75-5.65): X in y 0.15..4.50, door post at 4.65
+    mem('EV', 'brace', [-1.75, YF, ZBn], [-1.75, 4.5, ZTn], 'L-40x40x4', [1, 0, 0]); mem('EV', 'brace', [-1.75, 4.5, ZBn], [-1.75, YF, ZTn], 'L-40x40x4', [1, 0, 0])
+    mem('DP', 'door post', [-1.75, 4.65, ZB], [-1.75, 4.65, ZT], 'H-125x125x6.5x9', [0, 1, 0])
+    # 2F annex x 17.35..20.275: brackets from the back chords at both ends and at post 18.783, tip posts, edge beams
+    for x in (17.45, P12[8], 20.175):
+        for z in (3.39, 6.99): mem('AB', 'bracket', [x, YB, z], [x, 8.05, z], 'H-150x75x5x7', [0, 0, 1])
+        if x != P12[8]: mem('AD', 'brace', [x, YB, 6.99], [x, 8.05, 3.39], 'RHS-100x100x4.5', [1, 0, 0])
+        mem('AP', 'post', [x, 8.05, 3.39], [x, 8.05, 6.99], 'RHS-100x100x3.2', [1, 0, 0])
+    for z in (3.39, 6.99): mem('AE', 'edge beam', [17.45, 8.05, z], [20.175, 8.05, z], 'H-150x75x5x7', [0, 0, 1])
+    # main stair: stringers, landing frame and posts; 2F landing beams and post
+    G = 'Main stair (option C)'
+    zl = lambda x: F1 + (SX1 - x) / GO * RISE; zu = lambda x: ZL + (x - XL) / GO * RISE
+    for y in (SYM + 0.05, SY1 - 0.05): mem('MS', 'stringer', [SX1, y, F1 - 0.15], [XL, y, ZL - 0.15], 'C-150x50x20x3.2', [0, 0, 1], G)
+    for y in (SY0 + 0.05, SYM - 0.05): mem('MS', 'stringer', [XL, y, ZL - 0.15], [SX1, y, F2 - 0.15], 'C-150x50x20x3.2', [0, 0, 1], G)
+    for y in (SY0 + 0.05, SY1 - 0.05): mem('ML', 'landing beam', [SX0, y, ZL - 0.12], [XL, y, ZL - 0.12], 'H-150x75x5x7', [0, 0, 1], G)
+    for y in (SY0 + 0.08, SY1 - 0.08): mem('MP', 'post', [SX0 + 0.08, y, F1], [SX0 + 0.08, y, ZL - 0.2], 'RHS-100x100x4.5', [1, 0, 0], G)
+    mem('ML', 'landing beam', [SX1, SYM, F2 - 0.15], [16.15, SYM, F2 - 0.15], 'H-150x75x5x7', [0, 0, 1], G)
+    mem('ML', 'landing beam', [16.15, 6.05, F2 - 0.15], [16.15, SYM, F2 - 0.15], 'H-150x75x5x7', [0, 0, 1], G)
+    mem('MP', 'post', [16.1, SYM - 0.05, F1], [16.1, SYM - 0.05, F2 - 0.23], 'RHS-100x100x4.5', [1, 0, 0], G)
+    # spiral: landing beams to the bar end frame (the centre column is in the architecture)
+    G = 'Spiral stair (option C)'
+    for y in (4.60, SC[1] - 0.05): mem('SL', 'landing beam', [SC[0], y, F2 - 0.12], [-1.85, y, F2 - 0.12], 'H-150x75x5x7', [0, 0, 1], G)
+    s['members'] = M
+    s['plates'] = [p for p in s['plates'] if not (-2.1 < p['c'][0] < 29.4 and -0.3 < p['c'][1] < 8.3 and p['c'][2] > 3.0)
+                   and not (9.8 < p['c'][0] < 11.9 and 6.0 < p['c'][1] < 15.3) and not (8.5 < p['c'][0] < 17 and -3.5 < p['c'][1] < 0.5)]
+    s['note'] = 'Option C (feng shui): 12-bay bar truss, new stairs, cut annex. Geometry only, not analysed [ASSUMED].'
+    json.dump(s, open(dst, 'w'), separators=(',', ':'))
+    return len(M)
+def _clip_seg(pc, b):
+    a, c = np.array(pc['a']), np.array(pc['b']); d = c - a; lo, hi = np.array(b[0::2]), np.array(b[1::2])
+    t0, t1 = 0.0, 1.0
+    for i in range(3):
+        if abs(d[i]) < 1e-9:
+            if a[i] < lo[i] or a[i] > hi[i]: return [pc]
+            continue
+        u0, u1 = sorted(((lo[i] - a[i]) / d[i], (hi[i] - a[i]) / d[i])); t0, t1 = max(t0, u0), min(t1, u1)
+    if t0 >= t1: return [pc]
+    out = []
+    if t0 > 0.02: out.append(dict(pc, b=[round(float(v), 3) for v in a + d * t0]))
+    if t1 < 0.98: out.append(dict(pc, a=[round(float(v), 3) for v in a + d * t1]))
+    return out
+
+def furniture(src, dst):
+    f = json.load(open(src)); keep = []
+    KEEP = [(0, 7.9, 6.2, 15.1, 0, 2), (0, 7.9, 3.5, 6.15, 0, 2), (0, 7.9, 19.35, 23.6, 0, 2), (11.5, 16.0, 15.5, 21.5, 0, 2)]
+    for s in f['sets']:
+        P = np.array([p['c'] for p in s['parts']])
+        if any((P[:, 0] >= x0).all() and (P[:, 0] <= x1).all() and (P[:, 1] >= y0).all() and (P[:, 1] <= y1).all() and (P[:, 2] < z1).all() for x0, x1, y0, y1, _, z1 in KEEP):
+            keep.append(s)
+    def bx(m, x0, x1, y0, y1, z0, z1): return dict(m=m, c=[round((x0 + x1) / 2, 3), round((y0 + y1) / 2, 3), round((z0 + z1) / 2, 3)], s=[round(x1 - x0, 3), round(y1 - y0, 3), round(z1 - z0, 3)])
+    def chair(x, y, z, f):
+        dx, dy = {'N': (1, 0), 'S': (-1, 0), 'E': (0, -1), 'W': (0, 1)}[f]          # facing direction
+        P = [bx('fabric', x - .24, x + .24, y - .24, y + .24, z + .42, z + .48), bx('frame', x - .03, x + .03, y - .03, y + .03, z, z + .42)]
+        bxx, byy = x - dx * .24, y - dy * .24
+        P.append(bx('fabric', bxx - (.03 if dx else .24), bxx + (.03 if dx else .24), byy - (.24 if dx else .03), byy + (.24 if dx else .03), z + .48, z + 1.0))
+        return P
+    def desk(x0, x1, y0, y1, z, m='desk', h=.75):
+        return [bx(m, x0, x1, y0, y1, z + h - .03, z + h), bx('frame', x0 + .03, x0 + .07, y0 + .03, y1 - .03, z, z + h - .03), bx('frame', x1 - .07, x1 - .03, y0 + .03, y1 - .03, z, z + h - .03)]
+    new = []
+    d = json.load(open(os.path.join(ROOT, 'design', 'fengshui', 'options.json')))['opts']['C']['desks']
+    for k in d:
+        z = F1 if k['fl'] == 1 else F2; x0, x1, y0, y1 = k['desk']
+        if k['cl']:                                                  # benches: rows of desks back to back, chairs both sides
+            P = []; n = max(1, round((y1 - y0) / 1.2)); w = (y1 - y0) / n; xm = (x0 + x1) / 2
+            for j in range(n):
+                ya, yb = y0 + j * w, y0 + (j + 1) * w
+                P += desk(x0, xm - .01, ya + .02, yb - .02, z) + desk(xm + .01, x1, ya + .02, yb - .02, z)
+                P += chair(x0 - .35, (ya + yb) / 2, z, 'E') + chair(x1 + .35, (ya + yb) / 2, z, 'W')
+            new.append(dict(name=f"bench {k['room']}", room=k['room'], parts=P))
+        elif k['room'].startswith(('CEO', 'ผู้จัดการ')) and k['fl'] == 1: continue      # manager desks kept from model/
+        else:
+            P = desk(x0, x1, y0, y1, z, 'walnut' if k['fl'] == 2 else 'desk') + chair(k['x'], k['y'], z, k['f'][0])
+            new.append(dict(name=f"desk {k['room']}", room=k['room'], parts=P))
+    # meeting room 2F: table along x in the main part, 14 chairs; CEO 30 small table
+    P = desk(21.0, 27.2, 2.8, 4.0, F2, 'oak')
+    for x in np.arange(21.5, 27.0, 0.9): P += chair(x, 2.35, F2, 'W') + chair(x, 4.45, F2, 'E')
+    new.append(dict(name='meeting table 2F (option C)', room='ห้องประชุม ชั้น 2', parts=P))
+    P = desk(10.0, 11.4, 1.9, 3.1, F2, 'oak') + chair(9.6, 2.5, F2, 'S') + chair(11.8, 2.5, F2, 'N')
+    new.append(dict(name='CEO 30 small table', room='CEO 30', parts=P))
+    f['sets'] = keep + new; json.dump(f, open(dst, 'w'), separators=(',', ':'))
+    return len(keep), len(new)
+
+def old_frames(src_obj, src, dst_obj, dst):
+    a = json.load(open(src_obj))['objects']; b = json.load(open(dst_obj))['objects']; o = json.load(open(src))
+    nm = {x['id']: x['name'] for x in a}; ids = {x['name']: x['id'] for x in b}
+    out = {k: [ids[nm[i]] for i in v if nm[i] in ids] for k, v in o.items()}
+    json.dump(out, open(dst, 'w'))
+
+def openings(src, dst):
+    """walk-mode door openings for model_c: every door object of model_c (DAE doors left + the new leaves), same rule as walk_openings.py"""
+    out = []
+    for ob in json.load(open(src))['objects']:
+        if ob['type'] != 'door': continue
+        bb = ob['bbox']; z = ob['z'][0]
+        if bb[3] - bb[0] < bb[4] - bb[1]: ax, c, a, b = 'x', (bb[0] + bb[3]) / 2, bb[1], bb[4]
+        else: ax, c, a, b = 'y', (bb[1] + bb[4]) / 2, bb[0], bb[3]
+        out.append(dict(ax=ax, c=round(c, 3), a=round(a + 0.03, 3), b=round(b - 0.03, 3), z0=round(z - 0.75, 3), z1=round(z + 2.15, 3), room=ob['name'][-30:], fl='C'))
+    json.dump(out, open(dst, 'w'), indent=0); return len(out)
+
+if __name__ == '__main__':
+    M, C = os.path.join(ROOT, 'model'), os.path.join(ROOT, 'model_c')
+    os.makedirs(C, exist_ok=True)
+    env = dict(os.environ, S2K_OPT='C')
+    subprocess.run([sys.executable, os.path.join(ROOT, 'design', 'tools', 'import_dae.py'), C], check=True, env=env)
+    for f in ('geo.glb',):
+        p = os.path.join(C, f)
+        if os.path.exists(p): os.remove(p)                       # not served for C
+    print('steel members', steel(os.path.join(M, 'steel.json'), os.path.join(C, 'steel.json')))
+    print('furniture kept/new', furniture(os.path.join(M, 'furniture.json'), os.path.join(C, 'furniture.json')))
+    old_frames(os.path.join(M, 'objects.json'), os.path.join(M, 'old_frames.json'), os.path.join(C, 'objects.json'), os.path.join(C, 'old_frames.json'))
+    for f in ('pv.json', 'labels.json', 'fengshui.json'): shutil.copy(os.path.join(M, f), os.path.join(C, f))
+    print('openings', openings(os.path.join(C, 'objects.json'), os.path.join(C, 'openings.json')))
+    print('model_c built')

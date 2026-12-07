@@ -663,6 +663,22 @@ for o in (B, C):
     o['answers']['rooms'] = o['answers']['rooms'].replace('ชั้น 2 ห้อง CEO ทั้ง 3 ห้องกว้างลงช่วงเสาโครงถักพอดี', 'ชั้น 2 truss หน้า bar แบ่งใหม่ 12 ช่องเท่ากัน 2.567 ม. ห้อง CEO 20 ได้ 2 ช่อง CEO 30 ได้ 3 ช่อง ห้องประชุม 5 ช่อง')
 C['answers']['rooms'] = C['answers']['rooms'].replace('ห้องประชุมชั้น 2 ขยายถึงปลายทางเดิน ผนังลงแนวเสา 58.6 ตร.ม.', 'ห้องประชุมชั้น 2 5 ช่อง truss 65.2 ตร.ม.')
 
+# ---- round 2r (7 Dec 2026, 3D model of C, design/tools/option_c.py): placed against the real model.
+# The main stair at x 8.0-11.6 hit the south wing roof (+3.19) and the hall beam at x 9.7-10.0, so it moves 2.05 m north into the
+# double-height hall: x 10.05-13.65, top flight lands on a 2F landing x 13.65-16.15 behind the corridor. The spiral centre moves to
+# y 5.75 so its landing meets a 0.90 m door in the bar end wall clear of the back chord post. Restroom 2F door reuses the old door hole.
+item(C, 'stairU').update(r=[10.05, 13.65, 6.3, 8.85], foot=[13.65, 8.2])
+item(C, 'spiral2').update(c=[-3.45, 5.75])
+item(C, 'wc2fdoor').update(a=[17.6, 6.25], b=[18.5, 6.25])
+additem(C, id='land2', fl=2, t='screen', n='ชานพักบันไดชั้น 2', r=[13.65, 16.15, 6.25, 7.575], h=0.05, lite=True)
+additem(C, id='sdoor2', fl=2, t='door1', n='ประตูบันไดวน ชั้น 2', a=[-1.9, 4.75], b=[-1.9, 5.65], lite=True)
+for m in C['marks']:
+    if m['t'].startswith('บันไดหลักย้าย'): m.update(x=11.9, y=7.6, d=m['d'].replace('ขึ้นไปชานพักชั้น 2 ตำแหน่งเดิม', 'ขึ้นไปชานพักชั้น 2 หลังทางเดินหน้าห้อง CEO'))
+    if m['t'].startswith('บันไดวนย้าย') and m['fl'] == 1: m.update(y=5.75)
+for mv in C['moves']:
+    if mv['n'] == 'บันไดหลัก': mv['b'] = [11.9, 7.6]
+    if mv['n'] == 'บันไดวน': mv['b'] = [-3.45, 4.0]
+
 # doors drawn on the after plan so every room shows how it is entered (lite: no 3D label in walk mode)
 def doors(o, ds, fl=1):
     for d in ds:
