@@ -50,6 +50,11 @@ CLIPS = [
     ('group_643', (20.3, 27.6, 5.9, 8.4, 3.0, 7.5)),
     ('group_426/group_510', (-2.0, -1.5, 4.75, 5.65, 3.69, 5.89)),
     ('instance_2658/Component_367/', (-4.95, -1.95, 4.25, 7.25, 2.0, 3.3)),
+    # 8 Dec 2026 (Surf): carport roof cut on the road side of the spiral (whole first bay to y 4.45, its posts too) and where it ran
+    # under the 2F bar (x > -1.95, y < 6.30); the inner post at y 5.9 goes, a new post at y 6.45 carries the new roof edge
+    ('instance_2658/Component_367/', (-6.7, 0.2, -0.2, 4.45, -0.1, 3.4)),
+    ('instance_2658/Component_367/', (-1.95, 0.2, 4.40, 6.30, 2.15, 3.4)),
+    ('instance_2658/Component_367/', (-1.60, -1.20, 5.80, 6.20, -0.1, 2.6)),
 ]
 def removed(name): return any(r.search(name) for r in _RM)
 def apply(name, V):
@@ -164,12 +169,14 @@ def spiral():
         T += _q(P(SR1, a0, z - 0.04), P(SR1, a1, z - 0.04), P(SR1, a1, z), P(SR1, a0, z))
         add(f'spiral_tread_{i + 1:02d}', TREAD, T)
         if i >= 2:                                               # outer guard (not at the bottom entry)
-            add(f'spiral_guard_{i + 1:02d}', MESH, _q(P(SR1 + 0.02, a0, z), P(SR1 + 0.02, a1, z), P(SR1 + 0.02, a1, z + 1.0), P(SR1 + 0.02, a0, z + 1.0)))
+            add(f'spiral_guard_{i + 1:02d}', STEEL, _q(P(SR1 + 0.02, a0, z), P(SR1 + 0.02, a1, z), P(SR1 + 0.02, a1, z + 1.0), P(SR1 + 0.02, a0, z + 1.0)))
     import arch_changes as ac
     add('spiral_column', STEEL, ac._cyl(cx, cy, 0.10, 0.0, F2 + 1.1, 16))
     flat('spiral_landing', TREAD, cx, -1.90, 4.55, cy, F2, 0.08)
-    mesh_panel('spiral_landing_guard1', [(cx, 4.55, F2), (-1.92, 4.55, F2), (-1.92, 4.55, F2 + 1.1), (cx, 4.55, F2 + 1.1)])
-    mesh_panel('spiral_landing_guard2', [(cx - 0.02, 4.55, F2), (cx - 0.02, cy - 0.15, F2), (cx - 0.02, cy - 0.15, F2 + 1.1), (cx - 0.02, 4.55, F2 + 1.1)])
+    # guards are solid steel plate (8 Dec 2026, Surf), not see-through mesh
+    add('spiral_landing_guard1', STEEL, _box(cx, -1.92, 4.53, 4.57, F2, F2 + 1.1))
+    add('spiral_landing_guard2', STEEL, _box(cx - 0.04, cx, 4.55, cy - 0.15, F2, F2 + 1.1))
+    add('carport_new_post', STEEL, _box(-1.50, -1.30, 6.35, 6.55, 0.0, 2.41))          # carries the carport roof edge left by the cut [ASSUMED]
     add('spiral_door_2f', DOOR, _box(-1.77, -1.73, 4.76, 5.64, F2 + 0.01, F2 + 2.15))
 
 def extra():
@@ -288,7 +295,10 @@ def steel(src, dst):
         if m['g'] == 'Carports' and 'pc' in m:                   # trim carport members inside the spiral well [ASSUMED detail]
             pcs = []
             for pc in m['pc']:
-                pcs += _clip_seg(pc, (-4.95, -1.95, 4.25, 7.25, 2.0, 3.4))
+                q = [pc]
+                for bx_ in ((-4.95, -1.95, 4.25, 7.25, 2.0, 3.4), (-6.7, 0.2, -0.2, 4.45, -0.1, 3.4), (-1.95, 0.2, 4.40, 6.30, 2.15, 3.4), (-1.60, -1.20, 5.80, 6.20, -0.1, 2.6)):
+                    q = [r for p_ in q for r in _clip_seg(p_, bx_)]
+                pcs += q
             if not pcs: continue
             m = dict(m, pc=pcs)
         M.append(m)

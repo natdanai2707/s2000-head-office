@@ -270,3 +270,8 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 ### Option C small meeting room trimmed (8 Dec 2026)
 - Meeting room y 15.85..23.60 (4.50 x 7.75 = 34.9 m2, was 38.3), table 14 seats. Strip x 0..4.50 y 15.10..15.85 joins engineering (84.8 m2).
 - (8 Dec, later) Planter in front of the north wing removed (it sat on the parking yard). Dragon trees moved to the garden strip along the front fence: x 20.0 / 23.85 / 27.6, y -7.9, about 7 m, small tree pits, between the garden lights. Yard stays free for parking.
+
+### C: carport cut at the spiral (8 Dec 2026)
+- South carport roof removed on the road side of the spiral: the whole first bay to y 4.45, posts at y 0.1 removed.
+- Roof under the 2F bar cut (x > -1.95, y < 6.30). Inner post at (-1.4, 5.9) removed; new post at (-1.4, 6.45) carries the new roof edge [ASSUMED, not designed, not in steel.json].
+- Spiral guard and 2F landing guard are solid steel plate (was mesh).
