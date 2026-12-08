@@ -256,3 +256,9 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 - Floor raised from terrace +0.14 to +0.59 over the strip; wall + glass like the old windows (sill 1.39, head 2.99), wall top 3.14 under the canopy beam.
 - [ASSUMED] new front wall is non-load-bearing, deflection head under the bar, light strip footing. Not designed.
 - Feng shui: extension in SE (Wu Gui in Ba Zhai, 8/8 flying stars). South wing (tiger side) now 3.0 m in front of the hall front; tall planting on the north front recommended. C score 86 unchanged.
+
+### Option C fixes (8 Dec 2026, Surf phone review)
+- Manager front floor strip: same finish as the room floor (material_28), no overlap with the old slab (was a lighter concrete overlapping y 3.61..3.84).
+- Bench chairs face the desks (+x / -x, were sideways). Engineering benches spread to x 1.25..2.85 and 5.05..6.65 (chairs between rows 1.5 m apart).
+- Restrooms: men 4 WC cubicles + 4 urinals with screens + basin counter; women 6 WC cubicles + basin. Architect's plan had 12 cubicles in 2 sets. [ASSUMED split]
+- 2F CEO 30 door moved from x 15.1..16.0 (facing the stair landing, beside the CEO chair) to x 8.80..9.70, clear of the stair x 10.05..16.15; small table moved to x 10.9..12.3.
