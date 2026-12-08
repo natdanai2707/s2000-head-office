@@ -70,13 +70,13 @@
 "fl": "C"
 },
 {
-"ax": "x",
-"c": 4.5,
-"a": 16.24,
-"b": 17.06,
+"ax": "y",
+"c": 15.85,
+"a": 0.34,
+"b": 1.16,
 "z0": -0.15,
 "z1": 2.75,
-"room": "option_c/s_meet1_e_door1",
+"room": "option_c/s_meet1_n_door1",
 "fl": "C"
 },
 {
@@ -86,7 +86,7 @@
 "b": 19.21,
 "z0": -0.15,
 "z1": 2.75,
-"room": "option_c/s_meet1_e_door2",
+"room": "option_c/s_meet1_e_door1",
 "fl": "C"
 },
 {

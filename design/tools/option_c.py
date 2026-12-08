@@ -50,11 +50,10 @@ CLIPS = [
     ('group_643', (20.3, 27.6, 5.9, 8.4, 3.0, 7.5)),
     ('group_426/group_510', (-2.0, -1.5, 4.75, 5.65, 3.69, 5.89)),
     ('instance_2658/Component_367/', (-4.95, -1.95, 4.25, 7.25, 2.0, 3.3)),
-    # 8 Dec 2026 (Surf): carport roof cut on the road side of the spiral (whole first bay to y 4.45, its posts too) and where it ran
-    # under the 2F bar (x > -1.95, y < 6.30); the inner post at y 5.9 goes, a new post at y 6.45 carries the new roof edge
-    ('instance_2658/Component_367/', (-6.7, 0.2, -0.2, 4.45, -0.1, 3.4)),
-    ('instance_2658/Component_367/', (-1.95, 0.2, 4.40, 6.30, 2.15, 3.4)),
-    ('instance_2658/Component_367/', (-1.60, -1.20, 5.80, 6.20, -0.1, 2.6)),
+    # 8 Dec 2026 (Surf): south carport cut back past the spiral, roof now starts at y 7.25 (spiral outer edge 7.07);
+    # posts at y 5.9 go, new posts on the y 7.9 rafter line carry the new roof end
+    ('instance_2658/Component_367/', (-6.7, 0.2, -0.2, 7.25, -0.1, 3.4)),
+    ('instance_2686/Component_367/', (26.5, 34.5, -0.2, 5.90, -0.1, 3.4)),   # north carport: first post bay (y 0.1 to 5.9) goes, frame at y 6.0 stays
 ]
 def removed(name): return any(r.search(name) for r in _RM)
 def apply(name, V):
@@ -168,15 +167,21 @@ def spiral():
             T += [np.array([P(SR0, a0, zz), P(SR1, a1, zz), P(SR1, a0, zz)]), np.array([P(SR0, a0, zz), P(SR0, a1, zz), P(SR1, a1, zz)])]
         T += _q(P(SR1, a0, z - 0.04), P(SR1, a1, z - 0.04), P(SR1, a1, z), P(SR1, a0, z))
         add(f'spiral_tread_{i + 1:02d}', TREAD, T)
-        if i >= 2:                                               # outer guard (not at the bottom entry)
-            add(f'spiral_guard_{i + 1:02d}', STEEL, _q(P(SR1 + 0.02, a0, z), P(SR1 + 0.02, a1, z), P(SR1 + 0.02, a1, z + 1.0), P(SR1 + 0.02, a0, z + 1.0)))
+    # outer wall: one smooth helical band (8 Dec 2026, Surf: no steps), bottom 0.25 under the nosing line, top 1.0 over it
+    G = []; a_s, a_e = -2 * da, -SN * da; n = 72
+    for k in range(n):
+        b0, b1 = a_s + (a_e - a_s) * k / n, a_s + (a_e - a_s) * (k + 1) / n
+        z0, z1 = SZ0 + (-b0 / da) * rise, SZ0 + (-b1 / da) * rise
+        G += _q(P(SR1 + 0.02, b0, z0 - 0.25), P(SR1 + 0.02, b1, z1 - 0.25), P(SR1 + 0.02, b1, z1 + 1.0), P(SR1 + 0.02, b0, z0 + 1.0))
+    add('spiral_wall', STEEL, G)
     import arch_changes as ac
     add('spiral_column', STEEL, ac._cyl(cx, cy, 0.10, 0.0, F2 + 1.1, 16))
     flat('spiral_landing', TREAD, cx, -1.90, 4.55, cy, F2, 0.08)
     # guards are solid steel plate (8 Dec 2026, Surf), not see-through mesh
     add('spiral_landing_guard1', STEEL, _box(cx, -1.92, 4.53, 4.57, F2, F2 + 1.1))
     add('spiral_landing_guard2', STEEL, _box(cx - 0.04, cx, 4.55, cy - 0.15, F2, F2 + 1.1))
-    add('carport_new_post', STEEL, _box(-1.50, -1.30, 6.35, 6.55, 0.0, 2.41))          # carries the carport roof edge left by the cut [ASSUMED]
+    add('carport_new_post1', STEEL, _box(-1.50, -1.30, 7.80, 8.00, 0.0, 2.41))         # carry the new carport roof end [ASSUMED]
+    add('carport_new_post2', STEEL, _box(-5.50, -5.30, 7.80, 8.00, 0.0, 2.76))
     add('spiral_door_2f', DOOR, _box(-1.77, -1.73, 4.76, 5.64, F2 + 0.01, F2 + 2.15))
 
 def extra():
@@ -193,8 +198,8 @@ def extra():
     add('mgr_ext_floor', 'material_28', _box(0.0, 8.0, Y0, 3.608, 0.14, F1 + 0.004))
     wall('s_mgr_eng', 'y', 6.15, 0.20, 7.85, F1, H1, doors=[(2.6, 3.5), (6.5, 7.4)])
     # 8 Dec 2026 (Surf): meeting room x 0..4.50 y 15.10..23.60, store x 4.50..7.90 y 19.35..23.60, corridor y 18.25..19.35
-    wall('s_meet1_n', 'y', 15.85, 0.20, 4.45, F1, H1)
-    wall('s_meet1_e', 'x', 4.50, 15.10, 23.50, F1, H1, doors=[(16.2, 17.1), (18.35, 19.25)])
+    wall('s_meet1_n', 'y', 15.85, 0.20, 4.55, F1, H1, doors=[(0.30, 1.20)])           # door from engineering at the building-wall corner (8 Dec 2026, Surf)
+    wall('s_meet1_e', 'x', 4.50, 15.90, 23.50, F1, H1, doors=[(18.35, 19.25)])        # stub y 15.10..15.85 removed
     wall('s_corr_n', 'y', 18.25, 4.55, 7.85, F1, H1)
     wall('s_store_n', 'y', 19.35, 4.55, 7.85, F1, H1, doors=[(5.8, 6.7)])
     wall('s_store_e', 'x', 7.90, 15.10, 18.25, F1, H1)
@@ -250,20 +255,23 @@ def extra():
     add('pond_kerb', CONC, _box(px0, px1, py0, py0 + k, 0.0, 0.45) + _box(px0, px1, py1 - k, py1, 0.0, 0.45)
         + _box(px0, px0 + k, py0, py1, 0.0, 0.45) + _box(px1 - k, px1, py0, py1, 0.0, 0.45))
     add('pond_water', WATER, _q((px0 + k, py0 + k, 0.30), (px1 - k, py0 + k, 0.30), (px1 - k, py1 - k, 0.30), (px0 + k, py1 - k, 0.30)))
-    # ---------------- dragon side (north front, 8 Dec 2026): 3 trees about 7 m in the garden strip along the front fence
-    # (y -8.4..-7.4, between the garden lights), so the north side stands taller than the south wing that sticks out 3.0 m
-    # past the hall front (tiger side). Off the paved yard: the yard stays free for parking.
+    # ---------------- Indian Ashoka line (Polyalthia longifolia, 8 Dec 2026, Surf: already planted along the front fence)
+    # modelled only in front of the lawns, not in front of the office yard: left x -38.0..-18.8, right x 23.85..71.0.
+    # 2.0 m spacing, about 6.5 m tall, narrow column [ASSUMED]. Crown faces steeper than 45 deg (not read as roof).
     import arch_changes as ac
-    for i, tx in enumerate((20.0, 23.85, 27.6)):
-        ty = -7.9; add(f'dragon_tree{i + 1}_trunk', BARK, ac._cyl(tx, ty, 0.15, 0.0, 3.9, 10))
-        add(f'dragon_tree{i + 1}_pit', CONC, _box(tx - 0.45, tx + 0.45, ty - 0.45, ty + 0.45, 0.0, 0.10))
-        n = 10; R, ZE, ZT, ZB = 1.6, 5.2, 7.2, 3.4          # crown: two cones (faces steeper than 45 deg, so not read as roof)
-        T = []
-        for j in range(n):
-            a0, a1 = 2 * np.pi * j / n, 2 * np.pi * (j + 1) / n
-            p0 = (tx + R * np.cos(a0), ty + R * np.sin(a0), ZE); p1 = (tx + R * np.cos(a1), ty + R * np.sin(a1), ZE)
-            T += [np.array([p0, p1, (tx, ty, ZT)]), np.array([p1, p0, (tx, ty, ZT)]), np.array([p0, p1, (tx, ty, ZB)]), np.array([p1, p0, (tx, ty, ZB)])]
-        add(f'dragon_tree{i + 1}_crown', LEAF, T)
+    ASH = dict(name='ashoka_leaf', color=[0.07, 0.24, 0.06], alpha=1.0)
+    def ashoka(tag, xs, ty=-7.9):
+        TR, CR = [], []
+        n = 8; R, ZB, ZM, ZT = 0.70, 0.7, 2.2, 6.5
+        for tx in xs:
+            TR += ac._cyl(tx, ty, 0.09, 0.0, 1.2, 8)
+            for j in range(n):
+                a0, a1 = 2 * np.pi * j / n, 2 * np.pi * (j + 1) / n
+                p0 = (tx + R * np.cos(a0), ty + R * np.sin(a0), ZM); p1 = (tx + R * np.cos(a1), ty + R * np.sin(a1), ZM)
+                CR += [np.array([p0, p1, (tx, ty, ZT)]), np.array([p1, p0, (tx, ty, ZT)]), np.array([p0, p1, (tx, ty, ZB)]), np.array([p1, p0, (tx, ty, ZB)])]
+        add(f'ashoka_{tag}_trunks', BARK, TR); add(f'ashoka_{tag}_crowns', ASH, CR)
+    ashoka('left', np.arange(-38.0, -18.7, 2.0))
+    ashoka('right', np.arange(23.85, 71.1, 2.0))
     # ---------------- stairs
     main_stair(); spiral()
     # ---------------- 2F: CEO rooms and meeting room walls on the 12-bay truss posts, corridor wall with doors
@@ -296,7 +304,7 @@ def steel(src, dst):
             pcs = []
             for pc in m['pc']:
                 q = [pc]
-                for bx_ in ((-4.95, -1.95, 4.25, 7.25, 2.0, 3.4), (-6.7, 0.2, -0.2, 4.45, -0.1, 3.4), (-1.95, 0.2, 4.40, 6.30, 2.15, 3.4), (-1.60, -1.20, 5.80, 6.20, -0.1, 2.6)):
+                for bx_ in ((-6.7, 0.2, -0.2, 7.25, -0.1, 3.4), (26.5, 34.5, -0.2, 5.90, -0.1, 3.4)):
                     q = [r for p_ in q for r in _clip_seg(p_, bx_)]
                 pcs += q
             if not pcs: continue
@@ -352,6 +360,10 @@ def steel(src, dst):
     s['members'] = M
     s['plates'] = [p for p in s['plates'] if not (-2.1 < p['c'][0] < 29.4 and -0.3 < p['c'][1] < 8.3 and p['c'][2] > 3.0)
                    and not (9.8 < p['c'][0] < 11.9 and 6.0 < p['c'][1] < 15.3) and not (8.5 < p['c'][0] < 17 and -3.5 < p['c'][1] < 0.5)]
+    def _cut(p):                                                     # carport plates in the bays cut on 8 Dec 2026
+        x, y, z = p['c']
+        return p['t'].startswith(('BP2', 'KP')) and ((-6.7 < x < 0.2 and -0.2 < y < 7.25) or (26.5 < x < 34.5 and -0.2 < y < 5.9))
+    s['plates'] = [p for p in s['plates'] if not _cut(p)]
     s['note'] = 'Option C (feng shui): 12-bay bar truss, new stairs, cut annex. Geometry only, not analysed [ASSUMED].'
     json.dump(s, open(dst, 'w'), separators=(',', ':'))
     return len(M)
@@ -371,7 +383,7 @@ def _clip_seg(pc, b):
 
 def furniture(src, dst):
     f = json.load(open(src)); keep = []
-    KEEP = [(0, 7.9, 6.2, 15.1, 0, 2), (0, 7.9, 2.85, 6.15, 0, 2), (11.5, 16.0, 15.5, 21.5, 0, 2)]
+    KEEP = [(0, 7.9, 2.85, 6.15, 0, 2), (11.5, 16.0, 15.5, 21.5, 0, 2)]          # engineering workstations of model/ dropped: the benches replace them
     for s in f['sets']:
         P = np.array([p['c'] for p in s['parts']])
         if any((P[:, 0] >= x0).all() and (P[:, 0] <= x1).all() and (P[:, 1] >= y0).all() and (P[:, 1] <= y1).all() and (P[:, 2] < z1).all() for x0, x1, y0, y1, _, z1 in KEEP):
@@ -393,8 +405,12 @@ def furniture(src, dst):
             P = []; n = max(1, round((y1 - y0) / 1.2)); w = (y1 - y0) / n; xm = (x0 + x1) / 2
             for j in range(n):
                 ya, yb = y0 + j * w, y0 + (j + 1) * w
-                P += desk(x0, xm - .01, ya + .02, yb - .02, z) + desk(xm + .01, x1, ya + .02, yb - .02, z)
-                P += chair(x0 - .40, (ya + yb) / 2, z, 'N') + chair(x1 + .40, (ya + yb) / 2, z, 'S')
+                if k['f'] == 'NS':
+                    P += desk(x0, xm - .01, ya + .02, yb - .02, z) + desk(xm + .01, x1, ya + .02, yb - .02, z)
+                    P += chair(x0 - .40, (ya + yb) / 2, z, 'N') + chair(x1 + .40, (ya + yb) / 2, z, 'S')
+                else:                                                # single row against a wall, chairs on one side
+                    P += desk(x0, x1, ya + .02, yb - .02, z)
+                    P += chair(x0 - .40, (ya + yb) / 2, z, 'N') if k['f'] == 'N' else chair(x1 + .40, (ya + yb) / 2, z, 'S')
             new.append(dict(name=f"bench {k['room']}", room=k['room'], parts=P))
         elif k['room'].startswith(('CEO', 'ผู้จัดการ')) and k['fl'] == 1: continue      # manager desks kept from model/
         else:
@@ -414,8 +430,20 @@ def furniture(src, dst):
     P = desk(21.0, 27.2, 2.8, 4.0, F2, 'oak')
     for x in np.arange(21.5, 27.0, 0.9): P += chair(x, 2.35, F2, 'W') + chair(x, 4.45, F2, 'E')
     new.append(dict(name='meeting table 2F (option C)', room='ห้องประชุม ชั้น 2', parts=P))
-    P = desk(10.9, 12.3, 1.9, 3.1, F2, 'oak') + chair(10.5, 2.5, F2, 'N') + chair(12.7, 2.5, F2, 'S')
-    new.append(dict(name='CEO 30 small table', room='CEO 30', parts=P))
+    # CEO 30 (8 Dec 2026, Surf): sofa on the west partition facing the desk, low coffee table; no extra chairs
+    P = [bx('fabric', 8.62, 9.47, 1.55, 3.65, F2 + .05, F2 + .45),             # seat
+         bx('fabric', 8.62, 8.82, 1.55, 3.65, F2 + .45, F2 + .85),             # back on the partition
+         bx('fabric', 8.82, 9.47, 1.55, 1.75, F2 + .45, F2 + .65), bx('fabric', 8.82, 9.47, 3.45, 3.65, F2 + .45, F2 + .65),   # arms
+         bx('oak', 9.85, 10.65, 2.15, 3.05, F2 + .38, F2 + .42), bx('frame', 9.9, 10.6, 2.2, 3.0, F2, F2 + .38)]
+    new.append(dict(name='CEO 30 sofa', room='CEO 30', parts=P))
+    # shelving in every CEO room: walnut open shelf 0.40 deep, 2.0 high [ASSUMED sizes]
+    def shelf(x0, x1, y0, y1, z):
+        S = [bx('walnut', x0, x1, y0, y1, z + zz, z + zz + .03) for zz in (0.0, 0.40, 0.80, 1.20, 1.60, 1.97)]
+        if x1 - x0 < y1 - y0: S += [bx('walnut', x0, x1, y0, y0 + .03, z, z + 2.0), bx('walnut', x0, x1, y1 - .03, y1, z, z + 2.0)]
+        else: S += [bx('walnut', x0, x0 + .03, y0, y1, z, z + 2.0), bx('walnut', x1 - .03, x1, y0, y1, z, z + 2.0)]
+        return S
+    for nm, r in (('CEO 20 A', (2.90, 3.30, 1.15, 3.55)), ('CEO 20 B', (8.05, 8.45, 1.15, 3.55)), ('CEO 30', (11.0, 14.2, 4.13, 4.53))):
+        new.append(dict(name=f'{nm} shelf', room=nm, parts=shelf(*r, F2)))
     f['sets'] = keep + new; json.dump(f, open(dst, 'w'), separators=(',', ':'))
     return len(keep), len(new)
 

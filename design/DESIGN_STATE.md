@@ -275,3 +275,10 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 - South carport roof removed on the road side of the spiral: the whole first bay to y 4.45, posts at y 0.1 removed.
 - Roof under the 2F bar cut (x > -1.95, y < 6.30). Inner post at (-1.4, 5.9) removed; new post at (-1.4, 6.45) carries the new roof edge [ASSUMED, not designed, not in steel.json].
 - Spiral guard and 2F landing guard are solid steel plate (was mesh).
+- Revised same day (Surf): south carport now cut back past the spiral, roof starts at y 7.25; both posts at y 5.9 removed; new posts at (-1.4, 7.9) and (-5.4, 7.9) under the y 7.9 rafter [ASSUMED, not designed]. North carport: first post bay (y 0.1 to 5.9) removed, frame at y 6.0 stays. Carport plates in the cut bays removed from steel.json.
+- Spiral outer wall: one smooth helical steel band (no steps), 0.25 below to 1.0 above the nosing line.
+
+### C: trees, meeting door, furniture (8 Dec 2026)
+- Dragon trees replaced by the Indian Ashoka line Surf has already planted along the front fence. Modelled only in front of the lawns: right x 23.85 to 71.0 (24 trees), left x -38.0 to -18.8 (10 trees), none in front of the office. 2.0 m spacing, about 6.5 m tall [ASSUMED].
+- Small meeting room: door from engineering moved to the y 15.85 wall at the building-wall corner (x 0.30 to 1.20); the x 4.50 wall stub y 15.10 to 15.85 removed.
+- Furniture: old model/ engineering workstations dropped (they sat under the benches). Accounting: double bench x 22.45 to 24.05 plus a single row against the north end wall x 26.25 to 27.05 (chairs were through the wall); 12 seats [ASSUMED headcount]. Procurement and accounting front desk chairs now face their desks. CEO 30: small table and 2 chairs replaced by a sofa and coffee table. Walnut shelving in CEO 20 A, CEO 20 B and CEO 30. Chair audit: 79 chairs, all inside their room, facing a table, no collisions.
