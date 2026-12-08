@@ -249,3 +249,10 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 - Corridor from the hall unchanged in use: x 4.50..7.90, y 18.25..19.35.
 - Bay x 4.50..7.90, y 15.10..18.25 (old C store) joins engineering as the procurement corner (eng 81.4 m2).
 - C only; A and B keep the previous south wing. Rules 1..7 pass, C score 86 unchanged.
+
+### Option C manager rooms extended to the front (8 Dec 2026)
+- Not into engineering: C4 bar columns stand on the manager/engineering wall line (x 1.15, 4.05, 6.95; y 6.05).
+- Front facade moves from y 3.61 to y 2.87 (old canopy beam line group_565/group_577 at y 2.85). Rooms 3.95 x 3.30 = 13.0 m2 and 3.85 x 3.30 = 12.7 m2 (were 10.5 / 10.2).
+- Floor raised from terrace +0.14 to +0.59 over the strip; wall + glass like the old windows (sill 1.39, head 2.99), wall top 3.14 under the canopy beam.
+- [ASSUMED] new front wall is non-load-bearing, deflection head under the bar, light strip footing. Not designed.
+- Feng shui: extension in SE (Wu Gui in Ba Zhai, 8/8 flying stars). South wing (tiger side) now 3.0 m in front of the hall front; tall planting on the north front recommended. C score 86 unchanged.

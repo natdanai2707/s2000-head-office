@@ -14,6 +14,7 @@ P12 = [round(-1.75 + k * 30.80 / 12, 3) for k in range(13)]   # 12 equal truss b
 # ------------------------------------------------------------------ DAE objects removed in C (names as in model/objects.json)
 REMOVE = [
     # south wing: old store / procurement / meeting-room walls and doors, manager walls with the old doors
+    'arch/window_group_230_\\d$',
     'group_211/group_219', 'arch/procurement_wall_end', 'group_211/group_239', 'group_211/group_240', 'group_211/instance_1651',
     'group_211/group_248', 'group_211/instance_1662', 'group_211/instance_1645', 'group_211/instance_1647',
     'group_211/group_249/', 'group_211/group_241',
@@ -41,6 +42,7 @@ _RM = [re.compile('^' + p + ('' if p.endswith(('/', '$')) else '(/|$)')) for p i
 # exact clipping (box cut of every triangle): mesh guard of the old stair, 2F edge rail at the new arrival, annex past x 20.275,
 # carport roof around the new spiral, 2F south end wall door
 CLIPS = [
+    ('group_211/group_230', (-0.1, 8.1, 3.55, 3.84, 0.6, 3.6)),       # manager rooms: old front wall goes (rooms extend to y 2.85, 8 Dec 2026)
     ('group_211/group_276/instance_1566', (9.85, 11.95, 6.25, 15.4, 0.3, 4.75)),
     ('group_211/group_276/instance_1566', (13.6, 16.2, 5.9, 6.5, 3.6, 4.8)),
     ('group_211/group_276/instance_1594', (13.6, 16.2, 5.9, 6.5, 3.6, 4.8)),
@@ -171,6 +173,15 @@ def spiral():
 def extra():
     del OUT[:]
     # ---------------- 1F south wing
+    # 8 Dec 2026 (Surf): manager rooms extend 0.65 m to the front under the bar, new facade on the old canopy beam line y 2.85
+    # (wall + glass like the old windows, floor raised from the terrace +0.14 to +0.59); one object so no piece reads as a door
+    Y0, Y1, ZT = 2.87, 2.97, 3.14
+    T = _box(0.0, 8.0, Y0, Y1, F1, 1.39) + _box(0.0, 8.0, Y0, Y1, 2.99, ZT)
+    for a, b in ((0.0, 0.8), (3.4, 4.6), (7.2, 8.0)): T += _box(a, b, Y0, Y1, 1.39, 2.99)
+    for a, b in ((0.0, 0.1), (3.95, 4.05), (7.9, 8.0)): T += _box(a, b, Y1, 3.90, F1, 3.19)
+    add('mgr_front', WALL, T)
+    glass('mgr_front_w1', 'y', 2.92, 0.8, 3.4, 1.39, 2.99); glass('mgr_front_w2', 'y', 2.92, 4.6, 7.2, 1.39, 2.99)
+    add('mgr_ext_floor', CONC, _box(0.0, 8.0, Y0, 3.84, 0.14, F1))
     wall('s_mgr_eng', 'y', 6.15, 0.20, 7.85, F1, H1, doors=[(2.6, 3.5), (6.5, 7.4)])
     # 8 Dec 2026 (Surf): meeting room x 0..4.50 y 15.10..23.60, store x 4.50..7.90 y 19.35..23.60, corridor y 18.25..19.35
     wall('s_meet1_n', 'y', 15.10, 0.20, 4.45, F1, H1)
@@ -319,7 +330,7 @@ def _clip_seg(pc, b):
 
 def furniture(src, dst):
     f = json.load(open(src)); keep = []
-    KEEP = [(0, 7.9, 6.2, 15.1, 0, 2), (0, 7.9, 3.5, 6.15, 0, 2), (11.5, 16.0, 15.5, 21.5, 0, 2)]
+    KEEP = [(0, 7.9, 6.2, 15.1, 0, 2), (0, 7.9, 2.85, 6.15, 0, 2), (11.5, 16.0, 15.5, 21.5, 0, 2)]
     for s in f['sets']:
         P = np.array([p['c'] for p in s['parts']])
         if any((P[:, 0] >= x0).all() and (P[:, 0] <= x1).all() and (P[:, 1] >= y0).all() and (P[:, 1] <= y1).all() and (P[:, 2] < z1).all() for x0, x1, y0, y1, _, z1 in KEEP):
