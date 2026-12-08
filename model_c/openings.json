@@ -70,33 +70,33 @@
 "fl": "C"
 },
 {
-"ax": "y",
-"c": 18.25,
-"a": 4.64,
-"b": 5.46,
+"ax": "x",
+"c": 4.5,
+"a": 16.24,
+"b": 17.06,
 "z0": -0.15,
 "z1": 2.75,
-"room": "option_c/s_store_s_door1",
+"room": "option_c/s_meet1_e_door1",
+"fl": "C"
+},
+{
+"ax": "x",
+"c": 4.5,
+"a": 18.39,
+"b": 19.21,
+"z0": -0.15,
+"z1": 2.75,
+"room": "option_c/s_meet1_e_door2",
 "fl": "C"
 },
 {
 "ax": "y",
 "c": 19.35,
-"a": 1.44,
-"b": 2.26,
+"a": 5.84,
+"b": 6.66,
 "z0": -0.15,
 "z1": 2.75,
-"room": "option_c/s_meet1_n_door1",
-"fl": "C"
-},
-{
-"ax": "y",
-"c": 19.35,
-"a": 5.64,
-"b": 6.46,
-"z0": -0.15,
-"z1": 2.75,
-"room": "option_c/s_meet1_n_door2",
+"room": "option_c/s_store_n_door1",
 "fl": "C"
 },
 {

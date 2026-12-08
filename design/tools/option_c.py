@@ -172,11 +172,12 @@ def extra():
     del OUT[:]
     # ---------------- 1F south wing
     wall('s_mgr_eng', 'y', 6.15, 0.20, 7.85, F1, H1, doors=[(2.6, 3.5), (6.5, 7.4)])
-    wall('s_store_n', 'y', 15.10, 3.65, 7.85, F1, H1)
-    wall('s_store_w', 'x', 3.65, 15.10, 19.35, F1, H1)
-    wall('s_store_s', 'y', 18.25, 3.70, 7.85, F1, H1, doors=[(4.6, 5.5)])
+    # 8 Dec 2026 (Surf): meeting room x 0..4.50 y 15.10..23.60, store x 4.50..7.90 y 19.35..23.60, corridor y 18.25..19.35
+    wall('s_meet1_n', 'y', 15.10, 0.20, 4.45, F1, H1)
+    wall('s_meet1_e', 'x', 4.50, 15.10, 23.50, F1, H1, doors=[(16.2, 17.1), (18.35, 19.25)])
+    wall('s_corr_n', 'y', 18.25, 4.55, 7.85, F1, H1)
+    wall('s_store_n', 'y', 19.35, 4.55, 7.85, F1, H1, doors=[(5.8, 6.7)])
     wall('s_store_e', 'x', 7.90, 15.10, 18.25, F1, H1)
-    wall('s_meet1_n', 'y', 19.35, 0.20, 7.85, F1, H1, doors=[(1.4, 2.3), (5.6, 6.5)])
     # ---------------- kitchen (old pantry): east wall with a door from the hall, back wall closed except the window
     wall('kit_e', 'x', 10.00, 19.35, 23.50, F1, 3.19, doors=[(20.4, 21.3)])
     add('kit_back', WALL, _box(8.0, 8.8, 23.50, 23.60, F1, H1) + _box(8.8, 9.7, 23.50, 23.60, F1, 1.49) + _box(8.8, 9.7, 23.50, 23.60, 2.20, H1)
@@ -318,7 +319,7 @@ def _clip_seg(pc, b):
 
 def furniture(src, dst):
     f = json.load(open(src)); keep = []
-    KEEP = [(0, 7.9, 6.2, 15.1, 0, 2), (0, 7.9, 3.5, 6.15, 0, 2), (0, 7.9, 19.35, 23.6, 0, 2), (11.5, 16.0, 15.5, 21.5, 0, 2)]
+    KEEP = [(0, 7.9, 6.2, 15.1, 0, 2), (0, 7.9, 3.5, 6.15, 0, 2), (11.5, 16.0, 15.5, 21.5, 0, 2)]
     for s in f['sets']:
         P = np.array([p['c'] for p in s['parts']])
         if any((P[:, 0] >= x0).all() and (P[:, 0] <= x1).all() and (P[:, 1] >= y0).all() and (P[:, 1] <= y1).all() and (P[:, 2] < z1).all() for x0, x1, y0, y1, _, z1 in KEEP):
@@ -347,6 +348,16 @@ def furniture(src, dst):
         else:
             P = desk(x0, x1, y0, y1, z, 'walnut' if k['fl'] == 2 else 'desk') + chair(k['x'], k['y'], z, k['f'][0])
             new.append(dict(name=f"desk {k['room']}", room=k['room'], parts=P))
+    # small meeting room 1F (option C): table along y, 7 chairs a side + 1 at each end; store: steel shelving on 3 walls
+    P = desk(1.55, 2.95, 16.3, 22.4, F1, 'oak')
+    for y in np.arange(16.75, 22.1, 0.85): P += chair(1.1, y, F1, 'N') + chair(3.4, y, F1, 'S')
+    P += chair(2.25, 15.85, F1, 'W') + chair(2.25, 22.85, F1, 'E')
+    new.append(dict(name='meeting table 1F (option C)', room='ห้องประชุมย่อย', parts=P))
+    P = []
+    for x0, x1, y0, y1 in [(4.65, 5.15, 19.9, 23.4), (7.25, 7.75, 19.9, 23.4), (5.15, 7.25, 22.9, 23.4)]:
+        for z in (0.05, 0.75, 1.45, 2.15): P.append(bx('frame', x0, x1, y0, y1, F1 + z, F1 + z + 0.03))
+        for xx, yy in [(x0, y0), (x1 - .04, y0), (x0, y1 - .04), (x1 - .04, y1 - .04)]: P.append(bx('frame', xx, xx + .04, yy, yy + .04, F1, F1 + 2.2))
+    new.append(dict(name='store shelving (option C)', room='ห้องเก็บของ', parts=P))
     # meeting room 2F: table along x in the main part, 14 chairs; CEO 30 small table
     P = desk(21.0, 27.2, 2.8, 4.0, F2, 'oak')
     for x in np.arange(21.5, 27.0, 0.9): P += chair(x, 2.35, F2, 'W') + chair(x, 4.45, F2, 'E')

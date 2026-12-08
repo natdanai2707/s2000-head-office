@@ -241,3 +241,11 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 - Walk bot (model_c): all 24 C rooms reached from the hall; spiral climbs from the yard into the 2F corridor.
 - Open: structural calc of the 12-bay truss, back chord span 8.517-18.783 over the hall (10.3 m, was 7.6 m), annex cut, stairs, carport trim; BOQ for C.
 - Walk title link goes to /model_c/ when ?m=C. Production deploy of cd55da3 did not trigger from the main push (only the branch preview built); the next main push redeploys.
+
+### Option C south wing change (8 Dec 2026, Surf sketch on model C)
+- Small meeting room: x 0..4.50, y 15.10..23.60 (4.50 x 8.50 = 38.3 m2, +14% vs 33.6, rule 10 limit 15%). Table along y, 16 seats.
+  Doors: from engineering (procurement corner) x 4.50 y 16.2..17.1; from the hall corridor x 4.50 y 18.35..19.25.
+- Store: x 4.50..7.90, y 19.35..23.60 (14.5 m2), door from the corridor y 19.35 x 5.8..6.7, steel shelving.
+- Corridor from the hall unchanged in use: x 4.50..7.90, y 18.25..19.35.
+- Bay x 4.50..7.90, y 15.10..18.25 (old C store) joins engineering as the procurement corner (eng 81.4 m2).
+- C only; A and B keep the previous south wing. Rules 1..7 pass, C score 86 unchanged.
