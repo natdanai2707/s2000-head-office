@@ -85,7 +85,7 @@
 | girder G1 (portal post reactions) live (L 8.45) | 5.8 | 23.5 | 0.25 |
 | carport sway at beam (H 2.4) 0.7W | 3.9 | 16.3 | 0.24 |
 | bar sway at roof (H 7.0) S3 W (+y) | 3.9 | 23.3 | 0.17 |
-| front span 19.20 mid S1 D+L (all) | 9.2 | 80.0 | 0.12 |
+| front span 19.2 mid S1 D+L (all) | 9.2 | 80.0 | 0.12 |
 | eave beam end span (L 9.48) | 2.8 | 39.5 | 0.07 |
 | front cantilever tip x 29.05 (L 5.8) S1 D+L (all) | 3.4 | 48.3 | 0.07 |
 | spiral stair helical beam (L 7.15) | 1.2 | 19.9 | 0.06 |

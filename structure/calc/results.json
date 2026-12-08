@@ -1,5 +1,6 @@
 {
  "loads": {
+  "LL_officeC": 3.0,
   "floor_D": 2.5,
   "floor_SDL": 2.5,
   "LL_office": 2.5,
@@ -413,7 +414,8 @@
     "DG-B",
     "PS-B",
     "PV",
-    "IC"
+    "IC",
+    "PM-B"
    ],
    "value_mm": 2.0,
    "limit_mm": 96.7,
@@ -427,7 +429,8 @@
     "DG-B",
     "PS-B",
     "PV",
-    "IC"
+    "IC",
+    "PM-B"
    ],
    "value_mm": 5.0,
    "limit_mm": 96.7,
@@ -435,7 +438,7 @@
    "combo": "S1 D+L (all)"
   },
   {
-   "name": "front span 19.20 mid S1 D+L (all)",
+   "name": "front span 19.2 mid S1 D+L (all)",
    "groups": [
     "RING",
     "DG-F"
@@ -516,7 +519,8 @@
     "DG-B",
     "PS-B",
     "PV",
-    "IC"
+    "IC",
+    "PM-B"
    ],
    "value_mm": 2.0,
    "limit_mm": 96.7,
@@ -530,7 +534,8 @@
     "DG-B",
     "PS-B",
     "PV",
-    "IC"
+    "IC",
+    "PM-B"
    ],
    "value_mm": 5.0,
    "limit_mm": 96.7,
@@ -538,7 +543,7 @@
    "combo": "S1 D+L (ends)"
   },
   {
-   "name": "front span 19.20 mid S1 D+L (ends)",
+   "name": "front span 19.2 mid S1 D+L (ends)",
    "groups": [
     "RING",
     "DG-F"
@@ -619,7 +624,8 @@
     "DG-B",
     "PS-B",
     "PV",
-    "IC"
+    "IC",
+    "PM-B"
    ],
    "value_mm": 1.4,
    "limit_mm": 96.7,
@@ -633,7 +639,8 @@
     "DG-B",
     "PS-B",
     "PV",
-    "IC"
+    "IC",
+    "PM-B"
    ],
    "value_mm": 3.3,
    "limit_mm": 96.7,
@@ -641,7 +648,7 @@
    "combo": "S1 D+L (mid)"
   },
   {
-   "name": "front span 19.20 mid S1 D+L (mid)",
+   "name": "front span 19.2 mid S1 D+L (mid)",
    "groups": [
     "RING",
     "DG-F"
@@ -722,7 +729,8 @@
     "DG-B",
     "PS-B",
     "PV",
-    "IC"
+    "IC",
+    "PM-B"
    ],
    "value_mm": 0.5,
    "limit_mm": 64.4,
@@ -736,7 +744,8 @@
     "DG-B",
     "PS-B",
     "PV",
-    "IC"
+    "IC",
+    "PM-B"
    ],
    "value_mm": 1.7,
    "limit_mm": 64.4,
@@ -744,7 +753,7 @@
    "combo": "S2 L (all)"
   },
   {
-   "name": "front span 19.20 mid S2 L (all)",
+   "name": "front span 19.2 mid S2 L (all)",
    "groups": [
     "RING",
     "DG-F"
@@ -825,7 +834,8 @@
     "DG-B",
     "PS-B",
     "PV",
-    "IC"
+    "IC",
+    "PM-B"
    ],
    "value_mm": 0.6,
    "limit_mm": 64.4,
@@ -839,7 +849,8 @@
     "DG-B",
     "PS-B",
     "PV",
-    "IC"
+    "IC",
+    "PM-B"
    ],
    "value_mm": 1.7,
    "limit_mm": 64.4,
@@ -847,7 +858,7 @@
    "combo": "S2 L (ends)"
   },
   {
-   "name": "front span 19.20 mid S2 L (ends)",
+   "name": "front span 19.2 mid S2 L (ends)",
    "groups": [
     "RING",
     "DG-F"
@@ -928,7 +939,8 @@
     "DG-B",
     "PS-B",
     "PV",
-    "IC"
+    "IC",
+    "PM-B"
    ],
    "value_mm": 0.0,
    "limit_mm": 64.4,
@@ -942,7 +954,8 @@
     "DG-B",
     "PS-B",
     "PV",
-    "IC"
+    "IC",
+    "PM-B"
    ],
    "value_mm": 0.0,
    "limit_mm": 64.4,
@@ -950,7 +963,7 @@
    "combo": "S2 L (mid)"
   },
   {
-   "name": "front span 19.20 mid S2 L (mid)",
+   "name": "front span 19.2 mid S2 L (mid)",
    "groups": [
     "RING",
     "DG-F"

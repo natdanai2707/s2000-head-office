@@ -9,13 +9,13 @@ File: `structure/out/S2000_HQ_steel.ifc` (3.0 MB, schema IFC4)
 
 | IFC class | count |
 |---|---|
-| IfcBeam | 98 |
+| IfcBeam | 99 |
 | IfcBuilding | 1 |
 | IfcBuildingStorey | 3 |
 | IfcColumn | 64 |
 | IfcElementAssembly | 486 |
 | IfcMechanicalFastener | 1050 |
-| IfcMember | 155 |
+| IfcMember | 154 |
 | IfcPlate | 596 |
 | IfcSite | 1 |
 | IfcSlab | 1 |

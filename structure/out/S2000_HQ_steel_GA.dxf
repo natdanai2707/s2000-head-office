@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461377.2590393517
+2461383.742523148
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461377.2590393517
+2461383.742523148
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{BBFDA3F6-1951-4832-BCD8-A405940B0843}
+{72864050-0E87-4227-8AB4-C5D383029892}
   9
 $VERSIONGUID
   2
-{30BE58D2-B16D-454F-8C14-51B8FBAAEE4A}
+{AF28EC18-68CA-419B-B86E-8D0162B0CD12}
   9
 $EXTNAMES
 290
@@ -2299,11 +2299,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-CONN-PLATE
+S-BRACE
  70
 0
  62
-40
+6
   6
 Continuous
 370
@@ -2323,11 +2323,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-TEXT
+S-TRUSS-DIAG
  70
 0
  62
-7
+4
   6
 Continuous
 370
@@ -2347,11 +2347,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-JOIST
+S-STAIR
  70
 0
  62
-8
+210
   6
 Continuous
 370
@@ -2371,13 +2371,13 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-GRID
+S-TEXT
  70
 0
  62
-252
+7
   6
-DASHDOT
+Continuous
 370
 -3
 390
@@ -2419,11 +2419,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-STAIR
+S-TRUSS-CHORD
  70
 0
  62
-210
+5
   6
 Continuous
 370
@@ -2436,6 +2436,78 @@ Continuous
 LAYER
   5
 90
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-MISC
+ 70
+0
+ 62
+9
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+91
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-GRID
+ 70
+0
+ 62
+252
+  6
+DASHDOT
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+92
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-CONN-PLATE
+ 70
+0
+ 62
+40
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+93
 330
 1
 100
@@ -2459,103 +2531,7 @@ Continuous
   0
 LAYER
   5
-91
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-COLUMN
- 70
-0
- 62
-1
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-92
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-RAFTER
- 70
-0
- 62
-30
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-93
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-BRACE
- 70
-0
- 62
-6
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
 94
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-BOLT
- 70
-0
- 62
-1
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-95
 330
 1
 100
@@ -2579,79 +2555,7 @@ Continuous
   0
 LAYER
   5
-96
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-TRUSS-CHORD
- 70
-0
- 62
-5
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-97
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-ASSUMED
- 70
-0
- 62
-2
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-98
-330
-1
-100
-AcDbSymbolTableRecord
-100
-AcDbLayerTableRecord
-  2
-S-TRUSS-DIAG
- 70
-0
- 62
-4
-  6
-Continuous
-370
--3
-390
-13
-347
-21
-  0
-LAYER
-  5
-99
+95
 330
 1
 100
@@ -2675,6 +2579,102 @@ Continuous
   0
 LAYER
   5
+96
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-JOIST
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+97
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-COLUMN
+ 70
+0
+ 62
+1
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+98
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-RAFTER
+ 70
+0
+ 62
+30
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+99
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+S-ASSUMED
+ 70
+0
+ 62
+2
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
 9A
 330
 1
@@ -2683,11 +2683,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-S-MISC
+S-BOLT
  70
 0
  62
-9
+1
   6
 Continuous
 370
@@ -49123,7 +49123,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-02T06:13:01.823502+00:00
+1.4.5 @ 2026-12-08T17:49:14.717892+00:00
   0
 VISUALSTYLE
   5
@@ -55685,7 +55685,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-02T06:13:01.864920+00:00
+1.4.5 @ 2026-12-08T17:49:14.769031+00:00
   0
 ENDSEC
   0

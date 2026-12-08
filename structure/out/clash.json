@@ -65,7 +65,7 @@
   "ntri": 222,
   "status": "hard",
   "note": "",
-  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
  },
  {
   "steel": "FJ2 (FJ1/fj1) H-244x175x7x11",
@@ -167,7 +167,7 @@
   "ntri": 320,
   "status": "hard",
   "note": "",
-  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
  },
  {
   "steel": "AE1 (AN1/ae1) H-150x75x5x7",
@@ -507,7 +507,7 @@
   "ntri": 320,
   "status": "hard",
   "note": "",
-  "fix": "wall finish to wrap the truss member (dry lining both sides)"
+  "fix": "light fitting / cable tray: hang below the steel (MEP coordination)"
  },
  {
   "steel": "DG16 (TB2/dg2) H-125x125x6.5x9",

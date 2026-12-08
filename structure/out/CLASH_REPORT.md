@@ -98,13 +98,13 @@ Steel: 298 member pieces (profile envelope, shrunk 5 mm) + 537 connection plates
 | 1 | TC2-1 (TB2/tc2-2) H-294x200x8x12 | wall: group_426/group_529 [Aluminum_Brushed_5cm_4] | 17.34, 6.35, 7.01 | 6990 | adjust architectural element or member position |
 | 2 | BC2-1 (TB1/bc2-1) H-294x200x8x12 | wall: Component_181/group_392 [material_27] | 6.36, 6.13, 3.21 | 5945 | wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord |
 | 3 | BC2-1 (TB1/bc2-1) H-294x200x8x12 | wall: Component_1460/group_386 [material_27] | 1.64, 6.13, 3.21 | 5845 | adjust architectural element or member position |
-| 4 | FJ7 (FJ1/fj1) H-244x175x7x11 | wall: instance_1925/Component_291 [Whoite_plastic] | 8.32, 2.86, 3.39 | 2344 | wall finish to wrap the truss member (dry lining both sides) |
+| 4 | FJ7 (FJ1/fj1) H-244x175x7x11 | wall: instance_1925/Component_291 [Whoite_plastic] | 8.32, 2.86, 3.39 | 2344 | light fitting / cable tray: hang below the steel (MEP coordination) |
 | 5 | FJ2 (FJ1/fj1) H-244x175x7x11 | wall: group_211/group_230 [material_27] | 3.39, 3.71, 2.59 | 2327 | wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord |
 | 6 | FJ3 (FJ1/fj1) H-244x175x7x11 | wall: group_211/group_230 [material_27] | 3.39, 3.71, 2.59 | 2327 | wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord |
 | 7 | FJ4 (FJ1/fj1) H-244x175x7x11 | wall: group_211/group_230 [material_27] | 4.89, 4.01, 2.59 | 2327 | wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord |
 | 8 | FJ5 (FJ1/fj1) H-244x175x7x11 | wall: group_211/group_230 [material_27] | 5.32, 3.71, 2.59 | 2327 | wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord |
 | 9 | FJ6 (FJ1/fj1) H-244x175x7x11 | wall: group_211/group_230 [material_27] | 5.32, 3.71, 2.59 | 2327 | wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord |
-| 10 | FJ6 (FJ1/fj1) H-244x175x7x11 | wall: instance_1924/Component_291 [Whoite_plastic] | 7.0, 2.86, 3.39 | 2281 | wall finish to wrap the truss member (dry lining both sides) |
+| 10 | FJ6 (FJ1/fj1) H-244x175x7x11 | wall: instance_1924/Component_291 [Whoite_plastic] | 7.0, 2.86, 3.39 | 2281 | light fitting / cable tray: hang below the steel (MEP coordination) |
 | 11 | AE1 (AN1/ae1) H-150x75x5x7 | wall: group_211/group_216 [material_27] | 19.37, 9.88, 3.22 | 2045 | adjust architectural element or member position |
 | 12 | G1-2 (G1-1/g1-1) H-400x200x8x13 | wall: group_426/group_526 [Aluminum_Brushed_5cm_4] | 18.77, 8.04, 5.23 | 1921 | adjust architectural element or member position |
 | 13 | SB3 (SB1/sb1) RHS-100x100x3.2 | wall: group_426/group_526 [Aluminum_Brushed_5cm_4] | 19.12, 8.05, 5.09 | 1896 | adjust architectural element or member position |
@@ -124,7 +124,7 @@ Steel: 298 member pieces (profile envelope, shrunk 5 mm) + 537 connection plates
 | 27 | RF6 (RF2/rf2) RHS-150x100x3.2 | wall: instance_2038/Component_293 [cable] | 10.9, 19.18, 6.75 | 1066 | light fitting / cable tray: hang below the steel (MEP coordination) |
 | 28 | RF8 (RF2/rf2) RHS-150x100x3.2 | wall: instance_2020/Component_293 [Metal1] | 10.9, 10.48, 6.75 | 1065 | light fitting / cable tray: hang below the steel (MEP coordination) |
 | 29 | RF8 (RF2/rf2) RHS-150x100x3.2 | wall: instance_2020/Component_293 [cable] | 10.9, 10.48, 6.75 | 1065 | light fitting / cable tray: hang below the steel (MEP coordination) |
-| 30 | FJ15 (FJ1/fj1) H-244x175x7x11 | wall: instance_1952/Component_291 [Whoite_plastic] | 18.88, 4.9, 3.39 | 954 | wall finish to wrap the truss member (dry lining both sides) |
+| 30 | FJ15 (FJ1/fj1) H-244x175x7x11 | wall: instance_1952/Component_291 [Whoite_plastic] | 18.88, 4.9, 3.39 | 954 | light fitting / cable tray: hang below the steel (MEP coordination) |
 | 31 | DG16 (TB2/dg2) H-125x125x6.5x9 | wall: instance_1752/Component_1584 [Aluminum_Anodized_Clear_4] | 27.97, 5.98, 5.29 | 925 | wall finish to wrap the truss member (dry lining both sides) |
 | 32 | C2-1 (C2-1/c2-1) H-150x150x7x10 | slab: SketchUp/group_649 [material_27] | 17.97, 16.52, 3.19 | 591 | wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord |
 | 33 | C2-1 (C2-1/c2-1) H-150x150x7x10 | ceiling: SketchUp/group_649 [material_27] | 17.97, 16.52, 3.19 | 591 | wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord |
