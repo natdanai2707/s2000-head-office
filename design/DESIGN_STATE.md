@@ -269,3 +269,4 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 
 ### Option C small meeting room trimmed (8 Dec 2026)
 - Meeting room y 15.85..23.60 (4.50 x 7.75 = 34.9 m2, was 38.3), table 14 seats. Strip x 0..4.50 y 15.10..15.85 joins engineering (84.8 m2).
+- (8 Dec, later) Planter in front of the north wing removed (it sat on the parking yard). Dragon trees moved to the garden strip along the front fence: x 20.0 / 23.85 / 27.6, y -7.9, about 7 m, small tree pits, between the garden lights. Yard stays free for parking.
