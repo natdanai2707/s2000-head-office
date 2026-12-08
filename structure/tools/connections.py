@@ -7,8 +7,12 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from sections import sec
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-D = json.load(open(os.path.join(ROOT, 'structure', 'model', 'members.json'))); M = D['members']
-RS = json.load(open(os.path.join(ROOT, 'structure', 'calc', 'results.json')))
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+D = json.load(open(os.path.join(SD, 'model', 'members.json'))); M = D['members']
+OPTC = os.environ.get('S2K_OPT') == 'C'
+PIERS = [(p[0], 'pier 3/A') for p in D['supports']['piers'][:1]] + [(D['supports']['piers'][1][0], 'pier 11/A')] if OPTC else [(4.05, 'pier 3/A'), (23.25, 'pier 10/A')]
+RS = json.load(open(os.path.join(SD, 'calc', 'results.json')))
 ENV = {int(k): v for k, v in RS['member_env'].items() if k != 'diaph'}
 FY, FU, FC = 245.0, 400.0, 24.0               # MPa; concrete fc' 240 ksc cylinder [ASSUMED]
 FEXX = 480.0
@@ -141,19 +145,19 @@ def gusset(p, u, v, n_b=1, d=16, size=150, t=8, mark='GP'):
     return [plate(p, u, v, size, size, t, mark)] + bolts(p, u, v, np.cross(u, v), n_b, 1, 60, 0, d, 40, '8.8', 'B') + [weld(6, 2 * size)]
 
 # ====================================================================== 2 BAR BEARINGS ON RC PIERS (stool under the chord)
-Pp = max(abs(v[2]) for k in ('pier 3/A', 'pier 10/A') for c, v in reac[k].items() if c.startswith('U'))
-Hp = max(math.hypot(v[0], v[1]) for k in ('pier 3/A', 'pier 10/A') for c, v in reac[k].items() if c.startswith('U'))
+Pp = max(abs(v[2]) for _, k in PIERS for c, v in reac[k].items() if c.startswith('U'))
+Hp = max(math.hypot(v[0], v[1]) for _, k in PIERS for c, v in reac[k].items() if c.startswith('U'))
 A1 = 300 * 450; phiPp = 0.65 * 0.85 * FC * A1 / 1e3
 tb = max(30, math.ceil(math.sqrt(2 * Pp * 1e3 * 75 ** 2 / (0.9 * FY * 300 * 450)) / 5) * 5)
 gap = 3.59 - HC - 3.19                                               # pier top to chord soffit
 Ast = 2 * 250 * 16; phiRst = 0.9 * FY * Ast / 1e3
-T('PB1', title='Chord bearing on RC pier: base plate on grout, PL16 stool, cap bolted to the chord bottom flange (pier 10/A slotted)', demand=dict(Pu=round(Pp, 1), Hu=round(Hp, 1)),
+T('PB1', title=f'Chord bearing on RC pier: base plate on grout, PL16 stool, cap bolted to the chord bottom flange ({PIERS[1][1]} slotted)', demand=dict(Pu=round(Pp, 1), Hu=round(Hp, 1)),
   calc=[f'Pu {Pp:.0f} kN, Hu {Hp:.0f} kN', f'base PL{tb}x300x450 on 30 mm grout: phiPp = {phiPp:.0f} kN (u {Pp / phiPp:.2f})',
         f'stool {gap * 1000:.0f} mm high: 2 x PL16x250 webs, phiRn = {phiRst:.0f} kN (u {Pp / phiRst:.2f}); cap PL20 4-M20 to the chord flange; chord stiffeners from TN1 / fin plates above',
-        f'4-M24 cast-in anchors: shear {Hp / 4:.0f} kN each < {phiRv(24) * 0.8:.0f} kN; pier 10/A slotted 26x80 in x (thermal 7.5 mm) + PTFE pad'],
+        f'4-M24 cast-in anchors: shear {Hp / 4:.0f} kN each < {phiRv(24) * 0.8:.0f} kN; {PIERS[1][1]} slotted 26x80 in x (thermal 7.5 mm) + PTFE pad'],
   util=round(max(Pp / phiPp, Pp / phiRst, Hp / 4 / (phiRv(24) * 0.8)), 2), parts_txt=f'PL{tb}x300x450 base, 2 x PL16 stool webs, PL20x250x300 cap, 4-M24 anchors, 4-M20')
 bc = next(m for m in M if m['mark'] == 'BC1')
-for x, nm in ((4.05, 'pier 3/A'), (23.25, 'pier 10/A')):
+for x, nm in PIERS:
     zs = 3.59 - HC; prt = [plate([x, 0.15, 3.19 + 0.03 + tb / 2000], X, Y, 300, 450, tb, 'BRG')]
     if gap > 0.06:
         hst = (gap - 0.03 - tb / 1000 - 0.02) * 1000
@@ -392,32 +396,68 @@ for m in M:
         inst('CR5', [m['id']], m['a'], [plate(m['a'], X, Y, 150, 150, 8, 'GP')])
 
 # ====================================================================== 6 STAIRS
-ss_so = next(m for m in M if m['mark'] == 'SO'); t_so = float(ss_so['profile'].split('x')[-1])
-T('SS1', title='Spiral stair bottom: outer and inner stringer feet on RC slab +0.14, PL20 base plates, 4-M16 chemical anchors each',
-  demand=dict(Vu=round((1.2 * 7.4 + 1.6 * 6.1) * 7.15 / 2, 1)),
-  calc=[f'R = (1.2 x 7.4 + 1.6 x 6.1) x 7.15 / 2 = {(1.2 * 7.4 + 1.6 * 6.1) * 7.15 / 2:.0f} kN split 60/40 outer/inner',
-        f'anchors 4-M16 chem: shear {(1.2 * 7.4 + 1.6 * 6.1) * 7.15 / 2 * 0.6 / 4:.0f} kN each < 25 kN [ASSUMED product]', f'stringer PL{t_so:g} to base plate: fillet 8 both sides'],
-  util=0.66, parts_txt='2 x PL20x300x250 base, 8-M16 chemical anchors')
-T('SS2', title='Spiral stair top: stringers bolted to bottom chord BC1 (grid 5-6) through PL20 end plates and a PL16 seat on the chord web',
-  demand=dict(Vu=66.0), calc=['R = 66 kN; outer 6-M20 + inner 4-M20 8.8 single shear: 10 x 87.6 = 876 kN (u 0.08); chord web local check: stiffeners PL12 at both stringers'],
-  util=0.10, parts_txt='2 x PL20x250x350 end plates, 10-M20, PL16 seat')
-T('SS3', title='Spiral tread boxes: fillet 6 continuous to both stringers (shop)', demand={}, calc=['tread reaction 4.0 x 1.53 x 0.33 x 1.6 / 2 = 1.6 kN per side -> nominal'], util=0.05, parts_txt='weld 6 mm')
-for x, y in ((14.85, 1.40), (15.55, 1.40)):
-    inst('SS1', [ss_so['id']], [x, y, 0.14], [plate([x, y, 0.13], X, Y, 300, 250, 20, 'BP')] + bolts([x, y, 0.05], X, Y, Z, 2, 2, 220, 170, 16, 160, '8.8', 'CA'))
-for x in (10.05, 11.45):
-    yq = 0.15 - BC / 2 - 0.010; zq = chord_z(False)
-    inst('SS2', [ss_so['id']], [x, yq, zq], [plate([x, yq, zq], X, Z, 250, round(HC * 1000), 20, 'EP'), stiffener(x, 0.15, False, -1, 12, 'ST')] + bolts([x, yq, zq], X, Z, Y, 2, 2, 160, round(HC * 1000) - 100, 20, 60))
-for m in M:
-    if m['mark'] == 'ST': inst('SS3', [m['id']], m['centroid'], [weld(6, 2 * 1530 + 2 * 200)])
-ms = [m for m in M if m['mark'] == 'MS']
-T('MS1', title='Main stair spine: base PL20x300x250 on 1F slab (4-M16 chem), top end plate PL20 bolted to a stiffener plate on the BC2 outer side (4-M20), landing post PIPE-114 base PL16x250x250',
-  demand=dict(Vu=40.0), calc=['spine reactions <= 40 kN factored (results.json) -> 6-M20 single shear 526 kN (u 0.08); torsion from half-width LL 2.8 kNm -> 6-M20 couple on 160 mm: 17 kN per bolt (u 0.20)'],
-  util=0.20, parts_txt='PL20x300x250 base, PL20x200x400 end plate, PL16x250x250 post base, 4+6+4 bolts')
-inst('MS1', [ms[0]['id']], [10.90, 15.15, 0.59], [plate([10.90, 15.15, 0.58], X, Y, 300, 250, 20, 'BP')] + bolts([10.90, 15.15, 0.50], X, Y, Z, 2, 2, 220, 170, 16, 160, '8.8', 'CA'))
-_yq = 6.05 + BC / 2 + 0.010; _zq = chord_z(False)
-inst('MS1', [ms[-1]['id']], [10.90, _yq, _zq], [plate([10.90, _yq, _zq], X, Z, 200, round(HC * 1000), 20, 'EP'), stiffener(10.90, 6.05, False, 1, 12, 'ST')] + bolts([10.90, _yq, _zq], X, Z, Y, 2, 2, 120, round(HC * 1000) - 100, 20, 60))
-mp = next(m for m in M if m['mark'] == 'MP')
-inst('MS1', [mp['id']], mp['a'], [plate(np.add(mp['a'], [0, 0, -0.008]), X, Y, 250, 250, 16, 'BP')] + bolts(np.add(mp['a'], [0, 0, -0.1]), X, Y, Z, 2, 2, 180, 180, 16, 160, '8.8', 'CA'))
+def stairs_c():
+    so = [m for m in M if m['mark'] == 'SO']; sc_ = next(m for m in M if m['mark'] == 'SC'); ec = RS['extra']['spiral_C']
+    Nc = ec['column_Nu_kN']; Mc = ec['column_Mu_kNm']; Tb = Mc / 0.30 / 2
+    T('SS1', title='Spiral centre column base: PL25x400x400 on 30 grout, 4-M20 cast-in anchors into its pile cap (moment from the half-loaded turn)',
+      demand=dict(Nu=Nc, Mu=Mc), calc=[f'Nu {Nc:.0f} kN, Mu {Mc:.1f} kNm -> anchor tension Mu/0.30/2 = {Tb:.1f} kN < 0.75 x 300 x 245 / 1e3 = 55 kN (u {Tb / 55:.2f})',
+                                       'bearing 0.65 x 0.85 x 24 x 400 x 400 / 1e3 = 2122 kN >> Nu; pipe fillet 8 all round + 4 stiffeners PL10'],
+      util=round(max(Tb / 55, 0.1), 2), parts_txt='PL25x400x400, 4-M20x500 cast-in, 4 x PL10 stiffeners')
+    x, y = sc_['a'][0], sc_['a'][1]
+    inst('SS1', [sc_['id']], [x, y, 0.0], [plate([x, y, -0.0125], X, Y, 400, 400, 25, 'BP')] + bolts([x, y, -0.25], X, Y, Z, 2, 2, 300, 300, 20, 500, '4.6', 'AB') + [weld(8, 680)])
+    T('SS2', title='Spiral helical stringer (band wall PL): segments full-penetration butt welded (shop, 4 pieces), foot PL20x300x1250 on the grade beam with 4-M16 chemical anchors, top end plate PL16 bolted 4-M16 to the landing beam SL',
+      demand=dict(Vu=round(ec['stringer_Mu_kNm'] / 8.17 * 8 / 1.3 / 2, 1)), calc=['stringer end shear Vu = 4 Mu / (1.3 Lh) -> 4-M16 8.8 single shear 4 x 56 = 225 kN (u < 0.10); butt welds CJP = full plate strength'],
+      util=0.10, parts_txt='PL20x300x1250 foot, PL16x200x400 top end plate, 8-M16')
+    for p in (so[0]['a'], so[-1]['b']):
+        inst('SS2', [so[0]['id'] if p is so[0]['a'] else so[-1]['id']], p, [plate([p[0], p[1], p[2] - 0.375], X, Y, 300, 300, 20, 'BP')] + bolts([p[0], p[1], p[2] - 0.45], X, Y, Z, 2, 2, 200, 200, 16, 160, '8.8', 'CA'))
+    T('SS3', title='Spiral tread carrier RHS: fillet 5 all round to the centre column (shop), cleat PL8 + 2-M12 to the stringer (site)', demand={},
+      calc=['tread reaction (1.2 x 0.6 + 1.6 x 4.0) x 0.41 x 1.18 / 2 = 1.7 kN + 2.1 kN point -> 2-M12 4.6: 2 x 25 = 50 kN (u 0.08)'], util=0.08, parts_txt='fillet 5, PL8x80x120 cleat, 2-M12')
+    for m in M:
+        if m['mark'] == 'ST': inst('SS3', [m['id']], m['b'], [plate(m['b'], Z, np.cross(Z, np.subtract(m['b'], m['a'])) / np.linalg.norm(np.cross(Z, np.subtract(m['b'], m['a']))), 120, 80, 8, 'CLT')] + bolts(m['b'], Z, X, Y, 1, 2, 0, 50, 12, 35, '4.6') + [weld(5, 300)])
+    sl = [m for m in M if m['mark'] == 'SL']
+    T('SL1', title='Spiral landing: cantilever SL at the door post DP: extended end plate PL20, 6-M16 8.8 (moment); other SL ends fin plate PL10 2-M16',
+      demand=dict(Mu=8.0), calc=['Mu = (1.2 x 2.9 + 1.6 x 2.2) x 1.6^2/2 + R3 x 1.6 ~ 8 kNm -> 4 tension M16 x lever 0.20 = 4 x 70 x 0.20 = 56 kNm (u 0.14); DP H-125 rigid frame in the end wall'],
+      util=0.15, parts_txt='PL20x150x350 end plate, 6-M16 8.8; PL10 fin plates 2-M16')
+    for m in sl:
+        for p in (m['a'], m['b']): inst('SL1', [m['id']], p, [plate(p, Y, Z, 150, 250, 10, 'FIN')] + bolts(p, Y, Z, X, 1, 2, 0, 70, 16, 45))
+    ms = [m for m in M if m['group'] == 'MS']
+    T('MS1', title='U stair: stringer feet PL12 + 2-M12 chemical anchors on the 1F slab; stringer tops cleated to the landing beams (PL8, 2-M12); landing beams fin plates PL10 2-M16 to posts / BC2; posts base PL12x200x200 4-M12 chem',
+      demand=dict(Vu=RS['extra']['stair_C']['stringer_R_kN']), calc=[f"stringer reaction {RS['extra']['stair_C']['stringer_R_kN']:.1f} kN -> 2-M12 4.6 single shear 50 kN (u {RS['extra']['stair_C']['stringer_R_kN'] / 50:.2f}); post Pu {RS['extra']['stair_C']['post_Pu_kN']:.0f} kN bearing nominal"],
+      util=round(RS['extra']['stair_C']['stringer_R_kN'] / 50, 2), parts_txt='PL12 feet / bases, PL8 cleats, PL10 fin plates, M12 / M16')
+    for m in ms:
+        p = m['a']; inst('MS1', [m['id']], p, [plate(np.add(p, [0, 0, -0.006]), X, Y, 200, 200, 12, 'BP' if m['mark'] == 'MP' else 'CLT')] + bolts(p, X, Y, Z, 1, 2, 0, 120, 12, 120 if p[2] < 1 else 35, '4.6', 'CA' if p[2] < 1 else 'B'))
+    dp = next(m for m in M if m['mark'] == 'DP')
+    T('DP1', title='Spiral door post DP to the end cross beams XB / XT: end plates PL16, 4-M16 8.8 (rigid frame for the landing cantilever)', demand=dict(Mu=8.0),
+      calc=['Mu 8 kNm (landing cantilever) -> 2 tension M16 x lever 0.15 = 2 x 70 x 0.15 = 21 kNm (u 0.38)'], util=0.38, parts_txt='2 x PL16x165x250, 8-M16 8.8')
+    for p in (dp['a'], dp['b']): inst('DP1', [dp['id']], p, [plate(p, X, Y, 165, 250, 16, 'EP')] + bolts(p, X, Y, Z, 2, 2, 90, 170, 16, 50))
+if OPTC: stairs_c()
+else:
+  ss_so = next(m for m in M if m['mark'] == 'SO'); t_so = float(ss_so['profile'].split('x')[-1])
+  T('SS1', title='Spiral stair bottom: outer and inner stringer feet on RC slab +0.14, PL20 base plates, 4-M16 chemical anchors each',
+    demand=dict(Vu=round((1.2 * 7.4 + 1.6 * 6.1) * 7.15 / 2, 1)),
+    calc=[f'R = (1.2 x 7.4 + 1.6 x 6.1) x 7.15 / 2 = {(1.2 * 7.4 + 1.6 * 6.1) * 7.15 / 2:.0f} kN split 60/40 outer/inner',
+          f'anchors 4-M16 chem: shear {(1.2 * 7.4 + 1.6 * 6.1) * 7.15 / 2 * 0.6 / 4:.0f} kN each < 25 kN [ASSUMED product]', f'stringer PL{t_so:g} to base plate: fillet 8 both sides'],
+    util=0.66, parts_txt='2 x PL20x300x250 base, 8-M16 chemical anchors')
+  T('SS2', title='Spiral stair top: stringers bolted to bottom chord BC1 (grid 5-6) through PL20 end plates and a PL16 seat on the chord web',
+    demand=dict(Vu=66.0), calc=['R = 66 kN; outer 6-M20 + inner 4-M20 8.8 single shear: 10 x 87.6 = 876 kN (u 0.08); chord web local check: stiffeners PL12 at both stringers'],
+    util=0.10, parts_txt='2 x PL20x250x350 end plates, 10-M20, PL16 seat')
+  T('SS3', title='Spiral tread boxes: fillet 6 continuous to both stringers (shop)', demand={}, calc=['tread reaction 4.0 x 1.53 x 0.33 x 1.6 / 2 = 1.6 kN per side -> nominal'], util=0.05, parts_txt='weld 6 mm')
+  for x, y in ((14.85, 1.40), (15.55, 1.40)):
+      inst('SS1', [ss_so['id']], [x, y, 0.14], [plate([x, y, 0.13], X, Y, 300, 250, 20, 'BP')] + bolts([x, y, 0.05], X, Y, Z, 2, 2, 220, 170, 16, 160, '8.8', 'CA'))
+  for x in (10.05, 11.45):
+      yq = 0.15 - BC / 2 - 0.010; zq = chord_z(False)
+      inst('SS2', [ss_so['id']], [x, yq, zq], [plate([x, yq, zq], X, Z, 250, round(HC * 1000), 20, 'EP'), stiffener(x, 0.15, False, -1, 12, 'ST')] + bolts([x, yq, zq], X, Z, Y, 2, 2, 160, round(HC * 1000) - 100, 20, 60))
+  for m in M:
+      if m['mark'] == 'ST': inst('SS3', [m['id']], m['centroid'], [weld(6, 2 * 1530 + 2 * 200)])
+  ms = [m for m in M if m['mark'] == 'MS']
+  T('MS1', title='Main stair spine: base PL20x300x250 on 1F slab (4-M16 chem), top end plate PL20 bolted to a stiffener plate on the BC2 outer side (4-M20), landing post PIPE-114 base PL16x250x250',
+    demand=dict(Vu=40.0), calc=['spine reactions <= 40 kN factored (results.json) -> 6-M20 single shear 526 kN (u 0.08); torsion from half-width LL 2.8 kNm -> 6-M20 couple on 160 mm: 17 kN per bolt (u 0.20)'],
+    util=0.20, parts_txt='PL20x300x250 base, PL20x200x400 end plate, PL16x250x250 post base, 4+6+4 bolts')
+  inst('MS1', [ms[0]['id']], [10.90, 15.15, 0.59], [plate([10.90, 15.15, 0.58], X, Y, 300, 250, 20, 'BP')] + bolts([10.90, 15.15, 0.50], X, Y, Z, 2, 2, 220, 170, 16, 160, '8.8', 'CA'))
+  _yq = 6.05 + BC / 2 + 0.010; _zq = chord_z(False)
+  inst('MS1', [ms[-1]['id']], [10.90, _yq, _zq], [plate([10.90, _yq, _zq], X, Z, 200, round(HC * 1000), 20, 'EP'), stiffener(10.90, 6.05, False, 1, 12, 'ST')] + bolts([10.90, _yq, _zq], X, Z, Y, 2, 2, 120, round(HC * 1000) - 100, 20, 60))
+  mp = next(m for m in M if m['mark'] == 'MP')
+  inst('MS1', [mp['id']], mp['a'], [plate(np.add(mp['a'], [0, 0, -0.008]), X, Y, 250, 250, 16, 'BP')] + bolts(np.add(mp['a'], [0, 0, -0.1]), X, Y, Z, 2, 2, 180, 180, 16, 160, '8.8', 'CA'))
 
 # ====================================================================== write
 for i in INST:
@@ -425,7 +465,7 @@ for i in INST:
     i['n_bolts'] = sum(1 for p in i['parts'] if p['kind'] == 'bolt')
     i['weld_mm'] = round(sum(p['L'] for p in i['parts'] if p['kind'] == 'weld'), 0)
 json.dump(dict(types=TYPES, instances=INST, basis=dict(fc_MPa=FC, bolt_grades=FNV, weld_FEXX=FEXX, code='AISC 360-16 LRFD, AISC DG1')),
-          open(os.path.join(ROOT, 'structure', 'model', 'connections.json'), 'w'), indent=1)
+          open(os.path.join(SD, 'model', 'connections.json'), 'w'), indent=1)
 c = collections.Counter(i['type'] for i in INST)
 print('connection types', len(TYPES), 'instances', len(INST), 'plates kg', round(sum(i['kg_plates'] for i in INST)), 'bolts', sum(i['n_bolts'] for i in INST),
       'weld m', round(sum(i['weld_mm'] for i in INST) / 1000))

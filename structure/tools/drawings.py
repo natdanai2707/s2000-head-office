@@ -10,18 +10,22 @@ from scipy.spatial import ConvexHull
 sys.path.insert(0, os.path.dirname(__file__))
 from sections import sec
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-D = json.load(open(os.path.join(ROOT, 'structure', 'model', 'members.json'))); MALL = D['members']
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+OPTC = os.environ.get('S2K_OPT') == 'C'
+D = json.load(open(os.path.join(SD, 'model', 'members.json'))); MALL = D['members']
 M = [m for m in MALL if not m.get('nonstructural') and m['role'] != 'deck']
-C = json.load(open(os.path.join(ROOT, 'structure', 'model', 'connections.json')))
-A = json.load(open(os.path.join(ROOT, 'structure', 'model', 'assemblies.json')))
-RS = json.load(open(os.path.join(ROOT, 'structure', 'calc', 'results.json')))
-BOM = json.load(open(os.path.join(ROOT, 'structure', 'out', 'bom_summary.json')))
+C = json.load(open(os.path.join(SD, 'model', 'connections.json')))
+A = json.load(open(os.path.join(SD, 'model', 'assemblies.json')))
+RS = json.load(open(os.path.join(SD, 'calc', 'results.json')))
+BOM = json.load(open(os.path.join(SD, 'out', 'bom_summary.json')))
 GX, GY = D['grids']['x'], D['grids']['y']
-OUT = os.path.join(ROOT, 'structure', 'drawings'); os.makedirs(OUT, exist_ok=True)
+PIERX = [p[0] for p in D.get('supports', {}).get('piers', [])] or [4.05, 23.25]
+OUT = os.path.join(SD, 'drawings'); os.makedirs(OUT, exist_ok=True)
 MM = 1 / 25.4; W, H = 420, 297
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 6, 'figure.max_open_warning': 0})
-DATE = '01/12/2026'; SHEETS = []
-COL = dict(BAR='#1f3f75', CR='#9a3412', CP='#166534', SS='#5b21b6', MS='#86198f', CONN='#b45309')
+DATE = '08/12/2026' if os.environ.get('S2K_OPT') == 'C' else '01/12/2026'; SHEETS = []
+COL = dict(BAR='#1f3f75', CR='#9a3412', CP='#166534', SS='#5b21b6', SP='#5b21b6', MS='#86198f', CONN='#b45309')
 
 # ------------------------------------------------------------------ sheet + viewport helpers
 def sheet(no, title, scale_txt):
@@ -32,7 +36,7 @@ def sheet(no, title, scale_txt):
     bg.add_patch(Rectangle((W - 190, 10), 180, 28, fill=False, lw=0.6))
     for x in (W - 190 + 60, W - 52): bg.plot([x, x], [10, 38], 'k-', lw=0.4)
     bg.plot([W - 190, W - 10], [24, 24], 'k-', lw=0.4)
-    bg.text(W - 188, 34, 'S-2000 HEAD OFFICE, HAT YAI', fontsize=7, weight='bold'); bg.text(W - 188, 29, 'Studio US PRELIM 3 · Phase 3 steel BIM LOD 400', fontsize=5)
+    bg.text(W - 188, 34, 'S-2000 HEAD OFFICE, HAT YAI', fontsize=7, weight='bold'); bg.text(W - 188, 29, ('Option C (latest) · steel BIM LOD 400' if OPTC else 'Studio US PRELIM 3 · Phase 3 steel BIM LOD 400'), fontsize=5)
     import textwrap
     bg.text(W - 188, 19.5, '\n'.join(textwrap.wrap(title, 36)), fontsize=6.0 if len(title) > 36 else 7.0, weight='bold', va='center'); bg.text(W - 188, 13, f'scale {scale_txt} on A3 · units mm, levels m', fontsize=5)
     bg.text(W - 128, 34, 'S-2000 Steel Fabricated Co.', fontsize=5.5); bg.text(W - 128, 30, 'steel contractor / shop drawings', fontsize=4.5)
@@ -88,9 +92,13 @@ def box_pts(c, ax3, h):
     return np.array([c + ax3[0] * sx * h[0] + ax3[1] * sy * h[1] + ax3[2] * sz * h[2] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)])
 def piece_box(m, p):
     a, b = np.array(p['a']), np.array(p['b']); L = np.linalg.norm(b - a); d = (b - a) / max(L, 1e-9)
-    if m['profile'].startswith(('PL', 'DECK')): s = dict(H=100, B=100)
+    if m['profile'].startswith('PL') and m.get('wdir'): s = sec(m['profile'])   # H = thickness along wdir, B = plate depth
+    elif m['profile'].startswith(('PL', 'DECK')): s = dict(H=100, B=100)
     else: s = sec(m['profile'])
-    w = wdir(m, d); return (a + b) / 2, np.array([d, w, np.cross(d, w)]), np.array([L / 2, s['H'] / 2000, s['B'] / 2000])
+    if m.get('wdir'):
+        w = np.array(m['wdir'], float); w = w - d * (w @ d); w = w / max(np.linalg.norm(w), 1e-9)
+    else: w = wdir(m, d)
+    return (a + b) / 2, np.array([d, w, np.cross(d, w)]), np.array([L / 2, s['H'] / 2000, s['B'] / 2000])
 PROJ = {'xz': (0, 2), 'xy': (0, 1), 'yz': (1, 2), 'zy': (1, 2)}
 def draw_box(ax, pts, view, fc='white', ec='k', lw=0.4, z=2, ls='-'):
     i, j = PROJ[view]; P = pts[:, [i, j]]
@@ -98,7 +106,7 @@ def draw_box(ax, pts, view, fc='white', ec='k', lw=0.4, z=2, ls='-'):
     except Exception: return
     ax.add_patch(Polygon(poly, closed=True, fc=fc, ec=ec, lw=lw, zorder=z, ls=ls))
 import pickle
-SR = pickle.load(open(os.path.join(ROOT, 'structure', 'work', 'steel_raw.pkl'), 'rb'))
+SR = pickle.load(open(os.path.join(SD, 'work', 'steel_raw.pkl'), 'rb'))
 from matplotlib.collections import PolyCollection
 def draw_members(ax, view, sel, color=True, label=None, lw=0.35, fill=True, cl=False):
     for m in M:
@@ -148,6 +156,13 @@ y = note(bg, 20, 258, [
     '   Members longer than 12 m stock get shop CJP butt splices (marked in the parts list). Bearing on pier 10/A slotted for +-20 C.',
     '7. RC piers, footings, pedestals and the wing structure are by others; base plate and bearing reactions on S-103.',
     '8. All dimensions in mm unless noted, levels in m. Do not scale; check against the DAE and site before fabrication.'], fs=5.6, title='GENERAL NOTES')
+if OPTC:
+    y = note(bg, 20, y - 4, [
+        'OPTION C (8 Dec 2026): bar truss regridded to 13 posts / 12 bays of 2.567 m (P12 grid 1..13, x -1.75..29.05); lambda diagonals in the double bays;',
+        '   RC blade piers 300x2110 at grids 3 and 11 (x 3.383 / 23.917): front cantilevers 5.13 m, span 20.53 m. Back plane open over the hall (x 9.9..17.4), C1 columns at 9.85 / 17.45.',
+        '   U main stair (C-150 stringers, H-150 landing beams, RHS posts) and spiral stair (PIPE-216.3 centre column, PL helical stringer band, RHS tread carriers).',
+        '   Carports trimmed: L frames from y 7.55 (new frame), R purlins from y 5.90. Office 2F live load 3.0 kPa, meeting room 4.0 kPa [ASSUMED].',
+        '   Item 7 is superseded: RC piers, pile caps, pedestals and ground beams are designed in this package (structure/c, sheets RC-01..03).'], fs=5.6, title='OPTION C CHANGES')
 SHEETNOTE = (bg, 20, y - 6)
 
 # ======================================================================= S-101 GA PLAN
@@ -159,7 +174,8 @@ for g, v in GX.items(): gridline(ax, v, 'x', -3.3, 33.6, g)
 for g, v in GY.items(): gridline(ax, v, 'y', -7.3, 34.5, g)
 xs = list(GX.values()); [dim(ax, (a, -2.6), (b, -2.6), 0) for a, b in zip(xs[:-1], xs[1:])]
 ys = list(GY.values()); [dim(ax, (-6.4, a), (-6.4, b), 0) for a, b in zip(ys[:-1], ys[1:])]
-for t, xy in (('BAR TRUSS', (2.5, 4.6)), ('COMMON ROOF', (10.5, 27)), ('CARPORT L', (-6.0, 12.5)), ('CARPORT R', (28.0, 12.5)), ('SPIRAL', (13.6, -2.2)), ('MAIN STAIR', (10.95, 13))):
+for t, xy in ((('BAR TRUSS', (2.5, 4.6)), ('COMMON ROOF', (10.5, 27)), ('CARPORT L', (-6.0, 15.5)), ('CARPORT R', (28.0, 15.5)), ('SPIRAL', (-6.4, 7.2)), ('U STAIR', (12.0, 9.6))) if OPTC else
+              (('BAR TRUSS', (2.5, 4.6)), ('COMMON ROOF', (10.5, 27)), ('CARPORT L', (-6.0, 12.5)), ('CARPORT R', (28.0, 12.5)), ('SPIRAL', (13.6, -2.2)), ('MAIN STAIR', (10.95, 13)))):
     ax.text(*xy, t, fontsize=5, weight='bold')
 note(bg, 300, 280, ['Colours: blue bar truss, brown common roof, green carports, purple stairs.', 'Dashed = [ASSUMED] member (not in the DAE).', 'Thin = joists, purlins, roof bracing.',
                     'Column marks: C1/C2/C3 H-300/H-200, RC PIPE-165, KC RHS-200.', 'North (+x) = Hat Yai; road east (bottom).'], title='LEGEND')
@@ -197,11 +213,12 @@ rows = []
 for k, v in RS['reactions'].items():
     U = [c for c in v if c.startswith('U')]; S_ = [c for c in v if c.startswith('S1')]
     rows.append([k, f"{max(v[c][2] for c in U):.0f}", f"{min(v[c][2] for c in U):.0f}", f"{max(math.hypot(v[c][0], v[c][1]) for c in U):.0f}", f"{max(v[c][2] for c in S_):.0f}"])
-rows += [['EC end col.', '~45', '-', '4', '22'], ['KC carport col.', '~40', '-', '2', '28'], ['spiral feet', '66', '-', '5', '45'], ['main stair', '40', '-', '3', '28']]
+rows += ([['EC end col.', '~45', '-', '4', '22'], ['KC carport col.', '~40', '-', '2', '28'], ['spiral column SC', f"{RS['extra']['spiral_C']['column_Nu_kN']:.0f}", '-', '3', '16'], ['U stair post MP', f"{RS['extra']['stair_C']['post_Pu_kN']:.0f}", '-', '2', '21']] if OPTC else
+         [['EC end col.', '~45', '-', '4', '22'], ['KC carport col.', '~40', '-', '2', '28'], ['spiral feet', '66', '-', '5', '45'], ['main stair', '40', '-', '3', '28']])
 y = table(bg, 300, 250, ['Support', 'Fz max ULS', 'Fz min ULS', 'H max ULS', 'Fz SLS'], rows, [26, 16, 16, 14, 14], fs=4.6)
 bg.text(300, y - 4, 'kN, +z = compression on the support. Fixed bases: RC 10 kNm, KC 6 kNm (ULS).', fontsize=4.5)
 note(bg, 300, y - 12, [f"BP1 {C['types']['BP1']['parts_txt']}", f"PB1 {C['types']['PB1']['parts_txt']}", f"BP2 {C['types']['BP2']['parts_txt']}", f"BP3 {C['types']['BP3']['parts_txt']}",
-                       'Anchors set with template; grout 30 mm non-shrink (min 40 MPa).', 'Pier 10/A: slotted holes 26x80 in x, PTFE slide pad.'], fs=4.6, title='BASES')
+                       'Anchors set with template; grout 30 mm non-shrink (min 40 MPa).', ('Pier 11/A: slotted holes 26x80 in x, PTFE slide pad. Foundations: RC-01..03.' if OPTC else 'Pier 10/A: slotted holes 26x80 in x, PTFE slide pad.')], fs=4.6, title='BASES')
 
 # ======================================================================= S-201 ELEVATIONS A, B
 fig, bg = sheet('S-201', 'BAR ELEVATIONS GRID A (FRONT) AND GRID B (BACK)', '1:100')
@@ -215,13 +232,13 @@ for (sel, ttl, y0) in ((lambda m: m['group'] in ('BAR',) and m['a'][1] < 0.5 and
     xs = list(GX.values()); [dim(ax, (a, 0.6), (b, 0.6), 0, fs=4.3) for a, b in zip(xs[:-1], xs[1:])]
     dim(ax, (30.0, 3.39), (30.0, 6.99), 0, '3600 c/l chords', fs=4.3)
     if 'GRID A' in ttl:
-        for x in (4.05, 23.25): ax.add_patch(Rectangle((x - 0.15, 0), 0.3, 3.19, fc='#d4d4d4', ec='k', lw=0.3)); ax.text(x + 0.2, 1.5, 'RC pier\n(by others)', fontsize=4)
-        ax.text(13.6, 1.4, 'field splice x 10.30 (SP1) in slot bay 5-6', fontsize=4.3, ha='center')
+        for x in PIERX: ax.add_patch(Rectangle((x - 0.15, 0), 0.3, 3.19, fc='#d4d4d4', ec='k', lw=0.3)); ax.text(x + 0.2, 1.5, 'RC pier\n(RC-03)' if OPTC else 'RC pier\n(by others)', fontsize=4)
+        ax.text(13.6, 1.4, 'field splice x 10.30 (SP1) in bay 5-6' if OPTC else 'field splice x 10.30 (SP1) in slot bay 5-6', fontsize=4.3, ha='center')
 note(bg, 300, 50, ['Truss panels shop-welded: TF1, TF2, TB1, TB2 (see S-301..S-304).', 'Ring beams (chords + end cross beams, top and bottom) one section; tops +3.59 / +7.19.', 'H stubs under shallow chords at cross beam lines (EP1/EP2).'], title='NOTES')
 
 # ======================================================================= S-202 END ELEVATIONS + SECTIONS
 fig, bg = sheet('S-202', 'BAR END FRAMES, CROSS SECTION, ANNEX', '1:75')
-for k, (xg, ttl) in enumerate(((-1.75, 'END FRAME GRID 1  1:75'), (29.05, 'END FRAME GRID 12  1:75'), (23.25, 'SECTION GRID 10 (with annex)  1:75'))):
+for k, (xg, ttl) in enumerate(((-1.75, 'END FRAME GRID 1  1:75'), (29.05, 'END FRAME GRID 13  1:75'), (18.783, 'SECTION GRID 9 (with annex)  1:75')) if OPTC else ((-1.75, 'END FRAME GRID 1  1:75'), (29.05, 'END FRAME GRID 12  1:75'), (23.25, 'SECTION GRID 10 (with annex)  1:75'))):
     ax = vp(fig, 20 + k * 128, 110, 75, (-0.6, 8.8), (2.8, 7.9), ttl)
     draw_members(ax, 'yz', lambda m, xg=xg: m['group'] == 'BAR' and abs((m['a'][0] + m['b'][0]) / 2 - xg) < 0.2 and m['role'] != 'joist' or (m['group'] == 'BAR' and m['role'] == 'chord'),
                  label=lambda m, p: m['mark'] if m['role'] in ('cross beam', 'post', 'bracket') else None)
@@ -231,7 +248,7 @@ for k, (xg, ttl) in enumerate(((-1.75, 'END FRAME GRID 1  1:75'), (29.05, 'END F
         if i['type'] in ('RE1', 'FP1', 'FP2', 'FP4', 'FP3', 'TN1', 'EV1', 'AD1', 'CC1') and abs(i['at'][0] - xg) < 0.3: draw_parts(ax, 'yz', i['parts'])
 note(bg, 25, 260, ['End frames 1 and 12: cross beams XB/XT H-390x300 moment-connected (EP1/EP2) = portal frame for transverse stability.',
                    'Interior cross beams XB H-400x200, XT H-350x175 with flush end plates on face plates welded across the chord flange tips.',
-                   'Annex brackets AB at grids 8, 9, 10, 11 (bottom and roof), tip posts AP RHS-100x100x3.2 in the annex wall, edge beams AE.'], title='NOTES', fs=5.3)
+                   ('Annex brackets AB at x 17.45, 18.78, 20.18 (bottom and roof), tip posts AP in the annex wall, edge beams AE. South end: X brace in y 0.15..4.65 + door post DP H-125 at y 4.65 (spiral door).' if OPTC else 'Annex brackets AB at grids 8, 9, 10, 11 (bottom and roof), tip posts AP RHS-100x100x3.2 in the annex wall, edge beams AE.')], title='NOTES', fs=5.3)
 
 # ======================================================================= S-203 COMMON ROOF
 fig, bg = sheet('S-203', 'COMMON ROOF: SIDE ELEVATION, FRAMING PLAN, GABLE SECTION', '1:150 / 1:50')
@@ -256,20 +273,21 @@ table(bg, 300, 120, ['Mark', 'Section', 'u', 'defl ratio'], rows, [14, 32, 10, 1
 fig, bg = sheet('S-204', 'CARPORTS L AND R: PLAN, ELEVATION, SECTION', '1:150 / 1:50')
 ax = vp(fig, 22, 60, 150, (-7.0, 0.2), (-0.5, 24.0), 'CARPORT L PLAN  1:150 (R mirrored about x 13.65)')
 draw_members(ax, 'xy', lambda m: m['group'] == 'CP' and m['a'][0] < 10, label=lambda m, p: m['mark'] if m['role'] in ('column', 'beam') else None)
-ys = [0.2, 6.0, 11.8, 17.6, 23.4]; [dim(ax, (-6.8, a), (-6.8, b), 0, fs=4.3) for a, b in zip(ys[:-1], ys[1:])]
+ys = sorted({round(m['a'][1], 2) for m in M if m['mark'] == 'KC' and m['a'][0] < 10}) if OPTC else [0.2, 6.0, 11.8, 17.6, 23.4]; [dim(ax, (-6.8, a), (-6.8, b), 0, fs=4.3) for a, b in zip(ys[:-1], ys[1:])]
 ax2 = vp(fig, 100, 200, 150, (-0.6, 24.0), (-0.3, 3.4), 'ELEVATION ON THE COLUMN LINE x -2.00  1:150')
 draw_members(ax2, 'yz', lambda m: m['group'] == 'CP' and m['a'][0] < 10 and (m['role'] == 'column' or (m['role'] == 'purlin' and abs(m['a'][0] + 2.05) < 0.6)), label=lambda m, p: m['mark'])
-ax3 = vp(fig, 100, 60, 50, (-7.0, 0.3), (-0.3, 3.4), 'SECTION y 6.00  1:50')
-draw_members(ax3, 'xz', lambda m: m['group'] == 'CP' and m['a'][0] < 10 and (abs(m['a'][1] - 6.0) < 0.12 and abs(m['b'][1] - 6.0) < 0.12 or m['role'] in ('purlin', 'gutter')), label=lambda m, p: m['mark'] if m['role'] != 'purlin' else None)
+YS_ = 11.8 if OPTC else 6.0
+ax3 = vp(fig, 100, 60, 50, (-7.0, 0.3), (-0.3, 3.4), f'SECTION y {YS_:.2f}  1:50')
+draw_members(ax3, 'xz', lambda m: m['group'] == 'CP' and m['a'][0] < 10 and (abs(m['a'][1] - YS_) < 0.12 and abs(m['b'][1] - YS_) < 0.12 or m['role'] in ('purlin', 'gutter')), label=lambda m, p: m['mark'] if m['role'] != 'purlin' else None)
 for i in C['instances']:
-    if i['type'] in ('BP2', 'KP1', 'KP2', 'KP3') and abs(i['at'][1] - 6.0) < 0.15 and i['at'][0] < 10: draw_parts(ax3, 'xz', i['parts'])
+    if i['type'] in ('BP2', 'KP1', 'KP2', 'KP3') and abs(i['at'][1] - YS_) < 0.15 and i['at'][0] < 10: draw_parts(ax3, 'xz', i['parts'])
 dim(ax3, (-6.48, 0.15), (-2.00, 0.15), 0, fs=4.5); dim(ax3, (-2.00, 0.15), (-0.44, 0.15), 0, fs=4.5)
 ax3.plot([-6.0, -1.6], [1.45, 1.45], color='#999', lw=0.4, ls=':'); ax3.text(-5.9, 1.5, 'car door top (open) ~ +1.45', fontsize=4, color='#666')
 _cp = {mk: next(m['profile'] for m in M if m['mark'] == mk) for mk in ('KC', 'KF', 'KK', 'KP')}
 note(bg, 100, 270, [f"Redesign (Surf 1 Dec 2026): outer column line removed; columns KC {_cp['KC']} moved 0.60 m toward the aisle (x -2.00), fixed base BP2.",
                     f"Cantilever frame KF {_cp['KF']} at every column, 4.48 m to the aisle; knee brace KK {_cp['KK']} from +1.95 at the column",
                     "(ahead of the door hinge, above the bonnet) to the beam 1.60 m out (> +2.4 where doors open).", f"Purlins KP {_cp['KP']} along y, 4 continuous spans of 5.80; KG box gutter PL2 on the building side.",
-                    'R carport mirrored (column line x 29.30). Paint: white PU top coat.'], fs=4.6, title='NOTES')
+                    ('Option C: L frames at y 7.55 (new, copy of 11.80), 11.80, 17.60, 23.40; purlins from y 7.25. R frames at y 6.00..23.40, purlins from y 5.90 (column line x 29.30). Paint: white PU.' if OPTC else 'R carport mirrored (column line x 29.30). Paint: white PU top coat.')], fs=4.6, title='NOTES')
 
 # ======================================================================= S-301..304 TRUSS ASSEMBLIES
 asmp = collections.defaultdict(list)
@@ -405,50 +423,89 @@ def conn_detail(fig, bg, x, y, tp, wmm=125, hmm=78):
                                            fontsize=3.8, color='#92400e', arrowprops=dict(arrowstyle='-', lw=0.2, color='#92400e'), annotation_clip=False)
         ax.set_xlim(c[i] - R, c[i] + R); ax.set_ylim(c[j] - R, c[j] + R)
         bg.text(x + 2 + k * (wmm / 2), y + 2 + 2 * R * 1000 / sc + 1, f"{'ELEVATION' if k == 0 else 'PLAN / SIDE'} ({vw}) 1:{sc}", fontsize=4.2)
-types_order = [t for t in ['BP1', 'PB1', 'CC1', 'TN1', 'SP1', 'FP1', 'FP2', 'RE1', 'FP4', 'FP3', 'EV1', 'AD1', 'RB1', 'BP2', 'BP3', 'KP1', 'KP2', 'KP3', 'CR1', 'CR2', 'CR3', 'CR4', 'CR5', 'CR6', 'CR7', 'CR8', 'CR9', 'CR10', 'CR11', 'CR12', 'HG1', 'HG2', 'HG3', 'DH1', 'DH2', 'DH3', 'SS1', 'SS2', 'MS1'] if t in C['types']]
+types_order = [t for t in ['BP1', 'PB1', 'CC1', 'TN1', 'SP1', 'FP1', 'FP2', 'RE1', 'FP4', 'FP3', 'EV1', 'AD1', 'RB1', 'BP2', 'BP3', 'KP1', 'KP2', 'KP3', 'CR1', 'CR2', 'CR3', 'CR4', 'CR5', 'CR6', 'CR7', 'CR8', 'CR9', 'CR10', 'CR11', 'CR12', 'HG1', 'HG2', 'HG3', 'DH1', 'DH2', 'DH3', 'SS1', 'SS2', 'SS3', 'SL1', 'DP1', 'MS1'] if t in C['types']]
 for s_i in range(0, len(types_order), 6):
     fig, bg = sheet(f'S-6{s_i // 6 + 1:02d}', 'CONNECTION DETAILS', 'as noted')
     for k, tp in enumerate(types_order[s_i:s_i + 6]):
         conn_detail(fig, bg, 16 + (k % 3) * 131, 166 - (k // 3) * 122, tp, wmm=125, hmm=112)
 
-# ======================================================================= S-701 SPIRAL STAIR
-fig, bg = sheet('S-701', 'SPIRAL STAIR: PLAN, ELEVATION, TREAD UNIT, PARTS', '1:50')
-from matplotlib.collections import PolyCollection
-for k, (vw, (i, j), lim, ttl) in enumerate((('xy', (0, 1), ((9.4, 16.0), (-3.2, 1.9)), 'PLAN  1:50'), ('xz', (0, 2), ((9.4, 16.0), (-0.1, 5.0)), 'ELEVATION (front, looking west)  1:50'))):
-    ax = vp(fig, 20 + k * 145, 140 if k == 0 else 120, 50, lim[0], lim[1], ttl)
-    for m in M:
-        if m['group'] != 'SS': continue
-        V = SR.get(m['mesh'])
-        if V is None: continue
-        ax.add_collection(PolyCollection(V[..., [i, j]], fc={'ST': '#c7d2fe', 'SO': '#6366f1', 'SI': '#818cf8', 'SR': '#312e81', 'SL': '#a5b4fc'}[m['mark']], ec='none', alpha=0.55))
-    if k == 0:
-        ax.plot(12.82, -0.40, 'k+', ms=4); ax.text(12.9, -0.3, 'c (12.82, -0.40)', fontsize=4.5)
-        for r in (0.90, 2.86): ax.add_patch(Circle((12.82, -0.40), r, fill=False, lw=0.2, ls=':'))
-    else:
-        for z, t in ((0.14, 'ground +0.14'), (3.69, '2F +3.69')): ax.plot([9.4, 16], [z, z], 'k-', lw=0.2); ax.text(9.45, z + 0.05, t, fontsize=4.3)
+# ======================================================================= S-701 / S-702 STAIRS (option C)
+if OPTC:
+    from matplotlib.collections import PolyCollection
+    fig, bg = sheet('S-701', 'SPIRAL STAIR: PLAN, ELEVATION, PARTS', '1:50')
+    sp = [m for m in M if m['group'] == 'SP']
+    for k, (vw, lim, ttl) in enumerate((('xy', ((-6.6, -0.6), (2.6, 8.4)), 'PLAN  1:50'), ('yz', ((2.4, 9.0), (-0.2, 5.1)), 'ELEVATION (looking north, drawn in +y)  1:50'))):
+        ax = vp(fig, 20 + k * 150, 100 if k == 0 else 75, 50, lim[0], lim[1], ttl)
+        draw_members(ax, vw, lambda m: m['group'] == 'SP' or m['mark'] in ('DP',) or (m['mark'] in ('XB', 'XT') and min(m['a'][0], m['b'][0]) < -1.5), label=lambda m, p: m['pos'] if m['mark'] in ('SC', 'SL', 'DP') else None)
+        for ii in C['instances']:
+            if ii['type'] in ('SS1', 'SL1', 'DP1'): draw_parts(ax, vw, ii['parts'])
+        if k == 0:
+            ax.plot(-3.45, 5.75, 'k+', ms=5); ax.text(-3.35, 5.85, 'centre (-3.45, 5.75)', fontsize=4.5)
+        else:
+            for z, t in ((0.0, 'ground +0.00'), (3.69, '2F +3.69'), (4.79, 'column top +4.79')): ax.plot([2.4, 9.0], [z, z], 'k-', lw=0.2); ax.text(2.45, z + 0.05, t, fontsize=4.3)
+    cnt = collections.OrderedDict()
+    for m in sp: cnt.setdefault(m['mark'], []).append(m)
+    nm = dict(SC='centre column', SO='helical stringer band (segment)', ST='tread carrier', SL='landing beam')
+    rows = [[mk, nm.get(mk, mk), ms[0]['profile'], len(ms), f"{sum(m['kg'] for m in ms):.0f}", f"{max(m.get('util') or 0 for m in ms):.2f}"] for mk, ms in cnt.items()]
+    table(bg, 20, 38, ['Mark', 'Part', 'Section', 'Qty', 'kg', 'u'], rows, [12, 50, 30, 10, 14, 10], fs=4.8)
+    note(bg, 200, 80, ['Centre column SC PIPE-216.3x6 (architect 200 dia) on base SS1, top at +4.79 tied to the landing beams.',
+                       'Outer helical stringer band PL 1250 high in 20 rolled segments, CJP at segment joints, ground flush (SS2).',
+                       'Tread carriers ST RHS-100x50 welded to the column (shop) and bolted to the band cleats (SS3). Treads by architect.',
+                       f"Landing beams SL: column to XB at y 5.70, cantilever from door post DP (SL1). fn = {RS['extra']['spiral_fn_Hz']} Hz > 5 Hz."], fs=4.8, title='NOTES')
+    fig, bg = sheet('S-702', 'U MAIN STAIR: PLAN, SECTION, PARTS', '1:50')
+    ax = vp(fig, 20, 170, 50, (9.6, 16.6), (5.8, 9.4), 'PLAN  1:50')
+    draw_members(ax, 'xy', lambda m: m['group'] == 'MS', label=lambda m, p: m['pos'])
+    ax = vp(fig, 200, 150, 50, (9.6, 16.6), (0.2, 4.2), 'SECTION (looking west, drawn in +x)  1:50')
+    draw_members(ax, 'xz', lambda m: m['group'] == 'MS', label=lambda m, p: m['pos'] if m['mark'] in ('MP', 'ML') else None)
     for ii in C['instances']:
-        if ii['type'] in ('SS1', 'SS2'): draw_parts(ax, vw, ii['parts'])
-rows = []
-for mk, nm in (('SO', 'outer helical stringer / guard'), ('SI', 'inner helical stringer / guard'), ('ST', 'tread box (folded)'), ('SR', 'tread support block'), ('SL', 'landing / start plates')):
-    ms = [m for m in M if m['mark'] == mk]
-    rows.append([mk, nm, ms[0]['profile'], len(ms), f"{sum(m['kg'] for m in ms):.0f}", f"{max(m.get('util') or 0 for m in ms):.2f}"])
-table(bg, 20, 60, ['Mark', 'Part', 'Plate', 'Qty', 'kg', 'u'], rows, [12, 50, 26, 10, 14, 10], fs=4.8)
-note(bg, 175, 60, ['Folded-plate stair, 18 tread units, shapes from the DAE (U plan, radius 0.90-2.86, not circular).', 'Helical side plates rolled and welded in 3 segments; segment joints CJP, ground flush.',
-                   'Treads: PL8 folded boxes 200 deep, fillet 6 continuous both sides (SS3). Anti-slip finish by architect.',
-                   f'Supports: bottom SS1 on RC slab +0.14, top SS2 bolted to BC1 at grid 5-6. fn = {RS["extra"]["spiral_fn_Hz"]} Hz.'], fs=4.8, title='NOTES')
+        if ii['type'] == 'MS1': draw_parts(ax, 'xz', ii['parts'])
+    for z, t in ((0.59, '1F +0.59'), (2.04, 'landing +2.04'), (3.69, '2F +3.69')): ax.plot([9.6, 16.6], [z, z], 'k-', lw=0.15); ax.text(9.65, z + 0.04, t, fontsize=4.3)
+    rows = [[m['pos'], m['role'], m['profile'], f"{m['L']:.2f}", f"{m['kg']:.0f}", f"{(m.get('util') or 0):.2f}"] for m in M if m['group'] == 'MS']
+    table(bg, 20, 100, ['Mark', 'Role', 'Section', 'L (m)', 'kg', 'u'], rows, [14, 26, 30, 12, 12, 10], fs=4.6)
+    note(bg, 200, 100, ['Two flights of C-150x50x20x3.2 stringers each side, landing +2.04 framed by H-150x75 landing beams ML.',
+                        'Landing posts MP RHS-100x100x3.2 on 1F slab pads FP (RC-03) or on pile cap F3.',
+                        f"Stringer feet MS1 PL12 + 2-M12 chemical anchors; top to the 2F edge beam. Post Pu {RS['extra']['stair_C']['post_Pu_kN']} kN.",
+                        'Treads / risers: architect\'s chequer plate on L-50 cleats to the stringer webs.'], fs=4.8, title='NOTES')
+else:
+    # ======================================================================= S-701 SPIRAL STAIR
+    fig, bg = sheet('S-701', 'SPIRAL STAIR: PLAN, ELEVATION, TREAD UNIT, PARTS', '1:50')
+    from matplotlib.collections import PolyCollection
+    for k, (vw, (i, j), lim, ttl) in enumerate((('xy', (0, 1), ((9.4, 16.0), (-3.2, 1.9)), 'PLAN  1:50'), ('xz', (0, 2), ((9.4, 16.0), (-0.1, 5.0)), 'ELEVATION (front, looking west)  1:50'))):
+        ax = vp(fig, 20 + k * 145, 140 if k == 0 else 120, 50, lim[0], lim[1], ttl)
+        for m in M:
+            if m['group'] != 'SS': continue
+            V = SR.get(m['mesh'])
+            if V is None: continue
+            ax.add_collection(PolyCollection(V[..., [i, j]], fc={'ST': '#c7d2fe', 'SO': '#6366f1', 'SI': '#818cf8', 'SR': '#312e81', 'SL': '#a5b4fc'}[m['mark']], ec='none', alpha=0.55))
+        if k == 0:
+            ax.plot(12.82, -0.40, 'k+', ms=4); ax.text(12.9, -0.3, 'c (12.82, -0.40)', fontsize=4.5)
+            for r in (0.90, 2.86): ax.add_patch(Circle((12.82, -0.40), r, fill=False, lw=0.2, ls=':'))
+        else:
+            for z, t in ((0.14, 'ground +0.14'), (3.69, '2F +3.69')): ax.plot([9.4, 16], [z, z], 'k-', lw=0.2); ax.text(9.45, z + 0.05, t, fontsize=4.3)
+        for ii in C['instances']:
+            if ii['type'] in ('SS1', 'SS2'): draw_parts(ax, vw, ii['parts'])
+    rows = []
+    for mk, nm in (('SO', 'outer helical stringer / guard'), ('SI', 'inner helical stringer / guard'), ('ST', 'tread box (folded)'), ('SR', 'tread support block'), ('SL', 'landing / start plates')):
+        ms = [m for m in M if m['mark'] == mk]
+        rows.append([mk, nm, ms[0]['profile'], len(ms), f"{sum(m['kg'] for m in ms):.0f}", f"{max(m.get('util') or 0 for m in ms):.2f}"])
+    table(bg, 20, 60, ['Mark', 'Part', 'Plate', 'Qty', 'kg', 'u'], rows, [12, 50, 26, 10, 14, 10], fs=4.8)
+    note(bg, 175, 60, ['Folded-plate stair, 18 tread units, shapes from the DAE (U plan, radius 0.90-2.86, not circular).', 'Helical side plates rolled and welded in 3 segments; segment joints CJP, ground flush.',
+                       'Treads: PL8 folded boxes 200 deep, fillet 6 continuous both sides (SS3). Anti-slip finish by architect.',
+                       f'Supports: bottom SS1 on RC slab +0.14, top SS2 bolted to BC1 at grid 5-6. fn = {RS["extra"]["spiral_fn_Hz"]} Hz.'], fs=4.8, title='NOTES')
 
-# ======================================================================= S-702 MAIN STAIR
-fig, bg = sheet('S-702', 'MAIN STAIR: SECTION, SPINE, LANDING POST', '1:50')
-ax = vp(fig, 20, 120, 50, (5.6, 15.8), (0.2, 4.4), 'SECTION ON SPINE x 10.90  1:50')
-draw_members(ax, 'yz', lambda m: m['group'] == 'MS' or m['mark'] == 'BC2' and False, label=lambda m, p: m['pos'])
-for ii in C['instances']:
-    if ii['type'] == 'MS1': draw_parts(ax, 'yz', ii['parts'])
-for z, t in ((0.59, '1F +0.59'), (2.24, 'landing +2.24'), (3.69, '2F +3.69')): ax.plot([5.6, 15.8], [z, z], 'k-', lw=0.15); ax.text(5.65, z + 0.04, t, fontsize=4.3)
-dim(ax, (6.20, 0.45), (10.22, 0.45), 0, fs=4.5); dim(ax, (10.22, 0.45), (15.15, 0.45), 0, fs=4.5)
-rows = [[m['pos'], m['role'], m['profile'], f"{m['L']:.2f}", f"{m['kg']:.0f}", f"{(m.get('util') or 0):.2f}", 'ASSUMED' if m['assumed'] else 'DAE'] for m in M if m['group'] == 'MS']
-table(bg, 20, 100, ['Mark', 'Role', 'Section', 'L (m)', 'kg', 'u', 'Source'], rows, [14, 24, 28, 12, 12, 10, 16], fs=4.8)
-note(bg, 175, 100, ['Central spine RHS-300x100x9, 2 spans on the landing post MP PIPE-114.3x4.5 [ASSUMED].', 'Treads 1840 wide perforated chequer PL on welded cantilever brackets PL12 to the spine.',
-                    f'Torsion from half-width live load checked (H3). fn = {RS["extra"]["main_stair_fn_Hz"]} Hz > 5 Hz.', 'Top: end plate MS1 bolted to BC2 web; bottom: base plate on 1F slab.'], fs=4.8, title='NOTES')
+    # ======================================================================= S-702 MAIN STAIR
+    fig, bg = sheet('S-702', 'MAIN STAIR: SECTION, SPINE, LANDING POST', '1:50')
+    ax = vp(fig, 20, 120, 50, (5.6, 15.8), (0.2, 4.4), 'SECTION ON SPINE x 10.90  1:50')
+    draw_members(ax, 'yz', lambda m: m['group'] == 'MS' or m['mark'] == 'BC2' and False, label=lambda m, p: m['pos'])
+    for ii in C['instances']:
+        if ii['type'] == 'MS1': draw_parts(ax, 'yz', ii['parts'])
+    for z, t in ((0.59, '1F +0.59'), (2.24, 'landing +2.24'), (3.69, '2F +3.69')): ax.plot([5.6, 15.8], [z, z], 'k-', lw=0.15); ax.text(5.65, z + 0.04, t, fontsize=4.3)
+    dim(ax, (6.20, 0.45), (10.22, 0.45), 0, fs=4.5); dim(ax, (10.22, 0.45), (15.15, 0.45), 0, fs=4.5)
+    rows = [[m['pos'], m['role'], m['profile'], f"{m['L']:.2f}", f"{m['kg']:.0f}", f"{(m.get('util') or 0):.2f}", 'ASSUMED' if m['assumed'] else 'DAE'] for m in M if m['group'] == 'MS']
+    table(bg, 20, 100, ['Mark', 'Role', 'Section', 'L (m)', 'kg', 'u', 'Source'], rows, [14, 24, 28, 12, 12, 10, 16], fs=4.8)
+    note(bg, 175, 100, ['Central spine RHS-300x100x9, 2 spans on the landing post MP PIPE-114.3x4.5 [ASSUMED].', 'Treads 1840 wide perforated chequer PL on welded cantilever brackets PL12 to the spine.',
+                        f'Torsion from half-width live load checked (H3). fn = {RS["extra"]["main_stair_fn_Hz"]} Hz > 5 Hz.', 'Top: end plate MS1 bolted to BC2 web; bottom: base plate on 1F slab.'], fs=4.8, title='NOTES')
+
 
 # ======================================================================= S-801 MATERIAL LIST
 fig, bg = sheet('S-801', 'MATERIAL LIST: SECTIONS, PLATES, BOLTS, PAINT', 'NTS')

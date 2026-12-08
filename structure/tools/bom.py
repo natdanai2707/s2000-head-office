@@ -6,10 +6,12 @@ from sections import sec
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-D = json.load(open(os.path.join(ROOT, 'structure', 'model', 'members.json'))); M = [m for m in D['members'] if not m.get('nonstructural') and m['role'] != 'deck']
-C = json.load(open(os.path.join(ROOT, 'structure', 'model', 'connections.json')))
-A = json.load(open(os.path.join(ROOT, 'structure', 'model', 'assemblies.json')))
-GN = dict(BAR='Bar 2F truss', CR='Common roof', CP='Carports', SS='Spiral stair', MS='Main stair')
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+D = json.load(open(os.path.join(SD, 'model', 'members.json'))); M = [m for m in D['members'] if not m.get('nonstructural') and m['role'] != 'deck']
+C = json.load(open(os.path.join(SD, 'model', 'connections.json')))
+A = json.load(open(os.path.join(SD, 'model', 'assemblies.json')))
+GN = dict(BAR='Bar 2F truss', CR='Common roof', CP='Carports', SS='Spiral stair', MS='Main stair', SP='Spiral stair')
 STOCK = 12.0; WASTE = 0.05
 def perim(p):
     if p.startswith('PL'): B, t = map(float, p[3:].split('x')); return 2 * (B + t) / 1000
@@ -111,10 +113,10 @@ ws.append(['TOTAL steel', round(sum(grp.values()), 1), round(sum(pl_by_group.val
 ws.append([]); ws.append(['Bolts and anchors (kg)', tot_bolt]); ws.append(['Paint area (m2)', round(area, 1)]); ws.append(['Weld length (m)', round(sum(wl.values()) / 1000, 1)])
 ws.append(['BBS (rebar)', 'none: RC (piers, footings, wing structure) by others, outside the steel scope'])
 for col, w in zip('ABCD', (34, 16, 22, 14)): ws.column_dimensions[col].width = w
-os.makedirs(os.path.join(ROOT, 'structure', 'out'), exist_ok=True)
-wb.save(os.path.join(ROOT, 'structure', 'out', 'S2000_HQ_steel_BOM.xlsx'))
+os.makedirs(os.path.join(SD, 'out'), exist_ok=True)
+wb.save(os.path.join(SD, 'out', 'S2000_HQ_steel_BOM.xlsx'))
 summ = dict(total_kg=tot, members_kg=round(sum(grp.values()), 1), plates_kg=round(sum(pl_by_group.values()), 1), bolts_kg=tot_bolt, paint_m2=round(area, 1),
             weld_m=round(sum(wl.values()) / 1000, 1), by_group={g: round(grp[g] + pl_by_group[g], 1) for g in GN.values()},
             by_section=[dict(section=k[0], L=round(v['L'], 1), kg=round(v['kg'], 1)) for k, v in bysec.items()], n_bolts=sum(bl.values()))
-json.dump(summ, open(os.path.join(ROOT, 'structure', 'out', 'bom_summary.json'), 'w'), indent=1)
+json.dump(summ, open(os.path.join(SD, 'out', 'bom_summary.json'), 'w'), indent=1)
 print(json.dumps({k: v for k, v in summ.items() if k != 'by_section'}, indent=1))

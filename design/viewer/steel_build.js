@@ -40,6 +40,15 @@ export function buildSteel(d, base, pmat) {
     const mtx = new THREE.Matrix4().makeBasis(T(u.x, u.y, u.z), T(v.x, v.y, v.z), T(n.x, n.y, n.z)); mtx.setPosition(T(...p.c));
     me.applyMatrix4(mtx); me.userData.plate = Object.assign({ title: (d.conn[p.t] || {}).title, util: (d.conn[p.t] || {}).util }, p); out.push({ mesh: me, kind: 'plate', data: p });
   }
+  if (d.rc && d.rc.length) {                                   // option C: RC foundations / piers / piles (structure/c/model/rc.json)
+    const cm = new THREE.MeshStandardMaterial({ color: 0xb8b4ae, roughness: 0.9, transparent: true, opacity: 0.85 });
+    for (const p of d.rc) {
+      const g = p.cyl ? new THREE.CylinderGeometry(p.s[0] / 2000, p.s[0] / 2000, p.s[2] / 1000, 12).rotateX(Math.PI / 2) : new THREE.BoxGeometry(p.s[0] / 1000, p.s[1] / 1000, p.s[2] / 1000);
+      const me = new THREE.Mesh(g, cm), u = new THREE.Vector3(...p.u), v = new THREE.Vector3(...p.v), n = u.clone().cross(v);
+      const mtx = new THREE.Matrix4().makeBasis(T(u.x, u.y, u.z), T(v.x, v.y, v.z), T(n.x, n.y, n.z)); mtx.setPosition(T(...p.c));
+      me.applyMatrix4(mtx); me.userData.plate = { title: p.title, util: p.util, t: p.t, k: p.k }; out.push({ mesh: me, kind: 'plate', data: p });
+    }
+  }
   return out;
 }
 /** PV panels as boxes; returns a Group. */

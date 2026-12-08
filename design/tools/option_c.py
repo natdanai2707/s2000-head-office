@@ -472,7 +472,9 @@ if __name__ == '__main__':
     for f in ('geo.glb',):
         p = os.path.join(C, f)
         if os.path.exists(p): os.remove(p)                       # not served for C
-    print('steel members', steel(os.path.join(M, 'steel.json'), os.path.join(C, 'steel.json')))
+    if os.path.exists(os.path.join(ROOT, 'structure', 'c', 'model', 'members.json')):
+        print('steel: model_c/steel.json comes from the C structure BIM (S2K_OPT=C structure/tools/web_export.py), not overwritten')
+    else: print('steel members', steel(os.path.join(M, 'steel.json'), os.path.join(C, 'steel.json')))
     print('furniture kept/new', furniture(os.path.join(M, 'furniture.json'), os.path.join(C, 'furniture.json')))
     old_frames(os.path.join(M, 'objects.json'), os.path.join(M, 'old_frames.json'), os.path.join(C, 'objects.json'), os.path.join(C, 'old_frames.json'))
     for f in ('pv.json', 'labels.json', 'fengshui.json'): shutil.copy(os.path.join(M, f), os.path.join(C, f))

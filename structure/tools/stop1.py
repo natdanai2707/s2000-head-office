@@ -6,11 +6,13 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.collections import PolyCollection
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-OUT = os.path.join(ROOT, 'structure', 'stop1'); os.makedirs(OUT, exist_ok=True)
-D = json.load(open(os.path.join(ROOT, 'structure', 'model', 'members.json')))
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+OUT = os.path.join(SD, 'stop1'); os.makedirs(OUT, exist_ok=True)
+D = json.load(open(os.path.join(SD, 'model', 'members.json')))
 M = D['members']; GX = D['grids']['x']; GY = D['grids']['y']
-A = pickle.load(open(os.path.join(ROOT, 'structure', 'work', 'arch_raw.pkl'), 'rb'))
-S = pickle.load(open(os.path.join(ROOT, 'structure', 'work', 'steel_raw.pkl'), 'rb'))
+A = pickle.load(open(os.path.join(SD, 'work', 'arch_raw.pkl'), 'rb'))
+S = pickle.load(open(os.path.join(SD, 'work', 'steel_raw.pkl'), 'rb'))
 COL = dict(BAR='#1f5fa8', CR='#c2410c', CP='#15803d', SS='#7c3aed', MS='#a21caf')
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 8})
 
@@ -265,7 +267,7 @@ fig.savefig(os.path.join(OUT, 'S1-06_member_table.png'), dpi=110, bbox_inches='t
 json.dump(tab, open(os.path.join(OUT, 'member_table.json'), 'w'), indent=0)
 
 # ---------------------------------------------------------------- 7 ASSUMPTIONS TABLE
-AS = [l.rstrip('\n').split(' | ') for l in open(os.path.join(ROOT, 'structure', 'ASSUMPTIONS.md'), encoding='utf-8') if l.startswith('| S') or l.startswith('| L') or l.startswith('| G') or l.startswith('| D') or l.startswith('| F') or l.startswith('| C')]
+AS = [l.rstrip('\n').split(' | ') for l in open(os.path.join(SD, 'ASSUMPTIONS.md'), encoding='utf-8') if l.startswith('| S') or l.startswith('| L') or l.startswith('| G') or l.startswith('| D') or l.startswith('| F') or l.startswith('| C')]
 AS = [[c.strip(' |') for c in r] for r in AS if not r[0].startswith('| ID')]
 import textwrap
 WR = [6, 30, 78, 62]

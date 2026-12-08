@@ -1,7 +1,11 @@
 """Regenerate structure/README.md and structure/index.html from the current outputs (last step of run_all.sh)."""
 import os, json
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-J = lambda *p: json.load(open(os.path.join(ROOT, 'structure', *p)))
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+J = lambda *p: json.load(open(os.path.join(SD, *p)))
+if os.environ.get('S2K_OPT') == 'C':                  # option C has its own page (steel + RC foundations)
+    import runpy; runpy.run_path(os.path.join(SD, 'tools', 'docs_c.py'), run_name='__main__'); raise SystemExit
 B = J('out', 'bom_summary.json'); RS = J('calc', 'results.json')
 M = [m for m in J('model', 'members.json')['members'] if m.get('util') is not None]
 top, _seen = [], set()
@@ -9,8 +13,8 @@ for m in sorted(M, key=lambda m: -m['util']):
     if m.get('dgroup') not in _seen: _seen.add(m.get('dgroup')); top.append(m)
 top = top[:5]
 umax = top[0]['util']
-cl = open(os.path.join(ROOT, 'structure', 'out', 'CLASH_REPORT.md')).read().split('\n')[4].strip('*')
-sheets = sorted(f[:-4] for f in os.listdir(os.path.join(ROOT, 'structure', 'drawings')) if f.endswith('.png'))
+cl = open(os.path.join(SD, 'out', 'CLASH_REPORT.md')).read().split('\n')[4].strip('*')
+sheets = sorted(f[:-4] for f in os.listdir(os.path.join(SD, 'drawings')) if f.endswith('.png'))
 grp = '\n'.join(f'| {k} | {v / 1000:.2f} |' for k, v in B['by_group'].items())
 toprows = '\n'.join(f"| {i + 1} | {m['pos']} | {m['profile']} | {m['grid']} | {m['util']:.2f} | {m['gov']} | {m['combo']} |" for i, m in enumerate(top))
 sizes = '\n'.join(f"| {g} | {v['start']} | {v['profile']} | {v['u']:.2f} | {v['d']:.2f} |" for g, v in sorted(RS['groups'].items()))
@@ -83,7 +87,7 @@ extract_steel -> layout -> analysis (3D frame + AISC 360 checks + sizing: greedy
 - Spiral side plates PL6: check rolling distortion with the shop before cutting.
 - Confirm wind zone / TF and seismic zone for Songkhla; foundations by others; licensed engineer review and signature.
 """
-open(os.path.join(ROOT, 'structure', 'README.md'), 'w').write(readme)
+open(os.path.join(SD, 'README.md'), 'w').write(readme)
 rows = ''.join(f"<tr><td>{m['pos']}</td><td>{m['profile']}</td><td>{m['grid']}</td><td>{m['util']:.2f}</td><td>{m['gov']} · {m['combo']}</td></tr>" for m in top)
 sh = ''.join(f'<a href="drawings/{s}.png"><img loading="lazy" src="drawings/{s}.png" alt="{s}">{s}</a>' for s in sheets)
 html = f"""<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -122,5 +126,5 @@ table{{border-collapse:collapse;width:100%;font-size:14px}} td,th{{border-bottom
 <h2>Sheets</h2>
 <div class="grid sheets">{sh}</div>
 </main></body></html>"""
-open(os.path.join(ROOT, 'structure', 'index.html'), 'w').write(html)
+open(os.path.join(SD, 'index.html'), 'w').write(html)
 print('docs ok', B['total_kg'], umax)

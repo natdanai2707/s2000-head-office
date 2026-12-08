@@ -4,8 +4,10 @@ Writes structure/out/pv/shade_map.png and pv/shade.json. Panel layout + structur
 import os, json, math
 import numpy as np, trimesh
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-OUT = os.path.join(ROOT, 'structure', 'out', 'pv'); os.makedirs(OUT, exist_ok=True)
-g = json.load(open(os.path.join(ROOT, 'model', 'geo.json'))); bin_ = open(os.path.join(ROOT, 'model', 'geo.bin'), 'rb').read()
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+OUT = os.path.join(SD, 'out', 'pv'); os.makedirs(OUT, exist_ok=True)
+g = json.load(open(os.path.join(MD, 'geo.json'))); bin_ = open(os.path.join(MD, 'geo.bin'), 'rb').read()
 TR = []
 for ch in g['chunks']:
     if ch['ty'] == 'glass': continue                     # skylight / windows do not block (conservative for the panels)

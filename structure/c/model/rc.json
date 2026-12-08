@@ -1,0 +1,9240 @@
+{
+ "basis": {
+  "code": "ACI 318-19 strength design (EIT 1008 practice), loads from analysis results (service S*, factored U*)",
+  "fc_MPa": 23.5,
+  "fc_ksc": 240,
+  "fy_main": 392.0,
+  "fy_ties": 235.0,
+  "bars": "SD40 (DB12-DB25, TIS 24), SR24 (RB6/RB9, TIS 20)",
+  "cover": {
+   "cap": 0.075,
+   "pier": 0.05,
+   "ped": 0.05,
+   "gb": 0.05
+  },
+  "pile": {
+   "type": "precast prestressed I-0.26x0.26 (driven)",
+   "size": 0.26,
+   "L": 16.0,
+   "Pa": 245.0,
+   "Pt": 50.0,
+   "spacing": 0.8,
+   "edge": 0.3
+  },
+  "cap_top": -0.3,
+  "pad_qa_kPa": 50.0,
+  "lean": "lean concrete 50 mm (fc 150 ksc) under caps, pads and ground beams"
+ },
+ "caps": [
+  {
+   "mark": "F1",
+   "sup": "P3/A",
+   "kind": "pier",
+   "x": 3.383,
+   "y": 1.055,
+   "top": -0.3,
+   "ped": [
+    0.3,
+    2.11
+   ],
+   "hp": 3.49,
+   "layout": "3x2",
+   "n": 6,
+   "Lx": 2.2,
+   "Ly": 2.41,
+   "h": 0.8,
+   "d": 0.705,
+   "q_service_max": 195.7,
+   "q_service_min": 25.8,
+   "util_pile": 0.8,
+   "gamma": 1.34,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 340.7,
+     "As_req": 1381,
+     "As_min": 3470,
+     "As_prov": 3619,
+     "u_flex": 0.38,
+     "Vu": 524.1,
+     "phiVc": 1050.1,
+     "u_shear": 0.5
+    },
+    {
+     "axis": "y",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 3168,
+     "As_prov": 3217,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 958.6,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 682.5,
+     "phiVc": 4275.8,
+     "u_shear": 0.16,
+     "b0": 7.64
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 262.1,
+     "phiVc": 1323.8,
+     "u_shear": 0.2
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 18-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 18,
+     "s": 0.133,
+     "shape": "21",
+     "A": 0.65,
+     "B": 2.05,
+     "C": 0.65,
+     "L": 3.35
+    },
+    {
+     "mark": "Tx",
+     "pos": "top 16-DB12 (along x)",
+     "dir": "x",
+     "d": 12,
+     "n": 16,
+     "s": 0.151,
+     "shape": "00",
+     "A": 2.05,
+     "L": 2.05
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 16-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 16,
+     "s": 0.137,
+     "shape": "21",
+     "A": 0.65,
+     "B": 2.26,
+     "C": 0.65,
+     "L": 3.56
+    },
+    {
+     "mark": "Ty",
+     "pos": "top 15-DB12 (along y)",
+     "dir": "y",
+     "d": 12,
+     "n": 15,
+     "s": 0.146,
+     "shape": "00",
+     "A": 2.26,
+     "L": 2.26
+    }
+   ],
+   "loads": {
+    "P": 509.7,
+    "Pw": 481.1,
+    "Pu": 682.5,
+    "Hu": 44.8,
+    "Hx": 16.0,
+    "Hy": 44.8
+   },
+   "piles": [
+    "F1-1",
+    "F1-2",
+    "F1-3",
+    "F1-4",
+    "F1-5",
+    "F1-6"
+   ],
+   "type": "PC1"
+  },
+  {
+   "mark": "F2",
+   "sup": "P11/A",
+   "kind": "pier",
+   "x": 23.917,
+   "y": 1.055,
+   "top": -0.3,
+   "ped": [
+    0.3,
+    2.11
+   ],
+   "hp": 3.49,
+   "layout": "3x2",
+   "n": 6,
+   "Lx": 2.2,
+   "Ly": 2.41,
+   "h": 0.8,
+   "d": 0.705,
+   "q_service_max": 197.7,
+   "q_service_min": 25.8,
+   "util_pile": 0.81,
+   "gamma": 1.35,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 347.1,
+     "As_req": 1407,
+     "As_min": 3470,
+     "As_prov": 3619,
+     "u_flex": 0.39,
+     "Vu": 534.0,
+     "phiVc": 1050.1,
+     "u_shear": 0.51
+    },
+    {
+     "axis": "y",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 3168,
+     "As_prov": 3217,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 958.6,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 696.4,
+     "phiVc": 4275.8,
+     "u_shear": 0.16,
+     "b0": 7.64
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 267.0,
+     "phiVc": 1323.8,
+     "u_shear": 0.2
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 18-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 18,
+     "s": 0.133,
+     "shape": "21",
+     "A": 0.65,
+     "B": 2.05,
+     "C": 0.65,
+     "L": 3.35
+    },
+    {
+     "mark": "Tx",
+     "pos": "top 16-DB12 (along x)",
+     "dir": "x",
+     "d": 12,
+     "n": 16,
+     "s": 0.151,
+     "shape": "00",
+     "A": 2.05,
+     "L": 2.05
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 16-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 16,
+     "s": 0.137,
+     "shape": "21",
+     "A": 0.65,
+     "B": 2.26,
+     "C": 0.65,
+     "L": 3.56
+    },
+    {
+     "mark": "Ty",
+     "pos": "top 15-DB12 (along y)",
+     "dir": "y",
+     "d": 12,
+     "n": 15,
+     "s": 0.146,
+     "shape": "00",
+     "A": 2.26,
+     "L": 2.26
+    }
+   ],
+   "loads": {
+    "P": 515.7,
+    "Pw": 488.3,
+    "Pu": 696.4,
+    "Hu": 44.8,
+    "Hx": 0.0,
+    "Hy": 44.8
+   },
+   "piles": [
+    "F2-1",
+    "F2-2",
+    "F2-3",
+    "F2-4",
+    "F2-5",
+    "F2-6"
+   ],
+   "type": "PC1"
+  },
+  {
+   "mark": "F3",
+   "sup": "C1 9.85/B",
+   "kind": "col",
+   "x": 9.85,
+   "y": 6.05,
+   "top": -0.3,
+   "ped": [
+    0.45,
+    0.45
+   ],
+   "hp": 0.86,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 1.1,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 126.1,
+   "q_service_min": 120.3,
+   "util_pile": 0.51,
+   "gamma": 1.35,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 29.7,
+     "As_req": 209,
+     "As_min": 990,
+     "As_prov": 1206,
+     "u_flex": 0.17,
+     "Vu": 0,
+     "phiVc": 275.4,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 309.0,
+     "phiVc": 1661.8,
+     "u_shear": 0.19,
+     "b0": 3.42
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 169.7,
+     "phiVc": 614.7,
+     "u_shear": 0.28
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.95,
+     "C": 0.35,
+     "L": 1.65
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 6-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 6,
+     "s": 0.19,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 229.6,
+    "Pw": 217.8,
+    "Pu": 309.0,
+    "Hu": 0.0,
+    "Hx": 0.0,
+    "Hy": 0.0
+   },
+   "piles": [
+    "F3-1",
+    "F3-2"
+   ],
+   "extra_posts": [
+    "MP 10.13/6.38"
+   ],
+   "type": "PC3"
+  },
+  {
+   "mark": "F4",
+   "sup": "C1 17.45/B",
+   "kind": "col",
+   "x": 17.45,
+   "y": 6.05,
+   "top": -0.3,
+   "ped": [
+    0.45,
+    0.45
+   ],
+   "hp": 0.86,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.75,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 139.1,
+   "q_service_min": 132.7,
+   "util_pile": 0.57,
+   "gamma": 1.37,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 33.3,
+     "As_req": 235,
+     "As_min": 675,
+     "As_prov": 804,
+     "u_flex": 0.29,
+     "Vu": 0,
+     "phiVc": 187.7,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 357.8,
+     "phiVc": 1661.8,
+     "u_shear": 0.22,
+     "b0": 3.42
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 190.4,
+     "phiVc": 614.7,
+     "u_shear": 0.31
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.6,
+     "C": 0.35,
+     "L": 1.3
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.2,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 261.4,
+    "Pw": 248.6,
+    "Pu": 357.8,
+    "Hu": 0.0,
+    "Hx": 0.0,
+    "Hy": 0.0
+   },
+   "piles": [
+    "F4-1",
+    "F4-2"
+   ],
+   "type": "PC5"
+  },
+  {
+   "mark": "F5",
+   "sup": "C4 2/B",
+   "kind": "col",
+   "x": 0.817,
+   "y": 6.05,
+   "top": -0.3,
+   "ped": [
+    0.45,
+    0.45
+   ],
+   "hp": 0.86,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.75,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 76.9,
+   "q_service_min": 76.0,
+   "util_pile": 0.31,
+   "gamma": 1.33,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 17.9,
+     "As_req": 126,
+     "As_min": 675,
+     "As_prov": 804,
+     "u_flex": 0.16,
+     "Vu": 0,
+     "phiVc": 187.7,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 182.2,
+     "phiVc": 1661.8,
+     "u_shear": 0.11,
+     "b0": 3.42
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 102.2,
+     "phiVc": 614.7,
+     "u_shear": 0.17
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.6,
+     "C": 0.35,
+     "L": 1.3
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.2,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 137.1,
+    "Pw": 135.2,
+    "Pu": 182.2,
+    "Hu": 0.0,
+    "Hx": 0.0,
+    "Hy": 0.0
+   },
+   "piles": [
+    "F5-1",
+    "F5-2"
+   ],
+   "type": "PC5"
+  },
+  {
+   "mark": "F6",
+   "sup": "C4 3/B",
+   "kind": "col",
+   "x": 3.383,
+   "y": 6.05,
+   "top": -0.3,
+   "ped": [
+    0.45,
+    0.45
+   ],
+   "hp": 0.86,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.75,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 55.7,
+   "q_service_min": 53.4,
+   "util_pile": 0.23,
+   "gamma": 1.33,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 13.0,
+     "As_req": 91,
+     "As_min": 675,
+     "As_prov": 804,
+     "u_flex": 0.11,
+     "Vu": 0,
+     "phiVc": 187.7,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 125.9,
+     "phiVc": 1661.8,
+     "u_shear": 0.08,
+     "b0": 3.42
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 74.1,
+     "phiVc": 614.7,
+     "u_shear": 0.12
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.6,
+     "C": 0.35,
+     "L": 1.3
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.2,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 94.7,
+    "Pw": 90.0,
+    "Pu": 125.9,
+    "Hu": 0.0,
+    "Hx": 0.0,
+    "Hy": 0.0
+   },
+   "piles": [
+    "F6-1",
+    "F6-2"
+   ],
+   "type": "PC5"
+  },
+  {
+   "mark": "F7",
+   "sup": "C4 4/B",
+   "kind": "col",
+   "x": 5.95,
+   "y": 6.05,
+   "top": -0.3,
+   "ped": [
+    0.45,
+    0.45
+   ],
+   "hp": 0.86,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.75,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 41.0,
+   "q_service_min": 39.7,
+   "util_pile": 0.17,
+   "gamma": 1.33,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 9.5,
+     "As_req": 67,
+     "As_min": 675,
+     "As_prov": 804,
+     "u_flex": 0.08,
+     "Vu": 0,
+     "phiVc": 187.7,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 86.8,
+     "phiVc": 1661.8,
+     "u_shear": 0.05,
+     "b0": 3.42
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 54.6,
+     "phiVc": 614.7,
+     "u_shear": 0.09
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.6,
+     "C": 0.35,
+     "L": 1.3
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.2,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 65.3,
+    "Pw": 62.7,
+    "Pu": 86.8,
+    "Hu": 0.0,
+    "Hx": 0.0,
+    "Hy": 0.0
+   },
+   "piles": [
+    "F7-1",
+    "F7-2"
+   ],
+   "type": "PC5"
+  },
+  {
+   "mark": "F8",
+   "sup": "C4 10/B",
+   "kind": "col",
+   "x": 21.35,
+   "y": 6.05,
+   "top": -0.3,
+   "ped": [
+    0.45,
+    0.45
+   ],
+   "hp": 0.86,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.75,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 57.2,
+   "q_service_min": 54.8,
+   "util_pile": 0.23,
+   "gamma": 1.38,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 13.8,
+     "As_req": 97,
+     "As_min": 675,
+     "As_prov": 804,
+     "u_flex": 0.12,
+     "Vu": 0,
+     "phiVc": 187.7,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 134.4,
+     "phiVc": 1661.8,
+     "u_shear": 0.08,
+     "b0": 3.42
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 78.8,
+     "phiVc": 614.7,
+     "u_shear": 0.13
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.6,
+     "C": 0.35,
+     "L": 1.3
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.2,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 97.6,
+    "Pw": 92.7,
+    "Pu": 134.4,
+    "Hu": 0.0,
+    "Hx": 0.0,
+    "Hy": 0.0
+   },
+   "piles": [
+    "F8-1",
+    "F8-2"
+   ],
+   "type": "PC5"
+  },
+  {
+   "mark": "F9",
+   "sup": "C4 11/B",
+   "kind": "col",
+   "x": 23.917,
+   "y": 6.05,
+   "top": -0.3,
+   "ped": [
+    0.45,
+    0.45
+   ],
+   "hp": 0.86,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.75,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 55.8,
+   "q_service_min": 52.8,
+   "util_pile": 0.23,
+   "gamma": 1.35,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 13.1,
+     "As_req": 92,
+     "As_min": 675,
+     "As_prov": 804,
+     "u_flex": 0.11,
+     "Vu": 0,
+     "phiVc": 187.7,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 127.7,
+     "phiVc": 1661.8,
+     "u_shear": 0.08,
+     "b0": 3.42
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 75.1,
+     "phiVc": 614.7,
+     "u_shear": 0.12
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.6,
+     "C": 0.35,
+     "L": 1.3
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.2,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 94.9,
+    "Pw": 88.8,
+    "Pu": 127.7,
+    "Hu": 0.0,
+    "Hx": 0.0,
+    "Hy": 0.0
+   },
+   "piles": [
+    "F9-1",
+    "F9-2"
+   ],
+   "type": "PC5"
+  },
+  {
+   "mark": "F10",
+   "sup": "C4 12/B",
+   "kind": "col",
+   "x": 26.483,
+   "y": 6.05,
+   "top": -0.3,
+   "ped": [
+    0.45,
+    0.45
+   ],
+   "hp": 0.86,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.75,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 87.9,
+   "q_service_min": 87.9,
+   "util_pile": 0.36,
+   "gamma": 1.35,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 20.8,
+     "As_req": 147,
+     "As_min": 675,
+     "As_prov": 804,
+     "u_flex": 0.18,
+     "Vu": 0,
+     "phiVc": 187.7,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 215.4,
+     "phiVc": 1661.8,
+     "u_shear": 0.13,
+     "b0": 3.42
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 119.1,
+     "phiVc": 614.7,
+     "u_shear": 0.19
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.6,
+     "C": 0.35,
+     "L": 1.3
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.2,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 159.1,
+    "Pw": 171.3,
+    "Pu": 215.4,
+    "Hu": 0.0,
+    "Hx": 0.0,
+    "Hy": 0.0
+   },
+   "piles": [
+    "F10-1",
+    "F10-2"
+   ],
+   "type": "PC5"
+  },
+  {
+   "mark": "F11",
+   "sup": "KC -2.00/11.80",
+   "kind": "kc",
+   "x": -2.0,
+   "y": 11.8,
+   "top": -0.3,
+   "ped": [
+    0.6,
+    0.6
+   ],
+   "hp": 0.27,
+   "layout": "2x1",
+   "n": 2,
+   "Lx": 1.4,
+   "Ly": 0.9,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 67.7,
+   "q_service_min": -24.9,
+   "util_pile": 0.28,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 9.8,
+     "As_req": 69,
+     "As_min": 810,
+     "As_prov": 1005,
+     "u_flex": 0.07,
+     "Vu": 0,
+     "phiVc": 225.3,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 39.1,
+     "phiVc": 1953.4,
+     "u_shear": 0.02,
+     "b0": 4.02
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 98.2,
+     "phiVc": 614.7,
+     "u_shear": 0.16
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 5-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 5,
+     "s": 0.187,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 8-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.75,
+     "C": 0.35,
+     "L": 1.45
+    }
+   ],
+   "loads": {
+    "P": 27.0,
+    "Pw": 27.0,
+    "Pu": 39.1,
+    "Hu": 2.3,
+    "Hx": 1.6,
+    "Hy": 0.0,
+    "Mu": 52.8,
+    "Ms": 36.4
+   },
+   "piles": [
+    "F11-1",
+    "F11-2"
+   ],
+   "type": "PC4"
+  },
+  {
+   "mark": "F12",
+   "sup": "KC -2.00/17.60",
+   "kind": "kc",
+   "x": -2.0,
+   "y": 17.6,
+   "top": -0.3,
+   "ped": [
+    0.6,
+    0.6
+   ],
+   "hp": 0.27,
+   "layout": "2x1",
+   "n": 2,
+   "Lx": 1.4,
+   "Ly": 0.9,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 67.7,
+   "q_service_min": -24.9,
+   "util_pile": 0.28,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 9.8,
+     "As_req": 69,
+     "As_min": 810,
+     "As_prov": 1005,
+     "u_flex": 0.07,
+     "Vu": 0,
+     "phiVc": 225.3,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 39.1,
+     "phiVc": 1953.4,
+     "u_shear": 0.02,
+     "b0": 4.02
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 98.2,
+     "phiVc": 614.7,
+     "u_shear": 0.16
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 5-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 5,
+     "s": 0.187,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 8-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.75,
+     "C": 0.35,
+     "L": 1.45
+    }
+   ],
+   "loads": {
+    "P": 27.0,
+    "Pw": 27.0,
+    "Pu": 39.1,
+    "Hu": 2.3,
+    "Hx": 1.6,
+    "Hy": 0.0,
+    "Mu": 52.8,
+    "Ms": 36.4
+   },
+   "piles": [
+    "F12-1",
+    "F12-2"
+   ],
+   "type": "PC4"
+  },
+  {
+   "mark": "F13",
+   "sup": "KC -2.00/23.40",
+   "kind": "kc",
+   "x": -2.0,
+   "y": 23.4,
+   "top": -0.3,
+   "ped": [
+    0.6,
+    0.6
+   ],
+   "hp": 0.27,
+   "layout": "2x1",
+   "n": 2,
+   "Lx": 1.4,
+   "Ly": 0.9,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 39.2,
+   "q_service_min": -8.7,
+   "util_pile": 0.16,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 5.7,
+     "As_req": 40,
+     "As_min": 810,
+     "As_prov": 1005,
+     "u_flex": 0.04,
+     "Vu": 0,
+     "phiVc": 225.3,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 20.2,
+     "phiVc": 1953.4,
+     "u_shear": 0.01,
+     "b0": 4.02
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 56.9,
+     "phiVc": 614.7,
+     "u_shear": 0.09
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 5-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 5,
+     "s": 0.187,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 8-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.75,
+     "C": 0.35,
+     "L": 1.45
+    }
+   ],
+   "loads": {
+    "P": 14.0,
+    "Pw": 14.0,
+    "Pu": 20.2,
+    "Hu": 1.2,
+    "Hx": 0.8,
+    "Hy": 0.0,
+    "Mu": 27.3,
+    "Ms": 18.8
+   },
+   "piles": [
+    "F13-1",
+    "F13-2"
+   ],
+   "type": "PC4"
+  },
+  {
+   "mark": "F14",
+   "sup": "KC 29.30/6.00",
+   "kind": "kc",
+   "x": 29.3,
+   "y": 6.0,
+   "top": -0.3,
+   "ped": [
+    0.6,
+    0.6
+   ],
+   "hp": 0.27,
+   "layout": "2x1",
+   "n": 2,
+   "Lx": 1.4,
+   "Ly": 0.9,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 39.2,
+   "q_service_min": -8.7,
+   "util_pile": 0.16,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 5.7,
+     "As_req": 40,
+     "As_min": 810,
+     "As_prov": 1005,
+     "u_flex": 0.04,
+     "Vu": 0,
+     "phiVc": 225.3,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 20.2,
+     "phiVc": 1953.4,
+     "u_shear": 0.01,
+     "b0": 4.02
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 56.9,
+     "phiVc": 614.7,
+     "u_shear": 0.09
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 5-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 5,
+     "s": 0.187,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 8-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.75,
+     "C": 0.35,
+     "L": 1.45
+    }
+   ],
+   "loads": {
+    "P": 14.0,
+    "Pw": 14.0,
+    "Pu": 20.2,
+    "Hu": 1.2,
+    "Hx": 0.8,
+    "Hy": 0.0,
+    "Mu": 27.3,
+    "Ms": 18.8
+   },
+   "piles": [
+    "F14-1",
+    "F14-2"
+   ],
+   "type": "PC4"
+  },
+  {
+   "mark": "F15",
+   "sup": "KC 29.30/11.80",
+   "kind": "kc",
+   "x": 29.3,
+   "y": 11.8,
+   "top": -0.3,
+   "ped": [
+    0.6,
+    0.6
+   ],
+   "hp": 0.27,
+   "layout": "2x1",
+   "n": 2,
+   "Lx": 1.4,
+   "Ly": 0.9,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 67.7,
+   "q_service_min": -24.9,
+   "util_pile": 0.28,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 9.8,
+     "As_req": 69,
+     "As_min": 810,
+     "As_prov": 1005,
+     "u_flex": 0.07,
+     "Vu": 0,
+     "phiVc": 225.3,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 39.1,
+     "phiVc": 1953.4,
+     "u_shear": 0.02,
+     "b0": 4.02
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 98.2,
+     "phiVc": 614.7,
+     "u_shear": 0.16
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 5-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 5,
+     "s": 0.187,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 8-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.75,
+     "C": 0.35,
+     "L": 1.45
+    }
+   ],
+   "loads": {
+    "P": 27.0,
+    "Pw": 27.0,
+    "Pu": 39.1,
+    "Hu": 2.3,
+    "Hx": 1.6,
+    "Hy": 0.0,
+    "Mu": 52.8,
+    "Ms": 36.4
+   },
+   "piles": [
+    "F15-1",
+    "F15-2"
+   ],
+   "type": "PC4"
+  },
+  {
+   "mark": "F16",
+   "sup": "KC 29.30/17.60",
+   "kind": "kc",
+   "x": 29.3,
+   "y": 17.6,
+   "top": -0.3,
+   "ped": [
+    0.6,
+    0.6
+   ],
+   "hp": 0.27,
+   "layout": "2x1",
+   "n": 2,
+   "Lx": 1.4,
+   "Ly": 0.9,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 67.7,
+   "q_service_min": -24.9,
+   "util_pile": 0.28,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 9.8,
+     "As_req": 69,
+     "As_min": 810,
+     "As_prov": 1005,
+     "u_flex": 0.07,
+     "Vu": 0,
+     "phiVc": 225.3,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 39.1,
+     "phiVc": 1953.4,
+     "u_shear": 0.02,
+     "b0": 4.02
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 98.2,
+     "phiVc": 614.7,
+     "u_shear": 0.16
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 5-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 5,
+     "s": 0.187,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 8-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.75,
+     "C": 0.35,
+     "L": 1.45
+    }
+   ],
+   "loads": {
+    "P": 27.0,
+    "Pw": 27.0,
+    "Pu": 39.1,
+    "Hu": 2.3,
+    "Hx": 1.6,
+    "Hy": 0.0,
+    "Mu": 52.8,
+    "Ms": 36.4
+   },
+   "piles": [
+    "F16-1",
+    "F16-2"
+   ],
+   "type": "PC4"
+  },
+  {
+   "mark": "F17",
+   "sup": "KC 29.30/23.40",
+   "kind": "kc",
+   "x": 29.3,
+   "y": 23.4,
+   "top": -0.3,
+   "ped": [
+    0.6,
+    0.6
+   ],
+   "hp": 0.27,
+   "layout": "2x1",
+   "n": 2,
+   "Lx": 1.4,
+   "Ly": 0.9,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 39.2,
+   "q_service_min": -8.7,
+   "util_pile": 0.16,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 5.7,
+     "As_req": 40,
+     "As_min": 810,
+     "As_prov": 1005,
+     "u_flex": 0.04,
+     "Vu": 0,
+     "phiVc": 225.3,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 20.2,
+     "phiVc": 1953.4,
+     "u_shear": 0.01,
+     "b0": 4.02
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 56.9,
+     "phiVc": 614.7,
+     "u_shear": 0.09
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 5-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 5,
+     "s": 0.187,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 8-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.75,
+     "C": 0.35,
+     "L": 1.45
+    }
+   ],
+   "loads": {
+    "P": 14.0,
+    "Pw": 14.0,
+    "Pu": 20.2,
+    "Hu": 1.2,
+    "Hx": 0.8,
+    "Hy": 0.0,
+    "Mu": 27.3,
+    "Ms": 18.8
+   },
+   "piles": [
+    "F17-1",
+    "F17-2"
+   ],
+   "type": "PC4"
+  },
+  {
+   "mark": "F18",
+   "sup": "KC -2.00/7.55",
+   "kind": "kc",
+   "x": -2.0,
+   "y": 7.55,
+   "top": -0.3,
+   "ped": [
+    0.6,
+    0.6
+   ],
+   "hp": 0.27,
+   "layout": "2x1",
+   "n": 2,
+   "Lx": 1.4,
+   "Ly": 0.9,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 33.4,
+   "q_service_min": -5.4,
+   "util_pile": 0.14,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 4.8,
+     "As_req": 34,
+     "As_min": 810,
+     "As_prov": 1005,
+     "u_flex": 0.03,
+     "Vu": 0,
+     "phiVc": 225.3,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 16.4,
+     "phiVc": 1953.4,
+     "u_shear": 0.01,
+     "b0": 4.02
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 48.5,
+     "phiVc": 614.7,
+     "u_shear": 0.08
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 5-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 5,
+     "s": 0.187,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 8-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.75,
+     "C": 0.35,
+     "L": 1.45
+    }
+   ],
+   "loads": {
+    "P": 11.3,
+    "Pw": 11.3,
+    "Pu": 16.4,
+    "Hu": 1.0,
+    "Hx": 0.7,
+    "Hy": 0.0,
+    "Mu": 22.1,
+    "Ms": 15.3
+   },
+   "piles": [
+    "F18-1",
+    "F18-2"
+   ],
+   "type": "PC4"
+  },
+  {
+   "mark": "F19",
+   "sup": "C2 17.45/D",
+   "kind": "col",
+   "x": 17.45,
+   "y": 15.0,
+   "top": -0.3,
+   "ped": [
+    0.45,
+    0.45
+   ],
+   "hp": 0.86,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.75,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 34.6,
+   "q_service_min": 34.6,
+   "util_pile": 0.14,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 8.8,
+     "As_req": 62,
+     "As_min": 675,
+     "As_prov": 804,
+     "u_flex": 0.08,
+     "Vu": 0,
+     "phiVc": 187.7,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 75.9,
+     "phiVc": 1661.8,
+     "u_shear": 0.05,
+     "b0": 3.42
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 50.1,
+     "phiVc": 614.7,
+     "u_shear": 0.08
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.6,
+     "C": 0.35,
+     "L": 1.3
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.2,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 52.4,
+    "Pw": 52.4,
+    "Pu": 75.9,
+    "Hu": 3.8,
+    "Hx": 0.0,
+    "Hy": 0.0,
+    "Mu": 0.0,
+    "Ms": 0.0
+   },
+   "piles": [
+    "F19-1",
+    "F19-2"
+   ],
+   "type": "PC5"
+  },
+  {
+   "mark": "F20",
+   "sup": "C2 9.85/D",
+   "kind": "col",
+   "x": 9.85,
+   "y": 15.0,
+   "top": -0.3,
+   "ped": [
+    0.45,
+    0.45
+   ],
+   "hp": 0.86,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.75,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 34.6,
+   "q_service_min": 34.6,
+   "util_pile": 0.14,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 8.8,
+     "As_req": 62,
+     "As_min": 675,
+     "As_prov": 804,
+     "u_flex": 0.08,
+     "Vu": 0,
+     "phiVc": 187.7,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 75.9,
+     "phiVc": 1661.8,
+     "u_shear": 0.05,
+     "b0": 3.42
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 50.1,
+     "phiVc": 614.7,
+     "u_shear": 0.08
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.6,
+     "C": 0.35,
+     "L": 1.3
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.2,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 52.4,
+    "Pw": 52.4,
+    "Pu": 75.9,
+    "Hu": 3.8,
+    "Hx": 0.0,
+    "Hy": 0.0,
+    "Mu": 0.0,
+    "Ms": 0.0
+   },
+   "piles": [
+    "F20-1",
+    "F20-2"
+   ],
+   "type": "PC5"
+  },
+  {
+   "mark": "F21",
+   "sup": "C3 9.85/F",
+   "kind": "col",
+   "x": 9.85,
+   "y": 23.45,
+   "top": -0.3,
+   "ped": [
+    0.45,
+    0.45
+   ],
+   "hp": 0.86,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.75,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 48.3,
+   "q_service_min": 48.3,
+   "util_pile": 0.2,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 12.3,
+     "As_req": 86,
+     "As_min": 675,
+     "As_prov": 804,
+     "u_flex": 0.11,
+     "Vu": 0,
+     "phiVc": 187.7,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 115.8,
+     "phiVc": 1661.8,
+     "u_shear": 0.07,
+     "b0": 3.42
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 70.1,
+     "phiVc": 614.7,
+     "u_shear": 0.11
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.6,
+     "C": 0.35,
+     "L": 1.3
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.2,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 79.9,
+    "Pw": 79.9,
+    "Pu": 115.8,
+    "Hu": 5.8,
+    "Hx": 0.0,
+    "Hy": 0.0,
+    "Mu": 0.0,
+    "Ms": 0.0
+   },
+   "piles": [
+    "F21-1",
+    "F21-2"
+   ],
+   "type": "PC5"
+  },
+  {
+   "mark": "F22",
+   "sup": "C3 17.45/F",
+   "kind": "col",
+   "x": 17.45,
+   "y": 23.45,
+   "top": -0.3,
+   "ped": [
+    0.45,
+    0.45
+   ],
+   "hp": 0.86,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.75,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 48.3,
+   "q_service_min": 48.3,
+   "util_pile": 0.2,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 12.3,
+     "As_req": 86,
+     "As_min": 675,
+     "As_prov": 804,
+     "u_flex": 0.11,
+     "Vu": 0,
+     "phiVc": 187.7,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 115.8,
+     "phiVc": 1661.8,
+     "u_shear": 0.07,
+     "b0": 3.42
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 70.1,
+     "phiVc": 614.7,
+     "u_shear": 0.11
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.6,
+     "C": 0.35,
+     "L": 1.3
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.2,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 79.9,
+    "Pw": 79.9,
+    "Pu": 115.8,
+    "Hu": 5.8,
+    "Hx": 0.0,
+    "Hy": 0.0,
+    "Mu": 0.0,
+    "Ms": 0.0
+   },
+   "piles": [
+    "F22-1",
+    "F22-2"
+   ],
+   "type": "PC5"
+  },
+  {
+   "mark": "F23",
+   "sup": "EC 9.57/H",
+   "kind": "col",
+   "x": 9.57,
+   "y": 33.0,
+   "top": -0.3,
+   "ped": [
+    0.4,
+    0.4
+   ],
+   "hp": 0.42,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.7,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 16.5,
+   "q_service_min": 16.5,
+   "util_pile": 0.07,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 4.8,
+     "As_req": 33,
+     "As_min": 630,
+     "As_prov": 804,
+     "u_flex": 0.04,
+     "Vu": 0,
+     "phiVc": 175.2,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 28.4,
+     "phiVc": 1564.7,
+     "u_shear": 0.02,
+     "b0": 3.22
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 23.9,
+     "phiVc": 614.7,
+     "u_shear": 0.04
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.55,
+     "C": 0.35,
+     "L": 1.25
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.183,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 19.6,
+    "Pw": 19.6,
+    "Pu": 28.4,
+    "Hu": 1.4,
+    "Hx": 0.0,
+    "Hy": 0.0,
+    "Mu": 0.0,
+    "Ms": 0.0
+   },
+   "piles": [
+    "F23-1",
+    "F23-2"
+   ],
+   "type": "PC6"
+  },
+  {
+   "mark": "F24",
+   "sup": "EC 17.68/H",
+   "kind": "col",
+   "x": 17.68,
+   "y": 33.0,
+   "top": -0.3,
+   "ped": [
+    0.4,
+    0.4
+   ],
+   "hp": 0.42,
+   "layout": "1x2",
+   "n": 2,
+   "Lx": 0.7,
+   "Ly": 1.4,
+   "h": 0.5,
+   "d": 0.405,
+   "q_service_max": 16.5,
+   "q_service_min": 16.5,
+   "util_pile": 0.07,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 0,
+     "As_req": 0,
+     "As_min": 1260,
+     "As_prov": 1608,
+     "u_flex": 0.0,
+     "Vu": 0,
+     "phiVc": 350.5,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 4.8,
+     "As_req": 33,
+     "As_min": 630,
+     "As_prov": 804,
+     "u_flex": 0.04,
+     "Vu": 0,
+     "phiVc": 175.2,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 28.4,
+     "phiVc": 1564.7,
+     "u_shear": 0.02,
+     "b0": 3.22
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 23.9,
+     "phiVc": 614.7,
+     "u_shear": 0.04
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.35,
+     "B": 0.55,
+     "C": 0.35,
+     "L": 1.25
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 4-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 4,
+     "s": 0.183,
+     "shape": "21",
+     "A": 0.35,
+     "B": 1.25,
+     "C": 0.35,
+     "L": 1.95
+    }
+   ],
+   "loads": {
+    "P": 19.6,
+    "Pw": 19.6,
+    "Pu": 28.4,
+    "Hu": 1.4,
+    "Hx": 0.0,
+    "Hy": 0.0,
+    "Mu": 0.0,
+    "Ms": 0.0
+   },
+   "piles": [
+    "F24-1",
+    "F24-2"
+   ],
+   "type": "PC6"
+  },
+  {
+   "mark": "F25",
+   "sup": "SC -3.45/5.75",
+   "kind": "col",
+   "x": -3.45,
+   "y": 5.75,
+   "top": -0.3,
+   "ped": [
+    0.55,
+    0.55
+   ],
+   "hp": 0.27,
+   "layout": "2x2",
+   "n": 4,
+   "Lx": 1.4,
+   "Ly": 1.4,
+   "h": 0.6,
+   "d": 0.505,
+   "q_service_max": 12.3,
+   "q_service_min": 10.5,
+   "util_pile": 0.05,
+   "gamma": 1.45,
+   "checks": [
+    {
+     "axis": "x",
+     "Mu": 4.5,
+     "As_req": 25,
+     "As_min": 1512,
+     "As_prov": 1608,
+     "u_flex": 0.02,
+     "Vu": 0,
+     "phiVc": 437.0,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "y",
+     "Mu": 4.5,
+     "As_req": 25,
+     "As_min": 1512,
+     "As_prov": 1608,
+     "u_flex": 0.02,
+     "Vu": 0,
+     "phiVc": 437.0,
+     "u_shear": 0.0
+    },
+    {
+     "axis": "punching",
+     "Vu": 22.5,
+     "phiVc": 2556.9,
+     "u_shear": 0.01,
+     "b0": 4.22
+    },
+    {
+     "axis": "corner pile",
+     "Vu": 17.9,
+     "phiVc": 827.1,
+     "u_shear": 0.02
+    }
+   ],
+   "bars": [
+    {
+     "mark": "Bx",
+     "pos": "bottom 8-DB16 (along x)",
+     "dir": "x",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.45,
+     "B": 1.25,
+     "C": 0.45,
+     "L": 2.15
+    },
+    {
+     "mark": "Tx",
+     "pos": "top 7-DB12 (along x)",
+     "dir": "x",
+     "d": 12,
+     "n": 7,
+     "s": 0.208,
+     "shape": "00",
+     "A": 1.25,
+     "L": 1.25
+    },
+    {
+     "mark": "By",
+     "pos": "bottom 8-DB16 (along y)",
+     "dir": "y",
+     "d": 16,
+     "n": 8,
+     "s": 0.179,
+     "shape": "21",
+     "A": 0.45,
+     "B": 1.25,
+     "C": 0.45,
+     "L": 2.15
+    },
+    {
+     "mark": "Ty",
+     "pos": "top 7-DB12 (along y)",
+     "dir": "y",
+     "d": 12,
+     "n": 7,
+     "s": 0.208,
+     "shape": "00",
+     "A": 1.25,
+     "L": 1.25
+    }
+   ],
+   "loads": {
+    "P": 15.5,
+    "Pw": 15.5,
+    "Pu": 22.5,
+    "Hu": 1.1,
+    "Hx": 0.0,
+    "Hy": 0.0,
+    "Mu": 2.1,
+    "Ms": 1.4
+   },
+   "piles": [
+    "F25-1",
+    "F25-2",
+    "F25-3",
+    "F25-4"
+   ],
+   "type": "PC2"
+  }
+ ],
+ "piles": [
+  {
+   "id": "F1-1",
+   "cap": "F1",
+   "x": 2.583,
+   "y": 0.15,
+   "cutoff": -1.05,
+   "L": 16.0
+  },
+  {
+   "id": "F1-2",
+   "cap": "F1",
+   "x": 2.583,
+   "y": 1.96,
+   "cutoff": -1.05,
+   "L": 16.0
+  },
+  {
+   "id": "F1-3",
+   "cap": "F1",
+   "x": 3.383,
+   "y": 0.15,
+   "cutoff": -1.05,
+   "L": 16.0
+  },
+  {
+   "id": "F1-4",
+   "cap": "F1",
+   "x": 3.383,
+   "y": 1.96,
+   "cutoff": -1.05,
+   "L": 16.0
+  },
+  {
+   "id": "F1-5",
+   "cap": "F1",
+   "x": 4.183,
+   "y": 0.15,
+   "cutoff": -1.05,
+   "L": 16.0
+  },
+  {
+   "id": "F1-6",
+   "cap": "F1",
+   "x": 4.183,
+   "y": 1.96,
+   "cutoff": -1.05,
+   "L": 16.0
+  },
+  {
+   "id": "F2-1",
+   "cap": "F2",
+   "x": 23.117,
+   "y": 0.15,
+   "cutoff": -1.05,
+   "L": 16.0
+  },
+  {
+   "id": "F2-2",
+   "cap": "F2",
+   "x": 23.117,
+   "y": 1.96,
+   "cutoff": -1.05,
+   "L": 16.0
+  },
+  {
+   "id": "F2-3",
+   "cap": "F2",
+   "x": 23.917,
+   "y": 0.15,
+   "cutoff": -1.05,
+   "L": 16.0
+  },
+  {
+   "id": "F2-4",
+   "cap": "F2",
+   "x": 23.917,
+   "y": 1.96,
+   "cutoff": -1.05,
+   "L": 16.0
+  },
+  {
+   "id": "F2-5",
+   "cap": "F2",
+   "x": 24.717,
+   "y": 0.15,
+   "cutoff": -1.05,
+   "L": 16.0
+  },
+  {
+   "id": "F2-6",
+   "cap": "F2",
+   "x": 24.717,
+   "y": 1.96,
+   "cutoff": -1.05,
+   "L": 16.0
+  },
+  {
+   "id": "F3-1",
+   "cap": "F3",
+   "x": 9.85,
+   "y": 5.65,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F3-2",
+   "cap": "F3",
+   "x": 9.85,
+   "y": 6.45,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F4-1",
+   "cap": "F4",
+   "x": 17.45,
+   "y": 5.65,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F4-2",
+   "cap": "F4",
+   "x": 17.45,
+   "y": 6.45,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F5-1",
+   "cap": "F5",
+   "x": 0.817,
+   "y": 5.65,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F5-2",
+   "cap": "F5",
+   "x": 0.817,
+   "y": 6.45,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F6-1",
+   "cap": "F6",
+   "x": 3.383,
+   "y": 5.65,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F6-2",
+   "cap": "F6",
+   "x": 3.383,
+   "y": 6.45,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F7-1",
+   "cap": "F7",
+   "x": 5.95,
+   "y": 5.65,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F7-2",
+   "cap": "F7",
+   "x": 5.95,
+   "y": 6.45,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F8-1",
+   "cap": "F8",
+   "x": 21.35,
+   "y": 5.65,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F8-2",
+   "cap": "F8",
+   "x": 21.35,
+   "y": 6.45,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F9-1",
+   "cap": "F9",
+   "x": 23.917,
+   "y": 5.65,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F9-2",
+   "cap": "F9",
+   "x": 23.917,
+   "y": 6.45,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F10-1",
+   "cap": "F10",
+   "x": 26.483,
+   "y": 5.65,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F10-2",
+   "cap": "F10",
+   "x": 26.483,
+   "y": 6.45,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F11-1",
+   "cap": "F11",
+   "x": -2.4,
+   "y": 11.8,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F11-2",
+   "cap": "F11",
+   "x": -1.6,
+   "y": 11.8,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F12-1",
+   "cap": "F12",
+   "x": -2.4,
+   "y": 17.6,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F12-2",
+   "cap": "F12",
+   "x": -1.6,
+   "y": 17.6,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F13-1",
+   "cap": "F13",
+   "x": -2.4,
+   "y": 23.4,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F13-2",
+   "cap": "F13",
+   "x": -1.6,
+   "y": 23.4,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F14-1",
+   "cap": "F14",
+   "x": 28.9,
+   "y": 6.0,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F14-2",
+   "cap": "F14",
+   "x": 29.7,
+   "y": 6.0,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F15-1",
+   "cap": "F15",
+   "x": 28.9,
+   "y": 11.8,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F15-2",
+   "cap": "F15",
+   "x": 29.7,
+   "y": 11.8,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F16-1",
+   "cap": "F16",
+   "x": 28.9,
+   "y": 17.6,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F16-2",
+   "cap": "F16",
+   "x": 29.7,
+   "y": 17.6,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F17-1",
+   "cap": "F17",
+   "x": 28.9,
+   "y": 23.4,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F17-2",
+   "cap": "F17",
+   "x": 29.7,
+   "y": 23.4,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F18-1",
+   "cap": "F18",
+   "x": -2.4,
+   "y": 7.55,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F18-2",
+   "cap": "F18",
+   "x": -1.6,
+   "y": 7.55,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F19-1",
+   "cap": "F19",
+   "x": 17.45,
+   "y": 14.6,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F19-2",
+   "cap": "F19",
+   "x": 17.45,
+   "y": 15.4,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F20-1",
+   "cap": "F20",
+   "x": 9.85,
+   "y": 14.6,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F20-2",
+   "cap": "F20",
+   "x": 9.85,
+   "y": 15.4,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F21-1",
+   "cap": "F21",
+   "x": 9.85,
+   "y": 23.05,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F21-2",
+   "cap": "F21",
+   "x": 9.85,
+   "y": 23.85,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F22-1",
+   "cap": "F22",
+   "x": 17.45,
+   "y": 23.05,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F22-2",
+   "cap": "F22",
+   "x": 17.45,
+   "y": 23.85,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F23-1",
+   "cap": "F23",
+   "x": 9.57,
+   "y": 32.6,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F23-2",
+   "cap": "F23",
+   "x": 9.57,
+   "y": 33.4,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F24-1",
+   "cap": "F24",
+   "x": 17.68,
+   "y": 32.6,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F24-2",
+   "cap": "F24",
+   "x": 17.68,
+   "y": 33.4,
+   "cutoff": -0.75,
+   "L": 16.0
+  },
+  {
+   "id": "F25-1",
+   "cap": "F25",
+   "x": -3.85,
+   "y": 5.35,
+   "cutoff": -0.85,
+   "L": 16.0
+  },
+  {
+   "id": "F25-2",
+   "cap": "F25",
+   "x": -3.85,
+   "y": 6.15,
+   "cutoff": -0.85,
+   "L": 16.0
+  },
+  {
+   "id": "F25-3",
+   "cap": "F25",
+   "x": -3.05,
+   "y": 5.35,
+   "cutoff": -0.85,
+   "L": 16.0
+  },
+  {
+   "id": "F25-4",
+   "cap": "F25",
+   "x": -3.05,
+   "y": 6.15,
+   "cutoff": -0.85,
+   "L": 16.0
+  }
+ ],
+ "piers": [
+  {
+   "mark": "RP3/A",
+   "cap": "F1",
+   "x": 3.383,
+   "y0": 0.0,
+   "y1": 2.11,
+   "t": 0.3,
+   "z0": -0.3,
+   "z1": 3.19,
+   "Pu": 746.1,
+   "Mu_in": 774.0,
+   "Mu_out": 156.4,
+   "u_PM_in": 0.21,
+   "u_PM_out": 0.34,
+   "u_shear": 0.14,
+   "bars": [
+    {
+     "mark": "V1",
+     "pos": "end zones 2 x 4-DB20",
+     "d": 20,
+     "n": 8,
+     "shape": "11",
+     "A": 3.74,
+     "B": 0.3,
+     "L": 4.04
+    },
+    {
+     "mark": "V2",
+     "pos": "faces DB16@0.20 EF",
+     "d": 16,
+     "n": 18,
+     "s": 0.2,
+     "shape": "11",
+     "A": 3.74,
+     "B": 0.3,
+     "L": 4.04
+    },
+    {
+     "mark": "H1",
+     "pos": "horizontal closed links RB9@0.20",
+     "d": 9,
+     "n": 18,
+     "s": 0.2,
+     "shape": "51",
+     "A": 2.01,
+     "B": 0.2,
+     "L": 4.62
+    },
+    {
+     "mark": "H2",
+     "pos": "end zone ties RB9@0.15",
+     "d": 9,
+     "n": 48,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.25,
+     "B": 0.2,
+     "L": 1.1
+    }
+   ]
+  },
+  {
+   "mark": "RP11/A",
+   "cap": "F2",
+   "x": 23.917,
+   "y0": 0.0,
+   "y1": 2.11,
+   "t": 0.3,
+   "z0": -0.3,
+   "z1": 3.19,
+   "Pu": 760.0,
+   "Mu_in": 786.6,
+   "Mu_out": 156.4,
+   "u_PM_in": 0.22,
+   "u_PM_out": 0.33,
+   "u_shear": 0.14,
+   "bars": [
+    {
+     "mark": "V1",
+     "pos": "end zones 2 x 4-DB20",
+     "d": 20,
+     "n": 8,
+     "shape": "11",
+     "A": 3.74,
+     "B": 0.3,
+     "L": 4.04
+    },
+    {
+     "mark": "V2",
+     "pos": "faces DB16@0.20 EF",
+     "d": 16,
+     "n": 18,
+     "s": 0.2,
+     "shape": "11",
+     "A": 3.74,
+     "B": 0.3,
+     "L": 4.04
+    },
+    {
+     "mark": "H1",
+     "pos": "horizontal closed links RB9@0.20",
+     "d": 9,
+     "n": 18,
+     "s": 0.2,
+     "shape": "51",
+     "A": 2.01,
+     "B": 0.2,
+     "L": 4.62
+    },
+    {
+     "mark": "H2",
+     "pos": "end zone ties RB9@0.15",
+     "d": 9,
+     "n": 48,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.25,
+     "B": 0.2,
+     "L": 1.1
+    }
+   ]
+  }
+ ],
+ "pedestals": [
+  {
+   "mark": "PD3",
+   "cap": "F3",
+   "x": 9.85,
+   "y": 6.05,
+   "w": 0.45,
+   "z0": -0.3,
+   "z1": 0.56,
+   "Pu": 309.0,
+   "Mu": 0.0,
+   "u": 0.14,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 1.255,
+     "B": 0.3,
+     "L": 1.555
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 7,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.35,
+     "B": 0.35,
+     "L": 1.6
+    }
+   ],
+   "type": "PD1"
+  },
+  {
+   "mark": "PD4",
+   "cap": "F4",
+   "x": 17.45,
+   "y": 6.05,
+   "w": 0.45,
+   "z0": -0.3,
+   "z1": 0.56,
+   "Pu": 357.8,
+   "Mu": 0.0,
+   "u": 0.16,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 1.255,
+     "B": 0.3,
+     "L": 1.555
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 7,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.35,
+     "B": 0.35,
+     "L": 1.6
+    }
+   ],
+   "type": "PD1"
+  },
+  {
+   "mark": "PD5",
+   "cap": "F5",
+   "x": 0.817,
+   "y": 6.05,
+   "w": 0.45,
+   "z0": -0.3,
+   "z1": 0.56,
+   "Pu": 182.2,
+   "Mu": 0.0,
+   "u": 0.08,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 1.255,
+     "B": 0.3,
+     "L": 1.555
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 7,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.35,
+     "B": 0.35,
+     "L": 1.6
+    }
+   ],
+   "type": "PD1"
+  },
+  {
+   "mark": "PD6",
+   "cap": "F6",
+   "x": 3.383,
+   "y": 6.05,
+   "w": 0.45,
+   "z0": -0.3,
+   "z1": 0.56,
+   "Pu": 125.9,
+   "Mu": 0.0,
+   "u": 0.06,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 1.255,
+     "B": 0.3,
+     "L": 1.555
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 7,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.35,
+     "B": 0.35,
+     "L": 1.6
+    }
+   ],
+   "type": "PD1"
+  },
+  {
+   "mark": "PD7",
+   "cap": "F7",
+   "x": 5.95,
+   "y": 6.05,
+   "w": 0.45,
+   "z0": -0.3,
+   "z1": 0.56,
+   "Pu": 86.8,
+   "Mu": 0.0,
+   "u": 0.04,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 1.255,
+     "B": 0.3,
+     "L": 1.555
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 7,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.35,
+     "B": 0.35,
+     "L": 1.6
+    }
+   ],
+   "type": "PD1"
+  },
+  {
+   "mark": "PD8",
+   "cap": "F8",
+   "x": 21.35,
+   "y": 6.05,
+   "w": 0.45,
+   "z0": -0.3,
+   "z1": 0.56,
+   "Pu": 134.4,
+   "Mu": 0.0,
+   "u": 0.06,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 1.255,
+     "B": 0.3,
+     "L": 1.555
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 7,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.35,
+     "B": 0.35,
+     "L": 1.6
+    }
+   ],
+   "type": "PD1"
+  },
+  {
+   "mark": "PD9",
+   "cap": "F9",
+   "x": 23.917,
+   "y": 6.05,
+   "w": 0.45,
+   "z0": -0.3,
+   "z1": 0.56,
+   "Pu": 127.7,
+   "Mu": 0.0,
+   "u": 0.06,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 1.255,
+     "B": 0.3,
+     "L": 1.555
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 7,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.35,
+     "B": 0.35,
+     "L": 1.6
+    }
+   ],
+   "type": "PD1"
+  },
+  {
+   "mark": "PD10",
+   "cap": "F10",
+   "x": 26.483,
+   "y": 6.05,
+   "w": 0.45,
+   "z0": -0.3,
+   "z1": 0.56,
+   "Pu": 215.4,
+   "Mu": 0.0,
+   "u": 0.1,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 1.255,
+     "B": 0.3,
+     "L": 1.555
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 7,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.35,
+     "B": 0.35,
+     "L": 1.6
+    }
+   ],
+   "type": "PD1"
+  },
+  {
+   "mark": "PD11",
+   "cap": "F11",
+   "x": -2.0,
+   "y": 11.8,
+   "w": 0.6,
+   "z0": -0.3,
+   "z1": -0.03,
+   "Pu": 39.1,
+   "Mu": 53.4,
+   "u": 0.35,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "8-DB16",
+     "d": 16,
+     "n": 8,
+     "shape": "11",
+     "A": 0.665,
+     "B": 0.3,
+     "L": 0.965
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 3,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.5,
+     "B": 0.5,
+     "L": 2.2
+    }
+   ],
+   "type": "PD2"
+  },
+  {
+   "mark": "PD12",
+   "cap": "F12",
+   "x": -2.0,
+   "y": 17.6,
+   "w": 0.6,
+   "z0": -0.3,
+   "z1": -0.03,
+   "Pu": 39.1,
+   "Mu": 53.4,
+   "u": 0.35,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "8-DB16",
+     "d": 16,
+     "n": 8,
+     "shape": "11",
+     "A": 0.665,
+     "B": 0.3,
+     "L": 0.965
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 3,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.5,
+     "B": 0.5,
+     "L": 2.2
+    }
+   ],
+   "type": "PD2"
+  },
+  {
+   "mark": "PD13",
+   "cap": "F13",
+   "x": -2.0,
+   "y": 23.4,
+   "w": 0.6,
+   "z0": -0.3,
+   "z1": -0.03,
+   "Pu": 20.2,
+   "Mu": 27.6,
+   "u": 0.18,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "8-DB16",
+     "d": 16,
+     "n": 8,
+     "shape": "11",
+     "A": 0.665,
+     "B": 0.3,
+     "L": 0.965
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 3,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.5,
+     "B": 0.5,
+     "L": 2.2
+    }
+   ],
+   "type": "PD2"
+  },
+  {
+   "mark": "PD14",
+   "cap": "F14",
+   "x": 29.3,
+   "y": 6.0,
+   "w": 0.6,
+   "z0": -0.3,
+   "z1": -0.03,
+   "Pu": 20.2,
+   "Mu": 27.6,
+   "u": 0.18,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "8-DB16",
+     "d": 16,
+     "n": 8,
+     "shape": "11",
+     "A": 0.665,
+     "B": 0.3,
+     "L": 0.965
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 3,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.5,
+     "B": 0.5,
+     "L": 2.2
+    }
+   ],
+   "type": "PD2"
+  },
+  {
+   "mark": "PD15",
+   "cap": "F15",
+   "x": 29.3,
+   "y": 11.8,
+   "w": 0.6,
+   "z0": -0.3,
+   "z1": -0.03,
+   "Pu": 39.1,
+   "Mu": 53.4,
+   "u": 0.35,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "8-DB16",
+     "d": 16,
+     "n": 8,
+     "shape": "11",
+     "A": 0.665,
+     "B": 0.3,
+     "L": 0.965
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 3,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.5,
+     "B": 0.5,
+     "L": 2.2
+    }
+   ],
+   "type": "PD2"
+  },
+  {
+   "mark": "PD16",
+   "cap": "F16",
+   "x": 29.3,
+   "y": 17.6,
+   "w": 0.6,
+   "z0": -0.3,
+   "z1": -0.03,
+   "Pu": 39.1,
+   "Mu": 53.4,
+   "u": 0.35,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "8-DB16",
+     "d": 16,
+     "n": 8,
+     "shape": "11",
+     "A": 0.665,
+     "B": 0.3,
+     "L": 0.965
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 3,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.5,
+     "B": 0.5,
+     "L": 2.2
+    }
+   ],
+   "type": "PD2"
+  },
+  {
+   "mark": "PD17",
+   "cap": "F17",
+   "x": 29.3,
+   "y": 23.4,
+   "w": 0.6,
+   "z0": -0.3,
+   "z1": -0.03,
+   "Pu": 20.2,
+   "Mu": 27.6,
+   "u": 0.18,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "8-DB16",
+     "d": 16,
+     "n": 8,
+     "shape": "11",
+     "A": 0.665,
+     "B": 0.3,
+     "L": 0.965
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 3,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.5,
+     "B": 0.5,
+     "L": 2.2
+    }
+   ],
+   "type": "PD2"
+  },
+  {
+   "mark": "PD18",
+   "cap": "F18",
+   "x": -2.0,
+   "y": 7.55,
+   "w": 0.6,
+   "z0": -0.3,
+   "z1": -0.03,
+   "Pu": 16.4,
+   "Mu": 22.4,
+   "u": 0.15,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "8-DB16",
+     "d": 16,
+     "n": 8,
+     "shape": "11",
+     "A": 0.665,
+     "B": 0.3,
+     "L": 0.965
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 3,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.5,
+     "B": 0.5,
+     "L": 2.2
+    }
+   ],
+   "type": "PD2"
+  },
+  {
+   "mark": "PD19",
+   "cap": "F19",
+   "x": 17.45,
+   "y": 15.0,
+   "w": 0.45,
+   "z0": -0.3,
+   "z1": 0.56,
+   "Pu": 75.9,
+   "Mu": 3.3,
+   "u": 0.03,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 1.255,
+     "B": 0.3,
+     "L": 1.555
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 7,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.35,
+     "B": 0.35,
+     "L": 1.6
+    }
+   ],
+   "type": "PD1"
+  },
+  {
+   "mark": "PD20",
+   "cap": "F20",
+   "x": 9.85,
+   "y": 15.0,
+   "w": 0.45,
+   "z0": -0.3,
+   "z1": 0.56,
+   "Pu": 75.9,
+   "Mu": 3.3,
+   "u": 0.03,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 1.255,
+     "B": 0.3,
+     "L": 1.555
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 7,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.35,
+     "B": 0.35,
+     "L": 1.6
+    }
+   ],
+   "type": "PD1"
+  },
+  {
+   "mark": "PD21",
+   "cap": "F21",
+   "x": 9.85,
+   "y": 23.45,
+   "w": 0.45,
+   "z0": -0.3,
+   "z1": 0.56,
+   "Pu": 115.8,
+   "Mu": 5.0,
+   "u": 0.05,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 1.255,
+     "B": 0.3,
+     "L": 1.555
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 7,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.35,
+     "B": 0.35,
+     "L": 1.6
+    }
+   ],
+   "type": "PD1"
+  },
+  {
+   "mark": "PD22",
+   "cap": "F22",
+   "x": 17.45,
+   "y": 23.45,
+   "w": 0.45,
+   "z0": -0.3,
+   "z1": 0.56,
+   "Pu": 115.8,
+   "Mu": 5.0,
+   "u": 0.05,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 1.255,
+     "B": 0.3,
+     "L": 1.555
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 7,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.35,
+     "B": 0.35,
+     "L": 1.6
+    }
+   ],
+   "type": "PD1"
+  },
+  {
+   "mark": "PD23",
+   "cap": "F23",
+   "x": 9.57,
+   "y": 33.0,
+   "w": 0.4,
+   "z0": -0.3,
+   "z1": 0.12,
+   "Pu": 28.4,
+   "Mu": 0.6,
+   "u": 0.02,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 0.815,
+     "B": 0.3,
+     "L": 1.115
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 4,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.3,
+     "B": 0.3,
+     "L": 1.4
+    }
+   ],
+   "type": "PD3"
+  },
+  {
+   "mark": "PD24",
+   "cap": "F24",
+   "x": 17.68,
+   "y": 33.0,
+   "w": 0.4,
+   "z0": -0.3,
+   "z1": 0.12,
+   "Pu": 28.4,
+   "Mu": 0.6,
+   "u": 0.02,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 0.815,
+     "B": 0.3,
+     "L": 1.115
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 4,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.3,
+     "B": 0.3,
+     "L": 1.4
+    }
+   ],
+   "type": "PD3"
+  },
+  {
+   "mark": "PD25",
+   "cap": "F25",
+   "x": -3.45,
+   "y": 5.75,
+   "w": 0.55,
+   "z0": -0.3,
+   "z1": -0.03,
+   "Pu": 22.5,
+   "Mu": 2.4,
+   "u": 0.01,
+   "bars": [
+    {
+     "mark": "V",
+     "pos": "8-DB16",
+     "d": 16,
+     "n": 8,
+     "shape": "11",
+     "A": 0.765,
+     "B": 0.3,
+     "L": 1.065
+    },
+    {
+     "mark": "T",
+     "pos": "ties RB9@0.15",
+     "d": 9,
+     "n": 3,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.45,
+     "B": 0.45,
+     "L": 2.0
+    }
+   ],
+   "type": "PD4"
+  }
+ ],
+ "ground_beams": [
+  {
+   "mark": "GB1",
+   "name": "back line C4 2/B - C4 3/B",
+   "a": [
+    0.817,
+    6.05
+   ],
+   "b": [
+    3.383,
+    6.05
+   ],
+   "bw": 0.3,
+   "h": 0.6,
+   "top": -0.3,
+   "L_cc": 2.566,
+   "L_clear": 1.816,
+   "w_line": 6.000000000000001,
+   "Mu": 4.8,
+   "As_req": 597,
+   "u_flex": 0.74,
+   "Vu": 13.1,
+   "phiVc": 98.8,
+   "u_shear": 0.13,
+   "bars": [
+    {
+     "mark": "B",
+     "pos": "bottom 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 2.566,
+     "B": 0.3,
+     "L": 2.866
+    },
+    {
+     "mark": "T",
+     "pos": "top 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 2.566,
+     "B": 0.3,
+     "L": 2.866
+    },
+    {
+     "mark": "S",
+     "pos": "stirrups RB9@0.15",
+     "d": 9,
+     "n": 13,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.2,
+     "B": 0.5,
+     "L": 1.6
+    }
+   ]
+  },
+  {
+   "mark": "GB2",
+   "name": "back line C4 3/B - C4 4/B",
+   "a": [
+    3.383,
+    6.05
+   ],
+   "b": [
+    5.95,
+    6.05
+   ],
+   "bw": 0.3,
+   "h": 0.6,
+   "top": -0.3,
+   "L_cc": 2.567,
+   "L_clear": 1.817,
+   "w_line": 6.000000000000001,
+   "Mu": 4.8,
+   "As_req": 589,
+   "u_flex": 0.73,
+   "Vu": 13.1,
+   "phiVc": 98.8,
+   "u_shear": 0.13,
+   "bars": [
+    {
+     "mark": "B",
+     "pos": "bottom 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 2.567,
+     "B": 0.3,
+     "L": 2.867
+    },
+    {
+     "mark": "T",
+     "pos": "top 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 2.567,
+     "B": 0.3,
+     "L": 2.867
+    },
+    {
+     "mark": "S",
+     "pos": "stirrups RB9@0.15",
+     "d": 9,
+     "n": 13,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.2,
+     "B": 0.5,
+     "L": 1.6
+    }
+   ]
+  },
+  {
+   "mark": "GB3",
+   "name": "back line C4 4/B - C1 9.85/B",
+   "a": [
+    5.95,
+    6.05
+   ],
+   "b": [
+    9.85,
+    6.05
+   ],
+   "bw": 0.3,
+   "h": 0.6,
+   "top": -0.3,
+   "L_cc": 3.9,
+   "L_clear": 2.975,
+   "w_line": 6.000000000000001,
+   "Mu": 12.8,
+   "As_req": 615,
+   "u_flex": 0.76,
+   "Vu": 21.5,
+   "phiVc": 98.8,
+   "u_shear": 0.22,
+   "bars": [
+    {
+     "mark": "B",
+     "pos": "bottom 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 3.9,
+     "B": 0.3,
+     "L": 4.2
+    },
+    {
+     "mark": "T",
+     "pos": "top 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 3.9,
+     "B": 0.3,
+     "L": 4.2
+    },
+    {
+     "mark": "S",
+     "pos": "stirrups RB9@0.15",
+     "d": 9,
+     "n": 20,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.2,
+     "B": 0.5,
+     "L": 1.6
+    }
+   ]
+  },
+  {
+   "mark": "GB4",
+   "name": "back line C1 9.85/B - C1 17.45/B",
+   "a": [
+    9.85,
+    6.05
+   ],
+   "b": [
+    17.45,
+    6.05
+   ],
+   "bw": 0.3,
+   "h": 0.6,
+   "top": -0.3,
+   "L_cc": 7.6,
+   "L_clear": 6.675,
+   "w_line": 6.000000000000001,
+   "Mu": 64.4,
+   "As_req": 622,
+   "u_flex": 0.77,
+   "Vu": 48.2,
+   "phiVc": 98.8,
+   "u_shear": 0.49,
+   "bars": [
+    {
+     "mark": "B",
+     "pos": "bottom 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 7.6,
+     "B": 0.3,
+     "L": 7.9
+    },
+    {
+     "mark": "T",
+     "pos": "top 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 7.6,
+     "B": 0.3,
+     "L": 7.9
+    },
+    {
+     "mark": "S",
+     "pos": "stirrups RB9@0.15",
+     "d": 9,
+     "n": 45,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.2,
+     "B": 0.5,
+     "L": 1.6
+    }
+   ]
+  },
+  {
+   "mark": "GB5",
+   "name": "back line C1 17.45/B - C4 10/B",
+   "a": [
+    17.45,
+    6.05
+   ],
+   "b": [
+    21.35,
+    6.05
+   ],
+   "bw": 0.3,
+   "h": 0.6,
+   "top": -0.3,
+   "L_cc": 3.9,
+   "L_clear": 3.15,
+   "w_line": 6.000000000000001,
+   "Mu": 14.3,
+   "As_req": 622,
+   "u_flex": 0.77,
+   "Vu": 22.8,
+   "phiVc": 98.8,
+   "u_shear": 0.23,
+   "bars": [
+    {
+     "mark": "B",
+     "pos": "bottom 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 3.9,
+     "B": 0.3,
+     "L": 4.2
+    },
+    {
+     "mark": "T",
+     "pos": "top 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 3.9,
+     "B": 0.3,
+     "L": 4.2
+    },
+    {
+     "mark": "S",
+     "pos": "stirrups RB9@0.15",
+     "d": 9,
+     "n": 22,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.2,
+     "B": 0.5,
+     "L": 1.6
+    }
+   ]
+  },
+  {
+   "mark": "GB6",
+   "name": "back line C4 10/B - C4 11/B",
+   "a": [
+    21.35,
+    6.05
+   ],
+   "b": [
+    23.917,
+    6.05
+   ],
+   "bw": 0.3,
+   "h": 0.6,
+   "top": -0.3,
+   "L_cc": 2.567,
+   "L_clear": 1.817,
+   "w_line": 6.000000000000001,
+   "Mu": 4.8,
+   "As_req": 590,
+   "u_flex": 0.73,
+   "Vu": 13.1,
+   "phiVc": 98.8,
+   "u_shear": 0.13,
+   "bars": [
+    {
+     "mark": "B",
+     "pos": "bottom 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 2.567,
+     "B": 0.3,
+     "L": 2.867
+    },
+    {
+     "mark": "T",
+     "pos": "top 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 2.567,
+     "B": 0.3,
+     "L": 2.867
+    },
+    {
+     "mark": "S",
+     "pos": "stirrups RB9@0.15",
+     "d": 9,
+     "n": 13,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.2,
+     "B": 0.5,
+     "L": 1.6
+    }
+   ]
+  },
+  {
+   "mark": "GB7",
+   "name": "back line C4 11/B - C4 12/B",
+   "a": [
+    23.917,
+    6.05
+   ],
+   "b": [
+    26.483,
+    6.05
+   ],
+   "bw": 0.3,
+   "h": 0.6,
+   "top": -0.3,
+   "L_cc": 2.566,
+   "L_clear": 1.816,
+   "w_line": 6.000000000000001,
+   "Mu": 4.8,
+   "As_req": 602,
+   "u_flex": 0.75,
+   "Vu": 13.1,
+   "phiVc": 98.8,
+   "u_shear": 0.13,
+   "bars": [
+    {
+     "mark": "B",
+     "pos": "bottom 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 2.566,
+     "B": 0.3,
+     "L": 2.866
+    },
+    {
+     "mark": "T",
+     "pos": "top 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 2.566,
+     "B": 0.3,
+     "L": 2.866
+    },
+    {
+     "mark": "S",
+     "pos": "stirrups RB9@0.15",
+     "d": 9,
+     "n": 13,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.2,
+     "B": 0.5,
+     "L": 1.6
+    }
+   ]
+  },
+  {
+   "mark": "GB8",
+   "name": "pier line P3/A - C4 3/B",
+   "a": [
+    3.383,
+    1.055
+   ],
+   "b": [
+    3.383,
+    6.05
+   ],
+   "bw": 0.3,
+   "h": 0.6,
+   "top": -0.3,
+   "L_cc": 4.995,
+   "L_clear": 3.09,
+   "w_line": 0.0,
+   "Mu": 5.8,
+   "As_req": 668,
+   "u_flex": 0.83,
+   "Vu": 9.3,
+   "phiVc": 98.8,
+   "u_shear": 0.09,
+   "bars": [
+    {
+     "mark": "B",
+     "pos": "bottom 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 4.995,
+     "B": 0.3,
+     "L": 5.295
+    },
+    {
+     "mark": "T",
+     "pos": "top 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 4.995,
+     "B": 0.3,
+     "L": 5.295
+    },
+    {
+     "mark": "S",
+     "pos": "stirrups RB9@0.15",
+     "d": 9,
+     "n": 21,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.2,
+     "B": 0.5,
+     "L": 1.6
+    }
+   ]
+  },
+  {
+   "mark": "GB9",
+   "name": "pier line P11/A - C4 11/B",
+   "a": [
+    23.917,
+    1.055
+   ],
+   "b": [
+    23.917,
+    6.05
+   ],
+   "bw": 0.3,
+   "h": 0.6,
+   "top": -0.3,
+   "L_cc": 4.995,
+   "L_clear": 3.09,
+   "w_line": 0.0,
+   "Mu": 5.8,
+   "As_req": 670,
+   "u_flex": 0.83,
+   "Vu": 9.3,
+   "phiVc": 98.8,
+   "u_shear": 0.09,
+   "bars": [
+    {
+     "mark": "B",
+     "pos": "bottom 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 4.995,
+     "B": 0.3,
+     "L": 5.295
+    },
+    {
+     "mark": "T",
+     "pos": "top 4-DB16",
+     "d": 16,
+     "n": 4,
+     "shape": "11",
+     "A": 4.995,
+     "B": 0.3,
+     "L": 5.295
+    },
+    {
+     "mark": "S",
+     "pos": "stirrups RB9@0.15",
+     "d": 9,
+     "n": 21,
+     "s": 0.15,
+     "shape": "51",
+     "A": 0.2,
+     "B": 0.5,
+     "L": 1.6
+    }
+   ]
+  }
+ ],
+ "pads": [
+  {
+   "mark": "FP1",
+   "sup": "MP 10.13/8.77",
+   "x": 10.13,
+   "y": 8.77,
+   "B": 0.7,
+   "h": 0.25,
+   "top": 0.49,
+   "q": 48.5,
+   "bars": [
+    {
+     "mark": "Bxy",
+     "pos": "bottom",
+     "dir": "x+y",
+     "d": 12,
+     "n": 8,
+     "s": 0.183,
+     "shape": "00",
+     "A": 0.55,
+     "L": 0.55
+    }
+   ]
+  },
+  {
+   "mark": "FP2",
+   "sup": "MP 11.13/6.38",
+   "x": 11.13,
+   "y": 6.38,
+   "B": 0.7,
+   "h": 0.25,
+   "top": 0.49,
+   "q": 48.5,
+   "bars": [
+    {
+     "mark": "Bxy",
+     "pos": "bottom",
+     "dir": "x+y",
+     "d": 12,
+     "n": 8,
+     "s": 0.183,
+     "shape": "00",
+     "A": 0.55,
+     "L": 0.55
+    }
+   ]
+  },
+  {
+   "mark": "FP3",
+   "sup": "MP 11.13/8.77",
+   "x": 11.13,
+   "y": 8.77,
+   "B": 0.7,
+   "h": 0.25,
+   "top": 0.49,
+   "q": 48.5,
+   "bars": [
+    {
+     "mark": "Bxy",
+     "pos": "bottom",
+     "dir": "x+y",
+     "d": 12,
+     "n": 8,
+     "s": 0.183,
+     "shape": "00",
+     "A": 0.55,
+     "L": 0.55
+    }
+   ]
+  },
+  {
+   "mark": "FP4",
+   "sup": "MP 13.65/7.58",
+   "x": 13.65,
+   "y": 7.575,
+   "B": 0.7,
+   "h": 0.25,
+   "top": 0.49,
+   "q": 48.5,
+   "bars": [
+    {
+     "mark": "Bxy",
+     "pos": "bottom",
+     "dir": "x+y",
+     "d": 12,
+     "n": 8,
+     "s": 0.183,
+     "shape": "00",
+     "A": 0.55,
+     "L": 0.55
+    }
+   ]
+  },
+  {
+   "mark": "FP5",
+   "sup": "MP 16.15/7.58",
+   "x": 16.15,
+   "y": 7.575,
+   "B": 0.7,
+   "h": 0.25,
+   "top": 0.49,
+   "q": 48.5,
+   "bars": [
+    {
+     "mark": "Bxy",
+     "pos": "bottom",
+     "dir": "x+y",
+     "d": 12,
+     "n": 8,
+     "s": 0.183,
+     "shape": "00",
+     "A": 0.55,
+     "L": 0.55
+    }
+   ]
+  },
+  {
+   "mark": "FP6",
+   "sup": "SO foot",
+   "x": -2.15,
+   "y": 5.75,
+   "B": 0.6,
+   "h": 0.25,
+   "top": -0.1,
+   "q": 33.1,
+   "bars": [
+    {
+     "mark": "Bxy",
+     "pos": "bottom",
+     "dir": "x+y",
+     "d": 12,
+     "n": 8,
+     "s": 0.15,
+     "shape": "00",
+     "A": 0.45,
+     "L": 0.45
+    }
+   ]
+  }
+ ],
+ "bbs": [
+  {
+   "element": "pile cap",
+   "member": "PC1",
+   "bar": "PC1-Bx",
+   "shape": "21",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.65,
+   "B": 2.05,
+   "C": 0.65,
+   "L": 3.35,
+   "n_per": 18,
+   "count": 2,
+   "n": 36,
+   "s": 0.133,
+   "pos": "bottom 18-DB16 (along x)",
+   "kg": 190.3
+  },
+  {
+   "element": "pile cap",
+   "member": "PC1",
+   "bar": "PC1-Tx",
+   "shape": "00",
+   "size": "DB12",
+   "d": 12,
+   "A": 2.05,
+   "B": null,
+   "C": null,
+   "L": 2.05,
+   "n_per": 16,
+   "count": 2,
+   "n": 32,
+   "s": 0.151,
+   "pos": "top 16-DB12 (along x)",
+   "kg": 58.3
+  },
+  {
+   "element": "pile cap",
+   "member": "PC1",
+   "bar": "PC1-By",
+   "shape": "21",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.65,
+   "B": 2.26,
+   "C": 0.65,
+   "L": 3.56,
+   "n_per": 16,
+   "count": 2,
+   "n": 32,
+   "s": 0.137,
+   "pos": "bottom 16-DB16 (along y)",
+   "kg": 179.8
+  },
+  {
+   "element": "pile cap",
+   "member": "PC1",
+   "bar": "PC1-Ty",
+   "shape": "00",
+   "size": "DB12",
+   "d": 12,
+   "A": 2.26,
+   "B": null,
+   "C": null,
+   "L": 2.26,
+   "n_per": 15,
+   "count": 2,
+   "n": 30,
+   "s": 0.146,
+   "pos": "top 15-DB12 (along y)",
+   "kg": 60.2
+  },
+  {
+   "element": "pile cap",
+   "member": "PC3",
+   "bar": "PC3-Bx",
+   "shape": "21",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.35,
+   "B": 0.95,
+   "C": 0.35,
+   "L": 1.65,
+   "n_per": 8,
+   "count": 1,
+   "n": 8,
+   "s": 0.179,
+   "pos": "bottom 8-DB16 (along x)",
+   "kg": 20.8
+  },
+  {
+   "element": "pile cap",
+   "member": "PC3",
+   "bar": "PC3-By",
+   "shape": "21",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.35,
+   "B": 1.25,
+   "C": 0.35,
+   "L": 1.95,
+   "n_per": 6,
+   "count": 1,
+   "n": 6,
+   "s": 0.19,
+   "pos": "bottom 6-DB16 (along y)",
+   "kg": 18.5
+  },
+  {
+   "element": "pile cap",
+   "member": "PC5",
+   "bar": "PC5-Bx",
+   "shape": "21",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.35,
+   "B": 0.6,
+   "C": 0.35,
+   "L": 1.3,
+   "n_per": 8,
+   "count": 11,
+   "n": 88,
+   "s": 0.179,
+   "pos": "bottom 8-DB16 (along x)",
+   "kg": 180.5
+  },
+  {
+   "element": "pile cap",
+   "member": "PC5",
+   "bar": "PC5-By",
+   "shape": "21",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.35,
+   "B": 1.25,
+   "C": 0.35,
+   "L": 1.95,
+   "n_per": 4,
+   "count": 11,
+   "n": 44,
+   "s": 0.2,
+   "pos": "bottom 4-DB16 (along y)",
+   "kg": 135.4
+  },
+  {
+   "element": "pile cap",
+   "member": "PC4",
+   "bar": "PC4-Bx",
+   "shape": "21",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.35,
+   "B": 1.25,
+   "C": 0.35,
+   "L": 1.95,
+   "n_per": 5,
+   "count": 8,
+   "n": 40,
+   "s": 0.187,
+   "pos": "bottom 5-DB16 (along x)",
+   "kg": 123.1
+  },
+  {
+   "element": "pile cap",
+   "member": "PC4",
+   "bar": "PC4-By",
+   "shape": "21",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.35,
+   "B": 0.75,
+   "C": 0.35,
+   "L": 1.45,
+   "n_per": 8,
+   "count": 8,
+   "n": 64,
+   "s": 0.179,
+   "pos": "bottom 8-DB16 (along y)",
+   "kg": 146.4
+  },
+  {
+   "element": "pile cap",
+   "member": "PC6",
+   "bar": "PC6-Bx",
+   "shape": "21",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.35,
+   "B": 0.55,
+   "C": 0.35,
+   "L": 1.25,
+   "n_per": 8,
+   "count": 2,
+   "n": 16,
+   "s": 0.179,
+   "pos": "bottom 8-DB16 (along x)",
+   "kg": 31.6
+  },
+  {
+   "element": "pile cap",
+   "member": "PC6",
+   "bar": "PC6-By",
+   "shape": "21",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.35,
+   "B": 1.25,
+   "C": 0.35,
+   "L": 1.95,
+   "n_per": 4,
+   "count": 2,
+   "n": 8,
+   "s": 0.183,
+   "pos": "bottom 4-DB16 (along y)",
+   "kg": 24.6
+  },
+  {
+   "element": "pile cap",
+   "member": "PC2",
+   "bar": "PC2-Bx",
+   "shape": "21",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.45,
+   "B": 1.25,
+   "C": 0.45,
+   "L": 2.15,
+   "n_per": 8,
+   "count": 1,
+   "n": 8,
+   "s": 0.179,
+   "pos": "bottom 8-DB16 (along x)",
+   "kg": 27.1
+  },
+  {
+   "element": "pile cap",
+   "member": "PC2",
+   "bar": "PC2-Tx",
+   "shape": "00",
+   "size": "DB12",
+   "d": 12,
+   "A": 1.25,
+   "B": null,
+   "C": null,
+   "L": 1.25,
+   "n_per": 7,
+   "count": 1,
+   "n": 7,
+   "s": 0.208,
+   "pos": "top 7-DB12 (along x)",
+   "kg": 7.8
+  },
+  {
+   "element": "pile cap",
+   "member": "PC2",
+   "bar": "PC2-By",
+   "shape": "21",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.45,
+   "B": 1.25,
+   "C": 0.45,
+   "L": 2.15,
+   "n_per": 8,
+   "count": 1,
+   "n": 8,
+   "s": 0.179,
+   "pos": "bottom 8-DB16 (along y)",
+   "kg": 27.1
+  },
+  {
+   "element": "pile cap",
+   "member": "PC2",
+   "bar": "PC2-Ty",
+   "shape": "00",
+   "size": "DB12",
+   "d": 12,
+   "A": 1.25,
+   "B": null,
+   "C": null,
+   "L": 1.25,
+   "n_per": 7,
+   "count": 1,
+   "n": 7,
+   "s": 0.208,
+   "pos": "top 7-DB12 (along y)",
+   "kg": 7.8
+  },
+  {
+   "element": "pier",
+   "member": "RP3/A",
+   "bar": "RP3/A-V1",
+   "shape": "11",
+   "size": "DB20",
+   "d": 20,
+   "A": 3.74,
+   "B": 0.3,
+   "C": null,
+   "L": 4.04,
+   "n_per": 8,
+   "count": 1,
+   "n": 8,
+   "s": null,
+   "pos": "end zones 2 x 4-DB20",
+   "kg": 79.7
+  },
+  {
+   "element": "pier",
+   "member": "RP3/A",
+   "bar": "RP3/A-V2",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 3.74,
+   "B": 0.3,
+   "C": null,
+   "L": 4.04,
+   "n_per": 18,
+   "count": 1,
+   "n": 18,
+   "s": 0.2,
+   "pos": "faces DB16@0.20 EF",
+   "kg": 114.8
+  },
+  {
+   "element": "pier",
+   "member": "RP3/A",
+   "bar": "RP3/A-H1",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 2.01,
+   "B": 0.2,
+   "C": null,
+   "L": 4.62,
+   "n_per": 18,
+   "count": 1,
+   "n": 18,
+   "s": 0.2,
+   "pos": "horizontal closed links RB9@0.20",
+   "kg": 41.5
+  },
+  {
+   "element": "pier",
+   "member": "RP3/A",
+   "bar": "RP3/A-H2",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.25,
+   "B": 0.2,
+   "C": null,
+   "L": 1.1,
+   "n_per": 48,
+   "count": 1,
+   "n": 48,
+   "s": 0.15,
+   "pos": "end zone ties RB9@0.15",
+   "kg": 26.3
+  },
+  {
+   "element": "pier",
+   "member": "RP11/A",
+   "bar": "RP11/A-V1",
+   "shape": "11",
+   "size": "DB20",
+   "d": 20,
+   "A": 3.74,
+   "B": 0.3,
+   "C": null,
+   "L": 4.04,
+   "n_per": 8,
+   "count": 1,
+   "n": 8,
+   "s": null,
+   "pos": "end zones 2 x 4-DB20",
+   "kg": 79.7
+  },
+  {
+   "element": "pier",
+   "member": "RP11/A",
+   "bar": "RP11/A-V2",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 3.74,
+   "B": 0.3,
+   "C": null,
+   "L": 4.04,
+   "n_per": 18,
+   "count": 1,
+   "n": 18,
+   "s": 0.2,
+   "pos": "faces DB16@0.20 EF",
+   "kg": 114.8
+  },
+  {
+   "element": "pier",
+   "member": "RP11/A",
+   "bar": "RP11/A-H1",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 2.01,
+   "B": 0.2,
+   "C": null,
+   "L": 4.62,
+   "n_per": 18,
+   "count": 1,
+   "n": 18,
+   "s": 0.2,
+   "pos": "horizontal closed links RB9@0.20",
+   "kg": 41.5
+  },
+  {
+   "element": "pier",
+   "member": "RP11/A",
+   "bar": "RP11/A-H2",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.25,
+   "B": 0.2,
+   "C": null,
+   "L": 1.1,
+   "n_per": 48,
+   "count": 1,
+   "n": 48,
+   "s": 0.15,
+   "pos": "end zone ties RB9@0.15",
+   "kg": 26.3
+  },
+  {
+   "element": "pedestal",
+   "member": "PD1",
+   "bar": "PD1-V",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 1.255,
+   "B": 0.3,
+   "C": null,
+   "L": 1.555,
+   "n_per": 4,
+   "count": 12,
+   "n": 48,
+   "s": null,
+   "pos": "4-DB16",
+   "kg": 117.8
+  },
+  {
+   "element": "pedestal",
+   "member": "PD1",
+   "bar": "PD1-T",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.35,
+   "B": 0.35,
+   "C": null,
+   "L": 1.6,
+   "n_per": 7,
+   "count": 12,
+   "n": 84,
+   "s": 0.15,
+   "pos": "ties RB9@0.15",
+   "kg": 67.1
+  },
+  {
+   "element": "pedestal",
+   "member": "PD2",
+   "bar": "PD2-V",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.665,
+   "B": 0.3,
+   "C": null,
+   "L": 0.965,
+   "n_per": 8,
+   "count": 8,
+   "n": 64,
+   "s": null,
+   "pos": "8-DB16",
+   "kg": 97.5
+  },
+  {
+   "element": "pedestal",
+   "member": "PD2",
+   "bar": "PD2-T",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.5,
+   "B": 0.5,
+   "C": null,
+   "L": 2.2,
+   "n_per": 3,
+   "count": 8,
+   "n": 24,
+   "s": 0.15,
+   "pos": "ties RB9@0.15",
+   "kg": 26.3
+  },
+  {
+   "element": "pedestal",
+   "member": "PD3",
+   "bar": "PD3-V",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.815,
+   "B": 0.3,
+   "C": null,
+   "L": 1.115,
+   "n_per": 4,
+   "count": 2,
+   "n": 8,
+   "s": null,
+   "pos": "4-DB16",
+   "kg": 14.1
+  },
+  {
+   "element": "pedestal",
+   "member": "PD3",
+   "bar": "PD3-T",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.3,
+   "B": 0.3,
+   "C": null,
+   "L": 1.4,
+   "n_per": 4,
+   "count": 2,
+   "n": 8,
+   "s": 0.15,
+   "pos": "ties RB9@0.15",
+   "kg": 5.6
+  },
+  {
+   "element": "pedestal",
+   "member": "PD4",
+   "bar": "PD4-V",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 0.765,
+   "B": 0.3,
+   "C": null,
+   "L": 1.065,
+   "n_per": 8,
+   "count": 1,
+   "n": 8,
+   "s": null,
+   "pos": "8-DB16",
+   "kg": 13.4
+  },
+  {
+   "element": "pedestal",
+   "member": "PD4",
+   "bar": "PD4-T",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.45,
+   "B": 0.45,
+   "C": null,
+   "L": 2.0,
+   "n_per": 3,
+   "count": 1,
+   "n": 3,
+   "s": 0.15,
+   "pos": "ties RB9@0.15",
+   "kg": 3.0
+  },
+  {
+   "element": "ground beam",
+   "member": "GB1",
+   "bar": "GB1-B",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 2.566,
+   "B": 0.3,
+   "C": null,
+   "L": 2.866,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "bottom 4-DB16",
+   "kg": 18.1
+  },
+  {
+   "element": "ground beam",
+   "member": "GB1",
+   "bar": "GB1-T",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 2.566,
+   "B": 0.3,
+   "C": null,
+   "L": 2.866,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "top 4-DB16",
+   "kg": 18.1
+  },
+  {
+   "element": "ground beam",
+   "member": "GB1",
+   "bar": "GB1-S",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.2,
+   "B": 0.5,
+   "C": null,
+   "L": 1.6,
+   "n_per": 13,
+   "count": 1,
+   "n": 13,
+   "s": 0.15,
+   "pos": "stirrups RB9@0.15",
+   "kg": 10.4
+  },
+  {
+   "element": "ground beam",
+   "member": "GB2",
+   "bar": "GB2-B",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 2.567,
+   "B": 0.3,
+   "C": null,
+   "L": 2.867,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "bottom 4-DB16",
+   "kg": 18.1
+  },
+  {
+   "element": "ground beam",
+   "member": "GB2",
+   "bar": "GB2-T",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 2.567,
+   "B": 0.3,
+   "C": null,
+   "L": 2.867,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "top 4-DB16",
+   "kg": 18.1
+  },
+  {
+   "element": "ground beam",
+   "member": "GB2",
+   "bar": "GB2-S",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.2,
+   "B": 0.5,
+   "C": null,
+   "L": 1.6,
+   "n_per": 13,
+   "count": 1,
+   "n": 13,
+   "s": 0.15,
+   "pos": "stirrups RB9@0.15",
+   "kg": 10.4
+  },
+  {
+   "element": "ground beam",
+   "member": "GB3",
+   "bar": "GB3-B",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 3.9,
+   "B": 0.3,
+   "C": null,
+   "L": 4.2,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "bottom 4-DB16",
+   "kg": 26.5
+  },
+  {
+   "element": "ground beam",
+   "member": "GB3",
+   "bar": "GB3-T",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 3.9,
+   "B": 0.3,
+   "C": null,
+   "L": 4.2,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "top 4-DB16",
+   "kg": 26.5
+  },
+  {
+   "element": "ground beam",
+   "member": "GB3",
+   "bar": "GB3-S",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.2,
+   "B": 0.5,
+   "C": null,
+   "L": 1.6,
+   "n_per": 20,
+   "count": 1,
+   "n": 20,
+   "s": 0.15,
+   "pos": "stirrups RB9@0.15",
+   "kg": 16.0
+  },
+  {
+   "element": "ground beam",
+   "member": "GB4",
+   "bar": "GB4-B",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 7.6,
+   "B": 0.3,
+   "C": null,
+   "L": 7.9,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "bottom 4-DB16",
+   "kg": 49.9
+  },
+  {
+   "element": "ground beam",
+   "member": "GB4",
+   "bar": "GB4-T",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 7.6,
+   "B": 0.3,
+   "C": null,
+   "L": 7.9,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "top 4-DB16",
+   "kg": 49.9
+  },
+  {
+   "element": "ground beam",
+   "member": "GB4",
+   "bar": "GB4-S",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.2,
+   "B": 0.5,
+   "C": null,
+   "L": 1.6,
+   "n_per": 45,
+   "count": 1,
+   "n": 45,
+   "s": 0.15,
+   "pos": "stirrups RB9@0.15",
+   "kg": 35.9
+  },
+  {
+   "element": "ground beam",
+   "member": "GB5",
+   "bar": "GB5-B",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 3.9,
+   "B": 0.3,
+   "C": null,
+   "L": 4.2,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "bottom 4-DB16",
+   "kg": 26.5
+  },
+  {
+   "element": "ground beam",
+   "member": "GB5",
+   "bar": "GB5-T",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 3.9,
+   "B": 0.3,
+   "C": null,
+   "L": 4.2,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "top 4-DB16",
+   "kg": 26.5
+  },
+  {
+   "element": "ground beam",
+   "member": "GB5",
+   "bar": "GB5-S",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.2,
+   "B": 0.5,
+   "C": null,
+   "L": 1.6,
+   "n_per": 22,
+   "count": 1,
+   "n": 22,
+   "s": 0.15,
+   "pos": "stirrups RB9@0.15",
+   "kg": 17.6
+  },
+  {
+   "element": "ground beam",
+   "member": "GB6",
+   "bar": "GB6-B",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 2.567,
+   "B": 0.3,
+   "C": null,
+   "L": 2.867,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "bottom 4-DB16",
+   "kg": 18.1
+  },
+  {
+   "element": "ground beam",
+   "member": "GB6",
+   "bar": "GB6-T",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 2.567,
+   "B": 0.3,
+   "C": null,
+   "L": 2.867,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "top 4-DB16",
+   "kg": 18.1
+  },
+  {
+   "element": "ground beam",
+   "member": "GB6",
+   "bar": "GB6-S",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.2,
+   "B": 0.5,
+   "C": null,
+   "L": 1.6,
+   "n_per": 13,
+   "count": 1,
+   "n": 13,
+   "s": 0.15,
+   "pos": "stirrups RB9@0.15",
+   "kg": 10.4
+  },
+  {
+   "element": "ground beam",
+   "member": "GB7",
+   "bar": "GB7-B",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 2.566,
+   "B": 0.3,
+   "C": null,
+   "L": 2.866,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "bottom 4-DB16",
+   "kg": 18.1
+  },
+  {
+   "element": "ground beam",
+   "member": "GB7",
+   "bar": "GB7-T",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 2.566,
+   "B": 0.3,
+   "C": null,
+   "L": 2.866,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "top 4-DB16",
+   "kg": 18.1
+  },
+  {
+   "element": "ground beam",
+   "member": "GB7",
+   "bar": "GB7-S",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.2,
+   "B": 0.5,
+   "C": null,
+   "L": 1.6,
+   "n_per": 13,
+   "count": 1,
+   "n": 13,
+   "s": 0.15,
+   "pos": "stirrups RB9@0.15",
+   "kg": 10.4
+  },
+  {
+   "element": "ground beam",
+   "member": "GB8",
+   "bar": "GB8-B",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 4.995,
+   "B": 0.3,
+   "C": null,
+   "L": 5.295,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "bottom 4-DB16",
+   "kg": 33.4
+  },
+  {
+   "element": "ground beam",
+   "member": "GB8",
+   "bar": "GB8-T",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 4.995,
+   "B": 0.3,
+   "C": null,
+   "L": 5.295,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "top 4-DB16",
+   "kg": 33.4
+  },
+  {
+   "element": "ground beam",
+   "member": "GB8",
+   "bar": "GB8-S",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.2,
+   "B": 0.5,
+   "C": null,
+   "L": 1.6,
+   "n_per": 21,
+   "count": 1,
+   "n": 21,
+   "s": 0.15,
+   "pos": "stirrups RB9@0.15",
+   "kg": 16.8
+  },
+  {
+   "element": "ground beam",
+   "member": "GB9",
+   "bar": "GB9-B",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 4.995,
+   "B": 0.3,
+   "C": null,
+   "L": 5.295,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "bottom 4-DB16",
+   "kg": 33.4
+  },
+  {
+   "element": "ground beam",
+   "member": "GB9",
+   "bar": "GB9-T",
+   "shape": "11",
+   "size": "DB16",
+   "d": 16,
+   "A": 4.995,
+   "B": 0.3,
+   "C": null,
+   "L": 5.295,
+   "n_per": 4,
+   "count": 1,
+   "n": 4,
+   "s": null,
+   "pos": "top 4-DB16",
+   "kg": 33.4
+  },
+  {
+   "element": "ground beam",
+   "member": "GB9",
+   "bar": "GB9-S",
+   "shape": "51",
+   "size": "RB9",
+   "d": 9,
+   "A": 0.2,
+   "B": 0.5,
+   "C": null,
+   "L": 1.6,
+   "n_per": 21,
+   "count": 1,
+   "n": 21,
+   "s": 0.15,
+   "pos": "stirrups RB9@0.15",
+   "kg": 16.8
+  },
+  {
+   "element": "pad footing",
+   "member": "FP1",
+   "bar": "FP1-Bxy",
+   "shape": "00",
+   "size": "DB12",
+   "d": 12,
+   "A": 0.55,
+   "B": null,
+   "C": null,
+   "L": 0.55,
+   "n_per": 8,
+   "count": 1,
+   "n": 8,
+   "s": 0.183,
+   "pos": "bottom",
+   "kg": 3.9
+  },
+  {
+   "element": "pad footing",
+   "member": "FP2",
+   "bar": "FP2-Bxy",
+   "shape": "00",
+   "size": "DB12",
+   "d": 12,
+   "A": 0.55,
+   "B": null,
+   "C": null,
+   "L": 0.55,
+   "n_per": 8,
+   "count": 1,
+   "n": 8,
+   "s": 0.183,
+   "pos": "bottom",
+   "kg": 3.9
+  },
+  {
+   "element": "pad footing",
+   "member": "FP3",
+   "bar": "FP3-Bxy",
+   "shape": "00",
+   "size": "DB12",
+   "d": 12,
+   "A": 0.55,
+   "B": null,
+   "C": null,
+   "L": 0.55,
+   "n_per": 8,
+   "count": 1,
+   "n": 8,
+   "s": 0.183,
+   "pos": "bottom",
+   "kg": 3.9
+  },
+  {
+   "element": "pad footing",
+   "member": "FP4",
+   "bar": "FP4-Bxy",
+   "shape": "00",
+   "size": "DB12",
+   "d": 12,
+   "A": 0.55,
+   "B": null,
+   "C": null,
+   "L": 0.55,
+   "n_per": 8,
+   "count": 1,
+   "n": 8,
+   "s": 0.183,
+   "pos": "bottom",
+   "kg": 3.9
+  },
+  {
+   "element": "pad footing",
+   "member": "FP5",
+   "bar": "FP5-Bxy",
+   "shape": "00",
+   "size": "DB12",
+   "d": 12,
+   "A": 0.55,
+   "B": null,
+   "C": null,
+   "L": 0.55,
+   "n_per": 8,
+   "count": 1,
+   "n": 8,
+   "s": 0.183,
+   "pos": "bottom",
+   "kg": 3.9
+  },
+  {
+   "element": "pad footing",
+   "member": "FP6",
+   "bar": "FP6-Bxy",
+   "shape": "00",
+   "size": "DB12",
+   "d": 12,
+   "A": 0.45,
+   "B": null,
+   "C": null,
+   "L": 0.45,
+   "n_per": 8,
+   "count": 1,
+   "n": 8,
+   "s": 0.15,
+   "pos": "bottom",
+   "kg": 3.2
+  }
+ ],
+ "quantities": {
+  "pile caps": {
+   "conc": 22.22,
+   "form": 66.86,
+   "lean": 2.2,
+   "n": 25
+  },
+  "RC piers": {
+   "conc": 4.42,
+   "form": 33.64,
+   "lean": 0.0,
+   "n": 2
+  },
+  "pedestals": {
+   "conc": 3.08,
+   "form": 25.7,
+   "lean": 0.0,
+   "n": 23
+  },
+  "ground beams": {
+   "conc": 4.72,
+   "form": 31.5,
+   "lean": 0.52,
+   "n": 9
+  },
+  "pad footings": {
+   "conc": 0.7,
+   "form": 4.1,
+   "lean": 0.18,
+   "n": 6
+  }
+ },
+ "posts_on_caps": [
+  {
+   "sup": "MP 10.13/6.38",
+   "cap": "F3",
+   "note": "post base on pile cap F3 (4-M12 chemical anchors), no own footing"
+  }
+ ],
+ "rebar_kg": {
+  "RB9": 382.3,
+  "DB12": 156.8,
+  "DB16": 2061.8,
+  "DB20": 159.4
+ },
+ "boxes": [
+  {
+   "c": [
+    3.383,
+    1.055,
+    -0.7
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    2200,
+    2410,
+    800
+   ],
+   "k": "F1",
+   "t": "PC1",
+   "title": "F1 pile cap PC1 2.2x2.41x0.8 m, 6 piles (P3/A), max pile 195.7 kN / 245",
+   "util": 0.8
+  },
+  {
+   "c": [
+    23.917,
+    1.055,
+    -0.7
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    2200,
+    2410,
+    800
+   ],
+   "k": "F2",
+   "t": "PC1",
+   "title": "F2 pile cap PC1 2.2x2.41x0.8 m, 6 piles (P11/A), max pile 197.7 kN / 245",
+   "util": 0.81
+  },
+  {
+   "c": [
+    9.85,
+    6.05,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    1100,
+    1400,
+    500
+   ],
+   "k": "F3",
+   "t": "PC3",
+   "title": "F3 pile cap PC3 1.1x1.4x0.5 m, 2 piles (C1 9.85/B), max pile 126.1 kN / 245",
+   "util": 0.51
+  },
+  {
+   "c": [
+    17.45,
+    6.05,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    750,
+    1400,
+    500
+   ],
+   "k": "F4",
+   "t": "PC5",
+   "title": "F4 pile cap PC5 0.75x1.4x0.5 m, 2 piles (C1 17.45/B), max pile 139.1 kN / 245",
+   "util": 0.57
+  },
+  {
+   "c": [
+    0.817,
+    6.05,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    750,
+    1400,
+    500
+   ],
+   "k": "F5",
+   "t": "PC5",
+   "title": "F5 pile cap PC5 0.75x1.4x0.5 m, 2 piles (C4 2/B), max pile 76.9 kN / 245",
+   "util": 0.31
+  },
+  {
+   "c": [
+    3.383,
+    6.05,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    750,
+    1400,
+    500
+   ],
+   "k": "F6",
+   "t": "PC5",
+   "title": "F6 pile cap PC5 0.75x1.4x0.5 m, 2 piles (C4 3/B), max pile 55.7 kN / 245",
+   "util": 0.23
+  },
+  {
+   "c": [
+    5.95,
+    6.05,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    750,
+    1400,
+    500
+   ],
+   "k": "F7",
+   "t": "PC5",
+   "title": "F7 pile cap PC5 0.75x1.4x0.5 m, 2 piles (C4 4/B), max pile 41.0 kN / 245",
+   "util": 0.17
+  },
+  {
+   "c": [
+    21.35,
+    6.05,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    750,
+    1400,
+    500
+   ],
+   "k": "F8",
+   "t": "PC5",
+   "title": "F8 pile cap PC5 0.75x1.4x0.5 m, 2 piles (C4 10/B), max pile 57.2 kN / 245",
+   "util": 0.23
+  },
+  {
+   "c": [
+    23.917,
+    6.05,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    750,
+    1400,
+    500
+   ],
+   "k": "F9",
+   "t": "PC5",
+   "title": "F9 pile cap PC5 0.75x1.4x0.5 m, 2 piles (C4 11/B), max pile 55.8 kN / 245",
+   "util": 0.23
+  },
+  {
+   "c": [
+    26.483,
+    6.05,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    750,
+    1400,
+    500
+   ],
+   "k": "F10",
+   "t": "PC5",
+   "title": "F10 pile cap PC5 0.75x1.4x0.5 m, 2 piles (C4 12/B), max pile 87.9 kN / 245",
+   "util": 0.36
+  },
+  {
+   "c": [
+    -2.0,
+    11.8,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    1400,
+    900,
+    500
+   ],
+   "k": "F11",
+   "t": "PC4",
+   "title": "F11 pile cap PC4 1.4x0.9x0.5 m, 2 piles (KC -2.00/11.80), max pile 67.7 kN / 245",
+   "util": 0.28
+  },
+  {
+   "c": [
+    -2.0,
+    17.6,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    1400,
+    900,
+    500
+   ],
+   "k": "F12",
+   "t": "PC4",
+   "title": "F12 pile cap PC4 1.4x0.9x0.5 m, 2 piles (KC -2.00/17.60), max pile 67.7 kN / 245",
+   "util": 0.28
+  },
+  {
+   "c": [
+    -2.0,
+    23.4,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    1400,
+    900,
+    500
+   ],
+   "k": "F13",
+   "t": "PC4",
+   "title": "F13 pile cap PC4 1.4x0.9x0.5 m, 2 piles (KC -2.00/23.40), max pile 39.2 kN / 245",
+   "util": 0.16
+  },
+  {
+   "c": [
+    29.3,
+    6.0,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    1400,
+    900,
+    500
+   ],
+   "k": "F14",
+   "t": "PC4",
+   "title": "F14 pile cap PC4 1.4x0.9x0.5 m, 2 piles (KC 29.30/6.00), max pile 39.2 kN / 245",
+   "util": 0.16
+  },
+  {
+   "c": [
+    29.3,
+    11.8,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    1400,
+    900,
+    500
+   ],
+   "k": "F15",
+   "t": "PC4",
+   "title": "F15 pile cap PC4 1.4x0.9x0.5 m, 2 piles (KC 29.30/11.80), max pile 67.7 kN / 245",
+   "util": 0.28
+  },
+  {
+   "c": [
+    29.3,
+    17.6,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    1400,
+    900,
+    500
+   ],
+   "k": "F16",
+   "t": "PC4",
+   "title": "F16 pile cap PC4 1.4x0.9x0.5 m, 2 piles (KC 29.30/17.60), max pile 67.7 kN / 245",
+   "util": 0.28
+  },
+  {
+   "c": [
+    29.3,
+    23.4,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    1400,
+    900,
+    500
+   ],
+   "k": "F17",
+   "t": "PC4",
+   "title": "F17 pile cap PC4 1.4x0.9x0.5 m, 2 piles (KC 29.30/23.40), max pile 39.2 kN / 245",
+   "util": 0.16
+  },
+  {
+   "c": [
+    -2.0,
+    7.55,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    1400,
+    900,
+    500
+   ],
+   "k": "F18",
+   "t": "PC4",
+   "title": "F18 pile cap PC4 1.4x0.9x0.5 m, 2 piles (KC -2.00/7.55), max pile 33.4 kN / 245",
+   "util": 0.14
+  },
+  {
+   "c": [
+    17.45,
+    15.0,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    750,
+    1400,
+    500
+   ],
+   "k": "F19",
+   "t": "PC5",
+   "title": "F19 pile cap PC5 0.75x1.4x0.5 m, 2 piles (C2 17.45/D), max pile 34.6 kN / 245",
+   "util": 0.14
+  },
+  {
+   "c": [
+    9.85,
+    15.0,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    750,
+    1400,
+    500
+   ],
+   "k": "F20",
+   "t": "PC5",
+   "title": "F20 pile cap PC5 0.75x1.4x0.5 m, 2 piles (C2 9.85/D), max pile 34.6 kN / 245",
+   "util": 0.14
+  },
+  {
+   "c": [
+    9.85,
+    23.45,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    750,
+    1400,
+    500
+   ],
+   "k": "F21",
+   "t": "PC5",
+   "title": "F21 pile cap PC5 0.75x1.4x0.5 m, 2 piles (C3 9.85/F), max pile 48.3 kN / 245",
+   "util": 0.2
+  },
+  {
+   "c": [
+    17.45,
+    23.45,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    750,
+    1400,
+    500
+   ],
+   "k": "F22",
+   "t": "PC5",
+   "title": "F22 pile cap PC5 0.75x1.4x0.5 m, 2 piles (C3 17.45/F), max pile 48.3 kN / 245",
+   "util": 0.2
+  },
+  {
+   "c": [
+    9.57,
+    33.0,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    700,
+    1400,
+    500
+   ],
+   "k": "F23",
+   "t": "PC6",
+   "title": "F23 pile cap PC6 0.7x1.4x0.5 m, 2 piles (EC 9.57/H), max pile 16.5 kN / 245",
+   "util": 0.07
+  },
+  {
+   "c": [
+    17.68,
+    33.0,
+    -0.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    700,
+    1400,
+    500
+   ],
+   "k": "F24",
+   "t": "PC6",
+   "title": "F24 pile cap PC6 0.7x1.4x0.5 m, 2 piles (EC 17.68/H), max pile 16.5 kN / 245",
+   "util": 0.07
+  },
+  {
+   "c": [
+    -3.45,
+    5.75,
+    -0.6
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    1400,
+    1400,
+    600
+   ],
+   "k": "F25",
+   "t": "PC2",
+   "title": "F25 pile cap PC2 1.4x1.4x0.6 m, 4 piles (SC -3.45/5.75), max pile 12.3 kN / 245",
+   "util": 0.05
+  },
+  {
+   "c": [
+    2.583,
+    0.15,
+    -2.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F1-1",
+   "t": "PILE",
+   "title": "pile F1-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -1.05",
+   "util": null
+  },
+  {
+   "c": [
+    2.583,
+    1.96,
+    -2.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F1-2",
+   "t": "PILE",
+   "title": "pile F1-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -1.05",
+   "util": null
+  },
+  {
+   "c": [
+    3.383,
+    0.15,
+    -2.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F1-3",
+   "t": "PILE",
+   "title": "pile F1-3 I-0.26 L 16.0 m (top 3 m drawn), cut-off -1.05",
+   "util": null
+  },
+  {
+   "c": [
+    3.383,
+    1.96,
+    -2.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F1-4",
+   "t": "PILE",
+   "title": "pile F1-4 I-0.26 L 16.0 m (top 3 m drawn), cut-off -1.05",
+   "util": null
+  },
+  {
+   "c": [
+    4.183,
+    0.15,
+    -2.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F1-5",
+   "t": "PILE",
+   "title": "pile F1-5 I-0.26 L 16.0 m (top 3 m drawn), cut-off -1.05",
+   "util": null
+  },
+  {
+   "c": [
+    4.183,
+    1.96,
+    -2.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F1-6",
+   "t": "PILE",
+   "title": "pile F1-6 I-0.26 L 16.0 m (top 3 m drawn), cut-off -1.05",
+   "util": null
+  },
+  {
+   "c": [
+    23.117,
+    0.15,
+    -2.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F2-1",
+   "t": "PILE",
+   "title": "pile F2-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -1.05",
+   "util": null
+  },
+  {
+   "c": [
+    23.117,
+    1.96,
+    -2.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F2-2",
+   "t": "PILE",
+   "title": "pile F2-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -1.05",
+   "util": null
+  },
+  {
+   "c": [
+    23.917,
+    0.15,
+    -2.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F2-3",
+   "t": "PILE",
+   "title": "pile F2-3 I-0.26 L 16.0 m (top 3 m drawn), cut-off -1.05",
+   "util": null
+  },
+  {
+   "c": [
+    23.917,
+    1.96,
+    -2.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F2-4",
+   "t": "PILE",
+   "title": "pile F2-4 I-0.26 L 16.0 m (top 3 m drawn), cut-off -1.05",
+   "util": null
+  },
+  {
+   "c": [
+    24.717,
+    0.15,
+    -2.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F2-5",
+   "t": "PILE",
+   "title": "pile F2-5 I-0.26 L 16.0 m (top 3 m drawn), cut-off -1.05",
+   "util": null
+  },
+  {
+   "c": [
+    24.717,
+    1.96,
+    -2.55
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F2-6",
+   "t": "PILE",
+   "title": "pile F2-6 I-0.26 L 16.0 m (top 3 m drawn), cut-off -1.05",
+   "util": null
+  },
+  {
+   "c": [
+    9.85,
+    5.65,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F3-1",
+   "t": "PILE",
+   "title": "pile F3-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    9.85,
+    6.45,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F3-2",
+   "t": "PILE",
+   "title": "pile F3-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    17.45,
+    5.65,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F4-1",
+   "t": "PILE",
+   "title": "pile F4-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    17.45,
+    6.45,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F4-2",
+   "t": "PILE",
+   "title": "pile F4-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    0.817,
+    5.65,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F5-1",
+   "t": "PILE",
+   "title": "pile F5-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    0.817,
+    6.45,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F5-2",
+   "t": "PILE",
+   "title": "pile F5-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    3.383,
+    5.65,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F6-1",
+   "t": "PILE",
+   "title": "pile F6-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    3.383,
+    6.45,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F6-2",
+   "t": "PILE",
+   "title": "pile F6-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    5.95,
+    5.65,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F7-1",
+   "t": "PILE",
+   "title": "pile F7-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    5.95,
+    6.45,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F7-2",
+   "t": "PILE",
+   "title": "pile F7-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    21.35,
+    5.65,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F8-1",
+   "t": "PILE",
+   "title": "pile F8-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    21.35,
+    6.45,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F8-2",
+   "t": "PILE",
+   "title": "pile F8-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    23.917,
+    5.65,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F9-1",
+   "t": "PILE",
+   "title": "pile F9-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    23.917,
+    6.45,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F9-2",
+   "t": "PILE",
+   "title": "pile F9-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    26.483,
+    5.65,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F10-1",
+   "t": "PILE",
+   "title": "pile F10-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    26.483,
+    6.45,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F10-2",
+   "t": "PILE",
+   "title": "pile F10-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    -2.4,
+    11.8,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F11-1",
+   "t": "PILE",
+   "title": "pile F11-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    -1.6,
+    11.8,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F11-2",
+   "t": "PILE",
+   "title": "pile F11-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    -2.4,
+    17.6,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F12-1",
+   "t": "PILE",
+   "title": "pile F12-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    -1.6,
+    17.6,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F12-2",
+   "t": "PILE",
+   "title": "pile F12-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    -2.4,
+    23.4,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F13-1",
+   "t": "PILE",
+   "title": "pile F13-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    -1.6,
+    23.4,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F13-2",
+   "t": "PILE",
+   "title": "pile F13-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    28.9,
+    6.0,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F14-1",
+   "t": "PILE",
+   "title": "pile F14-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    29.7,
+    6.0,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F14-2",
+   "t": "PILE",
+   "title": "pile F14-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    28.9,
+    11.8,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F15-1",
+   "t": "PILE",
+   "title": "pile F15-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    29.7,
+    11.8,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F15-2",
+   "t": "PILE",
+   "title": "pile F15-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    28.9,
+    17.6,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F16-1",
+   "t": "PILE",
+   "title": "pile F16-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    29.7,
+    17.6,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F16-2",
+   "t": "PILE",
+   "title": "pile F16-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    28.9,
+    23.4,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F17-1",
+   "t": "PILE",
+   "title": "pile F17-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    29.7,
+    23.4,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F17-2",
+   "t": "PILE",
+   "title": "pile F17-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    -2.4,
+    7.55,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F18-1",
+   "t": "PILE",
+   "title": "pile F18-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    -1.6,
+    7.55,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F18-2",
+   "t": "PILE",
+   "title": "pile F18-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    17.45,
+    14.6,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F19-1",
+   "t": "PILE",
+   "title": "pile F19-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    17.45,
+    15.4,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F19-2",
+   "t": "PILE",
+   "title": "pile F19-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    9.85,
+    14.6,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F20-1",
+   "t": "PILE",
+   "title": "pile F20-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    9.85,
+    15.4,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F20-2",
+   "t": "PILE",
+   "title": "pile F20-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    9.85,
+    23.05,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F21-1",
+   "t": "PILE",
+   "title": "pile F21-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    9.85,
+    23.85,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F21-2",
+   "t": "PILE",
+   "title": "pile F21-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    17.45,
+    23.05,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F22-1",
+   "t": "PILE",
+   "title": "pile F22-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    17.45,
+    23.85,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F22-2",
+   "t": "PILE",
+   "title": "pile F22-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    9.57,
+    32.6,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F23-1",
+   "t": "PILE",
+   "title": "pile F23-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    9.57,
+    33.4,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F23-2",
+   "t": "PILE",
+   "title": "pile F23-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    17.68,
+    32.6,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F24-1",
+   "t": "PILE",
+   "title": "pile F24-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    17.68,
+    33.4,
+    -2.25
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F24-2",
+   "t": "PILE",
+   "title": "pile F24-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.75",
+   "util": null
+  },
+  {
+   "c": [
+    -3.85,
+    5.35,
+    -2.35
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F25-1",
+   "t": "PILE",
+   "title": "pile F25-1 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.85",
+   "util": null
+  },
+  {
+   "c": [
+    -3.85,
+    6.15,
+    -2.35
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F25-2",
+   "t": "PILE",
+   "title": "pile F25-2 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.85",
+   "util": null
+  },
+  {
+   "c": [
+    -3.05,
+    5.35,
+    -2.35
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F25-3",
+   "t": "PILE",
+   "title": "pile F25-3 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.85",
+   "util": null
+  },
+  {
+   "c": [
+    -3.05,
+    6.15,
+    -2.35
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    260,
+    260,
+    3000
+   ],
+   "k": "F25-4",
+   "t": "PILE",
+   "title": "pile F25-4 I-0.26 L 16.0 m (top 3 m drawn), cut-off -0.85",
+   "util": null
+  },
+  {
+   "c": [
+    3.383,
+    1.055,
+    1.445
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    300,
+    2110,
+    3490
+   ],
+   "k": "RP3/A",
+   "t": "PIER",
+   "title": "RP3/A RC blade pier 300x2110, Pu 746.1 kN, P-M u 0.34",
+   "util": 0.34
+  },
+  {
+   "c": [
+    23.917,
+    1.055,
+    1.445
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    300,
+    2110,
+    3490
+   ],
+   "k": "RP11/A",
+   "t": "PIER",
+   "title": "RP11/A RC blade pier 300x2110, Pu 760.0 kN, P-M u 0.33",
+   "util": 0.33
+  },
+  {
+   "c": [
+    9.85,
+    6.05,
+    0.13000000000000003
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    450,
+    450,
+    860
+   ],
+   "k": "PD3",
+   "t": "PD1",
+   "title": "PD3 pedestal 0.45 sq, 4-DB16",
+   "util": 0.14
+  },
+  {
+   "c": [
+    17.45,
+    6.05,
+    0.13000000000000003
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    450,
+    450,
+    860
+   ],
+   "k": "PD4",
+   "t": "PD1",
+   "title": "PD4 pedestal 0.45 sq, 4-DB16",
+   "util": 0.16
+  },
+  {
+   "c": [
+    0.817,
+    6.05,
+    0.13000000000000003
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    450,
+    450,
+    860
+   ],
+   "k": "PD5",
+   "t": "PD1",
+   "title": "PD5 pedestal 0.45 sq, 4-DB16",
+   "util": 0.08
+  },
+  {
+   "c": [
+    3.383,
+    6.05,
+    0.13000000000000003
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    450,
+    450,
+    860
+   ],
+   "k": "PD6",
+   "t": "PD1",
+   "title": "PD6 pedestal 0.45 sq, 4-DB16",
+   "util": 0.06
+  },
+  {
+   "c": [
+    5.95,
+    6.05,
+    0.13000000000000003
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    450,
+    450,
+    860
+   ],
+   "k": "PD7",
+   "t": "PD1",
+   "title": "PD7 pedestal 0.45 sq, 4-DB16",
+   "util": 0.04
+  },
+  {
+   "c": [
+    21.35,
+    6.05,
+    0.13000000000000003
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    450,
+    450,
+    860
+   ],
+   "k": "PD8",
+   "t": "PD1",
+   "title": "PD8 pedestal 0.45 sq, 4-DB16",
+   "util": 0.06
+  },
+  {
+   "c": [
+    23.917,
+    6.05,
+    0.13000000000000003
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    450,
+    450,
+    860
+   ],
+   "k": "PD9",
+   "t": "PD1",
+   "title": "PD9 pedestal 0.45 sq, 4-DB16",
+   "util": 0.06
+  },
+  {
+   "c": [
+    26.483,
+    6.05,
+    0.13000000000000003
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    450,
+    450,
+    860
+   ],
+   "k": "PD10",
+   "t": "PD1",
+   "title": "PD10 pedestal 0.45 sq, 4-DB16",
+   "util": 0.1
+  },
+  {
+   "c": [
+    -2.0,
+    11.8,
+    -0.16499999999999998
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    600,
+    600,
+    270
+   ],
+   "k": "PD11",
+   "t": "PD2",
+   "title": "PD11 pedestal 0.6 sq, 8-DB16",
+   "util": 0.35
+  },
+  {
+   "c": [
+    -2.0,
+    17.6,
+    -0.16499999999999998
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    600,
+    600,
+    270
+   ],
+   "k": "PD12",
+   "t": "PD2",
+   "title": "PD12 pedestal 0.6 sq, 8-DB16",
+   "util": 0.35
+  },
+  {
+   "c": [
+    -2.0,
+    23.4,
+    -0.16499999999999998
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    600,
+    600,
+    270
+   ],
+   "k": "PD13",
+   "t": "PD2",
+   "title": "PD13 pedestal 0.6 sq, 8-DB16",
+   "util": 0.18
+  },
+  {
+   "c": [
+    29.3,
+    6.0,
+    -0.16499999999999998
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    600,
+    600,
+    270
+   ],
+   "k": "PD14",
+   "t": "PD2",
+   "title": "PD14 pedestal 0.6 sq, 8-DB16",
+   "util": 0.18
+  },
+  {
+   "c": [
+    29.3,
+    11.8,
+    -0.16499999999999998
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    600,
+    600,
+    270
+   ],
+   "k": "PD15",
+   "t": "PD2",
+   "title": "PD15 pedestal 0.6 sq, 8-DB16",
+   "util": 0.35
+  },
+  {
+   "c": [
+    29.3,
+    17.6,
+    -0.16499999999999998
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    600,
+    600,
+    270
+   ],
+   "k": "PD16",
+   "t": "PD2",
+   "title": "PD16 pedestal 0.6 sq, 8-DB16",
+   "util": 0.35
+  },
+  {
+   "c": [
+    29.3,
+    23.4,
+    -0.16499999999999998
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    600,
+    600,
+    270
+   ],
+   "k": "PD17",
+   "t": "PD2",
+   "title": "PD17 pedestal 0.6 sq, 8-DB16",
+   "util": 0.18
+  },
+  {
+   "c": [
+    -2.0,
+    7.55,
+    -0.16499999999999998
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    600,
+    600,
+    270
+   ],
+   "k": "PD18",
+   "t": "PD2",
+   "title": "PD18 pedestal 0.6 sq, 8-DB16",
+   "util": 0.15
+  },
+  {
+   "c": [
+    17.45,
+    15.0,
+    0.13000000000000003
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    450,
+    450,
+    860
+   ],
+   "k": "PD19",
+   "t": "PD1",
+   "title": "PD19 pedestal 0.45 sq, 4-DB16",
+   "util": 0.03
+  },
+  {
+   "c": [
+    9.85,
+    15.0,
+    0.13000000000000003
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    450,
+    450,
+    860
+   ],
+   "k": "PD20",
+   "t": "PD1",
+   "title": "PD20 pedestal 0.45 sq, 4-DB16",
+   "util": 0.03
+  },
+  {
+   "c": [
+    9.85,
+    23.45,
+    0.13000000000000003
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    450,
+    450,
+    860
+   ],
+   "k": "PD21",
+   "t": "PD1",
+   "title": "PD21 pedestal 0.45 sq, 4-DB16",
+   "util": 0.05
+  },
+  {
+   "c": [
+    17.45,
+    23.45,
+    0.13000000000000003
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    450,
+    450,
+    860
+   ],
+   "k": "PD22",
+   "t": "PD1",
+   "title": "PD22 pedestal 0.45 sq, 4-DB16",
+   "util": 0.05
+  },
+  {
+   "c": [
+    9.57,
+    33.0,
+    -0.09
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    400,
+    400,
+    420
+   ],
+   "k": "PD23",
+   "t": "PD3",
+   "title": "PD23 pedestal 0.4 sq, 4-DB16",
+   "util": 0.02
+  },
+  {
+   "c": [
+    17.68,
+    33.0,
+    -0.09
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    400,
+    400,
+    420
+   ],
+   "k": "PD24",
+   "t": "PD3",
+   "title": "PD24 pedestal 0.4 sq, 4-DB16",
+   "util": 0.02
+  },
+  {
+   "c": [
+    -3.45,
+    5.75,
+    -0.16499999999999998
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    550,
+    550,
+    270
+   ],
+   "k": "PD25",
+   "t": "PD4",
+   "title": "PD25 pedestal 0.55 sq, 8-DB16",
+   "util": 0.01
+  },
+  {
+   "c": [
+    2.1,
+    6.05,
+    -0.6
+   ],
+   "u": [
+    1.0,
+    0.0,
+    0
+   ],
+   "v": [
+    -0.0,
+    1.0,
+    0
+   ],
+   "s": [
+    1816,
+    300,
+    600
+   ],
+   "k": "GB1",
+   "t": "GB",
+   "title": "GB1 ground beam 300x600 bottom 4-DB16 / top 4-DB16",
+   "util": 0.74
+  },
+  {
+   "c": [
+    4.666,
+    6.05,
+    -0.6
+   ],
+   "u": [
+    1.0,
+    0.0,
+    0
+   ],
+   "v": [
+    -0.0,
+    1.0,
+    0
+   ],
+   "s": [
+    1817,
+    300,
+    600
+   ],
+   "k": "GB2",
+   "t": "GB",
+   "title": "GB2 ground beam 300x600 bottom 4-DB16 / top 4-DB16",
+   "util": 0.73
+  },
+  {
+   "c": [
+    7.9,
+    6.05,
+    -0.6
+   ],
+   "u": [
+    1.0,
+    0.0,
+    0
+   ],
+   "v": [
+    -0.0,
+    1.0,
+    0
+   ],
+   "s": [
+    2975,
+    300,
+    600
+   ],
+   "k": "GB3",
+   "t": "GB",
+   "title": "GB3 ground beam 300x600 bottom 4-DB16 / top 4-DB16",
+   "util": 0.76
+  },
+  {
+   "c": [
+    13.65,
+    6.05,
+    -0.6
+   ],
+   "u": [
+    1.0,
+    0.0,
+    0
+   ],
+   "v": [
+    -0.0,
+    1.0,
+    0
+   ],
+   "s": [
+    6675,
+    300,
+    600
+   ],
+   "k": "GB4",
+   "t": "GB",
+   "title": "GB4 ground beam 300x600 bottom 4-DB16 / top 4-DB16",
+   "util": 0.77
+  },
+  {
+   "c": [
+    19.4,
+    6.05,
+    -0.6
+   ],
+   "u": [
+    1.0,
+    0.0,
+    0
+   ],
+   "v": [
+    -0.0,
+    1.0,
+    0
+   ],
+   "s": [
+    3150,
+    300,
+    600
+   ],
+   "k": "GB5",
+   "t": "GB",
+   "title": "GB5 ground beam 300x600 bottom 4-DB16 / top 4-DB16",
+   "util": 0.77
+  },
+  {
+   "c": [
+    22.634,
+    6.05,
+    -0.6
+   ],
+   "u": [
+    1.0,
+    0.0,
+    0
+   ],
+   "v": [
+    -0.0,
+    1.0,
+    0
+   ],
+   "s": [
+    1817,
+    300,
+    600
+   ],
+   "k": "GB6",
+   "t": "GB",
+   "title": "GB6 ground beam 300x600 bottom 4-DB16 / top 4-DB16",
+   "util": 0.73
+  },
+  {
+   "c": [
+    25.2,
+    6.05,
+    -0.6
+   ],
+   "u": [
+    1.0,
+    0.0,
+    0
+   ],
+   "v": [
+    -0.0,
+    1.0,
+    0
+   ],
+   "s": [
+    1816,
+    300,
+    600
+   ],
+   "k": "GB7",
+   "t": "GB",
+   "title": "GB7 ground beam 300x600 bottom 4-DB16 / top 4-DB16",
+   "util": 0.75
+  },
+  {
+   "c": [
+    3.383,
+    3.552,
+    -0.6
+   ],
+   "u": [
+    0.0,
+    1.0,
+    0
+   ],
+   "v": [
+    -1.0,
+    0.0,
+    0
+   ],
+   "s": [
+    3090,
+    300,
+    600
+   ],
+   "k": "GB8",
+   "t": "GB",
+   "title": "GB8 ground beam 300x600 bottom 4-DB16 / top 4-DB16",
+   "util": 0.83
+  },
+  {
+   "c": [
+    23.917,
+    3.552,
+    -0.6
+   ],
+   "u": [
+    0.0,
+    1.0,
+    0
+   ],
+   "v": [
+    -1.0,
+    0.0,
+    0
+   ],
+   "s": [
+    3090,
+    300,
+    600
+   ],
+   "k": "GB9",
+   "t": "GB",
+   "title": "GB9 ground beam 300x600 bottom 4-DB16 / top 4-DB16",
+   "util": 0.83
+  },
+  {
+   "c": [
+    10.13,
+    8.77,
+    0.365
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    700,
+    700,
+    250
+   ],
+   "k": "FP1",
+   "t": "PAD",
+   "title": "FP1 pad 0.7 sq x 0.25 (MP 10.13/8.77)",
+   "util": null
+  },
+  {
+   "c": [
+    11.13,
+    6.38,
+    0.365
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    700,
+    700,
+    250
+   ],
+   "k": "FP2",
+   "t": "PAD",
+   "title": "FP2 pad 0.7 sq x 0.25 (MP 11.13/6.38)",
+   "util": null
+  },
+  {
+   "c": [
+    11.13,
+    8.77,
+    0.365
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    700,
+    700,
+    250
+   ],
+   "k": "FP3",
+   "t": "PAD",
+   "title": "FP3 pad 0.7 sq x 0.25 (MP 11.13/8.77)",
+   "util": null
+  },
+  {
+   "c": [
+    13.65,
+    7.575,
+    0.365
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    700,
+    700,
+    250
+   ],
+   "k": "FP4",
+   "t": "PAD",
+   "title": "FP4 pad 0.7 sq x 0.25 (MP 13.65/7.58)",
+   "util": null
+  },
+  {
+   "c": [
+    16.15,
+    7.575,
+    0.365
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    700,
+    700,
+    250
+   ],
+   "k": "FP5",
+   "t": "PAD",
+   "title": "FP5 pad 0.7 sq x 0.25 (MP 16.15/7.58)",
+   "util": null
+  },
+  {
+   "c": [
+    -2.15,
+    5.75,
+    -0.225
+   ],
+   "u": [
+    1,
+    0,
+    0
+   ],
+   "v": [
+    0,
+    1,
+    0
+   ],
+   "s": [
+    600,
+    600,
+    250
+   ],
+   "k": "FP6",
+   "t": "PAD",
+   "title": "FP6 pad 0.6 sq x 0.25 (SO foot)",
+   "util": null
+  }
+ ],
+ "clash": [],
+ "summary": {
+  "caps": 25,
+  "cap_types": 6,
+  "piles": 60,
+  "pile_m": 960.0,
+  "piers": 2,
+  "pedestals": 23,
+  "ground_beams": 9,
+  "pads": 6,
+  "concrete_m3": 35.14,
+  "formwork_m2": 161.8,
+  "lean_m3": 2.9,
+  "rebar_kg": 2760.3,
+  "max_pile_util": 0.81
+ }
+}

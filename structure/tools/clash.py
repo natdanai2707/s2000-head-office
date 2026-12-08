@@ -7,9 +7,11 @@ matplotlib.use('Agg'); import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(__file__))
 from sections import sec
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-D = json.load(open(os.path.join(ROOT, 'structure', 'model', 'members.json'))); M = D['members']
-C = json.load(open(os.path.join(ROOT, 'structure', 'model', 'connections.json')))
-A = pickle.load(open(os.path.join(ROOT, 'structure', 'work', 'arch_raw.pkl'), 'rb'))
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+D = json.load(open(os.path.join(SD, 'model', 'members.json'))); M = D['members']
+C = json.load(open(os.path.join(SD, 'model', 'connections.json')))
+A = pickle.load(open(os.path.join(SD, 'work', 'arch_raw.pkl'), 'rb'))
 SRC = {m['source'][4:] for m in M if m['source'].startswith('DAE:')} | {'Component_367/group_671', 'Component_367/group_670'}
 SRCPAT = ('Steel_angle', 'Gusset_Plate', 'Component_437', 'Component_387', 'Component_388', 'Component_380', 'Component_379', 'group_276', 'group_430',
           'instance_2658', 'instance_2686', 'group_551', 'group_553', 'group_556', 'Component_370', 'Component_373')
@@ -68,6 +70,12 @@ def expected(b, ty, obj, mat):
         return 'bar roof box closure / gutter wall (inside the ring): flashing cut around the sloped joists and gussets (rev E6, Surf 1 Dec 2026)'
     if b['mark'] in ('AB', 'AE', 'AP', 'AD', 'AD1', 'FP3', 'FP4') and any(g in obj for g in ('group_52', 'group_643', 'group_360')): return 'annex frame inside the annex cladding / floor build-up (G6)'
     if b['mark'] in ('C4', 'BP1', 'CC1') and any(g in obj for g in ('group_275', 'group_230', 'group_387', 'group_393')): return 'column hidden in the existing wall (G14)'
+    if os.environ.get('S2K_OPT') == 'C':
+        if b['mark'] in ('MS', 'ML', 'MP', 'MS1', 'ST', 'SO', 'SC', 'SL', 'SL1', 'SS1', 'SS2', 'SS3', 'DP', 'DP1') and ('stair_main' in obj or 'spiral_' in obj):
+            return 'stair tread / riser / landing plate fixed to its own support steel (stringer, carrier, landing beam, centre column)'
+        if b['mark'] in ('C1', 'C2', 'C3', 'C4', 'KC', 'MP') and ty in ('slab', 'ceiling') and ('group_648' in obj or 'kit_back' in obj): return 'column through the slab / paving: slab cast or cut around the column'
+        if b['mark'] in ('AB', 'AE', 'AP', 'AD', 'AD1') and any(g in obj for g in ('annex_w_low', 'wc2f_floor')): return 'annex frame inside the annex floor build-up (G6)'
+        if b['mark'] in ('BP1', 'BP2', 'SS1', 'MS', 'MS1', 'MP', 'SC', 'DP', 'C1', 'C4') and 'group_211' in obj: return 'base plate on / anchored into the slab or footing'
     return None
 rows = []
 for b in boxes:
@@ -91,8 +99,11 @@ st = collections.Counter(r['status'] for r in rows)
 def fix(r):
     t, mk = r['type'], r['mark']
     if 'group_644' in r['arch']: return 'bar roof (joists 5 deg, hidden gutter): adjust the roof box / closure to clear the steel'
-    if 'Metal1' in r['arch'] or 'LED' in r['arch'] or 'cable' in r['arch']: return 'light fitting / cable tray: hang below the steel (MEP coordination)'
+    if 'Metal1' in r['arch'] or 'Whoite_plastic' in r['arch'] or 'LED' in r['arch'] or 'cable' in r['arch']: return 'light fitting / cable tray: hang below the steel (MEP coordination)'
     if any(g in r['arch'] for g in ('group_230', 'group_275', 'group_392', 'group_649')): return 'wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord'
+    if 'option_c/f2_' in r['arch'] or 'option_c/s_' in r['arch']: return 'C partition head runs into the roof steel: stop the partition at the steel soffit with a deflection head, box around diagonals'
+    if 'hall_back_louvre' in r['arch']: return 'hall back louvre: set the louvre frame clear of the carport purlins / knee (25 mm) or fix the louvre to them'
+    if 'Component_331' in r['arch']: return 'front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals'
     if t == 'glass': return 'move glass line / mullion or cope member: glass must clear steel by 25 mm'
     if t == 'ceiling': return 'drop ceiling below steel or box out around the member'
     if t == 'slab': return 'set slab / deck level to steel top or notch the finish'
@@ -101,7 +112,7 @@ def fix(r):
 for r in rows:
     if r['status'] != 'expected': r['fix'] = fix(r)
 rows.sort(key=lambda r: ({'hard': 0, 'soft': 1, 'expected': 2}[r['status']], -r['pen_mm']))
-json.dump(rows, open(os.path.join(ROOT, 'structure', 'out', 'clash.json'), 'w'), indent=1)
+json.dump(rows, open(os.path.join(SD, 'out', 'clash.json'), 'w'), indent=1)
 summ = collections.Counter((r['status'], r['type'], r['mark']) for r in rows)
 L = ['# Clash report: steel BIM vs architecture (SketchUp DAE)', '',
      f'Steel: {sum(1 for b in boxes if b["kind"] == "member")} member pieces (profile envelope, shrunk 5 mm) + {sum(1 for b in boxes if b["kind"] == "plate")} connection plates. '
@@ -109,11 +120,16 @@ L = ['# Clash report: steel BIM vs architecture (SketchUp DAE)', '',
      f'**Result: {st["hard"]} hard, {st["soft"]} soft (< 20 mm), {st["expected"]} expected (designed embedment).**', '',
      '| Status | Arch type | Steel mark | Clashes |', '|---|---|---|---|']
 L += [f'| {s} | {t} | {mk} | {n} |' for (s, t, mk), n in sorted(summ.items(), key=lambda x: ({'hard': 0, 'soft': 1, 'expected': 2}[x[0][0]], -x[1]))]
+if os.environ.get('S2K_OPT') == 'C' and os.path.exists(os.path.join(SD, 'model', 'rc.json')):
+    RCJ = json.load(open(os.path.join(SD, 'model', 'rc.json')))
+    L += ['', '## RC foundations', '', f"Pile caps, pads and ground beams checked against each other in plan (rc_c.py): {len(RCJ['clash'])} overlaps. "
+          f"Stair posts that fell on a cap footprint bear on the cap ({', '.join(o['sup'] + ' on ' + o['cap'] for o in RCJ['posts_on_caps']) or 'none'}). "
+          'Anchor bolts sit inside the pedestal ties; cap bottom bars run under the pile heads (cut-off 50 mm into the cap), so bolts and bars do not cross.']
 L += ['', '## Hard and soft clashes (worst 60)', '', '| # | Steel | Architecture | x, y, z (m) | Penetration (mm) | Proposed fix |', '|---|---|---|---|---|---|']
 for i, r in enumerate([r for r in rows if r['status'] != 'expected'][:60]):
     L.append(f"| {i + 1} | {r['steel']} | {r['arch']} | {r['loc'][0]}, {r['loc'][1]}, {r['loc'][2]} | {r['pen_mm']} | {r['fix']} |")
 L += ['', 'Full list: `structure/out/clash.json`. Image: `structure/out/clash.png` (plan, red = hard, orange = soft).']
-open(os.path.join(ROOT, 'structure', 'out', 'CLASH_REPORT.md'), 'w').write('\n'.join(L) + '\n')
+open(os.path.join(SD, 'out', 'CLASH_REPORT.md'), 'w').write('\n'.join(L) + '\n')
 # image
 fig, axs = plt.subplots(1, 2, figsize=(18, 8.5))
 for ax, (i, j, nm) in zip(axs, ((0, 1, 'plan'), (0, 2, 'elevation looking west'))):
@@ -126,5 +142,5 @@ for ax, (i, j, nm) in zip(axs, ((0, 1, 'plan'), (0, 2, 'elevation looking west')
         ax.plot(r['loc'][i], r['loc'][j], 'o', ms=4 + min(r['pen_mm'], 200) / 25, color='#dc2626' if r['status'] == 'hard' else '#f59e0b', alpha=0.7)
     ax.set_aspect('equal'); ax.set_title(nm); ax.grid(alpha=0.3)
 fig.suptitle(f'S-2000 steel vs architecture clashes: {st["hard"]} hard (red), {st["soft"]} soft (orange); size = penetration', x=0.01, ha='left')
-fig.savefig(os.path.join(ROOT, 'structure', 'out', 'clash.png'), dpi=90, bbox_inches='tight')
+fig.savefig(os.path.join(SD, 'out', 'clash.png'), dpi=90, bbox_inches='tight')
 print(dict(st)); print('\n'.join(L[7:40]))

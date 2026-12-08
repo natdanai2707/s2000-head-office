@@ -5,10 +5,12 @@ import numpy as np
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-OUT = os.path.join(ROOT, 'structure', 'out', 'pv')
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+OUT = os.path.join(SD, 'out', 'pv')
 SH = json.load(open(os.path.join(OUT, 'shade.json')))['common roof, south slope']
-RS = json.load(open(os.path.join(ROOT, 'structure', 'calc', 'results.json')))
-M = json.load(open(os.path.join(ROOT, 'structure', 'model', 'members.json')))['members']
+RS = json.load(open(os.path.join(SD, 'calc', 'results.json')))
+M = json.load(open(os.path.join(SD, 'model', 'members.json')))['members']
 PL, PW, GAP = 2.278, 1.134, 0.020                      # panel long side (along y), short side (down the slope), clamp gap
 XE, XR = 9.79, 13.65                                   # rafter eave / ridge (portal line)
 _x = np.array(SH['x']); _z = np.array(SH['z']); _zm = np.array([np.median(r[r > 0]) for r in _z])   # measured roof sheet surface (DAE)
@@ -29,7 +31,7 @@ for p in P:
 n = len(P); area = n * PL * PW; kwp = n * 0.58
 pu = [m for m in M if m['mark'] == 'PU' and XE - 0.1 < m['a'][0] < XR]
 json.dump(dict(panels=P, panel=dict(L=PL, W=PW, t=0.035, kg=32.0, Wp=580), n=n, area_m2=round(area, 1), kWp=round(kwp, 2)),
-          open(os.path.join(ROOT, 'model', 'pv.json'), 'w'), indent=1)
+          open(os.path.join(MD, 'pv.json'), 'w'), indent=1)
 # ---------------- drawing
 fig, ax = plt.subplots(figsize=(16.5, 5.2))
 X, Y = np.meshgrid(x, y, indexing='ij'); Sm = np.where(S >= 0, S, np.nan)

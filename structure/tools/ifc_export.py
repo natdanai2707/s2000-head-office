@@ -6,10 +6,12 @@ import numpy as np, ifcopenshell, ifcopenshell.api, ifcopenshell.guid
 sys.path.insert(0, os.path.dirname(__file__))
 from sections import sec
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-D = json.load(open(os.path.join(ROOT, 'structure', 'model', 'members.json'))); M = D['members']
-C = json.load(open(os.path.join(ROOT, 'structure', 'model', 'connections.json')))
-S = pickle.load(open(os.path.join(ROOT, 'structure', 'work', 'steel_raw.pkl'), 'rb'))
-OUT = os.path.join(ROOT, 'structure', 'out'); os.makedirs(OUT, exist_ok=True)
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+D = json.load(open(os.path.join(SD, 'model', 'members.json'))); M = D['members']
+C = json.load(open(os.path.join(SD, 'model', 'connections.json')))
+S = pickle.load(open(os.path.join(SD, 'work', 'steel_raw.pkl'), 'rb'))
+OUT = os.path.join(SD, 'out'); os.makedirs(OUT, exist_ok=True)
 api = ifcopenshell.api.run
 f = api('project.create_file', version='IFC4')
 proj = api('root.create_entity', f, ifc_class='IfcProject', name='S-2000 Head Office')
@@ -43,12 +45,13 @@ def profile(name):
     else: p = f.createIfcRectangleProfileDef('AREA', name, None, s['B'] * k, s['H'] * k)
     PROF[name] = p; return p
 def web_dir(m, d):
+    if m.get('wdir'): return np.array(m['wdir'], float)
     if abs(d[2]) > 0.95:                              # vertical: web in the truss / frame plane
         return np.array([1.0, 0, 0])
     if m['group'] == 'BAR' and m['role'] in ('diagonal',): v = np.cross(d, [0, 1, 0]); return v / np.linalg.norm(v)
     v = np.array([0, 0, 1.0]) - d * d[2]; return v / np.linalg.norm(v)
-CLS = dict(column='IfcColumn', post='IfcColumn', chord='IfcBeam', **{'cross beam': 'IfcBeam'}, joist='IfcBeam', girder='IfcBeam', beam='IfcBeam', rafter='IfcBeam',
-           purlin='IfcMember', brace='IfcMember', diagonal='IfcMember', bracket='IfcBeam', trimmer='IfcMember', spine='IfcBeam', **{'cantilever beam': 'IfcBeam', 'knee brace': 'IfcMember', 'eave beam': 'IfcBeam', 'sill beam': 'IfcBeam', 'edge beam': 'IfcBeam'})
+CLS = dict(column='IfcColumn', post='IfcColumn', chord='IfcBeam', **{'cross beam': 'IfcBeam'}, joist='IfcBeam', stringer='IfcMember', tread='IfcMember', hanger='IfcMember', girder='IfcBeam', beam='IfcBeam', rafter='IfcBeam',
+           purlin='IfcMember', brace='IfcMember', diagonal='IfcMember', bracket='IfcBeam', trimmer='IfcMember', spine='IfcBeam', **{'cantilever beam': 'IfcBeam', 'knee brace': 'IfcMember', 'eave beam': 'IfcBeam', 'sill beam': 'IfcBeam', 'edge beam': 'IfcBeam', 'landing beam': 'IfcBeam'})
 def pset(el, name, props):
     ps = api('pset.add_pset', f, product=el, name=name); api('pset.edit_pset', f, pset=ps, properties={k: v for k, v in props.items() if v is not None})
 n_el = 0; all_els = []
@@ -75,7 +78,7 @@ for m in M:
         sol = f.createIfcExtrudedAreaSolid(prof, f.createIfcAxis2Placement3D(pt([13.65, 3.1, 3.59]), None, None), dr([0, 0, 1]), 0.10)
         el.Representation = f.createIfcProductDefinitionShape(None, None, [f.createIfcShapeRepresentation(body, 'Body', 'SweptSolid', [sol])])
         el.ObjectPlacement = placement([0, 0, 0], [0, 0, 1], [1, 0, 0]); api('spatial.assign_container', f, relating_structure=ST['2F +3.69'], products=[el]); continue
-    if m['role'] == 'gusset' or m['profile'].startswith('PL'): continue        # gussets/gutter go with connection plates
+    if m['role'] == 'gusset' or (m['profile'].startswith('PL') and not m.get('wdir')): continue        # gussets/gutter go with connection plates
     for p in m['pieces']:
         a, b = np.array(p['a']), np.array(p['b']); L = float(np.linalg.norm(b - a))
         if L < 1e-3: continue
@@ -134,5 +137,8 @@ for i in C['instances']:
     api('spatial.assign_container', f, relating_structure=storey(i['at'][2]), products=[asm])
     api('aggregate.assign_object', f, relating_object=asm, products=kids)
     pset(asm, 'S2000_Connection', dict(Type=i['type'], Utilisation=float(C['types'][i['type']]['util']), Bolts=int(i['n_bolts']), Weld_mm=float(i['weld_mm']), PlatesWeight_kg=float(i['kg_plates'])))
+if os.environ.get('S2K_OPT') == 'C' and os.path.exists(os.path.join(SD, 'model', 'rc.json')):      # option C: RC foundations in the same file
+    sys.path.insert(0, os.path.join(SD, 'tools')); import rc_ifc
+    n_rc = rc_ifc.add(f, api, body, ST, bld, pset, placement, pt, dr, json.load(open(os.path.join(SD, 'model', 'rc.json')))); print('IFC RC elements', n_rc)
 path = os.path.join(OUT, 'S2000_HQ_steel.ifc'); f.write(path)
 print('IFC', path, 'members', n_el, 'plates', n_pl, 'bolts', n_b, f'{os.path.getsize(path) / 1e6:.1f} MB')

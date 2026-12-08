@@ -8,11 +8,14 @@ sys.path.insert(0, os.path.dirname(__file__))
 from sections import sec
 from frame import Frame, capacities, interaction, E, FY, FU
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-MJ = os.path.join(ROOT, 'structure', 'model', 'members.json')
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+MJ = os.path.join(SD, 'model', 'members.json')
+OPTC = os.environ.get('S2K_OPT') == 'C'
 D = json.load(open(MJ)); M = D['members']; BYID = {m['id']: m for m in M}
 UTIL_MAX = 0.90
 # ------------------------------------------------------------------ loads [ASSUMED], kPa / kN/m
-Q = dict(floor_D=2.5, floor_SDL=2.5, LL_office=2.5, LL_meeting=4.0, LL_stair=4.0, roof_D=0.6, roof_Lr=0.5,
+Q = dict(LL_officeC=3.0, floor_D=2.5, floor_SDL=2.5, LL_office=2.5, LL_meeting=4.0, LL_stair=4.0, roof_D=0.6, roof_Lr=0.5,
          glass=0.5, panel=0.8, cr_roof_D=0.25, cr_louver=0.3, cp_roof_D=0.10, annex_D=1.0, annex_L=3.0, annex_wall=0.5,
          stair_D=1.0, q_wind=0.56, Ce=0.9, Cp_wall=1.3, Cp_roof=-0.9, Cp_soffit=0.8, Cn_canopy=1.2)
 # PV on the common roof south slope (Surf 1 Dec 2026): 33 x 2278x1134 panels ~32 kg + rails/clamps -> 0.15 kPa [ASSUMED], applied to both slopes (conservative)
@@ -92,6 +95,15 @@ CAND = {
     'MS': (['RHS-200x100x3.2', 'RHS-200x100x4.5', 'RHS-250x150x4.5', 'RHS-300x100x9', 'RHS-300x150x9'], True), 'MP': (['PIPE-89.1x3.2', 'PIPE-101.6x3.2', 'PIPE-114.3x3.2', 'PIPE-114.3x4.5'], True),
     'SO': (['PL-1470x6', 'PL-1470x8', 'PL-1470x10', 'PL-1470x12'], True), 'SI': (['PL-1270x6', 'PL-1270x8', 'PL-1270x10'], True),
 }
+if OPTC:     # option C: new stair / spiral / door post groups
+    CAND.update({'DP': (H('125x125x6.5x9', '150x150x7x10', '175x175x7.5x11', '200x200x8x12'), True),
+                 'MS': (['C-150x50x20x3.2', 'C-150x65x20x3.2', 'H-150x75x5x7', 'H-200x100x5.5x8', 'H-250x125x6x9'], True),
+                 'ML': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9', '300x150x6.5x9'), True),
+                 'MP': (['RHS-100x100x3.2', 'RHS-100x100x4.5', 'RHS-125x125x3.2', 'RHS-150x150x4.5'], True),
+                 'SC': (['PIPE-216.3x6'], True),            # architect's 200 dia column
+                 'SO': (['PL-1250x8', 'PL-1250x10', 'PL-1250x12'], True),   # 8 min: rolled band, guard impact, buckling of the 1.25 deep plate
+                 'ST': (['RHS-100x50x3.2', 'RHS-125x75x3.2', 'RHS-150x100x3.2', 'RHS-150x100x4.5'], True),
+                 'SL': (H('150x75x5x7', '200x100x5.5x8', '250x125x6x9'), True)})
 PROF = {}
 for m in M:
     g = dgroup(m)
@@ -115,6 +127,11 @@ def check_beam(mid, s, combo, N, Mx, My, V, Lx, Ly, Lb):
 # ====================================================================== 1 BAR 3D FRAME
 XS = [-1.75, 1.15, 4.05, 6.95, 9.85, 11.65, 14.55, 17.45, 20.35, 23.25, 26.15, 29.05]
 XM = [-1.75, 4.05, 9.85, 11.65, 17.45, 23.25, 29.05]
+PIERS = [4.05, 23.25]; AX = [17.45, 20.35, 23.25, 26.15]; AEX = [17.45, 20.35, 23.25, 26.15, 27.25]; ATRIB = 2.9
+if OPTC:
+    P12 = [round(-1.75 + k * 30.80 / 12, 3) for k in range(13)]
+    XS = P12; XM = P12[0::2]; PIERS = [P12[2], P12[10]]; AX = [17.45, P12[8], 20.175]; AEX = AX; ATRIB = 1.40
+    CHX = sorted(set(P12 + [round((a + b) / 2, 3) for a, b in zip(P12[:-1], P12[1:])] + [9.85, 17.45, 20.175, 16.15]))   # chord nodes: posts, joists, C1, annex, stair landing
 YF, YB, ZB, ZT = 0.15, 6.05, 3.39, 6.99
 ZRB = round(7.02 - math.tan(math.radians(5.0)) * (YB - YF) - 0.05, 3)    # roof joist centre at the back hanger foot (rev E6)
 ZIC = 6.00                                                                # door-head chord, back bay 17.45-23.25 (rev F)
@@ -132,7 +149,13 @@ def bar_model():
         if m['role'] in ('deck',) or m['mark'] in ('RU',): continue      # sheet purlins on the roof joists: checked locally (run_secondary)
         s = sec(P(g)) if g in PROF else sec(m['profile'])
         a, b = np.array(m['a']), np.array(m['b'])
-        if m['role'] == 'chord':
+        if m['role'] == 'chord' and OPTC:
+            pts = [-1.90] + CHX + [29.20]; ids = []
+            for p0, p1 in zip(pts[:-1], pts[1:]): ids += F.add([p0, a[1], a[2]], [p1, a[1], a[2]], s, [0, 0, 1], m['id'], nseg=1)
+            bay = 30.80 / 12
+            for i in ids: F.el[i].update(Lx=bay, Ly=bay / 2, Lb=bay / 2)
+            EL[m['id']] += ids; lines[m['mark']] += ids
+        elif m['role'] == 'chord':
             xs = [-1.90] + XS + [29.20]
             extra = [19.05, 21.35] if a[1] > 3 and a[2] < 5 else []          # rigid posts PV of the door-head bay land on the back bottom chord
             for x0, x1 in zip(xs[:-1], xs[1:]):
@@ -150,7 +173,11 @@ def bar_model():
             for i in ids: F.el[i].update(Lx=2 * m['L'], Ly=2 * m['L'], Lb=m['L'])
             EL[m['id']] += ids
         elif m['role'] in ('cross beam', 'joist'):         # pinned both ends (fin plates to the chord web / hanger)
-            ids = F.add([a[0], YF, a[2]], [a[0], YB, b[2]], s, [0, 0, 1], m['id'], nseg=4, rel=(True, True))
+            if OPTC and m['role'] == 'cross beam' and a[0] < 0:
+                ys = [YF, 1.625, 3.10, 4.65, 5.70, YB]; ids = []
+                for y0, y1 in zip(ys[:-1], ys[1:]): ids += F.add([a[0], y0, a[2]], [a[0], y1, a[2]], s, [0, 0, 1], m['id'], nseg=1)
+                F.el[ids[0]]['rel'] = (True, False); F.el[ids[-1]]['rel'] = (False, True)
+            else: ids = F.add([a[0], YF, a[2]], [a[0], YB, b[2]], s, [0, 0, 1], m['id'], nseg=4, rel=(True, True))
             for i in ids: F.el[i].update(Lx=5.9, Ly=5.9 if m['mark'] in ('RJ', 'XT') else 1.0, Lb=2.95 if m['mark'] in ('RJ', 'XT') else 1.0)
             if m['role'] == 'joist': EL[m['id']] += ids; lines[m['mark']].append((a[0], ids)); continue
             EL[m['id']] += ids; lines['XB_end' if m['mark'] == 'XB' and a[0] in (-1.75, 29.05) else ('XT_end' if a[0] in (-1.75, 29.05) else m['mark'])] += ids
@@ -159,7 +186,7 @@ def bar_model():
             if m['mark'] == 'AP': v = np.array([0, 1.0, 0])
             if m['role'] == 'post' and m['mark'] in ('PM', 'PS', 'PB', 'PV') and a[1] > 3:   # back post: nodes at the roof joist end (+ZRB) and the door-head chord (+ZIC)
                 lo, hi = (a, b) if a[2] < b[2] else (b, a)
-                cuts = sorted(z for z in ([ZRB] + ([ZIC] if any(abs(lo[0] - xi) < 0.01 for xi in (17.45, 23.25)) else [])) if lo[2] + 0.05 < z < hi[2] - 0.05)
+                cuts = sorted(z for z in ([ZRB] + ([ZIC] if not OPTC and any(abs(lo[0] - xi) < 0.01 for xi in (17.45, 23.25)) else [])) if lo[2] + 0.05 < z < hi[2] - 0.05)
                 zs = [lo[2]] + cuts + [hi[2]]; ids = []
                 for z0, z1 in zip(zs[:-1], zs[1:]): ids += F.add([lo[0], lo[1], z0], [lo[0], lo[1], z1], s, v, m['id'], nseg=1 if z1 - z0 < 1.0 else 2)
             else: ids = F.add(a, b, s, v, m['id'], nseg=2, rel=(True, True) if m['mark'] == 'AP' else None)
@@ -171,7 +198,7 @@ def bar_model():
             EL[m['id']] += ids
         elif m['role'] in ('bracket', 'edge beam'):
             if m['role'] == 'edge beam':
-                xs = [17.45, 20.35, 23.25, 26.15, 27.25]; ids = []
+                xs = AEX; ids = []
                 for x0, x1 in zip(xs[:-1], xs[1:]): ids += F.add([x0, 8.05, a[2]], [x1, 8.05, a[2]], s, [0, 0, 1], m['id'])
             else: ids = F.add(a, b, s, [0, 0, 1], m['id'], nseg=2, rel=(True, True))
             for i in ids: F.el[i].update(Lx=2.0, Ly=2.0, Lb=2.0)
@@ -185,7 +212,7 @@ def bar_model():
     for x0, x1 in zip(XM[:-1], XM[1:]):
         for p, q in (([x0, YF, ZB], [x1, YB, ZB]), ([x0, YB, ZB], [x1, YF, ZB])):
             for i in F.add(p, q, dia, [0, 0, 1], 'diaph', rel=(True, True)): F.el[i]['dummy'] = True
-    F.support([4.05, YF, ZB], 'xyz'); F.support([23.25, YF, ZB], 'yz')
+    F.support([PIERS[0], YF, ZB], 'xyz'); F.support([PIERS[1], YF, ZB], 'yz')
     return F, EL, lines
 def F_len(F, i): e = F.el[i]; return float(np.linalg.norm(F.X[e['n'][1]] - F.X[e['n'][0]]))
 
@@ -205,6 +232,9 @@ def bar_loads(F, lines):
         line('D', [i], [0, 0, -e['s']['kgm'] * G])
     regions = dict(L_all=lambda x: True, L_ends=lambda x: x < 9.85 or x > 17.45, L_mid=lambda x: 9.85 <= x <= 17.45)
     qLL = lambda x: Q['LL_meeting'] if x < 9.85 else (Q['LL_stair'] if x < 11.65 else Q['LL_office'])
+    if OPTC:   # C: meeting room 16.22-29.05 (4.0); CEO rooms + back corridor 3.0 averaged [ASSUMED]; patterns = cantilevers vs span
+        regions = dict(L_all=lambda x: True, L_ends=lambda x: x < PIERS[0] or x > PIERS[1], L_mid=lambda x: PIERS[0] <= x <= PIERS[1])
+        qLL = lambda x: Q['LL_meeting'] if x > 16.2 else Q['LL_officeC']
     for mk, lvl in (('FJ', 'floor'), ('RJ', 'roof')):
         js = sorted(lines[mk], key=lambda t: t[0]); xsj = [-1.75] + [x for x, _ in js] + [29.05]
         for k, (x, ids) in enumerate(js):
@@ -222,7 +252,7 @@ def bar_loads(F, lines):
         if lvl == 'floor':
             line('D', lines[endk], [0, 0, -(Q['floor_D'] + Q['floor_SDL']) * tend])
             for c, f in regions.items():
-                if c != 'L_mid': line(c, lines[endk], [0, 0, -Q['LL_meeting'] * tend])
+                if c != 'L_mid': line(c, lines[endk], [0, 0, -(qLL(28.0) if OPTC else Q['LL_meeting']) * tend])
         else: line('D', lines[endk], [0, 0, -Q['roof_D'] * tend]); line('Lr', lines[endk], [0, 0, -Q['roof_Lr'] * tend])
     # facades
     for mk in ('TC1', 'BC1'): chord(mk, 'D', [0, 0, -Q['glass'] * 3.2 / 2])
@@ -233,9 +263,14 @@ def bar_loads(F, lines):
     chord('TC2', 'Wym', [0, -ww, 0]); chord('BC2', 'Wym', [0, -ww, 0])
     line('Wx', lines['XB_end'][:4] + lines['XT_end'][:4], [ww, 0, 0])
     # annex
-    line('D', lines['bracket_bot'], [0, 0, -Q['annex_D'] * 2.9]); line('L_all', lines['bracket_bot'], [0, 0, -Q['annex_L'] * 2.9])
-    line('L_mid', [], [0, 0, 0]); line('L_ends', lines['bracket_bot'], [0, 0, -Q['annex_L'] * 2.9])
-    line('D', lines['bracket_top'], [0, 0, -Q['roof_D'] * 2.9]); line('Lr', lines['bracket_top'], [0, 0, -Q['roof_Lr'] * 2.9])
+    line('D', lines['bracket_bot'], [0, 0, -Q['annex_D'] * ATRIB]); line('L_all', lines['bracket_bot'], [0, 0, -Q['annex_L'] * ATRIB])
+    line('L_mid' if OPTC else 'L_ends', lines['bracket_bot'], [0, 0, -Q['annex_L'] * ATRIB])
+    line('D', lines['bracket_top'], [0, 0, -Q['roof_D'] * ATRIB]); line('Lr', lines['bracket_top'], [0, 0, -Q['roof_Lr'] * ATRIB])
+    if OPTC:   # stair landings hung on the bar: U-stair 2F landing on BC2 (x 13.65 / 16.15), spiral landing on the south XB (y 4.65 / 5.70)
+        Aland = (16.15 - 13.65) * (7.575 - 6.05); Afl = 2.52 * 1.275
+        for p, a_ in (([13.65, YB, ZB], Aland / 4 + Afl / 4), ([16.15, YB, ZB], Aland / 4), ([-1.75, 4.65, ZB], 0.93), ([-1.75, 5.70, ZB], 0.47)):
+            pt('D', p, [0, 0, -Q['stair_D'] * 1.5 * a_ - (1.9 if p[1] == 4.65 else 0)])
+            for c in ('L_all', 'L_mid' if p[0] > 0 else 'L_ends'): pt(c, p, [0, 0, -Q['LL_stair'] * a_])
     line('D', lines['edge beam_bot'] + lines['edge beam_top'], [0, 0, -Q['annex_wall'] * 3.8 / 2])
     return {c: dict(v) for c, v in cases.items()}
 
@@ -260,26 +295,27 @@ def run_bar():
         if cn.startswith('S3'):
             top = max(abs(u[nd([x, y, ZT])][1 if '+y' in cn else 0]) for x in (-1.75, 29.05) for y in (YF, YB))
             dcheck(f'bar sway at roof (H 7.0) {cn}', ['C12', 'C4', 'V-F', 'PM-B'], top, 7.0 / 300, cn); continue
-        for x, Lc in ((-1.75, 5.80), (29.05, 5.80)):
+        Lf = round(PIERS[0] + 1.75, 2); Lb_ = 2.567 if OPTC else 11.60; xmid = 13.65 if OPTC else 14.55; Ls = round(PIERS[1] - PIERS[0], 2)
+        for x, Lc in ((-1.75, Lf), (29.05, Lf)):
             dcheck(f'front cantilever tip x {x} (L {Lc}) {cn}', ['RING', 'DG-F', 'V-F'], u[nd([x, YF, ZB])][2], 2 * Lc / (360 if live else 240), cn)
-        for x, Lc in ((-1.75, 11.60), (29.05, 11.60)):
-            dcheck(f'back cantilever tip x {x} (L {Lc}) {cn}', ['RING', 'DG-B', 'PS-B', 'PV', 'IC'], u[nd([x, YB, ZB])][2], 2 * Lc / (360 if live else 240), cn)
-        mid = u[nd([14.55, YF, ZB])][2] - (u[nd([4.05, YF, ZB])][2] + u[nd([23.25, YF, ZB])][2]) / 2
-        dcheck(f'front span 19.20 mid {cn}', ['RING', 'DG-F'], mid, 19.2 / (360 if live else 240), cn)
-        mid = u[nd([11.65, YB, ZB])][2] - (u[nd([9.85, YB, ZB])][2] + u[nd([17.45, YB, ZB])][2]) / 2
+        for x, Lc in ((-1.75, Lb_), (29.05, Lb_)):
+            dcheck(f'back cantilever tip x {x} (L {Lc}) {cn}', ['RING', 'DG-B', 'PS-B', 'PV', 'IC', 'PM-B'], u[nd([x, YB, ZB])][2], 2 * Lc / (360 if live else 240), cn)
+        mid = u[nd([xmid, YF, ZB])][2] - (u[nd([PIERS[0], YF, ZB])][2] + u[nd([PIERS[1], YF, ZB])][2]) / 2
+        dcheck(f'front span {Ls} mid {cn}', ['RING', 'DG-F'], mid, Ls / (360 if live else 240), cn)
+        mid = u[nd([13.65 if OPTC else 11.65, YB, ZB])][2] - (u[nd([9.85, YB, ZB])][2] + u[nd([17.45, YB, ZB])][2]) / 2
         dcheck(f'back span 7.60 mid {cn}', ['RING'], mid, 7.6 / (360 if live else 240), cn)
         for mk, zz, zb in (('FJ', ZB, ZB), ('RJ', ZT, ZRB)):
             worst = 0
             for x, ids in lines[mk]:
                 worst = max(worst, abs(u[nd([x, 3.10, (zz + zb) / 2])][2] - (u[nd([x, YF, zz])][2] + u[nd([x, YB, zb])][2]) / 2))
             dcheck(f'{"floor" if mk == "FJ" else "roof"} joist 5.90 mid {cn}', [mk], worst, 5.9 / (360 if live and mk == 'FJ' else 240), cn)
-        tip = max(abs(u[nd([x, 8.05, ZB])][2] - u[nd([x, YB, ZB])][2]) for x in (17.45, 20.35, 23.25, 26.15))
+        tip = max(abs(u[nd([x, 8.05, ZB])][2] - u[nd([x, YB, ZB])][2]) for x in AX)
         dcheck(f'annex bracket tip (L 2.0) {cn}', ['AD'], tip, 2 * 2.0 / (360 if live else 240), cn)
     # reactions for connection / foundation design
     reac = {}
     for cn, fac in list(COMBOS.items()) + list(SERV.items()):
         Rr = sum(sol[c][2] * k for c, k in fac.items())
-        for p, nm in [([4.05, YF, ZB], 'pier 3/A'), ([23.25, YF, ZB], 'pier 10/A')] + [([m['a'][0], m['a'][1], 0.59], f"{m['mark']} {m['grid']}") for m in M if m['mark'] in ('C1', 'C4')]:
+        for p, nm in [([PIERS[0], YF, ZB], 'pier 3/A'), ([PIERS[1], YF, ZB], 'pier 11/A' if OPTC else 'pier 10/A')] + [([m['a'][0], m['a'][1], 0.59], f"{m['mark']} {m['grid']}") for m in M if m['mark'] in ('C1', 'C4')]:
             reac.setdefault(nm, {})[cn] = [round(float(v), 1) for v in Rr[nd(p)][:3]]
     # member end forces envelope for connections: per member max |N|, |V|, |M|
     env = {}
@@ -520,6 +556,8 @@ def run_secondary():
     for m in M:
         if m['mark'] == 'KP' and m['id'] not in R:
             src = next(x for x in M if x['mark'] == 'KP' and x['id'] in R); R[m['id']] = dict(R[src['id']])
+    if OPTC:
+        stairs_c(out); return out
     # ---------------- main stair spine: 2-span inclined beam (1F y 15.15 -> landing post y 10.22 -> 2F y 6.20), torsion from half-width LL
     s = sec(P('MS')); w = 1.84; sw = s['kgm'] * G
     F = Frame(); pts = [[0, 15.15, 0.59], [0, 11.85, 2.24], [0, 10.22, 2.24], [0, 8.59, 2.24], [0, 6.20, 3.69]]; ids = []
@@ -570,6 +608,68 @@ def run_secondary():
     dcheck('spiral stair helical beam (L 7.15)', ['SO', 'SI'], dsp, Lh / 360, 'S D+L')
     fn = 0.18 * math.sqrt(9.81 / max(5 * amp * wD * Lh ** 4 / (384 * E * I), 1e-5)); out['spiral_fn_Hz'] = round(fn, 1)
     return out
+
+def stairs_c(out):
+    """Option C: U stair (2 flights x 9 risers, stringers C-section, mid landing frame on 4 posts, 2F landing hung on BC2)
+    and spiral (centre column + outer helical plate stringer = the band wall, tread carriers between them, landing on the bar end frame)."""
+    mp = lambda mk: [m for m in M if m['mark'] == mk]
+    def chk(m, s, cases, L, Lb, name, groups, wsl=None, cant=False, Pmid=0.0):
+        """cases: list of (combo, w kN/m factored, P factored at mid). Simple span (or cantilever)."""
+        for cn, w, P_ in cases:
+            if cant: Mu, Vu = w * L * L / 2 + P_ * L, w * L + P_
+            else: Mu, Vu = w * L * L / 8 + P_ * L / 4, w * L / 2 + P_ / 2
+            check_beam(m['id'], s, cn, 0, Mu, 0, Vu, L, L, Lb)
+        if wsl:
+            wS, PS_ = wsl; I = s['Ix'] * 1e-12
+            d = (wS * L ** 4 / (8 * E * I) + PS_ * L ** 3 / (3 * E * I)) if cant else (5 * wS * L ** 4 / (384 * E * I) + PS_ * L ** 3 / (48 * E * I))
+            dcheck(f'{name} (L {L:.2f}, D+L)', groups, d, (2 * L if cant else L) / 240, 'S D+L')
+    qD, qL = Q['stair_D'] * 1.5, Q['LL_stair']           # landing / flight finish + structure 1.5 kPa [ASSUMED]
+    # stringers: horizontal 2.52, slope 2.96, half of the 1.275 flight + guard 0.3 kN/m
+    s = sec(P('MS')); sw = s['kgm'] * G; t = 1.275 / 2; Ls = math.hypot(2.52, 1.55)
+    wD = qD * t + 0.3 + sw; wL = qL * t
+    for m in mp('MS'): chk(m, s, [('1.4D', 1.4 * wD, 0), ('1.2D+1.6L', 1.2 * wD + 1.6 * wL, 0)], Ls, 0.28, 'U stair stringer', ['MS'], wsl=(wD + wL, 0))
+    Rs = {cn: f * Ls / 2 for cn, f in (('1.4D', 1.4 * wD), ('1.2D+1.6L', 1.2 * wD + 1.6 * wL))}; RsS = (wD + wL) * Ls / 2
+    s = sec(P('ML')); sw = s['kgm'] * G
+    for m in mp('ML'):
+        a, b = m['a'], m['b']; L = m['L']
+        if abs(a[0] - b[0]) < 0.01 and a[2] < 3:       # mid landing edge beam at XL: 2 stringer reactions near mid + landing strip 0.54
+            w = qD * 0.54 + sw; wl = qL * 0.54
+            chk(m, s, [('1.4D', 1.4 * w, 2 * Rs['1.4D']), ('1.2D+1.6L', 1.2 * w + 1.6 * wl, 2 * Rs['1.2D+1.6L'])], 2.39, 2.39, 'U stair mid landing edge beam', ['ML'], wsl=(w + wl, 2 * RsS))
+        elif a[2] < 3:                                 # mid landing side beams 1.08
+            w = qD * 1.275 + sw + 0.3; wl = qL * 1.275
+            chk(m, s, [('1.4D', 1.4 * w, 0), ('1.2D+1.6L', 1.2 * w + 1.6 * wl, 0)], L, L, 'U stair mid landing side beam', ['ML'], wsl=(w + wl, 0))
+        elif abs(a[0] - SX1C) < 0.01 and abs(b[0] - SX1C) < 0.01:      # 2F arrival beam 1.525: 2 stringer reactions + landing trib 1.25
+            w = qD * 1.25 + sw; wl = qL * 1.25
+            chk(m, s, [('1.4D', 1.4 * w, 2 * Rs['1.4D']), ('1.2D+1.6L', 1.2 * w + 1.6 * wl, 2 * Rs['1.2D+1.6L'])], L, L, 'U stair 2F arrival beam', ['ML'], wsl=(w + wl, 2 * RsS))
+        else:                                          # 2F landing edge / end beams: trib 0.76 / 1.25 + guard
+            tr = 0.76 if abs(a[1] - b[1]) < 0.01 else 1.25; w = qD * tr + sw + 0.3; wl = qL * tr
+            chk(m, s, [('1.4D', 1.4 * w, 0), ('1.2D+1.6L', 1.2 * w + 1.6 * wl, 0)], L, L, 'U stair 2F landing beam', ['ML'], wsl=(w + wl, 0))
+    s = sec(P('MP')); Pmax = (1.2 * qD + 1.6 * qL) * (1.275 * 1.08 / 2 + 1.25 * 1.525 / 2) + Rs['1.2D+1.6L'] * 2
+    for m in mp('MP'): check_beam(m['id'], s, '1.2D+1.6L', -Pmax, 0, 0, 0, m['L'], m['L'], m['L'])
+    out['stair_C'] = dict(stringer_R_kN=round(Rs['1.2D+1.6L'], 1), post_Pu_kN=round(Pmax, 1))
+    # ---------------- spiral
+    sT = sec(P('ST')); Lt = 1.18; bt = 2 * math.pi * 1.30 / 20; wD = 0.6 * bt + sT['kgm'] * G; wL = Q['LL_stair'] * bt
+    for m in mp('ST'): chk(m, sT, [('1.4D', 1.4 * wD, 0), ('1.2D+1.6L', 1.2 * wD + 1.6 * wL, 1.6 * 1.3)], Lt, 0.3, 'spiral tread carrier', ['ST'], wsl=(wD + wL, 0))
+    so = sec(P('SO')); t1, h1 = so['t'], so['B']; Lh = 2 * math.pi * 1.30; amp = 1.3          # helix torsion coupling [ASSUMED]
+    a_ = (1.30 ** 2 - 0.11 ** 2) / (2 * 1.30) * 0.55                                        # tread area per m of stringer x share to the stringer
+    wSD = 0.6 * a_ + t1 * h1 * 1e-6 * 78.5; wSL = Q['LL_stair'] * a_
+    Sx = t1 * h1 ** 2 / 6 * 1e-9; I = t1 * h1 ** 3 / 12 * 1e-12
+    Mu = amp * (1.2 * wSD + 1.6 * wSL) * Lh ** 2 / 8; Vu = (1.2 * wSD + 1.6 * wSL) * Lh / 2; Vc = 0.9 * 0.6 * FY * t1 * h1 * 1e-6 * 0.5   # web shear, slender plate: 0.5 Cv [ASSUMED]
+    for m in mp('SO'): rec(m['id'], max(Mu / (0.9 * FY * Sx), Vu / Vc), 'F11 plate flexure elastic (helical beam x1.3) / shear', '1.2D+1.6L', Mx=Mu, V=Vu)
+    dcheck('spiral helical stringer (arc 8.17)', ['SO'], 5 * amp * (wSD + wSL) * Lh ** 4 / (384 * E * I), Lh / 360, 'S D+L')
+    sc = sec(P('SC')); Aspi = math.pi * (1.30 ** 2 - 0.11 ** 2)
+    Nc = (1.2 * 0.6 + 1.6 * Q['LL_stair']) * Aspi * 0.45 + 1.2 * sc['kgm'] * G * 4.8 + (1.2 * qD + 1.6 * qL) * 1.86 / 4
+    Mc = 1.6 * Q['LL_stair'] * Aspi / 2 * 0.45 * 0.55 * 0.5       # half the turn loaded, lever 0.55, shared with the stringer [ASSUMED]
+    for m in mp('SC'): check_beam(m['id'], sc, '1.2D+1.6L (half turn loaded)', -Nc, Mc, 0, Mc / 2.0, 4.8, 4.8, 4.8)
+    sl = sec(P('SL')); sw = sl['kgm'] * G; g_ = 1.1 * 0.63                                     # solid guard plate 8 mm, 1.1 high
+    m1, m2, m3 = mp('SL')
+    w1 = qD * 0.55 + sw; chk(m1, sl, [('1.2D+1.6L', 1.2 * w1 + 1.6 * qL * 0.55, 0)], 1.55, 1.55, 'spiral landing beam', ['SL'], wsl=(w1 + qL * 0.55, 0))
+    w3 = qD * 0.6 + sw + g_; R3 = (1.2 * w3 + 1.6 * qL * 0.6) * 1.02 / 2
+    chk(m3, sl, [('1.2D+1.6L', 1.2 * w3 + 1.6 * qL * 0.6, 0)], 1.02, 1.02, 'spiral landing edge beam', ['SL'], wsl=(w3 + qL * 0.6, 0))
+    w2 = qD * 0.55 + sw + g_; chk(m2, sl, [('1.2D+1.6L', 1.2 * w2 + 1.6 * qL * 0.55, R3)], 1.60, 1.60, 'spiral landing cantilever', ['SL'], wsl=(w2 + qL * 0.55, R3 / 1.45), cant=True)
+    out['spiral_C'] = dict(column_Nu_kN=round(Nc, 1), column_Mu_kNm=round(Mc, 1), stringer_Mu_kNm=round(Mu, 1))
+    fn = 0.18 * math.sqrt(9.81 / max(5 * amp * wSD * Lh ** 4 / (384 * E * I), 1e-5)); out['spiral_fn_Hz'] = round(fn, 1)
+SX1C = 13.65
 
 # ====================================================================== SIZING LOOP
 def run_all():
@@ -639,11 +739,11 @@ for m in M:
     elif m['role'] not in ('deck',) and not m.get('nonstructural'): m['util'] = None
     m['dgroup'] = g
 json.dump(D, open(MJ, 'w'), indent=1)
-os.makedirs(os.path.join(ROOT, 'structure', 'calc'), exist_ok=True)
+os.makedirs(os.path.join(SD, 'calc'), exist_ok=True)
 json.dump(dict(loads=Q, q_wind_design=QW, combos=COMBOS, service=SERV, groups={g: dict(profile=P(g), start=CAND[g][0][START.get(g, 0)], **v) for g, v in st.items()},
                deflections=DEF, reactions=reac, member_env=env, extra=extra, sizing_log=log,
                members={m['id']: R.get(m['id']) for m in M if m['id'] in R}),
-          open(os.path.join(ROOT, 'structure', 'calc', 'results.json'), 'w'), indent=1, default=float)
+          open(os.path.join(SD, 'calc', 'results.json'), 'w'), indent=1, default=float)
 print('\n'.join(log))
 for g, v in sorted(st.items(), key=lambda x: -x[1]['u']): print(f'{g:7s} {P(g):22s} u {v["u"]:.2f}  defl {v["d"]:.2f}')
 print('fn', extra, 'total kg', round(sum(m['kg'] for m in M)))

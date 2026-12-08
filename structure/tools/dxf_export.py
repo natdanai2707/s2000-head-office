@@ -5,8 +5,10 @@ import numpy as np, ezdxf
 sys.path.insert(0, os.path.dirname(__file__))
 from sections import sec
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-D = json.load(open(os.path.join(ROOT, 'structure', 'model', 'members.json'))); M = [m for m in D['members'] if not m.get('nonstructural') and m['role'] != 'deck']
-C = json.load(open(os.path.join(ROOT, 'structure', 'model', 'connections.json')))
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+D = json.load(open(os.path.join(SD, 'model', 'members.json'))); M = [m for m in D['members'] if not m.get('nonstructural') and m['role'] != 'deck']
+C = json.load(open(os.path.join(SD, 'model', 'connections.json')))
 GX, GY = D['grids']['x'], D['grids']['y']
 LAY = {'column': ('S-COLUMN', 1), 'post': ('S-TRUSS-POST', 5), 'chord': ('S-TRUSS-CHORD', 5), 'diagonal': ('S-TRUSS-DIAG', 4), 'cross beam': ('S-BEAM', 3),
        'joist': ('S-JOIST', 8), 'girder': ('S-BEAM', 3), 'beam': ('S-BEAM', 3), 'eave beam': ('S-BEAM', 3), 'rafter': ('S-RAFTER', 30), 'purlin': ('S-PURLIN', 8),
@@ -68,7 +70,7 @@ for i in C['instances']:
                 c, u, v = np.array(p['c']), np.array(p['u']), np.array(p['v'])
                 pts = [c + u * sx * p['w'] / 2000 + v * sy * p['h'] / 2000 for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
                 ms.add_lwpolyline([(q[0], q[1]) for q in pts], close=True, dxfattribs=dict(layer='S-CONN-PLATE'))
-out = os.path.join(ROOT, 'structure', 'out'); d.saveas(os.path.join(out, 'S2000_HQ_steel_GA.dxf'))
+out = os.path.join(SD, 'out'); d.saveas(os.path.join(out, 'S2000_HQ_steel_GA.dxf'))
 # ---------------------------------------------------------------- 3D
 d3 = doc(); m3 = d3.modelspace()
 for m in M:

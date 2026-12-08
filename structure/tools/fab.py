@@ -6,9 +6,11 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from sections import sec
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-MJ = os.path.join(ROOT, 'structure', 'model', 'members.json')
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+MJ = os.path.join(SD, 'model', 'members.json')
 D = json.load(open(MJ)); M = D['members']
-C = json.load(open(os.path.join(ROOT, 'structure', 'model', 'connections.json')))
+C = json.load(open(os.path.join(SD, 'model', 'connections.json')))
 STOCK = 12.0; XSPLICE = 10.30; GAP = 0.010
 CH = {mk: sec(next(m for m in M if m['mark'] == mk)['profile'])['H'] / 1000 for mk in ('BC1', 'BC2', 'TC1', 'TC2')}
 def faces(y):                   # (top of bottom chord, underside of top chord) for the plane at y; chord tops fixed at +3.59 / +7.19
@@ -161,7 +163,7 @@ for k, A in ASM.items():
     A['kg_each'] = round(A['kg'] / A['qty'], 1)
 json.dump(D, open(MJ, 'w'), indent=1)
 json.dump(dict(assemblies=list(ASM.values()), parts={v: dict(profile=k[0], cut_mm=k[1], ends=k[2], mark=k[3]) for k, v in parts.items()}, stock_m=STOCK, field_splice_x=XSPLICE),
-          open(os.path.join(ROOT, 'structure', 'model', 'assemblies.json'), 'w'), indent=1)
+          open(os.path.join(SD, 'model', 'assemblies.json'), 'w'), indent=1)
 print('parts', len(parts), 'assemblies', len(ASM), 'steel kg (members, cut)', round(sum(m['kg'] for m in M)))
 for k in ('TF1', 'TF2', 'TB1', 'TB2', 'AN1'): print(k, ASM[k]['kg'], 't', len(ASM[k]['members']), 'members')
 print('shop CJP splices', sum(p.get('shop_splices', 0) for m in M for p in m['pieces']))

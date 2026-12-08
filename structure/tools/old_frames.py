@@ -5,8 +5,10 @@ Report: out/OLD_FRAMES.md."""
 import os, re, json, collections
 import numpy as np
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-g = json.load(open(os.path.join(ROOT, 'model', 'geo.json'))); o = json.load(open(os.path.join(ROOT, 'model', 'objects.json')))
-bin_ = open(os.path.join(ROOT, 'model', 'geo.bin'), 'rb').read()
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+g = json.load(open(os.path.join(MD, 'geo.json'))); o = json.load(open(os.path.join(MD, 'objects.json')))
+bin_ = open(os.path.join(MD, 'geo.bin'), 'rb').read()
 CH = {}
 def tris(ci):
     if ci not in CH:
@@ -15,7 +17,7 @@ def tris(ci):
         idx = np.frombuffer(bin_, np.uint32 if ch['b'] else np.uint16, ch['c'], ch['i']); CH[ci] = v[idx].reshape(-1, 3, 3)
     return CH[ci]
 # 1) objects the BIM members were measured from (members.json "source"), except the floor deck source (the slab stays: no BIM deck drawn)
-M = json.load(open(os.path.join(ROOT, 'structure', 'model', 'members.json')))['members']
+M = json.load(open(os.path.join(SD, 'model', 'members.json')))['members']
 SRC = set()
 for m in M:
     if m['source'].startswith('DAE:') and m['role'] != 'deck': SRC.update(x.strip() for x in m['source'][4:].split(','))
@@ -25,6 +27,8 @@ OLD = [(r'/Component_15(47|48|49|50|51)$', 'old interior bottom cross beam (remo
        (r'^group_551/group_55[89]$', 'old clerestory end post'), (r'/group_55[47]$', 'louver sill (BIM sill beam SB)'),
        (r'^group_551/group_560/instance_(179\d|180\d|1810)$', 'old purlin'), (r'Component_367/(instance_|group_671)', 'old carport member'),
        (r'Component_(1671|1672|1673|385)$', 'old column under G1'), (r'^group_426/group_430/', 'spiral stair (the BIM spiral is the same mesh)')]
+if os.environ.get('S2K_OPT') == 'C':
+    OLD += [(r'option_c/carport_new_post\d$', 'placeholder carport post (BIM frame at y 7.55)'), (r'option_c/spiral_column$', 'spiral centre column (BIM SC PIPE-216.3)')]
 MIXED = r'^group_551/group_560/instance_178[89]$|^group_551/group_560/instance_1790$'   # roof sheet + purlins in one object
 def box(V):
     P = V.reshape(-1, 3); c = P.mean(0); _, _, vt = np.linalg.svd(P - c, full_matrices=False); e = (P - c) @ vt.T
@@ -41,10 +45,10 @@ for ob in o['objects']:
     elif why: row['why'] = why; hide.append(row)
     else: row['why'] = 'architecture (wall / slab / louver / fascia / sheet): kept'; keep.append(row)
 json.dump(dict(hide=[r['id'] for r in hide if not r.get('narrow_only')], narrow_only=[r['id'] for r in hide if r.get('narrow_only')]),
-          open(os.path.join(ROOT, 'model', 'old_frames.json'), 'w'))
+          open(os.path.join(MD, 'old_frames.json'), 'w'))
 L = ['# Old DAE frames hidden by the BIM layer', '', f'{len(hide)} hidden, {len(keep)} steel-coloured objects kept (architecture).', '',
      '| object | PCA box (m) | z | decision |', '|---|---|---|---|']
 L += [f"| {r['name']} | {r['dims']} | {r['z'][0]:.2f}..{r['z'][1]:.2f} | {r['why']} |" for r in sorted(hide + keep, key=lambda r: r['name'])]
-open(os.path.join(ROOT, 'structure', 'out', 'OLD_FRAMES.md'), 'w').write('\n'.join(L) + '\n')
+open(os.path.join(SD, 'out', 'OLD_FRAMES.md'), 'w').write('\n'.join(L) + '\n')
 print('hide', len(hide), 'keep', len(keep))
 for r in keep: print('KEEP', r['name'], r['dims'])

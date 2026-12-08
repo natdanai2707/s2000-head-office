@@ -8,10 +8,13 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 from reportlab.lib.units import mm
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-RS = json.load(open(os.path.join(ROOT, 'structure', 'calc', 'results.json')))
-D = json.load(open(os.path.join(ROOT, 'structure', 'model', 'members.json'))); M = [m for m in D['members'] if not m.get('nonstructural') and m['role'] != 'deck']
-C = json.load(open(os.path.join(ROOT, 'structure', 'model', 'connections.json')))
-BOM = json.load(open(os.path.join(ROOT, 'structure', 'out', 'bom_summary.json')))
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+OPTC = os.environ.get('S2K_OPT') == 'C'
+RS = json.load(open(os.path.join(SD, 'calc', 'results.json')))
+D = json.load(open(os.path.join(SD, 'model', 'members.json'))); M = [m for m in D['members'] if not m.get('nonstructural') and m['role'] != 'deck']
+C = json.load(open(os.path.join(SD, 'model', 'connections.json')))
+BOM = json.load(open(os.path.join(SD, 'out', 'bom_summary.json')))
 Q = RS['loads']
 st = getSampleStyleSheet(); P = lambda t, s='BodyText': Paragraph(t, s if not isinstance(s, str) else st[s])
 small = ParagraphStyle('s', parent=st['BodyText'], fontSize=7, leading=8.5)
@@ -48,10 +51,13 @@ E += [P('2. Loads', 'Heading2'), T(wl, [32, 25, 118]), Spacer(1, 2 * mm), P(f"De
 E += [P('3. Analysis models', 'Heading2'),
       P('Bar: 3D frame (12-dof beam elements, own stiffness solver, verified against closed-form cantilever and simply supported cases). Chords H-390x300 continuous, posts and '
         'diagonals rigid, floor and roof cross beams rigid (moment end plates EP1/EP2), roof X-bracing tension-only, RC floor deck as a rigid horizontal diaphragm. Supports: front chord on RC piers '
-        'x 4.05 (pinned) and 23.25 (slotted in x), back chord on steel columns C1 at 9.85/B and 17.45/B pinned at +0.59. Joist reactions applied as point loads on the cross beams. '
+        + ('x 3.383 (grid 3, pinned) and 23.917 (grid 11, slotted in x): front cantilevers 5.13 m, span 20.53 m; back chord on C1 at 9.85/B and 17.45/B and C4 posts, open back plane over the hall. Option C: 13-post P12 grid (12 bays of 2.567), lambda diagonals in double bays. '
+           if OPTC else 'x 4.05 (pinned) and 23.25 (slotted in x), back chord on steel columns C1 at 9.85/B and 17.45/B pinned at +0.59. ') + 'Joist reactions applied as point loads on the cross beams. '
         'Common roof: gable rafter frame (pin + roller, tributary 4.80 m), eave beam continuous on the bar chord (y 6.06), brackets at the portal post heads (10.48 / 14.82 / 19.18 / 23.52) and end columns EC (33.00); the round pipes on the wing roofs are downpipes. Carports: rafter on two beams with '
-        'overhangs, beams continuous over 4 x 5.80, cantilever columns. Stairs: main stair spine 2-span inclined beam with landing post; spiral stair as a helical folded-plate beam '
-        '(amplification 1.3 for helix torsion coupling). Joists, purlins, girders, posts: simply supported checks.'),
+        'overhangs, beams continuous over 4 x 5.80, cantilever columns. '
+        + ('Stairs (C): U stair C-150 stringers simply supported between the 1F slab, landing beams ML and the 2F edge beam, landing posts MP; spiral stair centre column PIPE-216.3 with RHS tread carriers cantilevered from it and the outer PL band as a helical beam '
+           if OPTC else 'Stairs: main stair spine 2-span inclined beam with landing post; spiral stair as a helical folded-plate beam ')
+        + '(amplification 1.3 for helix torsion coupling). Joists, purlins, girders, posts: simply supported checks.'),
       P('Sizing: every design group starts at the STOP 1 profile; visible members only go up, hidden members also go down, until utilisation <= 0.90 and every deflection passes. Log:'),
       P('<br/>'.join(RS['sizing_log']) or 'no change', small)]
 # 4 member groups
@@ -80,8 +86,8 @@ E += [PageBreak(), P('5. Deflection and vibration', 'Heading2'), T(rows, [92, 18
 fj = next(m for m in M if m['mark'] == 'FJ'); s = sec(fj['profile']); wD = (Q['floor_D'] + Q['floor_SDL'] * 0.5) * 1.475 + s['kgm'] * 9.81e-3
 dD = 5 * wD * 5.8 ** 4 / (384 * 200e6 * s['Ix'] * 1e-12); fn_j = 0.18 * math.sqrt(9.81 / dD)
 E += [Spacer(1, 2 * mm), P(f"Floor vibration (AISC DG11 simplified): joist {fj['profile']} span 5.80, deflection under D + 0.5 SDL = {dD * 1000:.1f} mm -> fn = 0.18 sqrt(g/d) = {fn_j:.1f} Hz "
-                           f"(office target > 4-5 Hz: {'OK' if fn_j > 5 else 'check with DG11 walking excitation'}). Main stair fn {RS['extra']['main_stair_fn_Hz']} Hz, spiral stair fn {RS['extra']['spiral_fn_Hz']} Hz (> 5 Hz).")]
-md += ['', '## Deflections', '', '| Check | value mm | limit mm | ratio |', '|---|---|---|---|'] + [f'| {r[0]} | {r[1]} | {r[2]} | {r[3]} |' for r in rows[1:]] + ['', f'Floor joist fn {fn_j:.1f} Hz, main stair {RS["extra"]["main_stair_fn_Hz"]} Hz, spiral {RS["extra"]["spiral_fn_Hz"]} Hz.']
+                           f"(office target > 4-5 Hz: {'OK' if fn_j > 5 else 'check with DG11 walking excitation'}). Main stair fn {RS['extra'].get('main_stair_fn_Hz', 'n/a (C: U stair, short C-150 flights)')} Hz, spiral stair fn {RS['extra']['spiral_fn_Hz']} Hz (> 5 Hz).")]
+md += ['', '## Deflections', '', '| Check | value mm | limit mm | ratio |', '|---|---|---|---|'] + [f'| {r[0]} | {r[1]} | {r[2]} | {r[3]} |' for r in rows[1:]] + ['', f'Floor joist fn {fn_j:.1f} Hz, main stair {RS["extra"].get("main_stair_fn_Hz", "n/a")} Hz, spiral {RS["extra"]["spiral_fn_Hz"]} Hz.']
 # 6 connections
 E += [PageBreak(), P('6. Connection design', 'Heading2')]
 md += ['', '## Connections', '']
@@ -94,7 +100,25 @@ rows = [['Support', 'Combination', 'Fx', 'Fy', 'Fz (kN)']]
 for k, v in RS['reactions'].items():
     for c in ('U2 1.2D+1.6L+0.5Lr (all)', 'U5 0.9D+W (+y)', 'S1 D+L (all)'): rows.append([k, c, *v[c]])
 E += [PageBreak(), P('7. Support reactions for the foundation designer (bar)', 'Heading2'), T(rows, [26, 60, 20, 20, 25], fs=6.8),
-      P('Round columns ~30 kN + 10 kNm (ULS), carport columns ~40 kN + 6 kNm, spiral feet 66 kN, main stair 40 kN. Sign: + = load on the support.', small)]
+      P(('Carport columns ~40 kN + 6 kNm, spiral centre column ' + str(RS['extra']['spiral_C']['column_Nu_kN']) + ' kN, U stair posts ' + str(RS['extra']['stair_C']['post_Pu_kN']) + ' kN (ULS). Sign: + = load on the support.') if OPTC else
+        'Round columns ~30 kN + 10 kNm (ULS), carport columns ~40 kN + 6 kNm, spiral feet 66 kN, main stair 40 kN. Sign: + = load on the support.', small)]
+if OPTC and os.path.exists(os.path.join(SD, 'model', 'rc.json')):
+    RC = json.load(open(os.path.join(SD, 'model', 'rc.json'))); B_ = RC['basis']; S_ = RC['summary']
+    E += [PageBreak(), P('8. RC foundations (option C)', 'Heading2'),
+          P(f"{B_['code']}. Concrete fc' {B_['fc_ksc']} ksc cylinder [ASSUMED]; bars {B_['bars']}. Piles {B_['pile']['type']}, L {B_['pile']['L']} m, safe load {B_['pile']['Pa']} kN, uplift {B_['pile']['Pt']} kN [ASSUMED, no soil report]. "
+            f"Pile caps top {B_['cap_top']}; pads on compacted fill qa {B_['pad_qa_kPa']} kPa [ASSUMED]. Pile loads from service S* reactions with cap + pedestal self weight; wind cases at 1.33 allowable. "
+            'Caps: flexure, one-way shear at d from the column face, punching at d/2, corner pile punching; h raised in 0.10 m steps until every shear check passes. Piers: fibre P-M check in and out of plane. Ground beams: wall load 0.1 x 3 x 20 kN/m [ASSUMED] + tie force.'),
+          P(f"Totals: {S_['caps']} caps ({S_['cap_types']} types), {S_['piles']} piles ({S_['pile_m']} m), {S_['piers']} piers, {S_['pedestals']} pedestals, {S_['ground_beams']} ground beams, {S_['pads']} pads. Concrete {S_['concrete_m3']} m3, formwork {S_['formwork_m2']} m2, lean {S_['lean_m3']} m3, rebar {S_['rebar_kg']} kg. Max pile utilisation {S_['max_pile_util']}.")]
+    rows = [['Cap', 'Type', 'Support', 'Piles', 'L x B x h', 'Pile max/min kN', 'u pile', 'u flex / shear max']]
+    for c in RC['caps']:
+        rows.append([c['mark'], c['type'], c['sup'][:16], c['layout'], f"{c['Lx']}x{c['Ly']}x{c['h']}", f"{c['q_service_max']:.0f} / {c['q_service_min']:.0f}", f"{c['util_pile']:.2f}",
+                     f"{max([k.get('u_flex') or 0 for k in c['checks']]):.2f} / {max(k['u_shear'] for k in c['checks']):.2f}"])
+    E += [T(rows, [12, 12, 34, 14, 26, 26, 14, 30], fs=6.4)]
+    rows = [['Pier', 'Pu kN', 'Mu in / out kNm', 'u P-M in / out', 'u shear']] + [[p['mark'], f"{p['Pu']:.0f}", f"{p['Mu_in']:.0f} / {p['Mu_out']:.0f}", f"{p['u_PM_in']:.2f} / {p['u_PM_out']:.2f}", f"{p['u_shear']:.2f}"] for p in RC['piers']]
+    E += [Spacer(1, 2 * mm), T(rows, [20, 22, 40, 40, 22], fs=6.6)]
+    rows = [['Beam', 'Line', 'L m', 'u flex / shear']] + [[g['mark'], g['name'][:40], f"{g['L_cc']:.2f}", f"{g['u_flex']:.2f} / {g['u_shear']:.2f}"] for g in RC['ground_beams']]
+    E += [Spacer(1, 2 * mm), T(rows, [16, 90, 16, 16], fs=6.6), P('Drawings RC-01..03, BBS and quantities: structure/c/out/S2000_HQ_C_RC.xlsx.', small)]
+    md += ['', '## RC foundations', '', f"{S_['caps']} caps, {S_['piles']} piles I-0.26 x {B_['pile']['L']} m, concrete {S_['concrete_m3']} m3, rebar {S_['rebar_kg']} kg, max pile u {S_['max_pile_util']}."]
 # 8 all members
 rows = [['Member', 'Group', 'Section', 'L (m)', 'kg', 'u', 'Check', 'Source']]
 for m in M:
@@ -103,8 +127,8 @@ E += [PageBreak(), P('Appendix A. All members', 'Heading2'), T(rows, [16, 12, 32
 E += [Spacer(1, 3 * mm), P(f"Total steel {BOM['total_kg'] / 1000:.1f} t (members {BOM['members_kg'] / 1000:.1f} t, plates {BOM['plates_kg'] / 1000:.1f} t).")]
 def foot(c, d):
     c.setFont('Helvetica', 7); c.drawString(15 * mm, 8 * mm, 'S-2000 Head Office - steel calculation report - preliminary, for review by a licensed engineer'); c.drawRightString(195 * mm, 8 * mm, f'page {d.page}')
-doc = SimpleDocTemplate(os.path.join(ROOT, 'structure', 'calc', 'CALC_REPORT.pdf'), pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=14 * mm, bottomMargin=14 * mm, title='S-2000 HQ steel calc')
+doc = SimpleDocTemplate(os.path.join(SD, 'calc', 'CALC_REPORT.pdf'), pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=14 * mm, bottomMargin=14 * mm, title='S-2000 HQ steel calc')
 doc.build(E, onFirstPage=foot, onLaterPages=foot)
-open(os.path.join(ROOT, 'structure', 'calc', 'CALC_REPORT.md'), 'w').write('\n'.join(md) + '\n')
+open(os.path.join(SD, 'calc', 'CALC_REPORT.md'), 'w').write('\n'.join(md) + '\n')
 print('calc report ok; top 5:'); [print(f"  {m['pos']:6s} {m['profile']:20s} u {m['util']:.2f} {m['gov']} {m['combo']} grid {m['grid']}") for m in top]
 print(f'floor fn {fn_j:.1f} Hz')

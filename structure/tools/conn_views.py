@@ -4,7 +4,9 @@ import sys, os, json, numpy as np, ifcopenshell, ifcopenshell.geom, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.collections import PolyCollection
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-f = ifcopenshell.open(os.path.join(ROOT, 'structure', 'out', 'S2000_HQ_steel.ifc'))
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+f = ifcopenshell.open(os.path.join(SD, 'out', 'S2000_HQ_steel.ifc'))
 st = ifcopenshell.geom.settings(); st.set('use-world-coords', True)
 col = {'IfcBeam': '#3b6fb6', 'IfcColumn': '#1e3a8a', 'IfcMember': '#0e7490', 'IfcPlate': '#f59e0b', 'IfcMechanicalFastener': '#dc2626'}
 TRI = []

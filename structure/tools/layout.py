@@ -9,7 +9,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from pieces import split, obb
 from sections import sec
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-W = os.path.join(ROOT, 'structure', 'work')
+SD = os.path.join(ROOT, 'structure', 'c') if os.environ.get('S2K_OPT') == 'C' else os.path.join(ROOT, 'structure')   # option C writes to structure/c
+MD = os.path.join(ROOT, 'model_c' if os.environ.get('S2K_OPT') == 'C' else 'model')
+W = os.path.join(SD, 'work')
 S = pickle.load(open(os.path.join(W, 'steel_raw.pkl'), 'rb'))
 A = pickle.load(open(os.path.join(W, 'arch_raw.pkl'), 'rb'))
 
@@ -287,11 +289,11 @@ for m in M:
     elif s and not m.get('nonstructural'): m['kg'] = round(s['kgm'] * m['L'], 1)
     else: m['kg'] = 0.0
     m['grid'] = f"{gx(m['a'][0])}/{gy(m['a'][1])}"
-os.makedirs(os.path.join(ROOT, 'structure', 'model'), exist_ok=True)
+os.makedirs(os.path.join(SD, 'model'), exist_ok=True)
 json.dump(dict(grids=dict(x=GX, y=GY), levels={'road': 0.0, '1F': 0.59, 'bar soffit (bottom chord underside)': 3.19, '2F': 3.69, 'clerestory base': 4.19,
                                                 'bar top chord top': 7.19, 'common roof eave': 6.79, 'common roof ridge': 7.48},
                members=M, nonstructural=dict(nonstruct), source='design/source/S2000_HQ_lite3.dae'),
-          open(os.path.join(ROOT, 'structure', 'model', 'members.json'), 'w'), indent=1)
+          open(os.path.join(SD, 'model', 'members.json'), 'w'), indent=1)
 c = collections.Counter((m['group'], m['mark']) for m in M)
 print('members', len(M), 'assumed', sum(m['assumed'] for m in M), 'kg', round(sum(m['kg'] for m in M)))
 for k, v in sorted(c.items()): print(' ', k, v)
