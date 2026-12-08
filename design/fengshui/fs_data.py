@@ -525,14 +525,15 @@ for o in (A, B, C):
 # 8 Dec 2026 (Surf, sketch on model C): C only. Small meeting room takes the back south corner + the old procurement corner
 # (x 0..4.50, y 15.10..23.60, long along y), store goes to the back bay next to the kitchen (x 4.50..7.90, y 19.35..23.60),
 # corridor from the hall stays (x 4.50..7.90, y 18.25..19.35), the bay in front of it (old store) joins engineering.
-C_MEET_WHY = 'ห้องประชุมย่อยยาวตามแนวผนังหัวอาคารทิศใต้ 4.50 x 8.50 ม. 38.3 ตร.ม. ประตู 2 บาน เข้าจากทางเดินที่ต่อจากโถงกลาง และจากมุมจัดซื้อในห้องวิศวะ อยู่ทิศเทียนอี (ดี)'
+C_MEET_WHY = 'ห้องประชุมย่อยยาวตามแนวผนังหัวอาคารทิศใต้ 4.50 x 7.75 ม. 34.9 ตร.ม. โต๊ะ 14 ที่นั่ง ประตู 2 บาน เข้าจากทางเดินที่ต่อจากโถงกลาง และจากมุมจัดซื้อในห้องวิศวะ อยู่ทิศเทียนอี (ดี)'
 C_STORE_WHY = 'ห้องเก็บของช่องหลังติดห้องครัว 3.40 x 4.25 ม. 14.5 ตร.ม. ประตูเปิดจากทางเดิน ไม่มีคนนั่ง'
 C_CORR_WHY = 'ทางเดินกว้าง 1.10 ม. จากโถงกลางถึงประตูห้องประชุมย่อย ผ่านหน้าห้องเก็บของ'
-C_ENG_WHY = 'ฝ่ายวิศวกรรม รวมช่องหน้าทางเดิน (ห้องเก็บของเดิมของแบบ C) เป็นมุมฝ่ายจัดซื้อ นั่งรวมในห้องวิศวะ ห้องผู้จัดการ 2 ห้องเปิดประตูเข้าจากห้องนี้ รวม 81.4 ตร.ม.'
-for id in ('eng', 'eng2', 'meet1', 'store', 'corrS'): delroom(C, id)
+C_ENG_WHY = 'ฝ่ายวิศวกรรม รวมช่องหน้าทางเดิน (ห้องเก็บของเดิมของแบบ C) เป็นมุมฝ่ายจัดซื้อ นั่งรวมในห้องวิศวะ ห้องผู้จัดการ 2 ห้องเปิดประตูเข้าจากห้องนี้ รวม 84.8 ตร.ม.'
+for id in ('eng', 'eng2', 'eng3', 'meet1', 'store', 'corrS'): delroom(C, id)
 addroom(C, 'eng', 1, 'ฝ่ายวิศวกรรม', 'office', [0, 7.9, 6.15, 15.1], st='same', why=C_ENG_WHY)
 addroom(C, 'eng2', 1, '', 'office', [4.5, 7.9, 15.1, 18.25], st='changed'); setroom(C, 'eng2', join='eng')
-addroom(C, 'meet1', 1, 'ห้องประชุมย่อย', 'meet', [0, 4.5, 15.1, 23.6], st='moved', why=C_MEET_WHY)
+addroom(C, 'meet1', 1, 'ห้องประชุมย่อย', 'meet', [0, 4.5, 15.85, 23.6], st='moved', why=C_MEET_WHY)
+addroom(C, 'eng3', 1, '', 'office', [0, 4.5, 15.1, 15.85], st='changed'); setroom(C, 'eng3', join='eng')
 addroom(C, 'corrS', 1, 'ทางเดิน', 'hall', [4.5, 7.9, 18.25, 19.35], st='new', why=C_CORR_WHY); setroom(C, 'corrS', join='hall')
 addroom(C, 'store', 1, 'ห้องเก็บของ', 'svc', [4.5, 7.9, 19.35, 23.6], st='moved', why=C_STORE_WHY)
 C['desks'] = [d for d in C['desks'] if not d['room'].startswith('ฝ่ายจัดซื้อ')] + [

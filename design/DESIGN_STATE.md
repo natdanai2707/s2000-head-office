@@ -266,3 +266,6 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 ### Option C dragon side planting (8 Dec 2026)
 - Planter x 20.6..27.0, y -2.5..-0.9 (h 0.60), 3 trees about 6 m (x 21.6 / 23.8 / 26.0, y -1.7), in front of the bar edge, clear of the main door and the north carport entry.
 - Purpose: north side (dragon, facing the road) taller than the south wing (tiger) that sticks out 3.0 m past the hall front after the manager rooms grew.
+
+### Option C small meeting room trimmed (8 Dec 2026)
+- Meeting room y 15.85..23.60 (4.50 x 7.75 = 34.9 m2, was 38.3), table 14 seats. Strip x 0..4.50 y 15.10..15.85 joins engineering (84.8 m2).
