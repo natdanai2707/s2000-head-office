@@ -262,3 +262,7 @@ Phase 2/3 must confirm the rebuild is byte-identical to the committed `model/geo
 - Bench chairs face the desks (+x / -x, were sideways). Engineering benches spread to x 1.25..2.85 and 5.05..6.65 (chairs between rows 1.5 m apart).
 - Restrooms: men 4 WC cubicles + 4 urinals with screens + basin counter; women 6 WC cubicles + basin. Architect's plan had 12 cubicles in 2 sets. [ASSUMED split]
 - 2F CEO 30 door moved from x 15.1..16.0 (facing the stair landing, beside the CEO chair) to x 8.80..9.70, clear of the stair x 10.05..16.15; small table moved to x 10.9..12.3.
+
+### Option C dragon side planting (8 Dec 2026)
+- Planter x 20.6..27.0, y -2.5..-0.9 (h 0.60), 3 trees about 6 m (x 21.6 / 23.8 / 26.0, y -1.7), in front of the bar edge, clear of the main door and the north carport entry.
+- Purpose: north side (dragon, facing the road) taller than the south wing (tiger) that sticks out 3.0 m past the hall front after the manager rooms grew.

@@ -75,6 +75,8 @@ WALL, GLASS, ALU, STEEL, MESH, DOOR, CONC, SAN = ('material_27', 'Glass_Window_N
                                                   'Metal_Pattern_F_bmp_5cm_2', 'Veneer_C01_120cm', 'Concrete_Reflective_A01_2m', 'Whoite_plastic')
 TREAD = 'Metal_Pattern_B_bmp_5cm'
 WATER = dict(name='pond_water', color=[0.20, 0.45, 0.62], alpha=0.85)
+LEAF = dict(name='tree_leaf', color=[0.10, 0.32, 0.09], alpha=1.0)
+BARK = dict(name='tree_bark', color=[0.30, 0.20, 0.12], alpha=1.0)
 OUT = []
 def add(key, mat, T):
     if len(T): OUT.append(('option_c/' + key, mat, np.array(T).reshape(-1, 3, 3)))
@@ -241,6 +243,22 @@ def extra():
     add('pond_kerb', CONC, _box(px0, px1, py0, py0 + k, 0.0, 0.45) + _box(px0, px1, py1 - k, py1, 0.0, 0.45)
         + _box(px0, px0 + k, py0, py1, 0.0, 0.45) + _box(px1 - k, px1, py0, py1, 0.0, 0.45))
     add('pond_water', WATER, _q((px0 + k, py0 + k, 0.30), (px1 - k, py0 + k, 0.30), (px1 - k, py1 - k, 0.30), (px0 + k, py1 - k, 0.30)))
+    # ---------------- dragon side (north front, 8 Dec 2026): planter + 3 trees about 6 m, so the north side stands taller than the
+    # south wing that now sticks out 3.0 m past the hall front (tiger side). In front of the bar edge (y < 0), clear of the main door.
+    import arch_changes as ac
+    qx0, qx1, qy0, qy1 = 20.6, 27.0, -2.5, -0.9
+    add('dragon_planter', CONC, _box(qx0, qx1, qy0, qy0 + k, 0.0, 0.60) + _box(qx0, qx1, qy1 - k, qy1, 0.0, 0.60)
+        + _box(qx0, qx0 + k, qy0, qy1, 0.0, 0.60) + _box(qx1 - k, qx1, qy0, qy1, 0.0, 0.60))
+    add('dragon_planter_soil', 'Vegetation_Grass', _box(qx0 + k, qx1 - k, qy0 + k, qy1 - k, 0.0, 0.52))
+    for i, tx in enumerate((21.6, 23.8, 26.0)):
+        ty = -1.7; add(f'dragon_tree{i + 1}_trunk', BARK, ac._cyl(tx, ty, 0.13, 0.52, 3.3, 10))
+        n = 10; R, ZE, ZT, ZB = 1.4, 4.4, 6.1, 2.9          # crown: two cones (faces steeper than 45 deg, so not read as roof)
+        T = []
+        for j in range(n):
+            a0, a1 = 2 * np.pi * j / n, 2 * np.pi * (j + 1) / n
+            p0 = (tx + R * np.cos(a0), ty + R * np.sin(a0), ZE); p1 = (tx + R * np.cos(a1), ty + R * np.sin(a1), ZE)
+            T += [np.array([p0, p1, (tx, ty, ZT)]), np.array([p1, p0, (tx, ty, ZT)]), np.array([p0, p1, (tx, ty, ZB)]), np.array([p1, p0, (tx, ty, ZB)])]
+        add(f'dragon_tree{i + 1}_crown', LEAF, T)
     # ---------------- stairs
     main_stair(); spiral()
     # ---------------- 2F: CEO rooms and meeting room walls on the 12-bay truss posts, corridor wall with doors
