@@ -157,6 +157,6 @@ Never run layout_c.py twice on the same members.json: run layout.py first.
 
 ## Open items
 1. Soil report + pile test: all pile values are assumed (I-0.26, 16 m, 245 kN). Caps change if the safe load changes.
-2. Architect: front aluminium fin screen still on the old post spacing (re-set to P12), partitions stop under the roof steel, hall back louvre clear of the carport purlins, light fittings under the joists.
+2. Architect: partitions stop under the roof steel, hall back louvre clear of the carport purlins, light fittings under the joists.
 3. Confirm fc' 240 ksc (cylinder), SD40 / SR24, 2F live load 3.0 kPa, ground beam wall load.
 4. Licensed engineer review and signature.

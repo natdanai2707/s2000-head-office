@@ -200,6 +200,6 @@ Pile caps, pads and ground beams checked against each other in plan (rc_c.py): 0
 | 57 | AE1 (AN1/ae1) H-150x75x5x7 | wall: option_c/n_hall_a [material_27] | 19.35, 8.2, 2.46 | 870 | adjust architectural element or member position |
 | 58 | C4-2 (C4-1/c4-1) RHS-125x125x3.2 | slab: option_c/s_mgr_eng [material_27] | 3.2, 6.13, 2.69 | 645 | C partition head runs into the roof steel: stop the partition at the steel soffit with a deflection head, box around diagonals |
 | 59 | C4-2 (C4-1/c4-1) RHS-125x125x3.2 | ceiling: option_c/s_mgr_eng [material_27] | 3.2, 6.13, 2.69 | 645 | C partition head runs into the roof steel: stop the partition at the steel soffit with a deflection head, box around diagonals |
-| 60 | DG2 (TF1/dg2) H-175x175x7.5x11 | wall: instance_1729/Component_331 [Aluminum_Brushed_5cm_4] | 2.08, 0.16, 5.59 | 446 | front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals |
+| 60 | DG2 (TF1/dg2) H-175x175x7.5x11 | wall: instance_1729/Component_331 [Aluminum_Brushed_5cm_4] | 2.08, 0.16, 5.59 | 446 | old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model |
 
 Full list: `structure/out/clash.json`. Image: `structure/out/clash.png` (plan, red = hard, orange = soft).

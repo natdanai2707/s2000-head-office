@@ -1,7 +1,7 @@
 """Clash check: steel pieces (oriented boxes of the real profile envelope, shrunk 5 mm) and connection plates vs the
 architectural triangles of the DAE (walls, glass, floors, ceilings, roofs; steel-coloured items excluded).
 Separating-axis test triangle vs OBB. Writes structure/out/CLASH_REPORT.md + clash.json + clash.png"""
-import os, sys, json, pickle, collections
+import os, re, sys, json, pickle, collections
 import numpy as np, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(__file__))
@@ -103,7 +103,7 @@ def fix(r):
     if any(g in r['arch'] for g in ('group_230', 'group_275', 'group_392', 'group_649')): return 'wing wall / frame top above the bar soffit +3.19: stop wall at +3.17 with soft joint under the chord'
     if 'option_c/f2_' in r['arch'] or 'option_c/s_' in r['arch']: return 'C partition head runs into the roof steel: stop the partition at the steel soffit with a deflection head, box around diagonals'
     if 'hall_back_louvre' in r['arch']: return 'hall back louvre: set the louvre frame clear of the carport purlins / knee (25 mm) or fix the louvre to them'
-    if 'Component_331' in r['arch']: return 'front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals'
+    if os.environ.get('S2K_OPT') == 'C' and ('Component_331' in r['arch'] or re.search(r'Component_15(5[3-9]|6[0-5])\b', r['arch'])): return 'old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model'
     if t == 'glass': return 'move glass line / mullion or cope member: glass must clear steel by 25 mm'
     if t == 'ceiling': return 'drop ceiling below steel or box out around the member'
     if t == 'slab': return 'set slab / deck level to steel top or notch the finish'

@@ -34,12 +34,17 @@ def box(V):
     P = V.reshape(-1, 3); c = P.mean(0); _, _, vt = np.linalg.svd(P - c, full_matrices=False); e = (P - c) @ vt.T
     return np.sort(e.max(0) - e.min(0))
 hide, keep = [], []
+BASEHIDE = set()
+if os.environ.get('S2K_OPT') == 'C':        # C members sit on the new P12 grid: also hide every old DAE frame the base BIM hides (old posts at the base grid)
+    _bo = {ob['id']: ob['name'] for ob in json.load(open(os.path.join(ROOT, 'model', 'objects.json')))['objects']}
+    _bh = json.load(open(os.path.join(ROOT, 'model', 'old_frames.json'))); BASEHIDE = {_bo[i] for i in _bh['hide'] if i in _bo}
 for ob in o['objects']:
     b = ob['bbox']; nm = ob['name']
     if not ((ob['type'] == 'steel' and b[4] < 34 and b[1] > -3) or re.search(r'Component_367|group_560|Component_(1671|1672|1673|385)', nm)): continue
     V = np.concatenate([tris(ci)[a:a + n] for ci, a, n in ob['ranges']]); s = box(V)
     row = dict(id=ob['id'], name=nm, dims=[round(float(x), 2) for x in s], z=[b[2], b[5]])
     why = next((w for pat, w in OLD if re.search(pat, nm)), None)
+    if nm in BASEHIDE: why = why or 'old DAE frame (hidden in the base BIM too)'
     if any(nm.endswith(k) or ('/' + k + '/') in nm + '/' for k in SRC) and not nm.endswith('group_426/group_506'): why = why or 'measured as a BIM member'
     if re.search(MIXED, nm): row['why'] = 'roof sheet + old purlins: narrow faces only'; row['narrow_only'] = True; hide.append(row)
     elif why: row['why'] = why; hide.append(row)

@@ -1017,7 +1017,7 @@
   "ntri": 6,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG15 (TF2/dg2) H-175x175x7.5x11",
@@ -1034,7 +1034,7 @@
   "ntri": 6,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "TR2 (TR1/tr1) C-100x50x20x3.2",
@@ -1170,7 +1170,7 @@
   "ntri": 34,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG15 (TF2/dg2) H-175x175x7.5x11",
@@ -1187,7 +1187,7 @@
   "ntri": 34,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG18 (TB2/dg3) H-125x125x6.5x9",
@@ -1374,7 +1374,7 @@
   "ntri": 4,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG15 (TF2/dg2) H-175x175x7.5x11",
@@ -1391,7 +1391,7 @@
   "ntri": 4,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG2 (TF1/dg2) H-175x175x7.5x11",
@@ -1408,7 +1408,7 @@
   "ntri": 2,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG15 (TF2/dg2) H-175x175x7.5x11",
@@ -1425,7 +1425,7 @@
   "ntri": 2,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "KN3 (KN1/kn1) RHS-75x75x3.2",
@@ -2462,7 +2462,7 @@
   "ntri": 3,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG16 (TF2/dg1) H-175x175x7.5x11",
@@ -2479,7 +2479,7 @@
   "ntri": 3,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "CR2-4 PL16x200x330",
@@ -2717,7 +2717,7 @@
   "ntri": 2,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG16 (TF2/dg1) H-175x175x7.5x11",
@@ -2734,7 +2734,7 @@
   "ntri": 2,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "CR2-1 PL16x200x330",
@@ -2853,7 +2853,7 @@
   "ntri": 24,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "PM2 (TF1/pm1) H-175x175x7.5x11",
@@ -2870,7 +2870,7 @@
   "ntri": 20,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "PS2 (TF1/ps1) H-175x175x7.5x11",
@@ -2887,7 +2887,7 @@
   "ntri": 22,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "PM3 (TF1/pm1) H-175x175x7.5x11",
@@ -2904,7 +2904,7 @@
   "ntri": 22,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "PM4 (TF2/pm1) H-175x175x7.5x11",
@@ -2921,7 +2921,7 @@
   "ntri": 22,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "PS4 (TF2/ps1) H-175x175x7.5x11",
@@ -2938,7 +2938,7 @@
   "ntri": 22,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "PM5 (TF2/pm1) H-175x175x7.5x11",
@@ -2955,7 +2955,7 @@
   "ntri": 22,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "PS5 (TF2/ps1) H-175x175x7.5x11",
@@ -2972,7 +2972,7 @@
   "ntri": 22,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "PM6 (TF2/pm1) H-175x175x7.5x11",
@@ -2989,7 +2989,7 @@
   "ntri": 20,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "PS6 (TF2/ps1) H-175x175x7.5x11",
@@ -3006,7 +3006,7 @@
   "ntri": 24,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG1 (TF1/dg1) H-175x175x7.5x11",
@@ -3023,7 +3023,7 @@
   "ntri": 25,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG5 (TF1/dg1) H-175x175x7.5x11",
@@ -3040,7 +3040,7 @@
   "ntri": 20,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG6 (TF1/dg1) H-175x175x7.5x11",
@@ -3057,7 +3057,7 @@
   "ntri": 23,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG9 (TF1/dg2) H-175x175x7.5x11",
@@ -3074,7 +3074,7 @@
   "ntri": 20,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG10 (TF2/dg1) H-175x175x7.5x11",
@@ -3091,7 +3091,7 @@
   "ntri": 22,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG11 (TF2/dg1) H-175x175x7.5x11",
@@ -3108,7 +3108,7 @@
   "ntri": 22,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG12 (TF2/dg2) H-175x175x7.5x11",
@@ -3125,7 +3125,7 @@
   "ntri": 20,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG13 (TF2/dg1) H-175x175x7.5x11",
@@ -3142,7 +3142,7 @@
   "ntri": 23,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG14 (TF2/dg1) H-175x175x7.5x11",
@@ -3159,7 +3159,7 @@
   "ntri": 20,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "DG16 (TF2/dg1) H-175x175x7.5x11",
@@ -3176,7 +3176,7 @@
   "ntri": 25,
   "status": "hard",
   "note": "",
-  "fix": "front aluminium fin screen still on the option A/B post spacing: re-set the fin panels to the C bays (P12 grid) clear of the lambda diagonals"
+  "fix": "old DAE bar frame (base grid), replaced by the C BIM truss: delete it from the architect model"
  },
  {
   "steel": "CR5-76 PL8x150x150",

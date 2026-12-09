@@ -1,6 +1,6 @@
 # Old DAE frames hidden by the BIM layer
 
-112 hidden, 68 steel-coloured objects kept (architecture).
+125 hidden, 55 steel-coloured objects kept (architecture).
 
 | object | PCA box (m) | z | decision |
 |---|---|---|---|
@@ -14,37 +14,37 @@
 | group_426/group_521 | [0.3, 3.11, 5.6] | 3.69..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
 | group_426/group_526 | [0.12, 3.14, 3.94] | 3.39..7.19 | architecture (wall / slab / louver / fascia / sheet): kept |
 | group_426/group_529 | [0.11, 2.55, 3.4] | 4.19..7.19 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/instance_1702/Component_1544 | [0.3, 0.41, 31.1] | 3.19..3.59 | measured as a BIM member |
-| group_426/instance_1703/Component_1545 | [0.3, 0.41, 31.1] | 3.19..3.59 | measured as a BIM member |
-| group_426/instance_1704/Component_1546 | [0.3, 0.42, 5.89] | 3.19..3.59 | measured as a BIM member |
+| group_426/instance_1702/Component_1544 | [0.3, 0.41, 31.1] | 3.19..3.59 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1703/Component_1545 | [0.3, 0.41, 31.1] | 3.19..3.59 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1704/Component_1546 | [0.3, 0.42, 5.89] | 3.19..3.59 | old DAE frame (hidden in the base BIM too) |
 | group_426/instance_1705/Component_1547 | [0.3, 0.42, 5.89] | 3.19..3.59 | old interior bottom cross beam (removed rev D) |
 | group_426/instance_1706/Component_1548 | [0.3, 0.42, 5.89] | 3.19..3.59 | old interior bottom cross beam (removed rev D) |
 | group_426/instance_1707/Component_1549 | [0.3, 0.42, 5.89] | 3.19..3.59 | old interior bottom cross beam (removed rev D) |
 | group_426/instance_1708/Component_1550 | [0.3, 0.42, 5.89] | 3.19..3.59 | old interior bottom cross beam (removed rev D) |
 | group_426/instance_1709/Component_1551 | [0.3, 0.42, 5.89] | 3.19..3.59 | old interior bottom cross beam (removed rev D) |
-| group_426/instance_1710/Component_1552 | [0.3, 0.42, 5.89] | 3.19..3.59 | measured as a BIM member |
-| group_426/instance_1711/Component_1553 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/instance_1712/Component_1554 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/instance_1713/Component_1555 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/instance_1714/Component_1556 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/instance_1715/Component_1557 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/instance_1716/Component_1558 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/instance_1717/Component_1559 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/instance_1718/Component_1560 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/instance_1719/Component_1561 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/instance_1720/Component_1562 | [0.3, 0.41, 31.1] | 6.79..7.19 | measured as a BIM member |
-| group_426/instance_1721/Component_1563 | [0.3, 0.42, 5.89] | 6.79..7.19 | measured as a BIM member |
-| group_426/instance_1722/Component_232 | [0.3, 0.42, 5.89] | 6.79..7.19 | measured as a BIM member |
-| group_426/instance_1723/Component_144 | [0.3, 0.41, 31.1] | 6.79..7.19 | measured as a BIM member |
-| group_426/instance_1724/Component_1564 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/instance_1725/Component_1565 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
+| group_426/instance_1710/Component_1552 | [0.3, 0.42, 5.89] | 3.19..3.59 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1711/Component_1553 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1712/Component_1554 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1713/Component_1555 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1714/Component_1556 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1715/Component_1557 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1716/Component_1558 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1717/Component_1559 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1718/Component_1560 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1719/Component_1561 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1720/Component_1562 | [0.3, 0.41, 31.1] | 6.79..7.19 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1721/Component_1563 | [0.3, 0.42, 5.89] | 6.79..7.19 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1722/Component_232 | [0.3, 0.42, 5.89] | 6.79..7.19 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1723/Component_144 | [0.3, 0.41, 31.1] | 6.79..7.19 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1724/Component_1564 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1725/Component_1565 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
 | group_426/instance_1726/Component_330 | [0.2, 3.21, 5.5] | 3.59..6.79 | old bar diagonal pair |
 | group_426/instance_1730/Component_330 | [0.2, 3.21, 5.5] | 3.59..6.79 | old bar diagonal pair |
 | group_426/instance_1731/Component_330 | [0.2, 3.21, 5.5] | 3.59..6.79 | old bar diagonal pair |
 | group_426/instance_1756/Component_330 | [0.2, 3.21, 5.5] | 3.59..6.79 | old bar diagonal pair |
 | group_426/instance_1757/Component_330 | [0.2, 3.21, 5.5] | 3.59..6.79 | old bar diagonal pair |
-| group_426/instance_1758/Component_1585 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_426/instance_1759/Component_231 | [0.3, 0.3, 3.21] | 3.59..6.79 | architecture (wall / slab / louver / fascia / sheet): kept |
+| group_426/instance_1758/Component_1585 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
+| group_426/instance_1759/Component_231 | [0.3, 0.3, 3.21] | 3.59..6.79 | old DAE frame (hidden in the base BIM too) |
 | group_551/group_553/group_554 | [0.1, 0.1, 17.4] | 4.19..4.29 | louver sill (BIM sill beam SB) |
 | group_551/group_553/instance_1760 | [0.04, 0.27, 17.54] | 4.27..4.51 | architecture (wall / slab / louver / fascia / sheet): kept |
 | group_551/group_553/instance_1761 | [0.04, 0.27, 17.54] | 4.65..4.89 | architecture (wall / slab / louver / fascia / sheet): kept |
@@ -101,17 +101,17 @@
 | group_551/group_560/instance_1809 | [0.03, 0.06, 26.98] | 7.10..7.15 | old purlin |
 | group_551/group_560/instance_1810 | [0.03, 0.06, 26.98] | 7.11..7.16 | old purlin |
 | group_551/group_561 | [0.11, 0.62, 7.32] | 6.99..7.58 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_551/instance_1828/Component_1586 | [0.1, 0.15, 2.91] | 4.19..7.11 | measured as a BIM member |
-| group_551/instance_1829/Component_1587 | [0.1, 0.15, 2.92] | 4.19..7.11 | measured as a BIM member |
-| group_551/instance_1830/Component_1588 | [0.1, 0.15, 2.91] | 4.19..7.11 | measured as a BIM member |
-| group_551/instance_1831/Component_1603 | [0.1, 0.15, 2.91] | 4.19..7.11 | measured as a BIM member |
-| group_551/instance_1832/Component_1604 | [0.1, 0.15, 2.91] | 4.19..7.11 | measured as a BIM member |
-| group_551/instance_1833/Component_1605 | [0.1, 0.15, 2.91] | 4.19..7.11 | measured as a BIM member |
-| group_551/instance_1834/Component_1606 | [0.1, 0.15, 2.91] | 4.19..7.11 | measured as a BIM member |
+| group_551/instance_1828/Component_1586 | [0.1, 0.15, 2.91] | 4.19..7.11 | old DAE frame (hidden in the base BIM too) |
+| group_551/instance_1829/Component_1587 | [0.1, 0.15, 2.92] | 4.19..7.11 | old DAE frame (hidden in the base BIM too) |
+| group_551/instance_1830/Component_1588 | [0.1, 0.15, 2.91] | 4.19..7.11 | old DAE frame (hidden in the base BIM too) |
+| group_551/instance_1831/Component_1603 | [0.1, 0.15, 2.91] | 4.19..7.11 | old DAE frame (hidden in the base BIM too) |
+| group_551/instance_1832/Component_1604 | [0.1, 0.15, 2.91] | 4.19..7.11 | old DAE frame (hidden in the base BIM too) |
+| group_551/instance_1833/Component_1605 | [0.1, 0.15, 2.91] | 4.19..7.11 | old DAE frame (hidden in the base BIM too) |
+| group_551/instance_1834/Component_1606 | [0.1, 0.15, 2.91] | 4.19..7.11 | old DAE frame (hidden in the base BIM too) |
 | group_551/instance_1835/Component_370 | [0.15, 2.8, 17.54] | 4.19..6.98 | architecture (wall / slab / louver / fascia / sheet): kept |
-| group_551/instance_1850/Component_369 | [0.1, 0.15, 2.91] | 4.19..7.11 | measured as a BIM member |
-| group_551/instance_1851/Component_383 | [0.1, 0.15, 3.24] | 4.19..7.43 | measured as a BIM member |
-| group_551/instance_1852/Component_373 | [0.2, 0.21, 7.32] | 3.99..4.19 | measured as a BIM member |
+| group_551/instance_1850/Component_369 | [0.1, 0.15, 2.91] | 4.19..7.11 | old DAE frame (hidden in the base BIM too) |
+| group_551/instance_1851/Component_383 | [0.1, 0.15, 3.24] | 4.19..7.43 | old DAE frame (hidden in the base BIM too) |
+| group_551/instance_1852/Component_373 | [0.2, 0.21, 7.32] | 3.99..4.19 | old DAE frame (hidden in the base BIM too) |
 | group_551/instance_1853/Component_382 | [0.1, 0.49, 7.73] | 6.95..7.43 | old common roof rafter |
 | group_551/instance_1857/Component_382 | [0.1, 0.49, 7.73] | 6.95..7.43 | old common roof rafter |
 | group_551/instance_1858/Component_382 | [0.1, 0.49, 7.73] | 6.95..7.43 | old common roof rafter |
