@@ -208,10 +208,10 @@ def extra():
     add('kit_back', WALL, _box(8.0, 8.8, 23.50, 23.60, F1, H1) + _box(8.8, 9.7, 23.50, 23.60, F1, 1.49) + _box(8.8, 9.7, 23.50, 23.60, 2.20, H1)
         + _box(9.7, 9.95, 23.50, 23.60, F1, H1))
     # ---------------- 1F north wing
-    # 11 Dec 2026 (Surf: restrooms read as 'at the front'): hall wall solid along the restrooms; one entry deep in the hall at y 13.2..14.1
+    # 11 Dec 2026 (Surf: restrooms read as 'at the front'): hall wall solid along the restrooms; one entry mid-wing at y 10.9..11.8 (2.9 m clear of the cash window)
     # into a toilet lobby x 19.40..20.90 inside the wing, so no restroom door is seen from the main door (feng shui F6)
-    wall('n_hall_a', 'x', 19.35, 6.20, 14.70, F1, H1, doors=[(6.7, 7.6), (13.2, 14.1)])
-    wall('n_wc_lob', 'x', 20.90, 8.45, 14.10, F1, H1, doors=[(9.0, 9.9), (11.95, 12.85)])
+    wall('n_hall_a', 'x', 19.35, 6.20, 14.70, F1, H1, doors=[(6.7, 7.6), (10.9, 11.8)])
+    wall('n_wc_lob', 'x', 20.90, 8.45, 14.10, F1, H1, doors=[(9.0, 9.9), (13.1, 14.0)])
     add('n_counter_sill', WALL, _box(19.30, 19.40, 14.70, 16.80, F1, 1.39) + _box(19.30, 19.40, 14.70, 16.80, 2.79, H1))
     glass('n_counter', 'x', 19.35, 14.70, 16.80, 1.39, 2.79)
     wall('n_hall_b', 'x', 19.35, 16.80, 22.40, F1, H1, doors=[(18.0, 18.9)])
@@ -221,7 +221,7 @@ def extra():
     wall('n_accdoc_w', 'x', 22.80, 14.20, 16.40, F1, H1)
     wall('n_accdoc_s', 'y', 16.40, 22.80, 27.10, F1, H1, doors=[(24.6, 25.5)])
     wall('n_jan_n', 'y', 19.35, 17.25, 19.30, F1, H1)
-    wall('n_jan_w', 'x', 17.30, 19.40, 22.40, F1, 3.19, doors=[(20.4, 21.3)])
+    wall('n_jan_w', 'x', 17.30, 19.40, 22.40, F1, 3.19, doors=[(21.45, 22.35)])   # 11 Dec 2026: off the kitchen door line
     add('n_end_infill', WALL, _box(27.10, 27.30, 6.20, 6.80, F1, 3.19) + _box(27.10, 27.30, 14.20, 14.90, F1, 3.19) + _box(27.20, 27.30, 15.10, 16.75, F1, 3.19))   # old exterior end doors closed (server, accounting files)
     # restrooms (8 Dec 2026, Surf: count + urinals). Architect's plan had 12 cubicles in 2 sets; C keeps 10 WC + 4 urinals:
     # men 4 WC cubicles on the south wall + 4 urinals with screens on the north wall, women 6 WC cubicles; basin counter by the door.
@@ -243,7 +243,7 @@ def extra():
     S += _box(23.53, 23.57, 11.20 - 0.55, 11.20, F1 + 0.40, F1 + 1.60)
     add('wcM_urinal_screens', WALL, S)
     add('wcM_basin', SAN, _box(21.2, 23.2, 11.20 - 0.55, 11.20, F1 + 0.80, F1 + 0.88))
-    add('wcF_basin', SAN, _box(21.1, 22.6, 14.05 - 0.55, 14.05, F1 + 0.80, F1 + 0.88))
+    add('wcF_basin', SAN, _box(22.6, 24.1, 14.05 - 0.55, 14.05, F1 + 0.80, F1 + 0.88))
     add('wc2f_wc', SAN, _box(19.55, 20.15, 7.40, 7.80, F2, F2 + 0.42))
     add('wc2f_basin', SAN, _box(17.60, 18.40, 7.45, 7.95, F2 + 0.80, F2 + 0.88))
     # ---------------- hall front: glass wall + double main door; back: glass + steel louvre band + single door to the factory
@@ -279,8 +279,8 @@ def extra():
     main_stair(); spiral()
     # ---------------- 2F: CEO rooms and meeting room walls on the 12-bay truss posts, corridor wall with doors
     for i, x in enumerate((P12[2], P12[4], P12[7])): wall(f'f2_x{i + 1}', 'x', x, 0.92, 4.60, F2, H2)        # 3.383 / 8.517 / 16.217
-    wall('f2_corr', 'y', 4.60, -1.60, P12[8], F2, H2, doors=[(2.2, 3.1), (7.3, 8.2), (8.80, 9.70)])   # CEO 30 door at its south end, clear of the stair (x 10.05..16.15) and of the desk
-    wall('f2_meet_end', 'x', P12[8], 4.65, 6.20, F2, H2, doors=[(4.9, 5.8)])
+    wall('f2_corr', 'y', 4.60, -1.60, P12[8], F2, H2, doors=[(2.2, 3.1), (7.3, 8.2), (8.80, 9.70), (16.4, 17.3)])   # meeting door on the side (11 Dec 2026)   # CEO 30 door at its south end, clear of the stair (x 10.05..16.15) and of the desk
+    wall('f2_meet_end', 'x', P12[8], 4.65, 6.20, F2, H2)   # 11 Dec 2026: no door at the corridor end
     # front facade infill where the old partitions / spiral landing stood (x 9.7-11.8, 17.3-17.6, 23.1-23.4)
     for i, (a, b) in enumerate(((9.70, 11.80), (17.30, 17.60), (23.10, 23.40))):
         add(f'f2_front_infill{i + 1}', WALL, _box(a, b, 0.80, 0.90, F2, F2 + 0.10) + _box(a, b, 0.80, 0.90, 6.69, 6.79))
@@ -288,6 +288,8 @@ def extra():
     # back wall: old core door holes closed (x 19.6-20.5, 22.2-23.1); restroom door reuses the hole at 17.6-18.5
     add('f2_back_infill', STEEL, _box(19.6, 20.5, 6.10, 6.20, F2, 5.89) + _box(22.2, 23.1, 6.10, 6.20, F2, 5.89))
     add('wc2f_door', DOOR, _box(17.61, 18.49, 6.13, 6.17, F2 + 0.01, F2 + 2.18))
+    # 11 Dec 2026: dry vestibule over the main door span, WC cell x 19.30..20.225 beside it (not above the door, edge 19.20)
+    wall('wc2f_cell', 'x', 19.30, 6.25, 8.00, F2, H2, doors=[(6.35, 7.05)])
     # 2F annex cut at x 20.275: new end wall; the annex floor stays as the roof of the 1F electrical room
     add('annex_end_wall', WALL, _box(20.225, 20.325, 6.20, 8.10, F2, 7.19))
     add('annex_w_low', WALL, _box(17.35, 17.45, 6.20, 8.05, F2, 4.19))

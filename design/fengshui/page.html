@@ -274,7 +274,7 @@ function draw(){const one=matchMedia('(max-width:900px)').matches,isO=K==='O';
  $('hA').textContent='หลังแก้ '+O[K].name;$('tA').textContent=$('tB').textContent='ชั้น '+FL;
  if(!$('sB').hidden)plan($('pB'),'O');if(!$('sA').hidden)plan($('pA'),K)}
 function detail(){const o=O[K],isO=K==='O';
- $('oname').textContent=o.name+(K===REC?' (แนะนำ)':'')+`: ${o.score.total} คะแนน`;$('olead').textContent=(o.school?'เชื่อสำนัก: '+o.school+'. ':'')+o.lead;
+ $('oname').textContent=o.name+(K===REC?' (แนะนำ)':'')+`: ${o.score.total} คะแนน · ด่านรูปทรง ${o.score.gate}`;$('olead').textContent=(o.school?'เชื่อสำนัก: '+o.school+'. ':'')+o.lead;
  const A=o.answers,rows=[['ประตูหลัก',A.door],['พัดลม HVLS',A.hvls],['บันไดโถงและบันไดวน',A.stairs],['ห้องน้ำ',A.wc],['ห้องต่างๆ',A.rooms],['ตัด และ เพิ่ม',A.add]];
  $('ans').innerHTML=isO?'<dt>แบบเดิม</dt><dd>เลือก Option A, B หรือ C ด้านบนเพื่อดูคำตอบแต่ละข้อ</dd>':rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
  $('fixh').textContent=isO?'จุดเสียในแบบเดิม':'จุดที่แก้ (ตรงกับหมายเลขในแปลน)';
@@ -299,10 +299,10 @@ const press=(a,b)=>{a.setAttribute('aria-pressed','true');b.setAttribute('aria-p
 $('f1').onclick=e=>{FL=1;press($('f1'),$('f2'));draw()};$('f2').onclick=e=>{FL=2;press($('f2'),$('f1'));draw()};
 $('vb').onclick=()=>{VIEW='b';press($('vb'),$('va'));draw()};$('va').onclick=()=>{VIEW='a';press($('va'),$('vb'));draw()};
 $('ovbz').onchange=draw;$('ovfs').onchange=draw;
-$('lead').textContent=`แนะนำ Option C ได้ ${O.C.score.total} คะแนนจาก 100 แบบเดิมได้ ${O.O.score.total} ถ้าไม่อยากสลับห้องชั้น 2 เลือก Option B ได้ ${O.B.score.total} จุดที่สองสำนักเห็นตรงกันคือย้ายประตูหลักไปช่องเสาสุดท้ายทางทิศเหนือ และย้ายห้องน้ำไปปีกเหนือช่วงกลาง`;
+$('lead').textContent=`แนะนำ Option C ได้ ${O.C.score.total} คะแนนจาก 100 ด่านรูปทรง${O.C.score.gate} แบบเดิมได้ ${O.O.score.total} ใช้ 3 ศาสตร์เป็นลำดับ: 1 รูปทรงเป็นด่านแรก ข้อไหนตกต้องแก้ ไม่ว่าเข็มทิศจะว่าอย่างไร 2 ดาวเหินวางตำแหน่งห้อง 3 ปากั้วใช้ตัดสินเมื่อเสมอกันและเลือกทิศโต๊ะตามกัว`;
 // comparison
 const sch={form:'รูปทรง',bz:'ปากั้ว',fs:'ดาวเหิน'};
-const cmpRows=[['คะแนนรวม /100',k=>`<b class="mono">${O[k].score.total}</b>`],['รูปทรง /40',k=>O[k].score.form],['ปากั้ว /25',k=>O[k].score.bz],['ดาวเหิน /35',k=>O[k].score.fs],
+const cmpRows=[['1 ด่านรูปทรง (ต้องผ่านก่อน)',k=>{const g=O[k].score.gate;return `<b style="color:var(--${g==='ผ่าน'?'good':g==='ไม่ผ่าน'?'red':'mu'})">${g}</b>`+(O[k].score.gate_items.length?`<br><span style="color:var(--mu);font-size:13px">ข้อที่ยังไม่เต็ม ${O[k].score.gate_items.length}</span>`:'')}],['คะแนนรวม /100',k=>`<b class="mono">${O[k].score.total}</b>`],['รูปทรง /40',k=>O[k].score.form],['2 ดาวเหิน /40',k=>O[k].score.fs],['3 ปากั้ว /20',k=>O[k].score.bz],
  ...D.rules.map((t,i)=>[t,k=>O[k].rules[i]?'<b style="color:var(--good)">ผ่าน</b>':'<b style="color:var(--red)">ไม่ผ่าน</b>']),
  ['จุดที่แก้',k=>k==='O'?'-':O[k].marks.length+' จุด'],['จุดที่ยังเหลือ',k=>(O[k].remain||[]).length+' จุด'],['กระทบสถาปัตย์',k=>esc(O[k].impact.arch||'-')],['กระทบโครงสร้าง',k=>esc(O[k].impact.struct||'-')],
  ['เชื่อสำนัก',k=>esc(O[k].school||'-')],['ประตูหลัก',k=>k==='O'?'เปิดโล่งกลางโถง ไม่มีบาน':k==='A'?'กลางโถง บานคู่ 2.40 เปิดเข้า':'ช่องเสาเหนือสุด บานคู่ 1.60 เปิดเข้า'],
@@ -311,7 +311,7 @@ const cmpRows=[['คะแนนรวม /100',k=>`<b class="mono">${O[k].score
  ['ฝ่ายบัญชี',k=>({O:'ปีกเหนือช่วงหน้า',A:'ที่เดิม',B:'มุมหลังทิศเหนือ',C:'มุมหลังทิศเหนือ'})[k]],['CEO 30',k=>k==='C'?'กลาง bar (ดาว 9)':'หัว bar ทิศเหนือ'],['ครัว',k=>'แพนทรี ไม่มีเตา']];
 $('cmp').innerHTML='<thead><tr><th></th>'+KEYS.map(k=>`<th${k===REC?' style="color:var(--good)"':''}>${k==='O'?'แบบเดิม':'Option '+k}${k===REC?' ★':''}</th>`).join('')+'</tr></thead><tbody>'+cmpRows.map(([a,f])=>`<tr><th>${a}</th>${KEYS.map(k=>`<td>${f(k)}</td>`).join('')}</tr>`).join('')+'</tbody>';
 const dot=v=>v>=.99?'<span class="dot f" title="เต็ม"></span>':v>0?'<span class="dot h" title="บางส่วน"></span>':'<span class="dot" title="ไม่ได้"></span>';
-$('chk').innerHTML='<thead><tr><th>ข้อ</th><th>สำนัก</th><th class="r">เต็ม</th>'+KEYS.map(k=>`<th class="c">${k==='O'?'เดิม':k}</th>`).join('')+'</tr></thead><tbody>'+D.check.map(([id,sc,w,t])=>`<tr><td>${esc(t)}</td><td>${sch[sc]}</td><td class="r">${w}</td>${KEYS.map(k=>`<td class="c">${dot(D.score_frac[k][id])}</td>`).join('')}</tr>`).join('')+'</tbody>';
+$('chk').innerHTML='<thead><tr><th>ข้อ</th><th>สำนัก</th><th class="r">เต็ม</th>'+KEYS.map(k=>`<th class="c">${k==='O'?'เดิม':k}</th>`).join('')+'</tr></thead><tbody>'+[...D.check].sort((a,b)=>['form','fs','bz'].indexOf(a[1])-['form','fs','bz'].indexOf(b[1])).map(([id,sc,w,t])=>`<tr><td>${esc(t)}</td><td>${sch[sc]}</td><td class="r">${w}</td>${KEYS.map(k=>`<td class="c">${dot(D.score_frac[k][id])}</td>`).join('')}</tr>`).join('')+'</tbody>';
 // review, conflicts, Ba Zhai table, flying stars
 const REV=['ทิศปากั้วติดป้ายผิด 2 ช่อง อู่กุ่ยกับลิ่วซาสลับกัน ที่ถูกคือ อู่กุ่ย ตะวันออกเฉียงใต้ ลิ่วซา ใต้ และใช้ตาราง 9 ช่องแทนการแบ่ง 8 ทิศจากกลางอาคาร','ไม่ได้ใช้ดาวเหินยุค 9 เลย ทั้งที่อาคารจะใช้งานในยุค 9 (2024 ถึง 2043)','ไม่ได้แก้ทางเข้าที่เปิดโล่งไม่มีบาน และไม่ได้บอกว่าประตูหน้าตกทิศเจวี๋ยมิ่ง ร้ายที่สุดของปากั้ว','ไม่ได้ดูกัวส่วนตัว ให้ CEO ทุกห้องหันหน้าทิศใต้ ซึ่งร้ายกับคนกลุ่มตะวันตกทั้งหมด','ไม่ได้ตอบเรื่อง HVLS ครัว ห้องอาหาร ห้องไฟฟ้า server','มีแบบเดียว ไม่มีทางเลือก ไม่มีคะแนน ไม่บอกผลกระทบสถาปัตย์และโครงสร้าง','หักบันไดแล้วบอกว่าแก้ แต่บันไดยังอยู่ช่องกลางอาคาร ไม่ได้นับเป็นจุดที่เหลือ','เสนอหุ้มทแยงหน้า bar ทั้งหมด หลักอ่อน กระทบสถาปัตย์มาก รอบนี้ตัดออก','ภาพอ่านยาก: ข้อความใช้พิกัดและเลขแกน ทุกห้องที่แก้สีเหลืองเหมือนกัน ไม่มีโต๊ะ ไม่มีลูกศรย้าย ไม่มีภาพ 3D','พื้นที่ในตารางไม่ตรงกับโมเดล ฝ่ายบัญชีเดิมเขียน 72.4 ตร.ม. โมเดลวัดได้ 64.4'];
 $('review').innerHTML=REV.map(r=>`<li>${esc(r)}</li>`).join('')+'<li>รอบนี้แก้ครบทุกข้อด้านบน</li>';

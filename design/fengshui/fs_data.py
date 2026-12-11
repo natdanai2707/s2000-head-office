@@ -4,7 +4,7 @@ One source for the web page (design/fengshui/build_page.py) and walk mode (model
 Model frame: x along the road, +x = north (toward Hat Yai); y away from the road, +y = west (toward the factory). Metres.
 The DAE geometry is not touched: every option is a separate layout layer drawn over the real model.
 Texts shown to people use plain Thai, never coordinates."""
-import json, copy, math, os
+import json, copy, math, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 CX, CY = 13.65, 11.80            # centre of the office footprint (bar x -1.90..29.20, front y 0..23.60)
@@ -88,16 +88,16 @@ CHECK = [  # id, school, weight, text
     ('F8', 'form', 4, 'โต๊ะผู้บริหารหลังพิงผนังทึบ เห็นประตู ไม่พิงห้องน้ำ'),
     ('F9', 'form', 2, 'ไม่มีใบพัดหรือคานกดเหนือที่นั่ง'),
     ('F10', 'form', 2, 'หลังมีภูเขา (โรงงานทึบ) หน้ามีลานโล่งและน้ำ'),
-    ('B1', 'bz', 6, 'ประตูหลักอยู่ทิศดีของบ้าน'),
-    ('B2', 'bz', 6, 'ห้องน้ำอยู่ทิศร้าย (กดทิศร้ายไว้)'),
-    ('B3', 'bz', 5, 'ฝ่ายบัญชีอยู่ทิศดี'),
-    ('B4', 'bz', 4, 'เตาและครัวอยู่ทิศร้าย'),
-    ('B5', 'bz', 4, 'ห้องผู้บริหารอยู่ทิศดี'),
-    ('S1', 'fs', 8, 'ประตูหลักรับดาวน้ำ 9 (ดาวประจำยุค)'),
-    ('S2', 'fs', 7, 'ผู้บริหารนั่งบนดาวภูเขาดี (9, 1, 8)'),
-    ('S3', 'fs', 5, 'ดาวน้ำ 5 ด้านหลังไม่ถูกกระตุ้นด้วยช่องเปิดใหญ่'),
-    ('S4', 'fs', 5, 'ห้องน้ำทับช่องดาวร้าย'),
-    ('S5', 'fs', 5, 'ฝ่ายบัญชีอยู่บนดาวน้ำดี (1, 9, 8, 6)'),
+    ('B1', 'bz', 5, 'ประตูหลักอยู่ทิศดีของบ้าน'),
+    ('B2', 'bz', 5, 'ห้องน้ำอยู่ทิศร้าย (กดทิศร้ายไว้)'),
+    ('B3', 'bz', 4, 'ฝ่ายบัญชีอยู่ทิศดี'),
+    ('B4', 'bz', 3, 'เตาและครัวอยู่ทิศร้าย'),
+    ('B5', 'bz', 3, 'ห้องผู้บริหารอยู่ทิศดี'),
+    ('S1', 'fs', 9, 'ประตูหลักรับดาวน้ำ 9 (ดาวประจำยุค)'),
+    ('S2', 'fs', 8, 'ผู้บริหารนั่งบนดาวภูเขาดี (9, 1, 8)'),
+    ('S3', 'fs', 6, 'ดาวน้ำ 5 ด้านหลังไม่ถูกกระตุ้นด้วยช่องเปิดใหญ่'),
+    ('S4', 'fs', 6, 'ห้องน้ำทับช่องดาวร้าย'),
+    ('S5', 'fs', 6, 'ฝ่ายบัญชีอยู่บนดาวน้ำดี (1, 9, 8, 6)'),
     ('S6', 'fs', 3, 'ครัวไม่ทับดาว 2 หรือ 5'),
     ('S7', 'fs', 2, 'มีน้ำด้านหน้า ทิศดาวน้ำ 9'),
 ]
@@ -107,10 +107,17 @@ SCORE = {  # fraction of each item met
     'B': dict(F1=1, F2=.75, F3=1, F4=.25, F5=1, F6=1, F7=1, F8=1, F9=.75, F10=.5, B1=1, B2=1, B3=1, B4=.5, B5=.67, S1=1, S2=.33, S3=.5, S4=1, S5=.6, S6=.5, S7=0),
     'C': dict(F1=1, F2=1, F3=1, F4=.75, F5=1, F6=1, F7=1, F8=1, F9=1, F10=1, B1=1, B2=1, B3=1, B4=.5, B5=0, S1=1, S2=1, S3=1, S4=1, S5=.6, S6=.5, S7=1),
 }
+# 11 Dec 2026 (Surf: one order of schools, not a plain sum). 1 form school is a gate: any form item not met is a fix, whatever the
+# compass says. 2 flying stars place the rooms (40). 3 Ba Zhai breaks ties and sets desk directions by gua (20). Form 40.
+ORDER = ['form', 'fs', 'bz']
 def score(k):
     s = SCORE[k]; out = {'form': 0, 'bz': 0, 'fs': 0}
     for id, sc, w, _ in CHECK: out[sc] += w * s[id]
-    out = {a: round(b, 1) for a, b in out.items()}; out['total'] = round(sum(out.values())); return out
+    out = {a: round(b, 1) for a, b in out.items()}; out['total'] = round(sum(out.values()))
+    fails = [id for id, sc, w, _ in CHECK if sc == 'form' and s[id] < .99]
+    out['gate'] = 'ผ่าน' if not fails else 'ผ่านแบบมีเงื่อนไข' if all(s[i] >= .75 for i in fails) else 'ไม่ผ่าน'
+    out['gate_items'] = fails
+    return out
 
 # ---------------------------------------------------------------- original: problem points (red)
 BAD = [
@@ -764,8 +771,40 @@ mark(C, 1, 19.35, 13.65, 'ทางเข้าห้องน้ำช่วง
 C['answers']['wc'] = C['answers']['wc'].replace('ชั้น 1 ปีกเหนือช่วงกลางเหมือน B ประตูเปิดจากโถงกลางตรง ไม่ต้องมีทางเดิน',
     'ชั้น 1 ปีกเหนือช่วงกลาง (ทิศเหนือ กดดาว 2) ทางเข้าเดียวช่วงลึกของโถงผ่านโถงห้องน้ำ ผนังฝั่งประตูหลักทึบ ไม่เห็นประตูห้องน้ำจากทางเข้า')
 
+# ---- round 2t (11 Dec 2026, Surf: one order of schools, form first): C re-checked against every form item
+# 1F restroom entry was 0.6 m from the cash window: moved to mid-wing y 10.9..11.8 (5.05 m behind the front glass, 2.9 m from the window),
+# facing the solid lobby wall; women's door moved to y 13.1..14.0 so it is not in line with the entry
+LOB_WHY = ('โถงหน้าห้องน้ำอยู่ในปีกเหนือ ทางเข้าเดียวกลางปีก y 10.9 ถึง 14.8 ห่างแนวกระจกหน้า 5 ม. ห่างช่องรับเงินบัญชี 2.9 ม. '
+           'เข้ามาเจอผนังทึบ ประตูชาย (y 9.0) กับหญิง (y 13.1) อยู่คนละข้าง ไม่ตรงทางเข้า ผนังฝั่งโถงกลางตลอดแนวห้องน้ำทึบ '
+           'ยืนที่ประตูหลักไม่เห็นประตูห้องน้ำ ห้ามมีหน้าต่างหันออกหน้าอาคาร ปิดประตูเสมอ').replace('10.9 ถึง 14.8', '10.9 ถึง 11.8')
+setroom(C, 'wclob', why=LOB_WHY)
+item(C, 'dwl').update(a=[19.35, 10.9], b=[19.35, 11.8], n='ประตูโถงห้องน้ำ จากโถงกลาง (กลางปีก)')
+item(C, 'dwf').update(a=[20.9, 13.1], b=[20.9, 14.0])
+for m in C['marks']:
+    if m['t'].startswith('ทางเข้าห้องน้ำช่วงลึก'): m.update(y=11.35, t='ทางเข้าห้องน้ำกลางปีก ไม่เห็นจากประตูหลัก ไม่ติดช่องรับเงิน', d=LOB_WHY)
+C['answers']['wc'] = C['answers']['wc'].replace('ทางเข้าเดียวช่วงลึกของโถงผ่านโถงห้องน้ำ', 'ทางเข้าเดียวกลางปีกผ่านโถงห้องน้ำ ห่างช่องรับเงิน 2.9 ม.')
+# housekeeping door faced the kitchen door across the hall (both y 20.4..21.3): moved to y 21.45..22.35
+item(C, 'djn').update(a=[17.3, 21.45], b=[17.3, 22.35])
+# 2F meeting room door sat at the dead end of the 20 m corridor: now on the corridor side x 16.4..17.3 into the meeting room L,
+# end wall solid; 0.3 m clear of the restroom door on the other side, not facing it
+item(C, 'd2m').update(a=[16.4, 4.6], b=[17.3, 4.6], n='ประตูห้องประชุม ชั้น 2 ข้างทางเดิน')
+mark(C, 2, 16.85, 4.6, 'ประตูห้องประชุมย้ายมาข้างทางเดิน', 'เดิมประตูอยู่ปลายทางเดินยาว 20 ม. ชี่พุ่งตรงเข้าประตู (ประตูปลายทางเดิน) ย้ายมาด้านข้างทางเดินเข้าห้องประชุมส่วนหน้า ปลายทางเดินเป็นผนังทึบ ไม่ตรงประตูห้องน้ำฝั่งตรงข้าม', 'รูปทรง')
+# 2F executive restroom above the main door span (x 17.6..19.2): split into a dry vestibule (basin) over the door span and a WC cell
+# x 19.30..20.275 beside it; the bowl and wet floor are not above the door. Drain stack in a duct at the end wall, never over the 1F switchboards
+WC2_WHY = ('ห้องน้ำผู้บริหารชั้น 2 แบ่ง 2 ส่วน ส่วนหน้าเป็นโถงแห้งมีอ่างล้างมือ อยู่เหนือช่วงประตูหลัก ส่วนชักโครกเป็นห้องแยก x 19.30 ถึง 20.275 '
+           'พ้นขอบประตูหลัก (19.20) พื้นเปียกและโถส้วมไม่อยู่เหนือประตู ประตูเข้าจากทางเดินหน้าห้อง CEO ท่อลงเดินในช่องท่อชิดผนังปลาย ห้ามผ่านเหนือตู้ไฟชั้น 1 '
+           'ปากั้วยังตกทิศเหยียนเหนียน (ทิศดี) เสียคะแนนปากั้วบางส่วน')
+setroom(C, 'wc2f', r=[19.3, 20.275, 6.25, 8.1], why=WC2_WHY)
+addroom(C, 'wc2v', 2, 'โถงห้องน้ำ ชั้น 2', 'hall', [17.35, 19.3, 6.25, 8.1], st='new', why=WC2_WHY)
+for m in C['marks']:
+    if m['t'].startswith('ห้องน้ำชั้น 2'): m.update(t='ห้องน้ำชั้น 2 ส่วนชักโครกพ้นแนวประตูหลัก', d=WC2_WHY, x=19.8, y=7.2)
+C['answers']['wc'] = re.sub(r'ชั้น 2 .*$', 'ชั้น 2 ห้องน้ำผู้บริหารเปิดจากทางเดินหน้าห้อง CEO ส่วนชักโครกแยกห้องพ้นแนวประตูหลัก ส่วนที่อยู่เหนือประตูเป็นโถงแห้ง', C['answers']['wc'])
+C['remain'] = [r for r in C['remain'] if 'ห้องน้ำชั้น 2' not in r] + [
+    'ห้องชักโครกชั้น 2 ห่างแนวประตูหลักแค่ 0.1 ม. (ผ่านแบบมีเงื่อนไข) ท่อลงต้องอยู่ในช่องท่อ ไม่ผ่านเหนือตู้ไฟ']
+SCORE['C'].update(F6=.75, F7=1)
+
 # short names for rooms too small for the full label
-SHORT = {'ee': 'ไฟฟ้า', 'svc2': 'บริการ', 'corrW2': 'ทางเดิน', 'wc2f': 'ห้องน้ำ', 'accdoc': 'เอกสารบัญชี', 'pantry': 'แพนทรี', 'kit': 'ครัว', 'corrS': 'ทางเดิน', 'svc': 'ไฟฟ้า', 'jan': 'แม่บ้าน', 'wccor': 'ทางเดิน', 'wclob': 'โถงห้องน้ำ'}
+SHORT = {'ee': 'ไฟฟ้า', 'svc2': 'บริการ', 'corrW2': 'ทางเดิน', 'wc2f': 'ห้องน้ำ', 'accdoc': 'เอกสารบัญชี', 'pantry': 'แพนทรี', 'kit': 'ครัว', 'corrS': 'ทางเดิน', 'svc': 'ไฟฟ้า', 'jan': 'แม่บ้าน', 'wccor': 'ทางเดิน', 'wclob': 'โถงห้องน้ำ', 'wc2v': 'โถงห้องน้ำ'}
 for o in OPTS.values():
     for r in o['rooms']:
         if r['id'] in SHORT: r['s'] = SHORT[r['id']]
