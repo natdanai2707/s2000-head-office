@@ -251,7 +251,7 @@ def low_hall():
     add('lowhall_ceiling', 'material_28', _box(9.90, 17.40, 10.55, 23.50, HALL_CEIL, HALL_CEIL + 0.02))
     CL0 = roof_top(HXR) + 0.08                                        # clerestory sill just above the ridge
     add('lowhall_bulkhead', WALL, _prism_y([(HX0, HALL_CEIL), (HX1, HALL_CEIL), (HX1, CL0), (HX0, CL0)], 10.45, 10.55))
-    glass('lowhall_clerestory', 'y', 10.50, 9.96, 17.31, CL0, 6.90, mull=1.2)       # back face of the high front bay, daylight
+    add('lowhall_frontbay_back', WALL, _box(9.96, 17.31, 10.45, 10.55, CL0, 6.93))   # back face of the high front bay above the low roof: solid wall (Surf), gable infill above +6.93 is the DAE's
     # 6 ceiling cassettes 30,000 BTU/h (180,000 BTU/h = 15 TR for about 200 m2 of hall, east glass front) [ASSUMED sizing]
     zs = roof_top(17.35)                                              # outdoor unit stand on the north slope, level top
     for i, (x, y) in enumerate([(x, y) for y in (12.8, 17.2, 21.6) for x in (11.8, 15.5)]):
