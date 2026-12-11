@@ -751,8 +751,21 @@ for k in 'ABC':
     xs = sorted({x for r in OPTS[k]['rooms'] if r['fl'] == 2 and r['id'].startswith(('ceo', 'meet2')) for x in r['r'][:2]})
     assert all(any(abs(x - q) < 0.01 for q in POSTS_BY[k]) for x in xs), (k, xs)
 
+# ---- round 2s (11 Dec 2026, Surf: 1F restrooms read as 'at the front, by the main door'): C hall wall solid along the restrooms,
+# one entry deep in the hall (y 13.2..14.1, 7.4 m behind the front glass) into a toilet lobby inside the wing; restroom doors face the lobby
+LOB_WHY = ('โถงหน้าห้องน้ำอยู่ในปีกเหนือ เข้าจากโถงกลางช่วงลึก y 13.2 ถึง 14.1 ห่างแนวกระจกหน้า 7.4 ม. ผนังฝั่งโถงกลางตลอดแนวห้องน้ำทำทึบ '
+           'ยืนที่ประตูหลักไม่เห็นประตูห้องน้ำ ประตูชายหญิงเปิดเข้าโถงนี้ ไม่หันเข้าโถงกลาง ห้ามมีหน้าต่างหันออกหน้าอาคาร ปิดประตูเสมอ')
+setroom(C, 'wcM', r=[20.9, 27.3, 8.4, 11.25]); setroom(C, 'wcF', r=[20.9, 27.3, 11.25, 14.1])
+addroom(C, 'wclob', 1, 'โถงห้องน้ำ', 'hall', [19.35, 20.9, 8.4, 14.1], why=LOB_WHY)
+C['items'] = [i for i in C['items'] if i['id'] not in ('dwm', 'dwf')]
+doors(C, [('dwl', 'ประตูโถงห้องน้ำ จากโถงกลาง (ช่วงลึก)', [19.35, 13.2], [19.35, 14.1]),
+          ('dwm', 'ประตูห้องน้ำชาย จากโถงห้องน้ำ', [20.9, 9.0], [20.9, 9.9]), ('dwf', 'ประตูห้องน้ำหญิง จากโถงห้องน้ำ', [20.9, 11.95], [20.9, 12.85])])
+mark(C, 1, 19.35, 13.65, 'ทางเข้าห้องน้ำช่วงลึก ไม่เห็นจากประตูหลัก', LOB_WHY, 'รูปทรง')
+C['answers']['wc'] = C['answers']['wc'].replace('ชั้น 1 ปีกเหนือช่วงกลางเหมือน B ประตูเปิดจากโถงกลางตรง ไม่ต้องมีทางเดิน',
+    'ชั้น 1 ปีกเหนือช่วงกลาง (ทิศเหนือ กดดาว 2) ทางเข้าเดียวช่วงลึกของโถงผ่านโถงห้องน้ำ ผนังฝั่งประตูหลักทึบ ไม่เห็นประตูห้องน้ำจากทางเข้า')
+
 # short names for rooms too small for the full label
-SHORT = {'ee': 'ไฟฟ้า', 'svc2': 'บริการ', 'corrW2': 'ทางเดิน', 'wc2f': 'ห้องน้ำ', 'accdoc': 'เอกสารบัญชี', 'pantry': 'แพนทรี', 'kit': 'ครัว', 'corrS': 'ทางเดิน', 'svc': 'ไฟฟ้า', 'jan': 'แม่บ้าน', 'wccor': 'ทางเดิน'}
+SHORT = {'ee': 'ไฟฟ้า', 'svc2': 'บริการ', 'corrW2': 'ทางเดิน', 'wc2f': 'ห้องน้ำ', 'accdoc': 'เอกสารบัญชี', 'pantry': 'แพนทรี', 'kit': 'ครัว', 'corrS': 'ทางเดิน', 'svc': 'ไฟฟ้า', 'jan': 'แม่บ้าน', 'wccor': 'ทางเดิน', 'wclob': 'โถงห้องน้ำ'}
 for o in OPTS.values():
     for r in o['rooms']:
         if r['id'] in SHORT: r['s'] = SHORT[r['id']]

@@ -208,12 +208,15 @@ def extra():
     add('kit_back', WALL, _box(8.0, 8.8, 23.50, 23.60, F1, H1) + _box(8.8, 9.7, 23.50, 23.60, F1, 1.49) + _box(8.8, 9.7, 23.50, 23.60, 2.20, H1)
         + _box(9.7, 9.95, 23.50, 23.60, F1, H1))
     # ---------------- 1F north wing
-    wall('n_hall_a', 'x', 19.35, 6.20, 14.70, F1, H1, doors=[(6.7, 7.6), (9.4, 10.3), (12.25, 13.15)])
+    # 11 Dec 2026 (Surf: restrooms read as 'at the front'): hall wall solid along the restrooms; one entry deep in the hall at y 13.2..14.1
+    # into a toilet lobby x 19.40..20.90 inside the wing, so no restroom door is seen from the main door (feng shui F6)
+    wall('n_hall_a', 'x', 19.35, 6.20, 14.70, F1, H1, doors=[(6.7, 7.6), (13.2, 14.1)])
+    wall('n_wc_lob', 'x', 20.90, 8.45, 14.10, F1, H1, doors=[(9.0, 9.9), (11.95, 12.85)])
     add('n_counter_sill', WALL, _box(19.30, 19.40, 14.70, 16.80, F1, 1.39) + _box(19.30, 19.40, 14.70, 16.80, 2.79, H1))
     glass('n_counter', 'x', 19.35, 14.70, 16.80, 1.39, 2.79)
     wall('n_hall_b', 'x', 19.35, 16.80, 22.40, F1, H1, doors=[(18.0, 18.9)])
     wall('n_ee_wc', 'y', 8.40, 19.40, 27.10, F1, H1)
-    wall('n_wc_wc', 'y', 11.25, 19.40, 27.10, F1, H1)
+    wall('n_wc_wc', 'y', 11.25, 20.95, 27.10, F1, H1)
     wall('n_wc_acc', 'y', 14.15, 19.40, 27.10, F1, H1)
     wall('n_accdoc_w', 'x', 22.80, 14.20, 16.40, F1, H1)
     wall('n_accdoc_s', 'y', 16.40, 22.80, 27.10, F1, H1, doors=[(24.6, 25.5)])
@@ -239,8 +242,8 @@ def extra():
         S += _box(x + 0.38, x + 0.42, 11.20 - 0.55, 11.20, F1 + 0.40, F1 + 1.60)
     S += _box(23.53, 23.57, 11.20 - 0.55, 11.20, F1 + 0.40, F1 + 1.60)
     add('wcM_urinal_screens', WALL, S)
-    add('wcM_basin', SAN, _box(20.6, 22.6, 11.20 - 0.55, 11.20, F1 + 0.80, F1 + 0.88))
-    add('wcF_basin', SAN, _box(20.0, 21.5, 14.05 - 0.55, 14.05, F1 + 0.80, F1 + 0.88))
+    add('wcM_basin', SAN, _box(21.2, 23.2, 11.20 - 0.55, 11.20, F1 + 0.80, F1 + 0.88))
+    add('wcF_basin', SAN, _box(21.1, 22.6, 14.05 - 0.55, 14.05, F1 + 0.80, F1 + 0.88))
     add('wc2f_wc', SAN, _box(19.55, 20.15, 7.40, 7.80, F2, F2 + 0.42))
     add('wc2f_basin', SAN, _box(17.60, 18.40, 7.45, 7.95, F2 + 0.80, F2 + 0.88))
     # ---------------- hall front: glass wall + double main door; back: glass + steel louvre band + single door to the factory
