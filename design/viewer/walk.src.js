@@ -15,10 +15,10 @@ THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const V = window.S2K_VERSION || 'dev';
 const qs = new URLSearchParams(location.search);
-const OPT = (qs.get('m') || '').toUpperCase() === 'C' ? 'C' : '';      // ?m=C: feng shui option C model (model_c/); the current model stays at model/
-const BASE = OPT === 'C' ? 'model_c/' : 'model/';
+const OPT = ['C', 'D'].includes((qs.get('m') || '').toUpperCase()) ? (qs.get('m') || '').toUpperCase() : '';   // ?m=C|D: feng shui option models (model_c/, model_d/); the current model stays at model/
+const BASE = OPT ? `model_${OPT.toLowerCase()}/` : 'model/';
 let OPEN = OPENINGS;
-if (OPT === 'C') { const a = document.querySelector('#title a'); if (a) { a.href = '/model_c/'; a.textContent = 'โมเดล 3D แบบ C'; } }                 // option C: door openings of model_c (its own doors only)
+if (OPT) { const a = document.querySelector('#title a'); if (a) { a.href = `/${BASE}`; a.textContent = `โมเดล 3D แบบ ${OPT}`; } }                 // option C: door openings of model_c (its own doors only)
 const EYE = 1.60, RADIUS = 0.28, STEP = 0.65, SPEED = 2.6, RUN = 5.5;   // STEP 0.65: the SketchUp model has no step at the exterior doors (0.44-0.59 drop)
 const WALK = new Set(['slab', 'stair', 'site', 'parking']);
 const BLOCK = new Set(['wall', 'steel', 'glass', 'window', 'guard', 'structure_rc', 'steel_placeholder', 'furniture', 'sanitary', 'fence', 'factory', 'machine', 'tree']);
@@ -55,7 +55,7 @@ async function load() {
     fetch(`${BASE}old_frames.json?v=${V}`).then(r => r.json()).catch(() => ({ hide: [], narrow_only: [] })),
     fetch(`${BASE}furniture.json?v=${V}`).then(r => r.json()).catch(() => null)]);
   META = meta;
-  if (OPT === 'C') OPEN = await fetch(`${BASE}openings.json?v=${V}`).then(r => r.json()).catch(() => OPENINGS);
+  if (OPT) OPEN = await fetch(`${BASE}openings.json?v=${V}`).then(r => r.json()).catch(() => OPENINGS);
   // Phase 4: the architect's old steel frame is replaced by the designed BIM steel (same rule as /model/: structure/tools/old_frames.py)
   const faceObj = [];
   meta.objects.forEach(o => o.ranges.forEach(([ci, a, c]) => { const arr = faceObj[ci] || (faceObj[ci] = []); for (let i = a; i < a + c; i++) arr[i] = o.id; }));
@@ -181,9 +181,9 @@ export const SPOTS = {   // [x, y, yaw deg (0 = toward the factory / +y), label,
   f2: [10.75, 3.0, 0, 'ชานชั้น 2', 3.7], ceo: [26.0, 4.5, 180, 'CEO 30', 3.7], meeting: [4.0, 3.5, 90, 'ห้องประชุม 2F', 3.7],
   eng: [4.0, 10.0, 0, 'Engineering', 0.6], factory: [13.6, 28.0, 180, 'ฝั่งโรงงาน', 0], fab: [21.0, 47.5, 0, 'ในโรงงาน', 0.1],
 };
-if (OPT === 'C') Object.assign(SPOTS, {   // option C: rooms and stairs moved
+if (OPT) Object.assign(SPOTS, {   // option C: rooms and stairs moved
   f2: [12.5, 5.4, 270, 'ทางเดินชั้น 2', 3.7], ceo: [12.4, 4.0, 180, 'CEO 30', 3.7], meeting: [20.0, 5.4, 270, 'ห้องประชุม 2F', 3.7],
-  stair: [15.0, 8.2, 90, 'บันไดหลักใหม่', 0.6], spiral: [-2.8, 7.4, 180, 'บันไดวนใหม่', 0.0], acc: [20.5, 18.4, 270, 'บัญชี', 0.6] });
+  stair: [15.0, 8.2, 90, 'บันไดหลักใหม่', 0.6], spiral: [-2.8, 7.4, 180, 'บันไดวนใหม่', 0.0], acc: OPT === 'D' ? [20.5, 10.0, 270, 'บัญชี', 0.6] : [20.5, 18.4, 270, 'บัญชี', 0.6] });
 const clock = new THREE.Clock(); let camY = null;
 load().then(() => {
   const s = qs.get('spot') || 'start'; const sp = SPOTS[s] || SPOTS.start; teleport(sp[0], sp[1], sp[2], sp[4]);
@@ -191,10 +191,10 @@ load().then(() => {
   // feng shui layout layer (design/fengshui): ?fs=O|A|B|C, buttons in #fs
   fetch(`${BASE}fengshui.json?v=${V}`).then(r => r.json()).then(d => {
     FSL = fsLayer(scene, d); const bx = document.getElementById('fs'); if (!bx) return;
-    const btns = [['', 'ปิด'], ['O', 'เดิม'], ['A', 'A'], ['B', 'B'], ['C', 'C']].map(([k, t]) => { const b = document.createElement('button'); b.textContent = t; b.dataset.k = k;
+    const btns = [['', 'ปิด'], ['O', 'เดิม'], ['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D']].map(([k, t]) => { const b = document.createElement('button'); b.textContent = t; b.dataset.k = k;
       b.onclick = () => { FSL.set(k); btns.forEach(x => x.classList.toggle('on', x === b)); }; bx.appendChild(b); return b; });
     const ms = document.createElement('span'); ms.textContent = 'แบบ 3D'; bx.prepend(ms);
-    [['', 'ปัจจุบัน'], ['C', 'C ใหม่']].reverse().forEach(([k, t]) => { const b = document.createElement('button'); b.textContent = t; b.classList.toggle('on', k === OPT);
+    [['', 'ปัจจุบัน'], ['C', 'C ใหม่'], ['D', 'D (C + ปีกเหนือ A)']].reverse().forEach(([k, t]) => { const b = document.createElement('button'); b.textContent = t; b.classList.toggle('on', k === OPT);
       b.onclick = () => { if (k === OPT) return; const u = new URLSearchParams(location.search); if (k) u.set('m', k); else u.delete('m'); u.delete('fs'); location.search = u.toString(); };
       ms.after(b); });
     const k0 = (qs.get('fs') || '').toUpperCase(); const b0 = btns.find(b => b.dataset.k === k0) || btns[0]; b0.click(); window.S2K_FS = true;

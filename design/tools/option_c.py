@@ -5,7 +5,9 @@ Layout source: design/fengshui/fs_data.py option C (rooms, doors, stair, spiral,
 Geometry only. The 12-bay truss, the cut 2F annex, the new stairs and the trimmed carport are NOT analysed [ASSUMED, needs structural calc]."""
 import os, re, sys, json, shutil, subprocess
 import numpy as np
-ON = os.environ.get('S2K_OPT', '').upper() == 'C'
+OPT = os.environ.get('S2K_OPT', '').upper()
+ON = OPT in ('C', 'D')           # D = C with the north wing of option A (11 Dec 2026, Surf), built into model_d/
+OPTD = OPT == 'D'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 F1, F2 = 0.59, 3.69                     # finished floors 1F / 2F
 H1, H2 = 3.39, 6.69                     # partition tops (into the ceiling voids, so no wall piece reads as a door leaf: h > 2.7)
@@ -184,6 +186,36 @@ def spiral():
     add('carport_new_post2', STEEL, _box(-5.50, -5.30, 7.80, 8.00, 0.0, 2.76))
     add('spiral_door_2f', DOOR, _box(-1.77, -1.73, 4.76, 5.64, F2 + 0.01, F2 + 2.15))
 
+def north_a():
+    """Option D 1F north wing = option A layout without the documents room (11 Dec 2026, Surf): accounting at the front with its files
+    room, men's restroom behind it, corridor, then service / housekeeping / women's restroom along the back. Same partitions as C (F1..H1)."""
+    wall('d_hall_acc', 'x', 19.35, 6.20, 15.00, F1, H1, doors=[(9.5, 10.4)])
+    wall('d_wc1_hall', 'x', 19.35, 15.05, 17.85, F1, H1)
+    wall('d_acc_wc1', 'y', 15.00, 19.40, 27.10, F1, H1)
+    wall('d_accdoc_n', 'y', 12.75, 19.40, 21.65, F1, H1, doors=[(20.0, 20.9)])
+    wall('d_accdoc_e', 'x', 21.65, 12.80, 14.95, F1, H1)
+    wall('d_corr_n', 'y', 17.85, 19.40, 23.55, F1, H1, doors=[(20.5, 21.4)])
+    wall('d_wc1b_w', 'x', 23.55, 17.90, 19.30, F1, H1)
+    wall('d_corr_s', 'y', 19.35, 17.30, 27.10, F1, H1, doors=[(18.2, 19.1), (20.4, 21.3), (22.3, 23.2)])
+    wall('d_svc_w', 'x', 17.30, 19.40, 22.40, F1, 3.19)
+    wall('d_svc_jan', 'x', 20.05, 19.40, 22.40, F1, H1)
+    wall('d_jan_wc2', 'x', 21.65, 19.40, 22.40, F1, H1)
+    add('d_end_infill', WALL, _box(27.10, 27.30, 6.20, 6.80, F1, 3.19) + _box(27.10, 27.30, 14.20, 14.90, F1, 3.19) + _box(27.20, 27.30, 15.10, 16.75, F1, 3.19))
+    def cub(nm, yb, yf, xs):            # WC cubicles 0.90 wide, back wall at yb, front panel at yf (either direction)
+        P = []; s = 1 if yf > yb else -1
+        for x in xs + [xs[-1] + 0.9]: P += _box(x - 0.02, x + 0.02, yb + s * 0.05, yf, F1 + 0.15, F1 + 1.95)
+        for i, x in enumerate(xs):
+            P += _box(x, x + 0.15, yf - 0.02, yf + 0.02, F1 + 0.15, F1 + 1.95)
+            add(f'{nm}_wc{i + 1}', SAN, _box(x + 0.25, x + 0.65, yb + s * 0.08, yb + s * 0.75, F1, F1 + 0.42))
+            add(f'{nm}_tank{i + 1}', SAN, _box(x + 0.22, x + 0.68, yb + s * 0.06, yb + s * 0.25, F1 + 0.42, F1 + 0.80))
+        add(f'{nm}_cubicles', WALL, P)
+    cub('dwcM', 15.05, 16.55, [23.60, 24.50, 25.40, 26.30])                # men: 4 WC on the accounting wall
+    for k, x in enumerate([24.20, 25.00, 25.80, 26.60]):                    # 4 urinals on the back wall of the L (y 19.30)
+        add(f'dwcM_urinal{k + 1}', SAN, _box(x - 0.18, x + 0.18, 19.30 - 0.35, 19.30, F1 + 0.45, F1 + 1.10))
+    add('dwcM_basin', SAN, _box(19.6, 21.6, 15.05, 15.60, F1 + 0.80, F1 + 0.88))
+    cub('dwcF', 22.40, 20.90, [21.80, 22.70, 23.60, 24.50, 25.40, 26.30])   # women: 6 WC on the back wall
+    add('dwcF_basin', SAN, _box(24.0, 26.0, 19.40, 19.95, F1 + 0.80, F1 + 0.88))
+
 def extra():
     del OUT[:]
     # ---------------- 1F south wing
@@ -207,43 +239,45 @@ def extra():
     wall('kit_e', 'x', 10.00, 19.35, 23.50, F1, 3.19, doors=[(20.4, 21.3)])
     add('kit_back', WALL, _box(8.0, 8.8, 23.50, 23.60, F1, H1) + _box(8.8, 9.7, 23.50, 23.60, F1, 1.49) + _box(8.8, 9.7, 23.50, 23.60, 2.20, H1)
         + _box(9.7, 9.95, 23.50, 23.60, F1, H1))
-    # ---------------- 1F north wing
-    # 11 Dec 2026 (Surf: restrooms read as 'at the front'): hall wall solid along the restrooms; one entry mid-wing at y 10.9..11.8 (2.9 m clear of the cash window)
-    # into a toilet lobby x 19.40..20.90 inside the wing, so no restroom door is seen from the main door (feng shui F6)
-    wall('n_hall_a', 'x', 19.35, 6.20, 14.70, F1, H1, doors=[(6.7, 7.6), (10.9, 11.8)])
-    wall('n_wc_lob', 'x', 20.90, 8.45, 14.10, F1, H1, doors=[(9.0, 9.9), (13.1, 14.0)])
-    add('n_counter_sill', WALL, _box(19.30, 19.40, 14.70, 16.80, F1, 1.39) + _box(19.30, 19.40, 14.70, 16.80, 2.79, H1))
-    glass('n_counter', 'x', 19.35, 14.70, 16.80, 1.39, 2.79)
-    wall('n_hall_b', 'x', 19.35, 16.80, 22.40, F1, H1, doors=[(18.0, 18.9)])
-    wall('n_ee_wc', 'y', 8.40, 19.40, 27.10, F1, H1)
-    wall('n_wc_wc', 'y', 11.25, 20.95, 27.10, F1, H1)
-    wall('n_wc_acc', 'y', 14.15, 19.40, 27.10, F1, H1)
-    wall('n_accdoc_w', 'x', 22.80, 14.20, 16.40, F1, H1)
-    wall('n_accdoc_s', 'y', 16.40, 22.80, 27.10, F1, H1, doors=[(24.6, 25.5)])
-    wall('n_jan_n', 'y', 19.35, 17.25, 19.30, F1, H1)
-    wall('n_jan_w', 'x', 17.30, 19.40, 22.40, F1, 3.19, doors=[(21.45, 22.35)])   # 11 Dec 2026: off the kitchen door line
-    add('n_end_infill', WALL, _box(27.10, 27.30, 6.20, 6.80, F1, 3.19) + _box(27.10, 27.30, 14.20, 14.90, F1, 3.19) + _box(27.20, 27.30, 15.10, 16.75, F1, 3.19))   # old exterior end doors closed (server, accounting files)
-    # restrooms (8 Dec 2026, Surf: count + urinals). Architect's plan had 12 cubicles in 2 sets; C keeps 10 WC + 4 urinals:
-    # men 4 WC cubicles on the south wall + 4 urinals with screens on the north wall, women 6 WC cubicles; basin counter by the door.
-    # cubicles 0.90 x 1.50, partitions h 1.80 (all panels of one room in one object so none reads as a door)
-    def cubicles(nm, y0, xs):
-        P = []
-        for x in xs + [xs[-1] + 0.9]: P += _box(x - 0.02, x + 0.02, y0 + 0.05, y0 + 1.50, F1 + 0.15, F1 + 1.95)
-        for x in xs:
-            P += _box(x, x + 0.15, y0 + 1.48, y0 + 1.52, F1 + 0.15, F1 + 1.95)                       # front panel, 0.60 door gap
-            add(f'{nm}_wc{xs.index(x) + 1}', SAN, _box(x + 0.25, x + 0.65, y0 + 0.08, y0 + 0.75, F1, F1 + 0.42))
-            add(f'{nm}_tank{xs.index(x) + 1}', SAN, _box(x + 0.22, x + 0.68, y0 + 0.06, y0 + 0.25, F1 + 0.42, F1 + 0.80))
-        add(f'{nm}_cubicles', WALL, P)
-    cubicles('wcM', 8.45, [23.60, 24.50, 25.40, 26.30])
-    cubicles('wcF', 11.30, [21.80, 22.70, 23.60, 24.50, 25.40, 26.30])
-    S = []
-    for k, x in enumerate([23.95, 24.75, 25.55, 26.35]):                                               # urinals on the north wall of wcM
-        add(f'wcM_urinal{k + 1}', SAN, _box(x - 0.18, x + 0.18, 11.20 - 0.35, 11.20, F1 + 0.45, F1 + 1.10))
-        S += _box(x + 0.38, x + 0.42, 11.20 - 0.55, 11.20, F1 + 0.40, F1 + 1.60)
-    S += _box(23.53, 23.57, 11.20 - 0.55, 11.20, F1 + 0.40, F1 + 1.60)
-    add('wcM_urinal_screens', WALL, S)
-    add('wcM_basin', SAN, _box(21.2, 23.2, 11.20 - 0.55, 11.20, F1 + 0.80, F1 + 0.88))
-    add('wcF_basin', SAN, _box(22.6, 24.1, 14.05 - 0.55, 14.05, F1 + 0.80, F1 + 0.88))
+    if not OPTD:
+        # ---------------- 1F north wing
+        # 11 Dec 2026 (Surf: restrooms read as 'at the front'): hall wall solid along the restrooms; one entry mid-wing at y 10.9..11.8 (2.9 m clear of the cash window)
+        # into a toilet lobby x 19.40..20.90 inside the wing, so no restroom door is seen from the main door (feng shui F6)
+        wall('n_hall_a', 'x', 19.35, 6.20, 14.70, F1, H1, doors=[(6.7, 7.6), (10.9, 11.8)])
+        wall('n_wc_lob', 'x', 20.90, 8.45, 14.10, F1, H1, doors=[(9.0, 9.9), (13.1, 14.0)])
+        add('n_counter_sill', WALL, _box(19.30, 19.40, 14.70, 16.80, F1, 1.39) + _box(19.30, 19.40, 14.70, 16.80, 2.79, H1))
+        glass('n_counter', 'x', 19.35, 14.70, 16.80, 1.39, 2.79)
+        wall('n_hall_b', 'x', 19.35, 16.80, 22.40, F1, H1, doors=[(18.0, 18.9)])
+        wall('n_ee_wc', 'y', 8.40, 19.40, 27.10, F1, H1)
+        wall('n_wc_wc', 'y', 11.25, 20.95, 27.10, F1, H1)
+        wall('n_wc_acc', 'y', 14.15, 19.40, 27.10, F1, H1)
+        wall('n_accdoc_w', 'x', 22.80, 14.20, 16.40, F1, H1)
+        wall('n_accdoc_s', 'y', 16.40, 22.80, 27.10, F1, H1, doors=[(24.6, 25.5)])
+        wall('n_jan_n', 'y', 19.35, 17.25, 19.30, F1, H1)
+        wall('n_jan_w', 'x', 17.30, 19.40, 22.40, F1, 3.19, doors=[(21.45, 22.35)])   # 11 Dec 2026: off the kitchen door line
+        add('n_end_infill', WALL, _box(27.10, 27.30, 6.20, 6.80, F1, 3.19) + _box(27.10, 27.30, 14.20, 14.90, F1, 3.19) + _box(27.20, 27.30, 15.10, 16.75, F1, 3.19))   # old exterior end doors closed (server, accounting files)
+        # restrooms (8 Dec 2026, Surf: count + urinals). Architect's plan had 12 cubicles in 2 sets; C keeps 10 WC + 4 urinals:
+        # men 4 WC cubicles on the south wall + 4 urinals with screens on the north wall, women 6 WC cubicles; basin counter by the door.
+        # cubicles 0.90 x 1.50, partitions h 1.80 (all panels of one room in one object so none reads as a door)
+        def cubicles(nm, y0, xs):
+            P = []
+            for x in xs + [xs[-1] + 0.9]: P += _box(x - 0.02, x + 0.02, y0 + 0.05, y0 + 1.50, F1 + 0.15, F1 + 1.95)
+            for x in xs:
+                P += _box(x, x + 0.15, y0 + 1.48, y0 + 1.52, F1 + 0.15, F1 + 1.95)                       # front panel, 0.60 door gap
+                add(f'{nm}_wc{xs.index(x) + 1}', SAN, _box(x + 0.25, x + 0.65, y0 + 0.08, y0 + 0.75, F1, F1 + 0.42))
+                add(f'{nm}_tank{xs.index(x) + 1}', SAN, _box(x + 0.22, x + 0.68, y0 + 0.06, y0 + 0.25, F1 + 0.42, F1 + 0.80))
+            add(f'{nm}_cubicles', WALL, P)
+        cubicles('wcM', 8.45, [23.60, 24.50, 25.40, 26.30])
+        cubicles('wcF', 11.30, [21.80, 22.70, 23.60, 24.50, 25.40, 26.30])
+        S = []
+        for k, x in enumerate([23.95, 24.75, 25.55, 26.35]):                                               # urinals on the north wall of wcM
+            add(f'wcM_urinal{k + 1}', SAN, _box(x - 0.18, x + 0.18, 11.20 - 0.35, 11.20, F1 + 0.45, F1 + 1.10))
+            S += _box(x + 0.38, x + 0.42, 11.20 - 0.55, 11.20, F1 + 0.40, F1 + 1.60)
+        S += _box(23.53, 23.57, 11.20 - 0.55, 11.20, F1 + 0.40, F1 + 1.60)
+        add('wcM_urinal_screens', WALL, S)
+        add('wcM_basin', SAN, _box(21.2, 23.2, 11.20 - 0.55, 11.20, F1 + 0.80, F1 + 0.88))
+        add('wcF_basin', SAN, _box(22.6, 24.1, 14.05 - 0.55, 14.05, F1 + 0.80, F1 + 0.88))
+    else: north_a()
     add('wc2f_wc', SAN, _box(19.55, 20.15, 7.40, 7.80, F2, F2 + 0.42))
     add('wc2f_basin', SAN, _box(17.60, 18.40, 7.45, 7.95, F2 + 0.80, F2 + 0.88))
     # ---------------- hall front: glass wall + double main door; back: glass + steel louvre band + single door to the factory
@@ -403,7 +437,7 @@ def furniture(src, dst):
     def desk(x0, x1, y0, y1, z, m='desk', h=.75):
         return [bx(m, x0, x1, y0, y1, z + h - .03, z + h), bx('frame', x0 + .03, x0 + .07, y0 + .03, y1 - .03, z, z + h - .03), bx('frame', x1 - .07, x1 - .03, y0 + .03, y1 - .03, z, z + h - .03)]
     new = []
-    d = json.load(open(os.path.join(ROOT, 'design', 'fengshui', 'options.json')))['opts']['C']['desks']
+    d = json.load(open(os.path.join(ROOT, 'design', 'fengshui', 'options.json')))['opts']['D' if OPTD else 'C']['desks']
     for k in d:
         z = F1 if k['fl'] == 1 else F2; x0, x1, y0, y1 = k['desk']
         if k['cl']:                                                  # benches: rows of desks back to back, chairs both sides
@@ -470,18 +504,20 @@ def openings(src, dst):
     json.dump(out, open(dst, 'w'), indent=0); return len(out)
 
 if __name__ == '__main__':
-    M, C = os.path.join(ROOT, 'model'), os.path.join(ROOT, 'model_c')
+    OPTD = (sys.argv[1:] or ['C'])[0].upper() == 'D'                  # python3 option_c.py D -> model_d/ (C with the north wing of A)
+    M, C = os.path.join(ROOT, 'model'), os.path.join(ROOT, 'model_d' if OPTD else 'model_c')
     os.makedirs(C, exist_ok=True)
-    env = dict(os.environ, S2K_OPT='C')
+    env = dict(os.environ, S2K_OPT='D' if OPTD else 'C')
     subprocess.run([sys.executable, os.path.join(ROOT, 'design', 'tools', 'import_dae.py'), C], check=True, env=env)
     for f in ('geo.glb',):
         p = os.path.join(C, f)
         if os.path.exists(p): os.remove(p)                       # not served for C
-    if os.path.exists(os.path.join(ROOT, 'structure', 'c', 'model', 'members.json')):
+    if OPTD: shutil.copy(os.path.join(ROOT, 'model_c', 'steel.json'), os.path.join(C, 'steel.json')); print('steel: copied from model_c (same structure as C)')
+    elif os.path.exists(os.path.join(ROOT, 'structure', 'c', 'model', 'members.json')):
         print('steel: model_c/steel.json comes from the C structure BIM (S2K_OPT=C structure/tools/web_export.py), not overwritten')
     else: print('steel members', steel(os.path.join(M, 'steel.json'), os.path.join(C, 'steel.json')))
     print('furniture kept/new', furniture(os.path.join(M, 'furniture.json'), os.path.join(C, 'furniture.json')))
     old_frames(os.path.join(M, 'objects.json'), os.path.join(M, 'old_frames.json'), os.path.join(C, 'objects.json'), os.path.join(C, 'old_frames.json'))
     for f in ('pv.json', 'labels.json', 'fengshui.json'): shutil.copy(os.path.join(M, f), os.path.join(C, f))
     print('openings', openings(os.path.join(C, 'objects.json'), os.path.join(C, 'openings.json')))
-    print('model_c built')
+    print(os.path.basename(C), 'built')
