@@ -239,8 +239,68 @@ def low_hall():
     # 6 ceiling cassettes 30,000 BTU/h (180,000 BTU/h = 15 TR for about 200 m2 of hall, east glass front) [ASSUMED sizing]
     for i, (x, y) in enumerate([(x, y) for y in (12.8, 17.2, 21.6) for x in (11.8, 15.5)]):
         add(f'ac_cassette{i + 1}', SAN, _box(x - 0.47, x + 0.47, y - 0.47, y + 0.47, HALL_CEIL - 0.04, HALL_CEIL))
-        add(f'ac_cdu{i + 1}', SAN, _box(10.6 + i * 1.1, 11.55 + i * 1.1, 22.2, 22.6, HALL_ROOF + 0.25, HALL_ROOF + 1.10))   # outdoor units on the hall roof
-    add('ac_cdu_stand', STEEL, _box(10.4, 17.3, 22.1, 22.7, HALL_ROOF + 0.10, HALL_ROOF + 0.25))
+        cx, cy = (14.2, 16.2)[i % 2], (20.5, 21.4, 22.3)[i // 2]                                # outdoor units: north half of the hall roof, behind the PV
+        add(f'ac_cdu{i + 1}', SAN, _box(cx, cx + 0.95, cy, cy + 0.40, HALL_ROOF + 0.25, HALL_ROOF + 1.10))
+    add('ac_cdu_stand', STEEL, _box(14.0, 17.35, 20.3, 22.9, HALL_ROOF + 0.10, HALL_ROOF + 0.25))
+
+FRONT_Y, BACK_Y = 10.48, 23.60                                    # front bay frame line / back of the hall
+def low_steel(path):
+    """steel.json of option E: hall roof steel ('Common roof') behind the front bay drops to the new roof, link roof members go."""
+    s = json.load(open(path)); M = []
+    def clipy(pc, y0, y1):                                         # keep the part of a piece with y0 <= y <= y1 (straight members)
+        a, b = np.array(pc['a'], float), np.array(pc['b'], float)
+        if abs(b[1] - a[1]) < 1e-6: return dict(pc) if y0 - 1e-6 <= a[1] <= y1 + 1e-6 else None
+        t0, t1 = sorted(((y0 - a[1]) / (b[1] - a[1]), (y1 - a[1]) / (b[1] - a[1])))
+        t0, t1 = max(t0, 0.0), min(t1, 1.0)
+        if t1 - t0 < 1e-3: return None
+        A, B = a + (b - a) * t0, a + (b - a) * t1
+        return dict(pc, a=[round(float(v), 3) for v in A], b=[round(float(v), 3) for v in B], cut=round(float(np.linalg.norm(B - A)), 3))
+    for m in s['members']:
+        if m['g'] != 'Common roof': M.append(m); continue
+        if m['mark'] in ('EC',): continue                                   # link roof columns at y 33
+        if m['mark'] in ('C2', 'C3', 'G1', 'B4', 'SB'): M.append(m); continue   # 1F frame and ring beams stay
+        pcs = []
+        for pc in m['pc']:
+            hi = max(pc['a'][2], pc['b'][2]) > 4.42
+            if not hi: pcs.append(pc); continue
+            q = clipy(pc, -99, FRONT_Y + 0.02)                               # high parts survive only over the front bay
+            if q: pcs.append(q)
+        if pcs:
+            L = round(sum(p['cut'] for p in pcs), 3)
+            M.append(dict(m, pc=pcs, L=L, kg=round(m['kg'] * L / max(sum(p['cut'] for p in m['pc']), 1e-6), 1)))
+    nid = max(m['id'] for m in s['members']) + 1
+    def mem(mark, role, a, b, prof, w):
+        nonlocal nid
+        L = float(np.linalg.norm(np.subtract(b, a)))
+        M.append(dict(id=nid, kg=round(L * s['profiles'][prof]['kgm'], 1), pos=f'{mark}E-{nid}', mark=mark, g='Hall low roof (option E)', role=role, prof=prof, L=round(float(np.linalg.norm(np.subtract(b, a))), 3),
+                      src='OPTION E [ASSUMED, not analysed]', pc=[dict(a=[round(v, 3) for v in a], b=[round(v, 3) for v in b], w=w, part=f'e{nid}', asm='OPT-E', cut=round(float(np.linalg.norm(np.subtract(b, a))), 3))]))
+        nid += 1
+    for y in (FRONT_Y, 14.82, 19.18, 23.52):
+        for x in (9.94, 17.36):
+            if y != FRONT_Y: mem('CP', 'post', [x, y, 4.19], [x, y, 4.50], 'RHS-200x100x6', [1, 0, 0])
+        mem('RF', 'rafter', [9.94, y, 4.60], [17.36, y, 4.60], 'H-200x100x5.5x8', [0, 0, 1])
+    for x in (9.84, 10.86, 11.97, 13.08, 14.22, 15.33, 16.44, 17.40):
+        mem('PU', 'purlin', [x, FRONT_Y, 4.75], [x, BACK_Y, 4.75], 'C-100x50x20x3.2', [0, 0, 1])
+    s['members'] = M; s['total_kg'] = round(sum(m.get('kg', 0) for m in M))
+    s['plates'] = [p for p in s['plates'] if p['c'][1] < 23.75 or p['c'][0] < 9.0 or p['c'][0] > 18.2]
+    json.dump(s, open(path, 'w'), separators=(',', ':')); return len(M)
+
+def low_pv(path):
+    """pv.json of option E: panels over the front bay stay; the rest move onto the low roof (south half as before, plus the north
+    half in front of the AC units) so the count stays 33."""
+    p = json.load(open(path)); out = []; zl = HALL_ROOF + 0.10 + 0.12
+    for q in p['panels']:
+        if q['y0'] < FRONT_Y: out.append(q)                                   # front bay, unchanged
+        elif q['y1'] <= 22.4: out.append(dict(q, c=[q['c'][0], q['c'][1], zl], loss=0.0, loss_max=0.0))
+    k = 0
+    for y0 in (10.896, 13.194, 15.492, 17.79):
+        for x0 in (14.10, 15.25, 16.40):
+            if len(out) >= p['n']: break
+            k += 1; y1, x1 = round(y0 + 2.278, 3), round(x0 + 1.13, 3)
+            out.append(dict(id=f'PVE-{k:02d}', x0=x0, x1=x1, y0=y0, y1=y1, c=[round((x0 + x1) / 2, 3), round((y0 + y1) / 2, 3), zl], tilt=5.0, loss=0.0, loss_max=0.0))
+    p['panels'] = out; p['n'] = len(out); p['area_m2'] = round(len(out) * p['panel']['L'] * p['panel']['W'], 1); p['kWp'] = round(len(out) * p['panel']['Wp'] / 1000, 2)
+    json.dump(p, open(path, 'w')); return p['n'], p['kWp']
+
 
 def extra():
     del OUT[:]
@@ -423,7 +483,7 @@ def steel(src, dst):
     # spiral: landing beams to the bar end frame (the centre column is in the architecture)
     G = 'Spiral stair (option C)'
     for y in (4.60, SC[1] - 0.05): mem('SL', 'landing beam', [SC[0], y, F2 - 0.12], [-1.85, y, F2 - 0.12], 'H-150x75x5x7', [0, 0, 1], G)
-    s['members'] = M
+    s['members'] = M; s['total_kg'] = round(sum(m.get('kg', 0) for m in M))
     s['plates'] = [p for p in s['plates'] if not (-2.1 < p['c'][0] < 29.4 and -0.3 < p['c'][1] < 8.3 and p['c'][2] > 3.0)
                    and not (9.8 < p['c'][0] < 11.9 and 6.0 < p['c'][1] < 15.3) and not (8.5 < p['c'][0] < 17 and -3.5 < p['c'][1] < 0.5)]
     def _cut(p):                                                     # carport plates in the bays cut on 8 Dec 2026
@@ -547,4 +607,5 @@ if __name__ == '__main__':
     old_frames(os.path.join(M, 'objects.json'), os.path.join(M, 'old_frames.json'), os.path.join(C, 'objects.json'), os.path.join(C, 'old_frames.json'))
     for f in ('pv.json', 'labels.json', 'fengshui.json'): shutil.copy(os.path.join(M, f), os.path.join(C, f))
     print('openings', openings(os.path.join(C, 'objects.json'), os.path.join(C, 'openings.json')))
+    if LOW: print('E steel members', low_steel(os.path.join(C, 'steel.json')), 'PV', low_pv(os.path.join(C, 'pv.json')))
     print(os.path.basename(C), 'built')
