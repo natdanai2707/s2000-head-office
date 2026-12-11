@@ -259,6 +259,10 @@ def low_steel(path):
         if m['g'] != 'Common roof': M.append(m); continue
         if m['mark'] in ('EC',): continue                                   # link roof columns at y 33
         if m['mark'] in ('C2', 'C3', 'G1', 'B4', 'SB'): M.append(m); continue   # 1F frame and ring beams stay
+        if 'pc' not in m:                                                    # mesh member (high rafters): keep only over the front bay or below the ring
+            v = np.array(m['mesh']).reshape(-1, 3)
+            if v[:, 2].max() <= 4.42 or v[:, 1].max() <= FRONT_Y + 0.12: M.append(m)
+            continue
         pcs = []
         for pc in m['pc']:
             hi = max(pc['a'][2], pc['b'][2]) > 4.42
@@ -281,7 +285,8 @@ def low_steel(path):
         mem('RF', 'rafter', [9.94, y, 4.60], [17.36, y, 4.60], 'H-200x100x5.5x8', [0, 0, 1])
     for x in (9.84, 10.86, 11.97, 13.08, 14.22, 15.33, 16.44, 17.40):
         mem('PU', 'purlin', [x, FRONT_Y, 4.75], [x, BACK_Y, 4.75], 'C-100x50x20x3.2', [0, 0, 1])
-    s['members'] = M; s['total_kg'] = round(sum(m.get('kg', 0) for m in M))
+    s['total_kg'] = round(s['total_kg'] - sum(m.get('kg', 0) for m in s['members']) + sum(m.get('kg', 0) for m in M))   # plates kept as before
+    s['members'] = M
     s['plates'] = [p for p in s['plates'] if p['c'][1] < 23.75 or p['c'][0] < 9.0 or p['c'][0] > 18.2]
     json.dump(s, open(path, 'w'), separators=(',', ':')); return len(M)
 
@@ -483,7 +488,8 @@ def steel(src, dst):
     # spiral: landing beams to the bar end frame (the centre column is in the architecture)
     G = 'Spiral stair (option C)'
     for y in (4.60, SC[1] - 0.05): mem('SL', 'landing beam', [SC[0], y, F2 - 0.12], [-1.85, y, F2 - 0.12], 'H-150x75x5x7', [0, 0, 1], G)
-    s['members'] = M; s['total_kg'] = round(sum(m.get('kg', 0) for m in M))
+    s['total_kg'] = round(s['total_kg'] - sum(m.get('kg', 0) for m in s['members']) + sum(m.get('kg', 0) for m in M))   # plates kept as before
+    s['members'] = M
     s['plates'] = [p for p in s['plates'] if not (-2.1 < p['c'][0] < 29.4 and -0.3 < p['c'][1] < 8.3 and p['c'][2] > 3.0)
                    and not (9.8 < p['c'][0] < 11.9 and 6.0 < p['c'][1] < 15.3) and not (8.5 < p['c'][0] < 17 and -3.5 < p['c'][1] < 0.5)]
     def _cut(p):                                                     # carport plates in the bays cut on 8 Dec 2026
