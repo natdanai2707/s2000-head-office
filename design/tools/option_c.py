@@ -3,7 +3,7 @@ model/ stays as it is. This builds model_c/ from the same DAE: arch_changes.appl
 Run: python3 design/tools/option_c.py   (import_dae.py into model_c/, then steel, furniture, old frames, viewer files)
 Layout source: design/fengshui/fs_data.py option C (rooms, doors, stair, spiral, pond, 12-bay truss).
 Geometry only. The 12-bay truss, the cut 2F annex, the new stairs and the trimmed carport are NOT analysed [ASSUMED, needs structural calc]."""
-import os, re, sys, json, shutil, subprocess
+import os, re, sys, json, math, shutil, subprocess
 import numpy as np
 OPT = os.environ.get('S2K_OPT', '').upper()
 ON = OPT in ('C', 'D', 'E')      # D = C with the north wing of option A (11 Dec 2026, Surf), built into model_d/
@@ -226,22 +226,40 @@ LOW_CLIPS = [
     ('group_551/', (9.0, 18.2, 10.55, 23.75, 4.42, 9.0)),      # raised roof, clerestory, lantern posts above the ring beam
     ('group_551/', (9.0, 18.2, 23.75, 34.0, -1.0, 9.0)),       # link roof to the factory, whole
     ('group_565/', (9.0, 18.2, 10.55, 23.75, 4.42, 9.0)),      # pendant lights hung from the raised roof
+    ('group_647', (9.0, 18.2, 10.55, 34.0, -1.0, 9.0)),         # front bay skylight sheet ran on to y 12.28 over the old lantern
 ]
 HALL_CEIL, HALL_ROOF = 3.69, 4.80
+HX0, HX1, HXR = 9.45, 17.80, 13.625                              # hall roof eaves and ridge line (gable along y, like the old lantern)
+SLOPE = math.tan(math.radians(5.8))                               # same pitch as the old lantern roof (metal sandwich sheet, >= 5 deg)
+def roof_top(x):
+    """top of the hall roof sheet at x: +4.90 at the eaves, about +5.32 at the ridge"""
+    return HALL_ROOF + 0.10 + SLOPE * (HXR - HX0 - abs(x - HXR))
+def _prism_y(pts, y0, y1):
+    """convex polygon pts [(x, z)] extruded along y (double-sided triangles)"""
+    T = []; P0 = [np.array([x, y0, z]) for x, z in pts]; P1 = [np.array([x, y1, z]) for x, z in pts]
+    for k in range(1, len(pts) - 1): T += _q(P0[0], P0[k], P0[k + 1], P0[k + 1])[0::2] + _q(P1[0], P1[k], P1[k + 1], P1[k + 1])[0::2]
+    for k in range(len(pts)): n = (k + 1) % len(pts); T += _q(P0[k], P0[n], P1[n], P1[k])
+    return T
 def low_hall():
-    x0, x1, y0, y1 = 9.45, 17.80, 10.50, 23.65
-    add('lowhall_roof', WALL, _box(x0, x1, y0, y1, HALL_ROOF, HALL_ROOF + 0.10))
-    add('lowhall_fascia', WALL, _box(9.40, 9.50, y0, y1, 4.19, HALL_ROOF + 0.10) + _box(17.75, 17.85, y0, y1, 4.19, HALL_ROOF + 0.10))
-    add('lowhall_back_wall', WALL, _box(10.0, 17.30, 23.55, 23.65, 3.19, HALL_ROOF))           # insulated wall replaces the louvre band
+    y0, y1, t = 10.50, 23.65, 0.10
+    for xa, xb in ((HX0 - 0.05, HXR), (HXR, HX1 + 0.05)):                # two roof slopes, sandwich sheet 100 mm
+        add('lowhall_roof_' + ('s' if xa < HXR else 'n'), WALL, _prism_y([(xa, roof_top(xa)), (xb, roof_top(xb)), (xb, roof_top(xb) - t), (xa, roof_top(xa) - t)], y0, y1))
+    add('lowhall_ridge', STEEL, _prism_y([(HXR - 0.15, roof_top(HXR) - 0.015), (HXR, roof_top(HXR) + 0.04), (HXR + 0.15, roof_top(HXR) - 0.015)], y0, y1))
+    add('lowhall_fascia', WALL, _box(9.40, 9.50, y0, y1, 4.19, roof_top(9.45)) + _box(17.75, 17.85, y0, y1, 4.19, roof_top(17.8)))
+    gable = lambda zb: [(HX0, zb), (HX1, zb), (HX1, roof_top(HX1) - t), (HXR, roof_top(HXR) - t), (HX0, roof_top(HX0) - t)]
+    add('lowhall_back_wall', WALL, _prism_y(gable(3.19), 23.55, 23.65))      # full width, closes the corners; insulated wall replaces the louvre band
     add('lowhall_ceiling', 'material_28', _box(9.90, 17.40, 10.55, 23.50, HALL_CEIL, HALL_CEIL + 0.02))
-    add('lowhall_bulkhead', WALL, _box(9.96, 17.31, 10.45, 10.55, HALL_CEIL, HALL_ROOF + 0.10))  # step between the high front bay and the low hall
-    glass('lowhall_clerestory', 'y', 10.50, 9.96, 17.31, HALL_ROOF + 0.10, 6.90, mull=1.2)       # back face of the high front bay, daylight
+    CL0 = roof_top(HXR) + 0.08                                        # clerestory sill just above the ridge
+    add('lowhall_bulkhead', WALL, _prism_y([(HX0, HALL_CEIL), (HX1, HALL_CEIL), (HX1, CL0), (HX0, CL0)], 10.45, 10.55))
+    glass('lowhall_clerestory', 'y', 10.50, 9.96, 17.31, CL0, 6.90, mull=1.2)       # back face of the high front bay, daylight
     # 6 ceiling cassettes 30,000 BTU/h (180,000 BTU/h = 15 TR for about 200 m2 of hall, east glass front) [ASSUMED sizing]
+    zs = roof_top(17.35)                                              # outdoor unit stand on the north slope, level top
     for i, (x, y) in enumerate([(x, y) for y in (12.8, 17.2, 21.6) for x in (11.8, 15.5)]):
         add(f'ac_cassette{i + 1}', SAN, _box(x - 0.47, x + 0.47, y - 0.47, y + 0.47, HALL_CEIL - 0.04, HALL_CEIL))
-        cx, cy = (14.2, 16.2)[i % 2], (20.5, 21.4, 22.3)[i // 2]                                # outdoor units: north half of the hall roof, behind the PV
-        add(f'ac_cdu{i + 1}', SAN, _box(cx, cx + 0.95, cy, cy + 0.40, HALL_ROOF + 0.25, HALL_ROOF + 1.10))
-    add('ac_cdu_stand', STEEL, _box(14.0, 17.35, 20.3, 22.9, HALL_ROOF + 0.10, HALL_ROOF + 0.25))
+        cx, cy = (14.2, 16.2)[i % 2], (20.5, 21.4, 22.3)[i // 2]
+        add(f'ac_cdu{i + 1}', SAN, _box(cx, cx + 0.95, cy, cy + 0.40, roof_top(14.0) + 0.25, roof_top(14.0) + 1.10))
+    add('ac_cdu_stand', STEEL, _box(14.0, 17.35, 20.3, 22.9, roof_top(14.0) + 0.10, roof_top(14.0) + 0.25)
+        + sum((_box(x, x + 0.08, y, y + 0.08, zs - 0.02, roof_top(14.0) + 0.10) for x in (14.05, 15.65, 17.25) for y in (20.35, 22.8)), []))
 
 FRONT_Y, BACK_Y = 10.48, 23.60                                    # front bay frame line / back of the hall
 def low_steel(path):
@@ -279,30 +297,41 @@ def low_steel(path):
         M.append(dict(id=nid, kg=round(L * s['profiles'][prof]['kgm'], 1), pos=f'{mark}E-{nid}', mark=mark, g='Hall low roof (option E)', role=role, prof=prof, L=round(float(np.linalg.norm(np.subtract(b, a))), 3),
                       src='OPTION E [ASSUMED, not analysed]', pc=[dict(a=[round(v, 3) for v in a], b=[round(v, 3) for v in b], w=w, part=f'e{nid}', asm='OPT-E', cut=round(float(np.linalg.norm(np.subtract(b, a))), 3))]))
         nid += 1
+    zr = lambda x: roof_top(x) - 0.30                                    # rafter centre: sheet 100 + purlin 100 + half H-200
     for y in (FRONT_Y, 14.82, 19.18, 23.52):
         for x in (9.94, 17.36):
-            if y != FRONT_Y: mem('CP', 'post', [x, y, 4.19], [x, y, 4.50], 'RHS-200x100x6', [1, 0, 0])
-        mem('RF', 'rafter', [9.94, y, 4.60], [17.36, y, 4.60], 'H-200x100x5.5x8', [0, 0, 1])
+            if y != FRONT_Y: mem('CP', 'post', [x, y, 4.19], [x, y, round(zr(x) - 0.10, 3)], 'RHS-200x100x6', [1, 0, 0])
+        mem('RF', 'rafter', [9.94, y, zr(9.94)], [HXR, y, zr(HXR)], 'H-200x100x5.5x8', [-SLOPE, 0, 1])
+        mem('RF', 'rafter', [HXR, y, zr(HXR)], [17.36, y, zr(17.36)], 'H-200x100x5.5x8', [SLOPE, 0, 1])
     for x in (9.84, 10.86, 11.97, 13.08, 14.22, 15.33, 16.44, 17.40):
-        mem('PU', 'purlin', [x, FRONT_Y, 4.75], [x, BACK_Y, 4.75], 'C-100x50x20x3.2', [0, 0, 1])
+        mem('PU', 'purlin', [x, FRONT_Y, roof_top(x) - 0.15], [x, BACK_Y, roof_top(x) - 0.15], 'C-100x50x20x3.2', [0, 0, 1])
     s['total_kg'] = round(s['total_kg'] - sum(m.get('kg', 0) for m in s['members']) + sum(m.get('kg', 0) for m in M))   # plates kept as before
     s['members'] = M
-    s['plates'] = [p for p in s['plates'] if p['c'][1] < 23.75 or p['c'][0] < 9.0 or p['c'][0] > 18.2]
+    # plates of removed members (knee, apex, purlin cleats of the old lantern) would float: keep a plate only near a kept member
+    seg = np.array([(p['a'], p['b']) for m in M for p in m.get('pc', [])], float)
+    box = [(np.array(m['mesh']).reshape(-1, 3).min(0), np.array(m['mesh']).reshape(-1, 3).max(0)) for m in M if 'mesh' in m]
+    def near(c):
+        A, d = seg[:, 0], seg[:, 1] - seg[:, 0]; t = np.clip(((c - A) * d).sum(1) / np.maximum((d * d).sum(1), 1e-9), 0, 1)
+        if np.linalg.norm(A + d * t[:, None] - c, axis=1).min() < 0.35: return True
+        return any(np.linalg.norm(np.maximum(0, np.maximum(lo - c, c - hi))) < 0.35 for lo, hi in box)
+    s['plates'] = [p for p in s['plates'] if near(np.array(p['c'], float))]
     json.dump(s, open(path, 'w'), separators=(',', ':')); return len(M)
 
 def low_pv(path):
     """pv.json of option E: panels over the front bay stay; the rest move onto the low roof (south half as before, plus the north
     half in front of the AC units) so the count stays 33."""
-    p = json.load(open(path)); out = []; zl = HALL_ROOF + 0.10 + 0.12
+    p = json.load(open(path)); out = []; deg = round(math.degrees(math.atan(SLOPE)), 1)
+    zl = lambda x: round(roof_top(x) + 0.10, 3)                              # rails 100 mm over the sheet
     for q in p['panels']:
         if q['y0'] < FRONT_Y: out.append(q)                                   # front bay, unchanged
-        elif q['y1'] <= 22.4: out.append(dict(q, c=[q['c'][0], q['c'][1], zl], loss=0.0, loss_max=0.0))
+        elif q['y1'] <= 22.4: out.append(dict(q, c=[q['c'][0], q['c'][1], zl(q['c'][0])], tilt=deg, loss=0.0, loss_max=0.0))
     k = 0
     for y0 in (10.896, 13.194, 15.492, 17.79):
         for x0 in (14.10, 15.25, 16.40):
             if len(out) >= p['n']: break
             k += 1; y1, x1 = round(y0 + 2.278, 3), round(x0 + 1.13, 3)
-            out.append(dict(id=f'PVE-{k:02d}', x0=x0, x1=x1, y0=y0, y1=y1, c=[round((x0 + x1) / 2, 3), round((y0 + y1) / 2, 3), zl], tilt=5.0, loss=0.0, loss_max=0.0))
+            xc = round((x0 + x1) / 2, 3)                                    # north slope: faces north, tilt negative
+            out.append(dict(id=f'PVE-{k:02d}', x0=x0, x1=x1, y0=y0, y1=y1, c=[xc, round((y0 + y1) / 2, 3), zl(xc)], tilt=-deg, loss=0.0, loss_max=0.0))
     p['panels'] = out; p['n'] = len(out); p['area_m2'] = round(len(out) * p['panel']['L'] * p['panel']['W'], 1); p['kWp'] = round(len(out) * p['panel']['Wp'] / 1000, 2)
     json.dump(p, open(path, 'w')); return p['n'], p['kWp']
 
