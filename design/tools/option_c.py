@@ -6,8 +6,9 @@ Geometry only. The 12-bay truss, the cut 2F annex, the new stairs and the trimme
 import os, re, sys, json, shutil, subprocess
 import numpy as np
 OPT = os.environ.get('S2K_OPT', '').upper()
-ON = OPT in ('C', 'D')           # D = C with the north wing of option A (11 Dec 2026, Surf), built into model_d/
-OPTD = OPT == 'D'
+ON = OPT in ('C', 'D', 'E')      # D = C with the north wing of option A (11 Dec 2026, Surf), built into model_d/
+OPTD = OPT in ('D', 'E')
+LOW = OPT == 'E'                 # E = D with the hall lowered and air-conditioned, link canopy to the factory cut (11 Dec 2026, Surf) -> model_e/
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 F1, F2 = 0.59, 3.69                     # finished floors 1F / 2F
 H1, H2 = 3.39, 6.69                     # partition tops (into the ceiling voids, so no wall piece reads as a door leaf: h > 2.7)
@@ -62,7 +63,7 @@ def apply(name, V):
     """name: object key without 'SketchUp/'; V (n,3,3). Called by arch_changes.apply_all when S2K_OPT=C."""
     import arch_changes as ac
     if removed(name + ('/' if not name.endswith('/') else '')) or removed(name): return V[:0]
-    for k, b in CLIPS:
+    for k, b in CLIPS + (LOW_CLIPS if LOW else []):
         if name == k or (k.endswith('/') and name.startswith(k)): V = ac.subtract_box(V, b)
     for pre, cx, k in SIGN_C:                       # S2000 letters centred on the bar: one per P12 post, k = 4..8 (mid letter on 13.65)
         if (name + '/').startswith(pre): V = V.copy(); V[..., 0] += P12[k] - cx
@@ -216,6 +217,31 @@ def north_a():
     cub('dwcF', 22.40, 20.90, [21.80, 22.70, 23.60, 24.50, 25.40, 26.30])   # women: 6 WC on the back wall
     add('dwcF_basin', SAN, _box(24.0, 26.0, 19.40, 19.95, F1 + 0.80, F1 + 0.88))
 
+# ------------------------------------------------------------------ option E: lowered, air-conditioned hall (11 Dec 2026, Surf)
+# The raised hall roof (group_551, ridge +7.4, clerestory louvres +4.19..+6.94) is cut down behind the front bay; the front bay
+# y 6.06..10.50 keeps its height over the main stair and the 2F landing (headroom: 2F floor +3.69 + 2.10 = +5.79). The link roof to
+# the factory (y 23.6..33.2) goes. New hall roof +4.80..+4.90 on the existing ring beams (+4.19) with new rafters [ASSUMED, not analysed];
+# ceiling +3.69 = 3.10 m clear over the 1F floor (+0.59), 1.1 m plenum for cassette units, drain and refrigerant pipes.
+LOW_CLIPS = [
+    ('group_551/', (9.0, 18.2, 10.55, 23.75, 4.42, 9.0)),      # raised roof, clerestory, lantern posts above the ring beam
+    ('group_551/', (9.0, 18.2, 23.75, 34.0, -1.0, 9.0)),       # link roof to the factory, whole
+    ('group_565/', (9.0, 18.2, 10.55, 23.75, 4.42, 9.0)),      # pendant lights hung from the raised roof
+]
+HALL_CEIL, HALL_ROOF = 3.69, 4.80
+def low_hall():
+    x0, x1, y0, y1 = 9.45, 17.80, 10.50, 23.65
+    add('lowhall_roof', WALL, _box(x0, x1, y0, y1, HALL_ROOF, HALL_ROOF + 0.10))
+    add('lowhall_fascia', WALL, _box(9.40, 9.50, y0, y1, 4.19, HALL_ROOF + 0.10) + _box(17.75, 17.85, y0, y1, 4.19, HALL_ROOF + 0.10))
+    add('lowhall_back_wall', WALL, _box(10.0, 17.30, 23.55, 23.65, 3.19, HALL_ROOF))           # insulated wall replaces the louvre band
+    add('lowhall_ceiling', 'material_28', _box(9.90, 17.40, 10.55, 23.50, HALL_CEIL, HALL_CEIL + 0.02))
+    add('lowhall_bulkhead', WALL, _box(9.96, 17.31, 10.45, 10.55, HALL_CEIL, HALL_ROOF + 0.10))  # step between the high front bay and the low hall
+    glass('lowhall_clerestory', 'y', 10.50, 9.96, 17.31, HALL_ROOF + 0.10, 6.90, mull=1.2)       # back face of the high front bay, daylight
+    # 6 ceiling cassettes 30,000 BTU/h (180,000 BTU/h = 15 TR for about 200 m2 of hall, east glass front) [ASSUMED sizing]
+    for i, (x, y) in enumerate([(x, y) for y in (12.8, 17.2, 21.6) for x in (11.8, 15.5)]):
+        add(f'ac_cassette{i + 1}', SAN, _box(x - 0.47, x + 0.47, y - 0.47, y + 0.47, HALL_CEIL - 0.04, HALL_CEIL))
+        add(f'ac_cdu{i + 1}', SAN, _box(10.6 + i * 1.1, 11.55 + i * 1.1, 22.2, 22.6, HALL_ROOF + 0.25, HALL_ROOF + 1.10))   # outdoor units on the hall roof
+    add('ac_cdu_stand', STEEL, _box(10.4, 17.3, 22.1, 22.7, HALL_ROOF + 0.10, HALL_ROOF + 0.25))
+
 def extra():
     del OUT[:]
     # ---------------- 1F south wing
@@ -286,7 +312,8 @@ def extra():
     L = []
     for z in np.arange(3.30, 7.0, 0.25): L += _box(10.0, 17.3, 23.50, 23.65, z, z + 0.04)
     L += _box(10.0, 10.08, 23.50, 23.65, 3.19, 7.0) + _box(17.22, 17.30, 23.50, 23.65, 3.19, 7.0)
-    add('hall_back_louvre', STEEL, L)
+    if LOW: low_hall()
+    else: add('hall_back_louvre', STEEL, L)
     # ---------------- pond in front (shallow, 0.30 deep water over the yard)
     px0, px1, py0, py1 = 10.6, 16.2, -3.4, -0.8; k = 0.20
     add('pond_kerb', CONC, _box(px0, px1, py0, py0 + k, 0.0, 0.45) + _box(px0, px1, py1 - k, py1, 0.0, 0.45)
@@ -504,10 +531,10 @@ def openings(src, dst):
     json.dump(out, open(dst, 'w'), indent=0); return len(out)
 
 if __name__ == '__main__':
-    OPTD = (sys.argv[1:] or ['C'])[0].upper() == 'D'                  # python3 option_c.py D -> model_d/ (C with the north wing of A)
-    M, C = os.path.join(ROOT, 'model'), os.path.join(ROOT, 'model_d' if OPTD else 'model_c')
+    OPT = (sys.argv[1:] or ['C'])[0].upper(); OPTD = OPT in ('D', 'E'); LOW = OPT == 'E'   # python3 option_c.py D|E -> model_d/ | model_e/
+    M, C = os.path.join(ROOT, 'model'), os.path.join(ROOT, 'model_' + OPT.lower())
     os.makedirs(C, exist_ok=True)
-    env = dict(os.environ, S2K_OPT='D' if OPTD else 'C')
+    env = dict(os.environ, S2K_OPT=OPT)
     subprocess.run([sys.executable, os.path.join(ROOT, 'design', 'tools', 'import_dae.py'), C], check=True, env=env)
     for f in ('geo.glb',):
         p = os.path.join(C, f)

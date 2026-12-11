@@ -15,7 +15,7 @@ THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const V = window.S2K_VERSION || 'dev';
 const qs = new URLSearchParams(location.search);
-const OPT = ['C', 'D'].includes((qs.get('m') || '').toUpperCase()) ? (qs.get('m') || '').toUpperCase() : '';   // ?m=C|D: feng shui option models (model_c/, model_d/); the current model stays at model/
+const OPT = ['C', 'D', 'E'].includes((qs.get('m') || '').toUpperCase()) ? (qs.get('m') || '').toUpperCase() : '';   // ?m=C|D: feng shui option models (model_c/, model_d/); the current model stays at model/
 const BASE = OPT ? `model_${OPT.toLowerCase()}/` : 'model/';
 let OPEN = OPENINGS;
 if (OPT) { const a = document.querySelector('#title a'); if (a) { a.href = `/${BASE}`; a.textContent = `โมเดล 3D แบบ ${OPT}`; } }                 // option C: door openings of model_c (its own doors only)
@@ -183,7 +183,7 @@ export const SPOTS = {   // [x, y, yaw deg (0 = toward the factory / +y), label,
 };
 if (OPT) Object.assign(SPOTS, {   // option C: rooms and stairs moved
   f2: [12.5, 5.4, 270, 'ทางเดินชั้น 2', 3.7], ceo: [12.4, 4.0, 180, 'CEO 30', 3.7], meeting: [20.0, 5.4, 270, 'ห้องประชุม 2F', 3.7],
-  stair: [15.0, 8.2, 90, 'บันไดหลักใหม่', 0.6], spiral: [-2.8, 7.4, 180, 'บันไดวนใหม่', 0.0], acc: OPT === 'D' ? [20.5, 10.0, 270, 'บัญชี', 0.6] : [20.5, 18.4, 270, 'บัญชี', 0.6] });
+  stair: [15.0, 8.2, 90, 'บันไดหลักใหม่', 0.6], spiral: [-2.8, 7.4, 180, 'บันไดวนใหม่', 0.0], acc: OPT === 'D' || OPT === 'E' ? [20.5, 10.0, 270, 'บัญชี', 0.6] : [20.5, 18.4, 270, 'บัญชี', 0.6] });
 const clock = new THREE.Clock(); let camY = null;
 load().then(() => {
   const s = qs.get('spot') || 'start'; const sp = SPOTS[s] || SPOTS.start; teleport(sp[0], sp[1], sp[2], sp[4]);
@@ -191,10 +191,10 @@ load().then(() => {
   // feng shui layout layer (design/fengshui): ?fs=O|A|B|C, buttons in #fs
   fetch(`${BASE}fengshui.json?v=${V}`).then(r => r.json()).then(d => {
     FSL = fsLayer(scene, d); const bx = document.getElementById('fs'); if (!bx) return;
-    const btns = [['', 'ปิด'], ['O', 'เดิม'], ['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D']].map(([k, t]) => { const b = document.createElement('button'); b.textContent = t; b.dataset.k = k;
+    const btns = [['', 'ปิด'], ['O', 'เดิม'], ['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['E', 'E']].map(([k, t]) => { const b = document.createElement('button'); b.textContent = t; b.dataset.k = k;
       b.onclick = () => { FSL.set(k); btns.forEach(x => x.classList.toggle('on', x === b)); }; bx.appendChild(b); return b; });
     const ms = document.createElement('span'); ms.textContent = 'แบบ 3D'; bx.prepend(ms);
-    [['', 'ปัจจุบัน'], ['C', 'C ใหม่'], ['D', 'D (C + ปีกเหนือ A)']].reverse().forEach(([k, t]) => { const b = document.createElement('button'); b.textContent = t; b.classList.toggle('on', k === OPT);
+    [['', 'ปัจจุบัน'], ['C', 'C ใหม่'], ['D', 'D (C + ปีกเหนือ A)'], ['E', 'E (D + โถงแอร์)']].reverse().forEach(([k, t]) => { const b = document.createElement('button'); b.textContent = t; b.classList.toggle('on', k === OPT);
       b.onclick = () => { if (k === OPT) return; const u = new URLSearchParams(location.search); if (k) u.set('m', k); else u.delete('m'); u.delete('fs'); location.search = u.toString(); };
       ms.after(b); });
     const k0 = (qs.get('fs') || '').toUpperCase(); const b0 = btns.find(b => b.dataset.k === k0) || btns[0]; b0.click(); window.S2K_FS = true;
