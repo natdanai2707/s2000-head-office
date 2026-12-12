@@ -256,7 +256,9 @@ def low_hall():
         # trapezoidal ribs of the metal sheet, 250 mm pitch, 30 mm high, running down the slope
         add('lowhall_roof_ribs_' + sd, METAL, sum((slope_box(xa, xb, y - 0.02, y + 0.02, 0.0, 0.03) for y in np.arange(y0 + 0.125, y1, 0.25)), []))
     add('lowhall_gable_trim', METAL, slope_box(HX0 - 0.05, HXR, y1 - 0.05, y1 + 0.03, -0.18, 0.05) + slope_box(HXR, HX1 + 0.05, y1 - 0.05, y1 + 0.03, -0.18, 0.05))
-    add('lowhall_ridge', STEEL, _prism_y([(HXR - 0.15, roof_top(HXR) - 0.015), (HXR, roof_top(HXR) + 0.04), (HXR + 0.15, roof_top(HXR) - 0.015)], y0, y1))
+    rc = lambda x, d: (x, roof_top(x) + d)                            # ridge capping 300 mm each side, over the sheet ribs
+    add('lowhall_ridge', METAL, _prism_y([rc(HXR - 0.30, 0.035), rc(HXR, 0.065), rc(HXR, 0.045), rc(HXR - 0.30, 0.015)], y0 - 0.02, y1 + 0.05)
+        + _prism_y([rc(HXR, 0.065), rc(HXR + 0.30, 0.035), rc(HXR + 0.30, 0.015), rc(HXR, 0.045)], y0 - 0.02, y1 + 0.05))
     add('lowhall_fascia', METAL, _box(9.40, 9.50, y0, y1, 4.19, roof_top(9.45)) + _box(17.75, 17.85, y0, y1, 4.19, roof_top(17.8)))
     gable = lambda zb: [(HX0, zb), (HX1, zb), (HX1, roof_top(HX1) - t), (HXR, roof_top(HXR) - t), (HX0, roof_top(HX0) - t)]
     add('lowhall_back_wall', WALL, _prism_y(gable(3.19), 23.55, 23.65))      # full width, closes the corners; insulated wall replaces the louvre band
