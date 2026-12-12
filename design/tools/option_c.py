@@ -81,6 +81,7 @@ def _box(x0, x1, y0, y1, z0, z1):
 WALL, GLASS, ALU, STEEL, MESH, DOOR, CONC, SAN = ('material_27', 'Glass_Window_Neutral', 'Aluminum_Anodized_Clear_4', '__Color_M07_4',
                                                   'Metal_Pattern_F_bmp_5cm_2', 'Veneer_C01_120cm', 'Concrete_Reflective_A01_2m', 'Whoite_plastic')
 TREAD = 'Metal_Pattern_B_bmp_5cm'
+METAL = 'material_32'                               # roof metal sheet, same colour as the wing roofs
 WATER = dict(name='pond_water', color=[0.20, 0.45, 0.62], alpha=0.85)
 LEAF = dict(name='tree_leaf', color=[0.10, 0.32, 0.09], alpha=1.0)
 BARK = dict(name='tree_bark', color=[0.30, 0.20, 0.12], alpha=1.0)
@@ -242,10 +243,18 @@ def _prism_y(pts, y0, y1):
     return T
 def low_hall():
     y0, y1, t = 10.50, 23.65, 0.10
-    for xa, xb in ((HX0 - 0.05, HXR), (HXR, HX1 + 0.05)):                # two roof slopes, sandwich sheet 100 mm
-        add('lowhall_roof_' + ('s' if xa < HXR else 'n'), WALL, _prism_y([(xa, roof_top(xa)), (xb, roof_top(xb)), (xb, roof_top(xb) - t), (xa, roof_top(xa) - t)], y0, y1))
+    def slope_box(xa, xb, ya, yb, d0, d1):                           # box that follows one roof slope (x from xa to xb), z = roof_top + d
+        P = lambda x, y, d: np.array([x, y, roof_top(x) + d])
+        a, b, c, e = P(xa, ya, d0), P(xb, ya, d0), P(xb, yb, d0), P(xa, yb, d0); A, B, C, E = P(xa, ya, d1), P(xb, ya, d1), P(xb, yb, d1), P(xa, yb, d1)
+        return _q(a, b, c, e) + _q(A, B, C, E) + _q(a, b, B, A) + _q(e, c, C, E) + _q(a, e, E, A) + _q(b, c, C, B)
+    for xa, xb in ((HX0 - 0.05, HXR), (HXR, HX1 + 0.05)):                # two roof slopes: metal sheet roof (Surf), PU foam sandwich 100 mm
+        sd = 's' if xa < HXR else 'n'
+        add('lowhall_roof_' + sd, METAL, slope_box(xa, xb, y0, y1, -t, 0.0))
+        # trapezoidal ribs of the metal sheet, 250 mm pitch, 30 mm high, running down the slope
+        add('lowhall_roof_ribs_' + sd, METAL, sum((slope_box(xa, xb, y - 0.02, y + 0.02, 0.0, 0.03) for y in np.arange(y0 + 0.125, y1, 0.25)), []))
+    add('lowhall_gable_trim', METAL, slope_box(HX0 - 0.05, HXR, y1 - 0.05, y1 + 0.03, -0.18, 0.05) + slope_box(HXR, HX1 + 0.05, y1 - 0.05, y1 + 0.03, -0.18, 0.05))
     add('lowhall_ridge', STEEL, _prism_y([(HXR - 0.15, roof_top(HXR) - 0.015), (HXR, roof_top(HXR) + 0.04), (HXR + 0.15, roof_top(HXR) - 0.015)], y0, y1))
-    add('lowhall_fascia', WALL, _box(9.40, 9.50, y0, y1, 4.19, roof_top(9.45)) + _box(17.75, 17.85, y0, y1, 4.19, roof_top(17.8)))
+    add('lowhall_fascia', METAL, _box(9.40, 9.50, y0, y1, 4.19, roof_top(9.45)) + _box(17.75, 17.85, y0, y1, 4.19, roof_top(17.8)))
     gable = lambda zb: [(HX0, zb), (HX1, zb), (HX1, roof_top(HX1) - t), (HXR, roof_top(HXR) - t), (HX0, roof_top(HX0) - t)]
     add('lowhall_back_wall', WALL, _prism_y(gable(3.19), 23.55, 23.65))      # full width, closes the corners; insulated wall replaces the louvre band
     add('lowhall_ceiling', 'material_28', _box(9.90, 17.40, 10.55, 23.50, HALL_CEIL, HALL_CEIL + 0.02))
