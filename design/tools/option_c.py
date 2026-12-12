@@ -81,6 +81,9 @@ def _box(x0, x1, y0, y1, z0, z1):
 WALL, GLASS, ALU, STEEL, MESH, DOOR, CONC, SAN = ('material_27', 'Glass_Window_Neutral', 'Aluminum_Anodized_Clear_4', '__Color_M07_4',
                                                   'Metal_Pattern_F_bmp_5cm_2', 'Veneer_C01_120cm', 'Concrete_Reflective_A01_2m', 'Whoite_plastic')
 TREAD = 'Metal_Pattern_B_bmp_5cm'
+SAN = dict(name='sanitary_white', color=[0.92, 0.92, 0.90], alpha=1.0)   # the DAE 'Whoite_plastic' is near black (0.008): WCs, basins, AC units showed black
+ACU = dict(name='ac_unit_grey', color=[0.80, 0.81, 0.80], alpha=1.0)
+FAN = dict(name='ac_fan_grille', color=[0.12, 0.13, 0.14], alpha=1.0)
 METAL = 'material_32'                               # roof metal sheet, same colour as the wing roofs
 WATER = dict(name='pond_water', color=[0.20, 0.45, 0.62], alpha=0.85)
 LEAF = dict(name='tree_leaf', color=[0.10, 0.32, 0.09], alpha=1.0)
@@ -265,10 +268,17 @@ def low_hall():
     zs = roof_top(17.35)                                              # outdoor unit stand on the north slope, level top
     for i, (x, y) in enumerate([(x, y) for y in (12.8, 17.2, 21.6) for x in (11.8, 15.5)]):
         add(f'ac_cassette{i + 1}', SAN, _box(x - 0.47, x + 0.47, y - 0.47, y + 0.47, HALL_CEIL - 0.04, HALL_CEIL))
-        cx, cy = (14.2, 16.2)[i % 2], (20.5, 21.4, 22.3)[i // 2]
-        add(f'ac_cdu{i + 1}', SAN, _box(cx, cx + 0.95, cy, cy + 0.40, roof_top(14.0) + 0.25, roof_top(14.0) + 1.10))
-    add('ac_cdu_stand', STEEL, _box(14.0, 17.35, 20.3, 22.9, roof_top(14.0) + 0.10, roof_top(14.0) + 0.25)
-        + sum((_box(x, x + 0.08, y, y + 0.08, zs - 0.02, roof_top(14.0) + 0.10) for x in (14.05, 15.65, 17.25) for y in (20.35, 22.8)), []))
+        # outdoor unit 30,000 BTU/h, side discharge: 0.40 deep (x) x 0.95 wide (y) x 0.85 high, fan grille on the north face (+x),
+        # blowing to the north eave; 1.6 m clear between the two columns
+        cx, cy = (14.15, 16.15)[i % 2], (20.70, 21.70, 22.70)[i // 2] - 0.475; zb = roof_top(14.0) + 0.25
+        add(f'ac_cdu{i + 1}', ACU, _box(cx, cx + 0.40, cy, cy + 0.95, zb, zb + 0.85))
+        fan = []; xc, yc, zc, r = cx + 0.405, cy + 0.475, zb + 0.43, 0.30
+        for k in range(16):
+            a0, a1 = 2 * math.pi * k / 16, 2 * math.pi * (k + 1) / 16
+            fan += _q((xc, yc, zc), (xc, yc + r * math.cos(a0), zc + r * math.sin(a0)), (xc, yc + r * math.cos(a1), zc + r * math.sin(a1)), (xc, yc + r * math.cos(a1), zc + r * math.sin(a1)))[0::2]
+        add(f'ac_cdu{i + 1}_fan', FAN, fan)
+    add('ac_cdu_stand', STEEL, _box(14.0, 17.35, 20.15, 23.25, roof_top(14.0) + 0.10, roof_top(14.0) + 0.25)
+        + sum((_box(x, x + 0.08, y, y + 0.08, zs - 0.02, roof_top(14.0) + 0.10) for x in (14.05, 15.65, 17.25) for y in (20.2, 23.15)), []))
 
 FRONT_Y, BACK_Y = 10.48, 23.60                                    # front bay frame line / back of the hall
 def low_steel(path):
