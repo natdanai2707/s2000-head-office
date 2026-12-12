@@ -1,5 +1,6 @@
 """Architecture changes agreed with Surf: the only edits to the DAE geometry (everything else is as drawn).
 Used by design/tools/import_dae.py (model/) and structure/tools/extract_steel.py (clash work), so both see the same building."""
+import os
 import numpy as np
 # 1 Dec 2026 (rev E6, Surf: roof not above the front ring; joists sloped 5 deg to the back, hidden gutter inside): the sheet stays as drawn
 # (+7.19 front -> +6.73 at the gutter); the hidden gutter sole (SketchUp group_644, +6.44) rises to +6.56 so the sloped joists pass under it.
@@ -150,9 +151,10 @@ def water_yard_fence():
         m = _quad((a, c, z0 + 0.05), (b, c, z0 + 0.05), (b, c, z1 - 0.03), (a, c, z1 - 0.03)) if ax == 'y' else \
             _quad((c, a, z0 + 0.05), (c, b, z0 + 0.05), (c, b, z1 - 0.03), (c, a, z1 - 0.03))
         return q, m
-    for x in (X0, 19.80, 22.30, 24.80, G0 - 0.05, G1 + 0.05, X1): fr += post(x, Y1)
+    open_back = os.environ.get('S2K_OPT') == 'E'                             # option E: the yard grows 2 m to the factory for the AC units (option_c.py)
+    for x in ((X0, 24.80, G0 - 0.05, G1 + 0.05, X1) if open_back else (X0, 19.80, 22.30, 24.80, G0 - 0.05, G1 + 0.05, X1)): fr += post(x, Y1)
     fr += post(X0, Y0 + p) + post(X1, Y0 + p)
-    for ax, c, a, b in (('y', Y1, X0, 24.80), ('y', Y1, 24.80, G0 - 0.05), ('y', Y1, G1 + 0.05, X1), ('x', X0, Y0, Y1), ('x', X1, Y0, Y1)):
+    for ax, c, a, b in ((() if open_back else (('y', Y1, X0, 24.80),)) + (('y', Y1, 24.80, G0 - 0.05), ('y', Y1, G1 + 0.05, X1), ('x', X0, Y0, Y1), ('x', X1, Y0, Y1))):
         q, m = run(ax, c, a, b); fr += q; me += m
     out.append(('arch/water_yard_fence', '__Color_M07_4', np.array(fr)))
     out.append(('arch/water_yard_fence', MESH, np.array(me)))

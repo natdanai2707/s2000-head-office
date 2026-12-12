@@ -270,20 +270,31 @@ def low_hall():
     zs = roof_top(17.35)                                              # outdoor unit stand on the north slope, level top
     for i, (x, y) in enumerate([(x, y) for y in (12.8, 17.2, 21.6) for x in (11.8, 15.5)]):
         add(f'ac_cassette{i + 1}', SAN, _box(x - 0.47, x + 0.47, y - 0.47, y + 0.47, HALL_CEIL - 0.04, HALL_CEIL))
-        # outdoor unit 30,000 BTU/h, side discharge, ON THE GROUND behind the hall (Surf: easy service): 0.95 wide (x) x 0.40 deep (y)
-        # x 0.85 high, one row on a concrete pad 1.0 m off the back wall (air intake), fan grille facing the factory yard (+y)
-        cx, cy, zb = 10.45 + i * 1.10, 24.85, 0.15 + 0.10
+    # outdoor units (Surf: on the ground for service, not in front of the hall glass): in the water / pump service yard behind the
+    # north wing, which grows 2.0 m towards the factory (x 17.30-24.80, y 24.60-26.60, same 2.4 m mesh fence). Out of sight from the
+    # hall, reached through the yard gate. 30,000 BTU/h side discharge units 0.95 x 0.40 x 0.85 in one row, fans to the factory side.
+    AY0, AY1, AX0, AX1 = 24.60, 26.60, 17.30, 24.80
+    for i in range(6):
+        cx, cy, zb = 17.75 + i * 1.10, 25.00, 0.14 + 0.15 + 0.10
         add(f'ac_cdu{i + 1}', ACU, _box(cx, cx + 0.95, cy, cy + 0.40, zb, zb + 0.85))
         fan = []; xc, yc, zc, r = cx + 0.475, cy + 0.405, zb + 0.43, 0.30
         for k in range(16):
             a0, a1 = 2 * math.pi * k / 16, 2 * math.pi * (k + 1) / 16
             fan += _q((xc, yc, zc), (xc + r * math.cos(a0), yc, zc + r * math.sin(a0)), (xc + r * math.cos(a1), yc, zc + r * math.sin(a1)), (xc + r * math.cos(a1), yc, zc + r * math.sin(a1)))[0::2]
         add(f'ac_cdu{i + 1}_fan', FAN, fan)
-        add(f'ac_cdu{i + 1}_feet', STEEL, _box(cx + 0.05, cx + 0.90, cy - 0.05, cy + 0.45, 0.15, zb))
-    add('ac_cdu_pad', CONC, _box(10.25, 17.30, 24.65, 25.55, 0.0, 0.15))                       # 150 mm pad on the yard
-    # refrigerant pipes: low duct along the back wall, one riser at the south corner x 10.1 into the ceiling plenum
-    add('ac_pipe_duct', ALU, _box(10.05, 16.80, 23.66, 23.80, 0.45, 0.60) + _box(10.05, 10.20, 23.66, 23.80, 0.45, 3.45)
-        + sum((_box(10.45 + i * 1.10 + 0.40, 10.45 + i * 1.10 + 0.52, 23.80, 24.85, 0.45, 0.57) for i in range(6)), []))
+        add(f'ac_cdu{i + 1}_feet', STEEL, _box(cx + 0.05, cx + 0.90, cy - 0.05, cy + 0.45, 0.29, zb))
+    add('ac_yard_slab', CONC, _box(AX0, AX1, AY0, AY1, 0.0, 0.14) + _box(17.60, 24.50, 24.80, 25.60, 0.14, 0.29))   # yard slab + 150 mm unit plinth
+    fz0, fz1, pp, rr = 0.14, 2.54, 0.025, 0.020
+    fr, me = [], []
+    for x, y in ((AX0, AY1), (19.80, AY1), (22.30, AY1), (AX1, AY1), (AX0, 25.60), (AX1, 25.60)): fr += _box(x - pp, x + pp, y - pp, y + pp, 0.0, fz1)
+    for ax, c, a, b in (('y', AY1, AX0, AX1), ('x', AX0, AY0, AY1), ('x', AX1, AY0, AY1)):
+        for zr in (fz0 + 0.05, (fz0 + fz1) / 2, fz1 - 0.03):
+            fr += _box(a, b, c - rr, c + rr, zr - rr, zr + rr) if ax == 'y' else _box(c - rr, c + rr, a, b, zr - rr, zr + rr)
+        me += _q((a, c, fz0 + 0.05), (b, c, fz0 + 0.05), (b, c, fz1 - 0.03), (a, c, fz1 - 0.03)) if ax == 'y' else _q((c, a, fz0 + 0.05), (c, b, fz0 + 0.05), (c, b, fz1 - 0.03), (c, a, fz1 - 0.03))
+    add('ac_yard_fence', STEEL, fr); add('ac_yard_mesh', MESH, me)
+    # refrigerant pipes: header behind the units (+0.45), along the yard to the hall's north back corner, riser x 17.45 into the ceiling plenum
+    add('ac_pipe_duct', ALU, _box(17.45, 24.30, 24.70, 24.85, 0.45, 0.60) + _box(17.40, 17.55, 23.66, 24.85, 0.45, 0.60)
+        + _box(17.40, 17.55, 23.66, 23.80, 0.45, 3.45))
 
 FRONT_Y, BACK_Y = 10.48, 23.60                                    # front bay frame line / back of the hall
 def low_steel(path):
