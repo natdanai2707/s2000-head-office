@@ -245,22 +245,26 @@ def _prism_y(pts, y0, y1):
     for k in range(1, len(pts) - 1): T += _q(P0[0], P0[k], P0[k + 1], P0[k + 1])[0::2] + _q(P1[0], P1[k], P1[k + 1], P1[k + 1])[0::2]
     for k in range(len(pts)): n = (k + 1) % len(pts); T += _q(P0[k], P0[n], P1[n], P1[k])
     return T
-def jalousie(key, c, a, b, z0, z1, pitch=0.09, mull=0.9):
+JAL = dict(name='jalousie_blade', color=[0.62, 0.74, 0.80], alpha=0.75)
+def jalousie(key, c, a, b, z0, z1, pitch=0.10, mull=0.9):
     """band of glass louvre blades (jalousie) in the wall plane y = c, x from a to b, shown open (blades tilted about 50 deg)"""
     G, F = [], []
-    for z in np.arange(z0 + 0.05, z1 - 0.06, pitch):
-        G += _q((a, c - 0.035, z), (b, c - 0.035, z), (b, c + 0.035, z + 0.065), (a, c + 0.035, z + 0.065))
+    # 100 mm blades opened to about 20 deg off horizontal: 65 mm clear gap between blades, readable as open from the street
+    for z in np.arange(z0 + 0.06, z1 - 0.07, pitch):
+        G += _q((a, c - 0.05, z), (b, c - 0.05, z), (b, c + 0.05, z + 0.035), (a, c + 0.05, z + 0.035))
     n = max(1, round((b - a) / mull))
     for k in range(n + 1):
         u = a + (b - a) * k / n; F += _box(u - 0.025, u + 0.025, c - 0.05, c + 0.05, z0, z1)
     F += _box(a, b, c - 0.05, c + 0.05, z0, z0 + 0.04) + _box(a, b, c - 0.05, c + 0.05, z1 - 0.04, z1)
-    add(key + '_blades', GLASS, G); add(key + '_frame', ALU, F)
+    add(key + '_blades', JAL, G); add(key + '_frame', ALU, F)
 def vent_hall():
     """F: the hall breathes. Air in low at the front (east, under the 2F bar) and at the back (west, under the link roof to the
     factory), out high through the clerestory louvres of the raised roof (+4.2..+6.9) and the back louvre band; HVLS fan for still days."""
     # front (y 5.86): side panels and the main door as before; over the hall x 10.0-17.3 glass jalousie bands, low +0.65..+1.85
     # (people height, cross ventilation) and high +2.45..+3.15, fixed glass between. About 12 m2 free area.
-    glass('hall_front', 'y', 5.86, 8.00, 10.00, F1, 3.19)
+    jalousie('hall_front_s_jal_low', 5.86, 8.00, 10.00, F1 + 0.06, F1 + 1.26)
+    glass('hall_front_s_mid', 'y', 5.86, 8.00, 10.00, F1 + 1.26, F1 + 1.86)
+    jalousie('hall_front_s_jal_high', 5.86, 8.00, 10.00, F1 + 1.86, 3.19)
     glass('hall_front_n', 'y', 5.86, 17.30, 19.25, F1, 3.19, gaps=[(17.6, 19.2)])
     jalousie('hall_front_jal_low', 5.86, 10.00, 17.30, F1 + 0.06, F1 + 1.26)
     glass('hall_front_mid', 'y', 5.86, 10.00, 17.30, F1 + 1.26, F1 + 1.86)
