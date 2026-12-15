@@ -6,8 +6,9 @@ Geometry only. The 12-bay truss, the cut 2F annex, the new stairs and the trimme
 import os, re, sys, json, math, shutil, subprocess
 import numpy as np
 OPT = os.environ.get('S2K_OPT', '').upper()
-ON = OPT in ('C', 'D', 'E')      # D = C with the north wing of option A (11 Dec 2026, Surf), built into model_d/
-OPTD = OPT in ('D', 'E')
+ON = OPT in ('C', 'D', 'E', 'F')      # D = C with the north wing of option A (11 Dec 2026, Surf), built into model_d/
+OPTD = OPT in ('D', 'E', 'F')
+VENT = OPT == 'F'                # F = D with a naturally ventilated hall: jalousie bands at the front, bi-fold back wall, HVLS fan (15 Dec 2026, Surf) -> model_f/
 LOW = OPT == 'E'                 # E = D with the hall lowered and air-conditioned, link canopy to the factory cut (11 Dec 2026, Surf) -> model_e/
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 F1, F2 = 0.59, 3.69                     # finished floors 1F / 2F
@@ -244,6 +245,48 @@ def _prism_y(pts, y0, y1):
     for k in range(1, len(pts) - 1): T += _q(P0[0], P0[k], P0[k + 1], P0[k + 1])[0::2] + _q(P1[0], P1[k], P1[k + 1], P1[k + 1])[0::2]
     for k in range(len(pts)): n = (k + 1) % len(pts); T += _q(P0[k], P0[n], P1[n], P1[k])
     return T
+def jalousie(key, c, a, b, z0, z1, pitch=0.09, mull=0.9):
+    """band of glass louvre blades (jalousie) in the wall plane y = c, x from a to b, shown open (blades tilted about 50 deg)"""
+    G, F = [], []
+    for z in np.arange(z0 + 0.05, z1 - 0.06, pitch):
+        G += _q((a, c - 0.035, z), (b, c - 0.035, z), (b, c + 0.035, z + 0.065), (a, c + 0.035, z + 0.065))
+    n = max(1, round((b - a) / mull))
+    for k in range(n + 1):
+        u = a + (b - a) * k / n; F += _box(u - 0.025, u + 0.025, c - 0.05, c + 0.05, z0, z1)
+    F += _box(a, b, c - 0.05, c + 0.05, z0, z0 + 0.04) + _box(a, b, c - 0.05, c + 0.05, z1 - 0.04, z1)
+    add(key + '_blades', GLASS, G); add(key + '_frame', ALU, F)
+def vent_hall():
+    """F: the hall breathes. Air in low at the front (east, under the 2F bar) and at the back (west, under the link roof to the
+    factory), out high through the clerestory louvres of the raised roof (+4.2..+6.9) and the back louvre band; HVLS fan for still days."""
+    # front (y 5.86): side panels and the main door as before; over the hall x 10.0-17.3 glass jalousie bands, low +0.65..+1.85
+    # (people height, cross ventilation) and high +2.45..+3.15, fixed glass between. About 12 m2 free area.
+    glass('hall_front', 'y', 5.86, 8.00, 10.00, F1, 3.19)
+    glass('hall_front_n', 'y', 5.86, 17.30, 19.25, F1, 3.19, gaps=[(17.6, 19.2)])
+    jalousie('hall_front_jal_low', 5.86, 10.00, 17.30, F1 + 0.06, F1 + 1.26)
+    glass('hall_front_mid', 'y', 5.86, 10.00, 17.30, F1 + 1.26, F1 + 1.86)
+    jalousie('hall_front_jal_high', 5.86, 10.00, 17.30, F1 + 1.86, 3.19)
+    # back (y 23.55): bi-fold glass doors over the full 7.3 m, shown folded open (5 leaves stacked at each jamb, 0.73 m each),
+    # retractable insect screen in the head box; jalousie transom above the leaves
+    c, a, b, h = 23.55, 10.00, 17.30, 2.55
+    add('hall_back_bifold_frame', ALU, _box(a, a + 0.06, c - 0.06, c + 0.06, F1, 3.19) + _box(b - 0.06, b, c - 0.06, c + 0.06, F1, 3.19)
+        + _box(a, b, c - 0.06, c + 0.06, F1 + h, F1 + h + 0.06) + _box(a, b, c - 0.02, c + 0.02, F1 - 0.01, F1 + 0.005))
+    add('hall_back_screen_box', ALU, _box(a + 0.06, b - 0.06, c + 0.06, c + 0.16, F1 + h - 0.10, F1 + h + 0.06))
+    for side, x0, dx in (('s', a + 0.09, 1), ('n', b - 0.09, -1)):
+        for k in range(5):
+            x = x0 + dx * k * 0.06; yb, yf = c - 0.73, c - 0.02
+            add(f'hall_back_leaf_{side}{k + 1}', GLASS, _box(min(x, x + dx * 0.03), max(x, x + dx * 0.03), yb, yf, F1 + 0.02, F1 + h - 0.02))
+            add(f'hall_back_leafframe_{side}{k + 1}', ALU, _box(min(x, x + dx * 0.035), max(x, x + dx * 0.035), yb, yb + 0.05, F1 + 0.02, F1 + h - 0.02)
+                + _box(min(x, x + dx * 0.035), max(x, x + dx * 0.035), yb, yf, F1 + 0.02, F1 + 0.07) + _box(min(x, x + dx * 0.035), max(x, x + dx * 0.035), yb, yf, F1 + h - 0.07, F1 + h - 0.02))
+    jalousie('hall_back_jal', c, a, b, F1 + h + 0.06, 3.19)
+    # HVLS ceiling fan, 3.6 m, under the y 14.82 rafter of the raised roof, blades at +5.6 (about 5 m over the floor)
+    xc, yc, zf = 13.63, 14.82, 5.60; FANC = dict(name='hvls_fan', color=[0.72, 0.74, 0.76], alpha=1.0)
+    T = _box(xc - 0.03, xc + 0.03, yc - 0.03, yc + 0.03, zf + 0.10, 6.95) + _box(xc - 0.22, xc + 0.22, yc - 0.22, yc + 0.22, zf - 0.05, zf + 0.12)
+    for k in range(6):
+        a0 = 2 * math.pi * k / 6; ux, uy = math.cos(a0), math.sin(a0); vx, vy = -uy, ux
+        P = lambda r, w, dz: (xc + ux * r + vx * w, yc + uy * r + vy * w, zf + dz)
+        T += _q(P(0.2, -0.10, 0.01), P(1.8, -0.09, 0.0), P(1.8, 0.09, 0.03), P(0.2, 0.10, 0.04))
+    add('hvls_fan', FANC, T)
+
 def low_hall():
     y0, y1, t = 10.50, 23.65, 0.10
     def slope_box(xa, xb, ya, yb, d0, d1):                           # box that follows one roof slope (x from xa to xb), z = roof_top + d
@@ -436,8 +479,10 @@ def extra():
     add('wc2f_wc', SAN, _box(19.55, 20.15, 7.40, 7.80, F2, F2 + 0.42))
     add('wc2f_basin', SAN, _box(17.60, 18.40, 7.45, 7.95, F2 + 0.80, F2 + 0.88))
     # ---------------- hall front: glass wall + double main door; back: glass + steel louvre band + single door to the factory
-    glass('hall_front', 'y', 5.86, 8.00, 19.25, F1, 3.19, gaps=[(17.6, 19.2)])
-    glass('hall_back', 'y', 23.55, 10.00, 17.30, F1, 3.19, gaps=[(10.2, 11.4)])
+    if VENT: vent_hall()
+    else:
+        glass('hall_front', 'y', 5.86, 8.00, 19.25, F1, 3.19, gaps=[(17.6, 19.2)])
+        glass('hall_back', 'y', 23.55, 10.00, 17.30, F1, 3.19, gaps=[(10.2, 11.4)])
     L = []
     for z in np.arange(3.30, 7.0, 0.25): L += _box(10.0, 17.3, 23.50, 23.65, z, z + 0.04)
     L += _box(10.0, 10.08, 23.50, 23.65, 3.19, 7.0) + _box(17.22, 17.30, 23.50, 23.65, 3.19, 7.0)
@@ -661,7 +706,7 @@ def openings(src, dst):
     json.dump(out, open(dst, 'w'), indent=0); return len(out)
 
 if __name__ == '__main__':
-    OPT = (sys.argv[1:] or ['C'])[0].upper(); OPTD = OPT in ('D', 'E'); LOW = OPT == 'E'   # python3 option_c.py D|E -> model_d/ | model_e/
+    OPT = (sys.argv[1:] or ['C'])[0].upper(); OPTD = OPT in ('D', 'E', 'F'); LOW = OPT == 'E'; VENT = OPT == 'F'   # python3 option_c.py D|E -> model_d/ | model_e/
     M, C = os.path.join(ROOT, 'model'), os.path.join(ROOT, 'model_' + OPT.lower())
     os.makedirs(C, exist_ok=True)
     env = dict(os.environ, S2K_OPT=OPT)
