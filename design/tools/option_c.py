@@ -265,14 +265,14 @@ def vent_hall():
     jalousie('hall_front_s_jal_low', 5.86, 8.00, 10.00, F1 + 0.06, F1 + 1.26)
     glass('hall_front_s_mid', 'y', 5.86, 8.00, 10.00, F1 + 1.26, F1 + 1.86)
     jalousie('hall_front_s_jal_high', 5.86, 8.00, 10.00, F1 + 1.86, 3.19)
-    glass('hall_front_n', 'y', 5.86, 17.30, 19.25, F1, 3.19, gaps=[(17.6, 19.2)])
+    glass('hall_front_n', 'y', 5.86, 17.30, 19.25, F1, 3.19, gaps=[(17.53, 19.25)])
     jalousie('hall_front_jal_low', 5.86, 10.00, 17.30, F1 + 0.06, F1 + 1.26)
     glass('hall_front_mid', 'y', 5.86, 10.00, 17.30, F1 + 1.26, F1 + 1.86)
     jalousie('hall_front_jal_high', 5.86, 10.00, 17.30, F1 + 1.86, 3.19)
     # back (y 23.55), revised 25 Dec 2026 (Surf: F must pass feng shui): no opening at people height on the back. Fixed glass
     # F1..+3.19 with the single offset door x 10.2-11.4 (as D); the air leaves high through the steel louvre band +3.30..+7.0
     # (2.7-6.4 m above the floor, added in extra()) and the clerestory louvres of the raised roof. No HVLS fan (form F9, centre palace).
-    glass('hall_back', 'y', 23.55, 10.00, 17.30, F1, 3.19, gaps=[(10.2, 11.4)])
+    glass('hall_back', 'y', 23.55, 10.00, 17.30, F1, 3.19, gaps=[(10.10, 11.60)])
 
 def low_hall():
     y0, y1, t = 10.50, 23.65, 0.10
@@ -468,8 +468,8 @@ def extra():
     # ---------------- hall front: glass wall + double main door; back: glass + steel louvre band + single door to the factory
     if VENT: vent_hall()
     else:
-        glass('hall_front', 'y', 5.86, 8.00, 19.25, F1, 3.19, gaps=[(17.6, 19.2)])
-        glass('hall_back', 'y', 23.55, 10.00, 17.30, F1, 3.19, gaps=[(10.2, 11.4)])
+        glass('hall_front', 'y', 5.86, 8.00, 19.25, F1, 3.19, gaps=[(17.53, 19.25)])
+        glass('hall_back', 'y', 23.55, 10.00, 17.30, F1, 3.19, gaps=[(10.10, 11.60)])
     L = []
     for z in np.arange(3.30, 7.0, 0.25): L += _box(10.0, 17.3, 23.50, 23.65, z, z + 0.04)
     L += _box(10.0, 10.08, 23.50, 23.65, 3.19, 7.0) + _box(17.22, 17.30, 23.50, 23.65, 3.19, 7.0)
