@@ -258,8 +258,8 @@ def jalousie(key, c, a, b, z0, z1, pitch=0.10, mull=0.9):
     F += _box(a, b, c - 0.05, c + 0.05, z0, z0 + 0.04) + _box(a, b, c - 0.05, c + 0.05, z1 - 0.04, z1)
     add(key + '_blades', JAL, G); add(key + '_frame', ALU, F)
 def vent_hall():
-    """F: the hall breathes. Air in low at the front (east, under the 2F bar) and at the back (west, under the link roof to the
-    factory), out high through the clerestory louvres of the raised roof (+4.2..+6.9) and the back louvre band; HVLS fan for still days."""
+    """F: the hall breathes without breaking the form school. Air in at the front (east, water star 9) through glass jalousie bands,
+    out high at the back (louvre band above +3.30) and through the clerestory louvres of the raised roof (+4.2..+6.9)."""
     # front (y 5.86): side panels and the main door as before; over the hall x 10.0-17.3 glass jalousie bands, low +0.65..+1.85
     # (people height, cross ventilation) and high +2.45..+3.15, fixed glass between. About 12 m2 free area.
     jalousie('hall_front_s_jal_low', 5.86, 8.00, 10.00, F1 + 0.06, F1 + 1.26)
@@ -269,27 +269,10 @@ def vent_hall():
     jalousie('hall_front_jal_low', 5.86, 10.00, 17.30, F1 + 0.06, F1 + 1.26)
     glass('hall_front_mid', 'y', 5.86, 10.00, 17.30, F1 + 1.26, F1 + 1.86)
     jalousie('hall_front_jal_high', 5.86, 10.00, 17.30, F1 + 1.86, 3.19)
-    # back (y 23.55): bi-fold glass doors over the full 7.3 m, shown folded open (5 leaves stacked at each jamb, 0.73 m each),
-    # retractable insect screen in the head box; jalousie transom above the leaves
-    c, a, b, h = 23.55, 10.00, 17.30, 2.55
-    add('hall_back_bifold_frame', ALU, _box(a, a + 0.06, c - 0.06, c + 0.06, F1, 3.19) + _box(b - 0.06, b, c - 0.06, c + 0.06, F1, 3.19)
-        + _box(a, b, c - 0.06, c + 0.06, F1 + h, F1 + h + 0.06) + _box(a, b, c - 0.02, c + 0.02, F1 - 0.01, F1 + 0.005))
-    add('hall_back_screen_box', ALU, _box(a + 0.06, b - 0.06, c + 0.06, c + 0.16, F1 + h - 0.10, F1 + h + 0.06))
-    for side, x0, dx in (('s', a + 0.09, 1), ('n', b - 0.09, -1)):
-        for k in range(5):
-            x = x0 + dx * k * 0.06; yb, yf = c - 0.73, c - 0.02
-            add(f'hall_back_leaf_{side}{k + 1}', GLASS, _box(min(x, x + dx * 0.03), max(x, x + dx * 0.03), yb, yf, F1 + 0.02, F1 + h - 0.02))
-            add(f'hall_back_leafframe_{side}{k + 1}', ALU, _box(min(x, x + dx * 0.035), max(x, x + dx * 0.035), yb, yb + 0.05, F1 + 0.02, F1 + h - 0.02)
-                + _box(min(x, x + dx * 0.035), max(x, x + dx * 0.035), yb, yf, F1 + 0.02, F1 + 0.07) + _box(min(x, x + dx * 0.035), max(x, x + dx * 0.035), yb, yf, F1 + h - 0.07, F1 + h - 0.02))
-    jalousie('hall_back_jal', c, a, b, F1 + h + 0.06, 3.19)
-    # HVLS ceiling fan, 3.6 m, under the y 14.82 rafter of the raised roof, blades at +5.6 (about 5 m over the floor)
-    xc, yc, zf = 13.63, 14.82, 5.60; FANC = dict(name='hvls_fan', color=[0.72, 0.74, 0.76], alpha=1.0)
-    T = _box(xc - 0.03, xc + 0.03, yc - 0.03, yc + 0.03, zf + 0.10, 6.95) + _box(xc - 0.22, xc + 0.22, yc - 0.22, yc + 0.22, zf - 0.05, zf + 0.12)
-    for k in range(6):
-        a0 = 2 * math.pi * k / 6; ux, uy = math.cos(a0), math.sin(a0); vx, vy = -uy, ux
-        P = lambda r, w, dz: (xc + ux * r + vx * w, yc + uy * r + vy * w, zf + dz)
-        T += _q(P(0.2, -0.10, 0.01), P(1.8, -0.09, 0.0), P(1.8, 0.09, 0.03), P(0.2, 0.10, 0.04))
-    add('hvls_fan', FANC, T)
+    # back (y 23.55), revised 25 Dec 2026 (Surf: F must pass feng shui): no opening at people height on the back. Fixed glass
+    # F1..+3.19 with the single offset door x 10.2-11.4 (as D); the air leaves high through the steel louvre band +3.30..+7.0
+    # (2.7-6.4 m above the floor, added in extra()) and the clerestory louvres of the raised roof. No HVLS fan (form F9, centre palace).
+    glass('hall_back', 'y', 23.55, 10.00, 17.30, F1, 3.19, gaps=[(10.2, 11.4)])
 
 def low_hall():
     y0, y1, t = 10.50, 23.65, 0.10
