@@ -82,6 +82,7 @@ async function load() {
       emissive: m.emit ? new THREE.Color(...m.color).multiplyScalar(m.emit) : new THREE.Color(0),
     });
   }
+  for (const k of Object.keys(mats)) mats[k].name = k;
   for (const k of Object.keys(mats)) if (k.startsWith('Metal_Pattern_F')) expandedMesh(mats[k]); else if (k.startsWith('Metal_Pattern_B')) perforatedSteel(mats[k]); else if (k.startsWith('chain_link_mesh')) chainLink(mats[k]);   // see-through expanded metal
   const faceObj = [];
   meta.objects.forEach(o => o.ranges.forEach(([ci, a, c]) => {
@@ -132,6 +133,7 @@ async function loadSteel() {
   // polygonOffset: BIM steel sits a hair behind the architecture where they touch (joist tops = floor top +3.59) so the floor never flickers
   const OFS = { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 };
   const mats = new Map(); const base = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(...STEEL_RGB, THREE.SRGBColorSpace), roughness: 0.5, metalness: 0.3, clippingPlanes: [clip], side: THREE.DoubleSide, ...OFS });
+  base.name = 'steel_bim';
   const pmat = new THREE.MeshStandardMaterial({ color: 0x8aa0b8, roughness: 0.5, metalness: 0.3, clippingPlanes: [clip], ...OFS });
   const meshes = [];
   THEME.addSteel(base);
@@ -312,6 +314,7 @@ load().then(async ({ meta, faceObj, groups }) => {
   if (qs.has('render')) await fuReady.then(() => { if (THEME.current !== 'orig') THEME.pendantLights(scene, cam.position, +(qs.get('render') || 12)); });
   if (qs.has('render') && LBL) LBL.set([]);
   if (SHOT) document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+  if (qs.has('export')) window.S2K_SCENE = scene;            // offline renders (design/tools/render_interior.py)
   window.S2K_READY = true;
 });
 

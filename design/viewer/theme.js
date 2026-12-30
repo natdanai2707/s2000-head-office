@@ -328,7 +328,7 @@ function themeFurniture(d, matOpts) {
     else if (k === 'ghost' || k === 'glass') m = new THREE.MeshStandardMaterial(Object.assign({ color: k === 'ghost' ? 0xeef3f5 : 0xd8e6e4, roughness: 0.05, metalness: 0,
       transparent: true, opacity: k === 'ghost' ? 0.16 : 0.3, depthWrite: false, side: THREE.DoubleSide }, matOpts));
     else m = new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.6, metalness: 0 }, matOpts));
-    mats[k] = m; const me = new THREE.Mesh(g, m); me.castShadow = !['glow', 'scr', 'ghost', 'glass'].includes(k); me.receiveShadow = true;
+    m.name = 'f_' + k; mats[k] = m; const me = new THREE.Mesh(g, m); me.castShadow = !['glow', 'scr', 'ghost', 'glass'].includes(k); me.receiveShadow = true;
     me.userData.furn = { m: k, n: d.sets.length }; grp.add(me);
   }
   return { grp, mats, lamps };

@@ -1,0 +1,203 @@
+"""Photoreal interior renders (Blender Cycles) of a themed viewer scene.
+
+Input: a GLB from export.src.js (viewer page opened with ?export&theme=<palette>): faces carry material names
+slot_<floor|ceil|wall|wallp|wet|pantry|door|frame|steel|soffit>, f_<furniture part>, steel_bim, or the DAE key.
+Blender coordinates after glTF import are the project's local ones (x along the road, y away from it, z up).
+
+usage: python render_interior.py scene.glb out_dir [view ...] [--samples N] [--res W H]
+"""
+import sys, math, os
+import bpy, bmesh
+from mathutils import Vector
+
+args = sys.argv[1:]
+def opt(name, n, default):
+    if name in args:
+        i = args.index(name); v = args[i + 1:i + 1 + n]; del args[i:i + 1 + n]; return v
+    return default
+SAMPLES = int(opt('--samples', 1, ['128'])[0])
+RES = [int(v) for v in opt('--res', 2, ['1600', '1000'])]
+EXPO = float(opt('--exposure', 1, ['0.0'])[0])
+DIAG = opt('--diag', 1, [''])[0]
+GLB, OUT = args[0], args[1]
+VIEWS = {   # eye (x, y, z), target, lens fov (deg)
+    '1_eng':   ((0.7, 6.5, 1.65), (7.2, 14.5, 1.1), 62),
+    '2_acc':   ((26.9, 6.2, 1.65), (20.2, 13.5, 1.1), 62),
+    '3_hall':  ((16.5, 21.0, 1.75), (10.6, 9.0, 2.6), 64),
+    '4_mgr':   ((3.85, 5.25, 1.6), (0.3, 3.4, 1.0), 64),
+    '5_ceo':   ((15.9, 4.4, 5.25), (9.0, 1.4, 4.5), 62),
+    '6_meet2': ((19.1, 6.0, 5.3), (28.5, 1.3, 4.4), 62),
+    '7_meet1': ((4.3, 16.1, 1.65), (0.4, 23.3, 1.0), 62),
+    '8_store': ((7.7, 19.5, 1.6), (4.7, 23.4, 1.1), 64),
+}
+want = args[2:] or list(VIEWS)
+os.makedirs(OUT, exist_ok=True)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=GLB)
+sc = bpy.context.scene
+
+# ------------------------------------------------------------------ materials
+def hexrgb(h, a=1.0):
+    h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple(((v / 12.92) if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4) for v in c) + (a,)
+
+def new_mat(name):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); bsdf = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    nt.links.new(bsdf.outputs[0], out.inputs[0]); return m, nt, bsdf
+
+def principled(name, col, rough=0.6, metal=0.0, trans=0.0, alpha=1.0, emit=None, estr=0.0, coat=0.0):
+    m, nt, b = new_mat(name)
+    b.inputs['Base Color'].default_value = hexrgb(col); b.inputs['Roughness'].default_value = rough
+    b.inputs['Metallic'].default_value = metal; b.inputs['Transmission Weight'].default_value = trans
+    b.inputs['Alpha'].default_value = alpha; b.inputs['Coat Weight'].default_value = coat
+    if emit: b.inputs['Emission Color'].default_value = hexrgb(emit); b.inputs['Emission Strength'].default_value = estr
+    if alpha < 1: m.blend_method = 'BLEND'
+    return m
+
+def noise_color(name, c1, c2, scale, rough, bump=0.0, detail=6.0):
+    m, nt, b = new_mat(name)
+    tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = detail; nz.inputs['Roughness'].default_value = 0.6
+    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = hexrgb(c1); ramp.color_ramp.elements[1].color = hexrgb(c2)
+    ramp.color_ramp.elements[0].position = 0.35; ramp.color_ramp.elements[1].position = 0.7
+    nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = rough
+    if bump:
+        bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.01
+        nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    return m
+
+def tiled_wall(name, wall, tile, grout, wain):
+    """paint above, 48 mm mosaic below floor + wain (both levels: 0.59, 3.69); wain >= 9 means tiles everywhere"""
+    m, nt, b = new_mat(name)
+    geo = nt.nodes.new('ShaderNodeNewGeometry'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(geo.outputs['Position'], sep.inputs[0])
+    nsep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(geo.outputs['Normal'], nsep.inputs[0])
+    absx = nt.nodes.new('ShaderNodeMath'); absx.operation = 'ABSOLUTE'; nt.links.new(nsep.outputs['X'], absx.inputs[0])
+    gtx = nt.nodes.new('ShaderNodeMath'); gtx.operation = 'GREATER_THAN'; gtx.inputs[1].default_value = 0.7; nt.links.new(absx.outputs[0], gtx.inputs[0])
+    u = nt.nodes.new('ShaderNodeMix'); u.data_type = 'FLOAT'; nt.links.new(gtx.outputs[0], u.inputs[0])
+    nt.links.new(sep.outputs['X'], u.inputs[2]); nt.links.new(sep.outputs['Y'], u.inputs[3])          # across the wall: x, or y on x-facing walls
+    vec = nt.nodes.new('ShaderNodeCombineXYZ'); nt.links.new(u.outputs[0], vec.inputs['X']); nt.links.new(sep.outputs['Z'], vec.inputs['Y'])
+    br = nt.nodes.new('ShaderNodeTexBrick'); br.offset = 0.0; br.squash = 1.0
+    br.inputs['Scale'].default_value = 1.0; br.inputs['Brick Width'].default_value = 0.048; br.inputs['Row Height'].default_value = 0.048
+    br.inputs['Mortar Size'].default_value = 0.0025; br.inputs['Mortar Smooth'].default_value = 0.2
+    br.inputs['Color1'].default_value = hexrgb(tile); br.inputs['Color2'].default_value = hexrgb('#e2dccf'); br.inputs['Mortar'].default_value = hexrgb(grout)
+    nt.links.new(vec.outputs[0], br.inputs['Vector'])
+    # height over the level below
+    hi = nt.nodes.new('ShaderNodeMath'); hi.operation = 'GREATER_THAN'; hi.inputs[1].default_value = 3.62; nt.links.new(sep.outputs['Z'], hi.inputs[0])
+    lv = nt.nodes.new('ShaderNodeMapRange'); lv.inputs['From Min'].default_value = 0; lv.inputs['From Max'].default_value = 1
+    lv.inputs['To Min'].default_value = 0.59; lv.inputs['To Max'].default_value = 3.69; nt.links.new(hi.outputs[0], lv.inputs['Value'])
+    h = nt.nodes.new('ShaderNodeMath'); h.operation = 'SUBTRACT'; nt.links.new(sep.outputs['Z'], h.inputs[0]); nt.links.new(lv.outputs['Result'], h.inputs[1])
+    below = nt.nodes.new('ShaderNodeMath'); below.operation = 'LESS_THAN'; below.inputs[1].default_value = wain; nt.links.new(h.outputs[0], below.inputs[0])
+    mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.inputs[6].default_value = hexrgb(wall)          # 6/7 = colour A/B
+    nt.links.new(below.outputs[0], mix.inputs[0]); nt.links.new(br.outputs['Color'], mix.inputs[7]); nt.links.new(mix.outputs[2], b.inputs['Base Color'])
+    rg = nt.nodes.new('ShaderNodeMapRange'); rg.inputs['To Min'].default_value = 0.85; rg.inputs['To Max'].default_value = 0.18
+    nt.links.new(below.outputs[0], rg.inputs['Value']); nt.links.new(rg.outputs['Result'], b.inputs['Roughness'])
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.25; bp.inputs['Distance'].default_value = 0.002
+    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; nt.links.new(br.outputs['Fac'], mul.inputs[0]); nt.links.new(below.outputs[0], mul.inputs[1])
+    nt.links.new(mul.outputs[0], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    return m
+
+def birch(name, base='#d6b88a'):
+    m, nt, b = new_mat(name)
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 8.0)
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    wv = nt.nodes.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 3.0; wv.inputs['Distortion'].default_value = 6.0; wv.inputs['Detail'].default_value = 3.0
+    nt.links.new(mp.outputs[0], wv.inputs['Vector'])
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = hexrgb('#c9a676'); ramp.color_ramp.elements[1].color = hexrgb('#e2c79c')
+    nt.links.new(wv.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.5; b.inputs['Coat Weight'].default_value = 0.2
+    return m
+
+GLASS = principled('glass', '#f4f8f8', rough=0.0, trans=1.0)
+b = GLASS.node_tree.nodes['Principled BSDF']; b.inputs['IOR'].default_value = 1.5
+STEEL = principled('steel_paint', '#d0d2d2', 0.45, 0.25)
+LIB = {
+    'slot_floor': principled('resin_floor', '#c9b99c', 0.22, coat=0.4),
+    'slot_ceil': noise_color('raw_concrete', '#76746f', '#a19e98', 2.5, 0.92, bump=0.35),
+    'slot_wall': tiled_wall('wall_wainscot', '#d5d7d8', '#ebe6dc', '#b9b4a9', 1.05),
+    'slot_wet': tiled_wall('wall_tiled', '#d5d7d8', '#ebe6dc', '#b9b4a9', 99),
+    'slot_wallp': principled('wall_paint', '#d5d7d8', 0.88),
+    'slot_pantry': birch('birch_panel'), 'slot_door': birch('birch_door'),
+    'slot_frame': principled('alu_silver', '#b3b6b8', 0.3, 1.0),
+    'slot_steel': STEEL, 'steel_bim': STEEL, 'slot_soffit': principled('soffit', '#d6d8d9', 0.6, 0.2),
+    'f_top': principled('lino_black', '#2a2c2e', 0.42), 'f_wood': birch('birch_ply'),
+    'f_leg': principled('chrome', '#e6e8ea', 0.08, 1.0), 'f_seat': principled('leather_black', '#1d1e20', 0.38, coat=0.15),
+    'f_lamp': principled('lamp_black', '#141516', 0.45, 0.3), 'f_dark': principled('black_matte', '#1c1d1f', 0.5),
+    'f_glow': principled('led_strip', '#ffffff', 0.5, emit='#ffe0bd', estr=6.0),
+    'f_ghost': principled('acrylic', '#f2f6f7', 0.02, trans=1.0), 'f_glass': principled('glass_table', '#e3efec', 0.0, trans=1.0),
+    'f_box': noise_color('kraft', '#b9996f', '#cfb187', 40, 0.85), 'f_file': principled('paper_white', '#ece9e2', 0.7),
+    'f_scr': principled('screen_off', '#0b0d10', 0.08, coat=1.0), 'f_screen': principled('screen_panel', '#d5d7d8', 0.8),
+}
+for o in list(bpy.data.objects):
+    if o.type != 'MESH': continue
+    for i, ms in enumerate(o.material_slots):
+        m = ms.material; n = m.name if m else ''
+        key = n.split('#')[0].split('.')[0] if n.startswith(('slot_', 'f_', 'steel_bim')) else n
+        if key in LIB: ms.material = LIB[key]; continue
+        if n.startswith(('Glass', 'PolyCarbonate')): ms.material = GLASS; continue
+        if n.startswith(('Metal_Pattern', 'chain_link')): ms.material = principled('mesh_' + n[:20], '#c8cacb', 0.45, 0.4, alpha=0.45); continue
+        if n.startswith('LED'): ms.material = principled('led_' + n[:10], '#ffffff', emit='#fff0dc', estr=6.0); continue
+        if m and m.node_tree:                                  # anything else: its viewer colour, a little rougher
+            bs = m.node_tree.nodes.get('Principled BSDF')
+            if bs: bs.inputs['Roughness'].default_value = max(0.55, bs.inputs['Roughness'].default_value)
+    o.data.polygons.foreach_set('use_smooth', [False] * len(o.data.polygons))
+
+# ------------------------------------------------------------------ lights
+world = bpy.data.worlds.new('sky'); sc.world = world; world.use_nodes = True
+wn = world.node_tree; wn.nodes.clear()
+sky = wn.nodes.new('ShaderNodeTexSky'); sky.sky_type = 'NISHITA'; sky.sun_elevation = math.radians(38); sky.sun_rotation = math.radians(250)
+sky.altitude = 50; sky.air_density = 1.4; sky.dust_density = 2.0
+bg = wn.nodes.new('ShaderNodeBackground'); bg.inputs['Strength'].default_value = 0.35
+wo = wn.nodes.new('ShaderNodeOutputWorld'); wn.links.new(sky.outputs[0], bg.inputs[0]); wn.links.new(bg.outputs[0], wo.inputs[0])
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 3.2; sun.angle = math.radians(1.5); sun.color = (1.0, 0.95, 0.88)
+so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so)
+so.rotation_euler = (math.radians(90 - 38), 0, math.radians(250 - 90))
+# an area light under every pendant strip (loose parts of the LED strip mesh)
+for o in list(bpy.data.objects):
+    if o.type != 'MESH' or not any(ms.material and ms.material.name == 'led_strip' for ms in o.material_slots): continue
+    bm = bmesh.new(); bm.from_mesh(o.data); bm.transform(o.matrix_world)
+    seen = set()
+    for f in bm.faces:
+        if f.index in seen or f.material_index >= len(o.material_slots) or o.material_slots[f.material_index].material.name != 'led_strip': continue
+        stack, isl = [f], []
+        while stack:
+            g = stack.pop()
+            if g.index in seen: continue
+            seen.add(g.index); isl.append(g)
+            for e in g.edges:
+                for h in e.link_faces:
+                    if h.index not in seen: stack.append(h)
+        vs = [v.co for g in isl for v in g.verts]
+        lo = Vector((min(v.x for v in vs), min(v.y for v in vs), min(v.z for v in vs))); hi = Vector((max(v.x for v in vs), max(v.y for v in vs), max(v.z for v in vs)))
+        L = bpy.data.lights.new('pendant', 'AREA'); L.shape = 'RECTANGLE'; L.size = max(hi.x - lo.x, 0.03); L.size_y = max(hi.y - lo.y, 0.03)
+        L.energy = 14.0 * max(hi.x - lo.x, hi.y - lo.y); L.color = (1.0, 0.88, 0.76); L.spread = math.radians(150)
+        lo_ = bpy.data.objects.new('pendant', L); lo_.location = ((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z - 0.006); sc.collection.objects.link(lo_)
+    bm.free()
+
+# ------------------------------------------------------------------ render
+sc.render.engine = 'CYCLES'; cy = sc.cycles
+cy.device = 'CPU'; cy.samples = SAMPLES; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
+cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
+cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.caustics_reflective = False; cy.caustics_refractive = False
+cy.blur_glossy = 1.0; cy.sample_clamp_indirect = 8.0
+sc.render.resolution_x, sc.render.resolution_y = RES; sc.render.resolution_percentage = 100
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = EXPO
+sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
+if DIAG == 'white':
+    wm = principled('diag_white', '#bbbbbb', 0.8); sc.view_layers[0].material_override = wm
+if DIAG == 'nowall':
+    for o in bpy.data.objects:
+        for ms in getattr(o, 'material_slots', []):
+            if ms.material and ms.material.name in ('wall_wainscot', 'wall_tiled'): ms.material = LIB['slot_wallp']
+cam_d = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_d); sc.collection.objects.link(cam); sc.camera = cam
+cam_d.clip_start = 0.1; cam_d.clip_end = 500; cam_d.sensor_fit = 'VERTICAL'
+for k in want:
+    eye, tgt, fov = VIEWS[k]
+    cam.location = eye; d = Vector(tgt) - Vector(eye); cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    cam_d.angle = math.radians(fov)
+    sc.render.filepath = os.path.join(OUT, f'D_{k}.jpg'); bpy.ops.render.render(write_still=True)
+    print('done', k, flush=True)
