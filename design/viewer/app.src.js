@@ -217,7 +217,7 @@ load().then(async ({ meta, faceObj, groups }) => {
   fub.onclick = () => showFU(!(FU && FU.visible));
   // interior palette picker (theme.js)
   THEME.mountUI(lbox); THEME.warmLights([HEMI, AMB]); THEME.apply(THEME.current);
-  if (qs.get('furn') !== '0') showFU(true);
+  const fuReady = qs.get('furn') !== '0' ? showFU(true) : Promise.resolve();
   if (qs.get('steel') !== '0') showSteel(true).then(() => { if (qs.get('steel') === 'util') ub.onclick(); });
   // level cut
   const cut = ui('cut'), cutv = ui('cutv');
@@ -307,6 +307,10 @@ load().then(async ({ meta, faceObj, groups }) => {
     ocam.up.set(0, 1, 0); ocam.position.copy(T(cx + e[0] * d, cy + e[1] * d, zc)); ocam.lookAt(T(cx, cy, zc)); ELEV = true; ACTIVE = ocam; ctl.enabled = false; LBL.set([]);
   }
   if (qs.has('cam')) { const c = qs.get('cam').split(',').map(Number); cam.position.copy(T(c[0], c[1], c[2])); ctl.target.copy(T(c[3], c[4], c[5])); ctl.update(); }
+  if (qs.has('fov')) { cam.fov = +qs.get('fov'); cam.updateProjectionMatrix(); }
+  // render mode: warm spots under the pendants near the camera (theme on)
+  if (qs.has('render')) await fuReady.then(() => { if (THEME.current !== 'orig') THEME.pendantLights(scene, cam.position, +(qs.get('render') || 12)); });
+  if (qs.has('render') && LBL) LBL.set([]);
   if (SHOT) document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
   window.S2K_READY = true;
 });
