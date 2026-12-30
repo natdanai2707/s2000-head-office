@@ -147,6 +147,13 @@ for o in list(bpy.data.objects):
             bs = m.node_tree.nodes.get('Principled BSDF')
             if bs: bs.inputs['Roughness'].default_value = max(0.55, bs.inputs['Roughness'].default_value)
     o.data.polygons.foreach_set('use_smooth', [False] * len(o.data.polygons))
+    # coplanar back-to-back faces (walls modelled twice, different triangulation) block each other's light in Cycles:
+    # push every face 0.8 mm along its own normal (vertices are per face in the export) so twins separate
+    me = o.data; n = len(me.vertices)
+    if n:
+        import numpy as np
+        co = np.empty(n * 3); nv = np.empty(n * 3); me.vertices.foreach_get('co', co); me.vertices.foreach_get('normal', nv)
+        me.vertices.foreach_set('co', co + nv * 0.0008); me.update()
 
 # ------------------------------------------------------------------ lights
 world = bpy.data.worlds.new('sky'); sc.world = world; world.use_nodes = True
