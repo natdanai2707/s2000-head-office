@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture, perforatedSteel, chainLink } from './steel_build.js';
 import { labelLayer, machineItems } from './labels.js';
+import { createTheme, roomsKey } from './theme.js';
 
 const V = window.S2K_VERSION || 'dev';
 const qs = new URLSearchParams(location.search);
@@ -48,9 +49,9 @@ ctl.enableDamping = true;
 // floor plans: orthographic top view, local +y (to the factory) up the screen
 const ocam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400); ocam.up.set(0, 0, -1);
 const octl = new OrbitControls(ocam, renderer.domElement); octl.enableRotate = false; octl.screenSpacePanning = true; octl.enabled = false;
-let ELEV = false, ACTIVE = cam, PLAN = null, LBL = null, LAB = null;
-scene.add(new THREE.HemisphereLight(0xeef4ff, 0xa09a90, 2.0));
-scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+let ELEV = false, ACTIVE = cam, PLAN = null, LBL = null, LAB = null, THEME = null;
+const HEMI = new THREE.HemisphereLight(0xeef4ff, 0xa09a90, 2.0), AMB = new THREE.AmbientLight(0xffffff, 0.6);
+scene.add(HEMI, AMB);
 // sun: afternoon, from the west (+y local = factory side), high (Hat Yai ~7 N)
 const sun = new THREE.DirectionalLight(0xfff3e0, 2.6);
 sun.position.copy(T(-15, 60, 75)); sun.target.position.copy(T(13, 12, 0));
@@ -62,11 +63,15 @@ const clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1000);
 const ui = (id) => document.getElementById(id);
 const status = ui('status');
 async function load() {
-  const [geo, bin, meta] = await Promise.all([
+  const [geo, bin, meta, fsd] = await Promise.all([
     fetch(`geo.json?v=${V}`).then(r => r.json()),
     fetch(`geo.bin?v=${V}`).then(r => r.arrayBuffer()),
     fetch(`objects.json?v=${V}`).then(r => r.json()),
+    fetch(`fengshui.json?v=${V}`).then(r => r.json()).catch(() => ({})),
   ]);
+  // interior palettes (theme.js): rooms of this option tell inside from outside
+  const opt = (location.pathname.match(/model_([cdef])\//i) || [])[1];
+  THEME = createTheme({ rooms: (fsd[roomsKey(opt)] || {}).rooms || [] });
   const mats = {};
   for (const [k, m] of Object.entries(geo.mats)) {
     const glass = m.glass >= 1, mesh = m.glass > 0 && m.glass < 1;
@@ -110,6 +115,7 @@ async function load() {
       if (cut) m.userData.posCut = { full: g.attributes.position, cut: new THREE.BufferAttribute(cut, 3) };
     }
     scene.add(m); (groups[ch.ty] || (groups[ch.ty] = [])).push(m);
+    THEME.register(m, ch.ty, ch.k);
   });
   status.remove();
   return { meta, faceObj, groups };
@@ -128,6 +134,7 @@ async function loadSteel() {
   const mats = new Map(); const base = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(...STEEL_RGB, THREE.SRGBColorSpace), roughness: 0.5, metalness: 0.3, clippingPlanes: [clip], side: THREE.DoubleSide, ...OFS });
   const pmat = new THREE.MeshStandardMaterial({ color: 0x8aa0b8, roughness: 0.5, metalness: 0.3, clippingPlanes: [clip], ...OFS });
   const meshes = [];
+  THEME.addSteel(base);
   for (const it of buildSteel(d, base, pmat)) { it.mesh.castShadow = it.kind === 'member'; root.add(it.mesh); meshes.push(it.mesh); }
   STEEL = { root, meshes, base, d, utilMode: false,
     setUtil(on) { this.utilMode = on; for (const me of meshes) { const s = me.userData.steel; if (!s) continue;
@@ -204,10 +211,12 @@ load().then(async ({ meta, faceObj, groups }) => {
   // furniture (design/tools/furniture.py -> model/furniture.json)
   const fub = document.createElement('button'); fub.textContent = 'เฟอร์นิเจอร์'; lbox.appendChild(fub); let FU = null;
   const showFU = async (on) => {
-    if (!FU) { const d = await fetch(`furniture.json?v=${V}`).then(r => r.json()); FU = buildFurniture(d, { clippingPlanes: [clip] }); scene.add(FU); }
+    if (!FU) { const d = await fetch(`furniture.json?v=${V}`).then(r => r.json()); FU = buildFurniture(d, { clippingPlanes: [clip] }); scene.add(FU); THEME.attachFurniture(FU, d, { clippingPlanes: [clip] }); }
     FU.visible = on; fub.className = on ? 'on' : '';
   };
   fub.onclick = () => showFU(!(FU && FU.visible));
+  // interior palette picker (theme.js)
+  THEME.mountUI(lbox); THEME.warmLights([HEMI, AMB]); THEME.apply(THEME.current);
   if (qs.get('furn') !== '0') showFU(true);
   if (qs.get('steel') !== '0') showSteel(true).then(() => { if (qs.get('steel') === 'util') ub.onclick(); });
   // level cut

@@ -10,6 +10,7 @@ import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import { STEEL_RGB, buildSteel, buildPV, oldFrameCutter, expandedMesh, buildFurniture, perforatedSteel, chainLink } from './steel_build.js';
 import { labelLayer, machineItems } from './labels.js';
 import { fsLayer } from './fs_layer.js';
+import { createTheme, roomsKey } from './theme.js';
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
@@ -34,15 +35,15 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color(0xbcd3ea);
 scene.fog = new THREE.Fog(0xbcd3ea, 120, 400);
 const cam = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 1000);
 cam.rotation.order = 'YXZ';
-scene.add(new THREE.AmbientLight(0xffffff, 1.0));
-scene.add(new THREE.HemisphereLight(0xeef4ff, 0xa09a90, 1.4));
+const AMB = new THREE.AmbientLight(0xffffff, 1.0), HEMI = new THREE.HemisphereLight(0xeef4ff, 0xa09a90, 1.4);
+scene.add(AMB, HEMI);
 const sun = new THREE.DirectionalLight(0xfff3e0, 2.4);
 sun.position.copy(L2T(-15, 60, 75)); sun.target.position.copy(L2T(13, 12, 0));
 sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
 Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 300 }); sun.shadow.bias = -0.0004;
 scene.add(sun, sun.target);
 
-let walkMesh, blockMesh, steelMesh = null, META;
+let walkMesh, blockMesh, steelMesh = null, META, THEME = null;
 const P = new THREE.Vector3();      // feet position (three space)
 let yaw = 0, pitch = 0, vy = 0;
 const ray = new THREE.Raycaster();
@@ -54,6 +55,8 @@ async function load() {
     fetch(`${BASE}steel.json?v=${V}`).then(r => r.json()).catch(() => null), fetch(`${BASE}pv.json?v=${V}`).then(r => r.json()).catch(() => null),
     fetch(`${BASE}old_frames.json?v=${V}`).then(r => r.json()).catch(() => ({ hide: [], narrow_only: [] })),
     fetch(`${BASE}furniture.json?v=${V}`).then(r => r.json()).catch(() => null)]);
+  const fsd = await fetch(`${BASE}fengshui.json?v=${V}`).then(r => r.json()).catch(() => ({}));
+  THEME = createTheme({ rooms: (fsd[roomsKey(OPT)] || {}).rooms || [] });
   META = meta;
   if (OPT) OPEN = await fetch(`${BASE}openings.json?v=${V}`).then(r => r.json()).catch(() => OPENINGS);
   // Phase 4: the architect's old steel frame is replaced by the designed BIM steel (same rule as /model/: structure/tools/old_frames.py)
@@ -85,6 +88,7 @@ async function load() {
     if (vis) g.setAttribute('position', new THREE.BufferAttribute(vis, 3));
     g.computeVertexNormals();
     const m = new THREE.Mesh(g, mats[ch.k]); m.castShadow = !mats[ch.k].transparent && ch.ty !== 'site'; m.receiveShadow = true; scene.add(m);
+    THEME.register(m, ch.ty, ch.k);
     const gc = new THREE.BufferGeometry(); gc.setAttribute('position', new THREE.BufferAttribute(col || full, 3));
     if (WALK.has(ch.ty)) wg.push(gc); else if (BLOCK.has(ch.ty)) bg.push(gc);
   });
@@ -92,6 +96,7 @@ async function load() {
   if (steel) {
     const base = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(...STEEL_RGB, THREE.SRGBColorSpace), roughness: 0.5, metalness: 0.3, side: THREE.DoubleSide,
       polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 });
+    THEME.addSteel(base);
     const pmat = new THREE.MeshStandardMaterial({ color: 0x8aa0b8, roughness: 0.5, metalness: 0.3, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 });
     for (const it of buildSteel(steel, base, pmat)) {
       it.mesh.castShadow = it.kind === 'member'; it.mesh.receiveShadow = true; scene.add(it.mesh);
@@ -103,9 +108,10 @@ async function load() {
   }
   if (pv) scene.add(buildPV(pv, new THREE.MeshStandardMaterial({ color: 0x0f2a5c, roughness: 0.25, metalness: 0.4 })));
   // furniture: drawn, and an obstacle with the low rays (a chair seat is never a step)
-  if (furn) { const fg = buildFurniture(furn); scene.add(fg); fg.children.forEach(me => { const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', me.geometry.getAttribute('position')); sg.push(g2); }); }
+  if (furn) { const fg = buildFurniture(furn); scene.add(fg); fg.children.forEach(me => { const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', me.geometry.getAttribute('position')); sg.push(g2); }); THEME.attachFurniture(fg, furn); }
   const mk = (arr) => { const g = mergeGeometries(arr); g.computeBoundsTree(); const m = new THREE.Mesh(g); m.visible = false; return m; };
   walkMesh = mk(wg); blockMesh = mk(bg); if (sg.length) steelMesh = mk(sg);
+  THEME.mountUI(document.getElementById('fs')); THEME.warmLights([HEMI, AMB]); THEME.apply(THEME.current);
   document.getElementById('status').remove();
 }
 
