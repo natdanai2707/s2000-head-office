@@ -26,12 +26,12 @@ VIEWS = {   # eye (x, y, z), target, lens fov (deg)
     '2_acc':   ((26.9, 6.2, 1.65), (20.2, 13.5, 1.1), 62),
     '3_hall':  ((16.5, 21.0, 1.75), (10.6, 9.0, 2.6), 64),
     '4_mgr':   ((3.85, 5.25, 1.6), (0.3, 3.4, 1.0), 64),
-    '5_ceo':   ((15.9, 4.4, 5.25), (9.0, 1.4, 4.5), 62),
+    '5_ceo':   ((8.9, 4.3, 5.3), (15.6, 1.4, 4.4), 62),
     '6_meet2': ((19.1, 6.0, 5.3), (28.5, 1.3, 4.4), 62),
     '7_meet1': ((4.3, 16.1, 1.65), (0.4, 23.3, 1.0), 62),
     '8_store': ((7.7, 19.5, 1.6), (4.7, 23.4, 1.1), 64),
 }
-EXV = {'3_hall': 0.9, '6_meet2': -0.2}      # per-view exposure offset (double-height hall is daylight only)
+EXV = {'3_hall': 0.9, '6_meet2': -0.2, '8_store': 0.4}      # per-view exposure offset (double-height hall is daylight only)
 want = args[2:] or list(VIEWS)
 os.makedirs(OUT, exist_ok=True)
 
@@ -186,6 +186,13 @@ for o in list(bpy.data.objects):
         L.energy = PEN * max(hi.x - lo.x, hi.y - lo.y); L.color = (1.0, 0.93, 0.84); L.spread = math.radians(150)
         lo_ = bpy.data.objects.new('pendant', L); lo_.location = ((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z - 0.006); sc.collection.objects.link(lo_)
     bm.free()
+
+# store room: surface LED battens (no pendants there)
+for (x, y) in [(6.2, 20.4), (6.2, 22.5)]:
+    L = bpy.data.lights.new('batten', 'AREA'); L.shape = 'RECTANGLE'; L.size = 1.2; L.size_y = 0.08; L.energy = 45; L.color = (1.0, 0.95, 0.88)
+    lo_ = bpy.data.objects.new('batten', L); lo_.location = (x, y, 3.05); sc.collection.objects.link(lo_)
+    bat = bpy.data.meshes.new('batten'); bat.from_pydata([(x - 0.6, y - 0.05, 3.06), (x + 0.6, y - 0.05, 3.06), (x + 0.6, y + 0.05, 3.06), (x - 0.6, y + 0.05, 3.06)], [], [(0, 1, 2, 3)])
+    bo = bpy.data.objects.new('batten_body', bat); bo.data.materials.append(LIB['f_glow']); sc.collection.objects.link(bo)
 
 # ------------------------------------------------------------------ render
 sc.render.engine = 'CYCLES'; cy = sc.cycles
