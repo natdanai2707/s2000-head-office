@@ -17,7 +17,8 @@ def opt(name, n, default):
     return default
 SAMPLES = int(opt('--samples', 1, ['128'])[0])
 RES = [int(v) for v in opt('--res', 2, ['1600', '1000'])]
-EXPO = float(opt('--exposure', 1, ['0.0'])[0])
+PEN = float(opt('--pendant', 1, ['4'])[0])
+EXPO = float(opt('--exposure', 1, ['0.3'])[0])
 DIAG = opt('--diag', 1, [''])[0]
 GLB, OUT = args[0], args[1]
 VIEWS = {   # eye (x, y, z), target, lens fov (deg)
@@ -30,6 +31,7 @@ VIEWS = {   # eye (x, y, z), target, lens fov (deg)
     '7_meet1': ((4.3, 16.1, 1.65), (0.4, 23.3, 1.0), 62),
     '8_store': ((7.7, 19.5, 1.6), (4.7, 23.4, 1.1), 64),
 }
+EXV = {'3_hall': 0.9, '6_meet2': -0.2}      # per-view exposure offset (double-height hall is daylight only)
 want = args[2:] or list(VIEWS)
 os.makedirs(OUT, exist_ok=True)
 
@@ -116,7 +118,7 @@ GLASS = principled('glass', '#f4f8f8', rough=0.0, trans=1.0)
 b = GLASS.node_tree.nodes['Principled BSDF']; b.inputs['IOR'].default_value = 1.5
 STEEL = principled('steel_paint', '#d0d2d2', 0.45, 0.25)
 LIB = {
-    'slot_floor': principled('resin_floor', '#c9b99c', 0.22, coat=0.4),
+    'slot_floor': principled('resin_floor', '#cdbfa5', 0.3, coat=0.25),
     'slot_ceil': noise_color('raw_concrete', '#76746f', '#a19e98', 2.5, 0.92, bump=0.35),
     'slot_wall': tiled_wall('wall_wainscot', '#d5d7d8', '#ebe6dc', '#b9b4a9', 1.05),
     'slot_wet': tiled_wall('wall_tiled', '#d5d7d8', '#ebe6dc', '#b9b4a9', 99),
@@ -124,7 +126,7 @@ LIB = {
     'slot_pantry': birch('birch_panel'), 'slot_door': birch('birch_door'),
     'slot_frame': principled('alu_silver', '#b3b6b8', 0.3, 1.0),
     'slot_steel': STEEL, 'steel_bim': STEEL, 'slot_soffit': principled('soffit', '#d6d8d9', 0.6, 0.2),
-    'f_top': principled('lino_black', '#2a2c2e', 0.42), 'f_wood': birch('birch_ply'),
+    'f_top': principled('lino_black', '#222325', 0.7), 'f_wood': birch('birch_ply'),
     'f_leg': principled('chrome', '#e6e8ea', 0.08, 1.0), 'f_seat': principled('leather_black', '#1d1e20', 0.38, coat=0.15),
     'f_lamp': principled('lamp_black', '#141516', 0.45, 0.3), 'f_dark': principled('black_matte', '#1c1d1f', 0.5),
     'f_glow': principled('led_strip', '#ffffff', 0.5, emit='#ffe0bd', estr=6.0),
@@ -174,7 +176,7 @@ for o in list(bpy.data.objects):
         vs = [v.co for g in isl for v in g.verts]
         lo = Vector((min(v.x for v in vs), min(v.y for v in vs), min(v.z for v in vs))); hi = Vector((max(v.x for v in vs), max(v.y for v in vs), max(v.z for v in vs)))
         L = bpy.data.lights.new('pendant', 'AREA'); L.shape = 'RECTANGLE'; L.size = max(hi.x - lo.x, 0.03); L.size_y = max(hi.y - lo.y, 0.03)
-        L.energy = 14.0 * max(hi.x - lo.x, hi.y - lo.y); L.color = (1.0, 0.88, 0.76); L.spread = math.radians(150)
+        L.energy = PEN * max(hi.x - lo.x, hi.y - lo.y); L.color = (1.0, 0.93, 0.84); L.spread = math.radians(150)
         lo_ = bpy.data.objects.new('pendant', L); lo_.location = ((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z - 0.006); sc.collection.objects.link(lo_)
     bm.free()
 
@@ -185,7 +187,7 @@ cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
 cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.caustics_reflective = False; cy.caustics_refractive = False
 cy.blur_glossy = 1.0; cy.sample_clamp_indirect = 8.0
 sc.render.resolution_x, sc.render.resolution_y = RES; sc.render.resolution_percentage = 100
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = EXPO
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Base Contrast'; sc.view_settings.exposure = EXPO
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 90
 if DIAG == 'white':
     wm = principled('diag_white', '#bbbbbb', 0.8); sc.view_layers[0].material_override = wm
@@ -195,9 +197,12 @@ if DIAG == 'nowall':
             if ms.material and ms.material.name in ('wall_wainscot', 'wall_tiled'): ms.material = LIB['slot_wallp']
 cam_d = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_d); sc.collection.objects.link(cam); sc.camera = cam
 cam_d.clip_start = 0.1; cam_d.clip_end = 500; cam_d.sensor_fit = 'VERTICAL'
+if DIAG == 'list':
+    from collections import Counter
+    print('MATS', Counter(ms.material.name for o in bpy.data.objects if o.type == 'MESH' for ms in o.material_slots).most_common(60)); want = []
 for k in want:
     eye, tgt, fov = VIEWS[k]
     cam.location = eye; d = Vector(tgt) - Vector(eye); cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
-    cam_d.angle = math.radians(fov)
+    cam_d.angle = math.radians(fov); sc.view_settings.exposure = EXPO + EXV.get(k, 0.0)
     sc.render.filepath = os.path.join(OUT, f'D_{k}.jpg'); bpy.ops.render.render(write_still=True)
     print('done', k, flush=True)
