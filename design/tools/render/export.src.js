@@ -27,7 +27,7 @@ window.S2K_EXPORT = async (box) => {
       c.set(0, 0, 0); for (let k = 0; k < 3; k++) c.add(v.fromBufferAttribute(P, f * 3 + k).applyMatrix4(o.matrixWorld)); c.multiplyScalar(1 / 3);
       if (!inBox(c)) continue;
       const ks = []; for (let k = 0; k < 3; k++) { v.fromBufferAttribute(P, f * 3 + k).applyMatrix4(o.matrixWorld); ks.push(`${Math.round(v.x * 500)},${Math.round(v.y * 500)},${Math.round(v.z * 500)}`); }
-      const key = ks.sort().join('|'), me = ++uid, pr = (themed && slot.getX(f * 3) > 0 ? 2 : 1);
+      const key = ks.sort().join('|'), me = ++uid, sv = themed ? slot.getX(f * 3) : 0, pr = sv === 1 || sv === 11 ? 3 : sv > 0 ? 2 : 1;   // floor beats steel beats untreated
       if (pass === 1) { const b = best.get(key); if (!b || pr > b.pr) best.set(key, { pr, id: me }); continue; }
       if (best.get(key).id !== me) { dup++; continue; }
       const sl = themed ? slot.getX(f * 3) : 0, name = sl > 0 ? 'slot_' + SLOT[sl] : base;

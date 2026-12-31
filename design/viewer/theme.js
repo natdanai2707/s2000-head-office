@@ -7,31 +7,31 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-export const S = { keep: 0, floor: 1, ceil: 2, wall: 3, frame: 4, steel: 5, door: 6, wet: 7, pantry: 8, soffit: 9, wallp: 10 };
-const NS = 11;
+export const S = { keep: 0, floor: 1, ceil: 2, wall: 3, frame: 4, steel: 5, door: 6, wet: 7, pantry: 8, soffit: 9, wallp: 10, floort: 11 };
+const NS = 12;
 // [colour, roughness, metalness]
 export const PALETTES = {
   orig: { th: 'เดิม' },
   raw: { th: 'ปูนเปลือย เทา-เบจ', note: 'ตามรูปอ้างอิง',
-    floor: ['#c9b99c', 0.38, 0], ceil: ['#8e8c87', 0.95, 0], wall: ['#d5d7d8', 0.88, 0], frame: ['#b3b6b8', 0.35, 0.7], steel: ['#d0d2d2', 0.5, 0.25],
+    floor: ['#9d9a94', 0.62, 0], floort: ['#d9d4ca', 0.35, 0], ceil: ['#8e8c87', 0.95, 0], wall: ['#d5d7d8', 0.88, 0], frame: ['#b3b6b8', 0.35, 0.7], steel: ['#d0d2d2', 0.5, 0.25],
     door: ['#d6b88a', 0.6, 0], wet: ['#ebe7de', 0.3, 0], pantry: ['#d6b88a', 0.6, 0], soffit: ['#d6d8d9', 0.6, 0.2],
     tile: '#ebe6dc', grout: '#bcb7ac', wain: 1.05,
     furn: { top: '#2d2f31', wood: '#d2b384', leg: '#d4d7d9', seat: '#2a2b2e', screen: '#d5d7d8' }, lamp: '#151618', glow: '#ffd8a8' },
   warm: { th: 'ปูน + ไม้อุ่น', note: 'ไม้โอ๊ก หนังน้ำตาล',
-    floor: ['#b99d78', 0.42, 0], ceil: ['#9c978e', 0.95, 0], wall: ['#e3ded4', 0.88, 0], frame: ['#8c8b86', 0.4, 0.6], steel: ['#e4e1da', 0.5, 0.2],
+    floor: ['#a39d93', 0.62, 0], floort: ['#cbb99d', 0.38, 0], ceil: ['#9c978e', 0.95, 0], wall: ['#e3ded4', 0.88, 0], frame: ['#8c8b86', 0.4, 0.6], steel: ['#e4e1da', 0.5, 0.2],
     door: ['#c4955f', 0.55, 0], wet: ['#eee8db', 0.3, 0], pantry: ['#c4955f', 0.55, 0], soffit: ['#e4e1da', 0.6, 0.1],
     tile: '#eee7d8', grout: '#c2b8a6', wain: 1.05,
     furn: { top: '#c4955f', wood: '#c4955f', leg: '#2a2b2d', seat: '#6b4630', screen: '#e3ded4' }, lamp: '#2a2b2d', glow: '#ffcf96' },
   dark: { th: 'ปูน + เหล็กดำ', note: 'กรอบและเหล็กดำด้าน',
-    floor: ['#8d8880', 0.35, 0], ceil: ['#706f6b', 0.95, 0], wall: ['#b4b6b7', 0.88, 0], frame: ['#2a2c2e', 0.45, 0.5], steel: ['#2a2c2e', 0.55, 0.3],
+    floor: ['#85827d', 0.6, 0], floort: ['#9a978f', 0.35, 0], ceil: ['#706f6b', 0.95, 0], wall: ['#b4b6b7', 0.88, 0], frame: ['#2a2c2e', 0.45, 0.5], steel: ['#2a2c2e', 0.55, 0.3],
     door: ['#a8774b', 0.55, 0], wet: ['#d9d7d1', 0.3, 0], pantry: ['#2f3133', 0.5, 0.2], soffit: ['#3a3c3e', 0.6, 0.2],
     tile: '#d9d6cf', grout: '#9d9a94', wain: 1.05,
     furn: { top: '#2a2b2d', wood: '#a8774b', leg: '#2a2b2d', seat: '#2a2b2e', screen: '#b4b6b7' }, lamp: '#151618', glow: '#ffd8a8' },
 };
 // colours the person can change (key path, label)
-const EDIT = [['floor', 'พื้น'], ['wall', 'ผนัง'], ['tile', 'กระเบื้องผนังล่าง'], ['ceil', 'เพดาน/เสา ปูน'], ['steel', 'เหล็ก/บันได'], ['frame', 'วงกบ อลูมิเนียม'],
+const EDIT = [['floor', 'พื้นคอนกรีตดิบ'], ['floort', 'พื้นกระเบื้องออฟฟิศ'], ['wall', 'ผนัง'], ['tile', 'กระเบื้องผนังล่าง'], ['ceil', 'เพดาน/เสา ปูน'], ['steel', 'เหล็ก/บันได'], ['frame', 'วงกบ อลูมิเนียม'],
   ['door', 'ประตูไม้'], ['pantry', 'ผนังแพนทรี'], ['furn.top', 'หน้าโต๊ะ'], ['furn.leg', 'ขาโต๊ะ'], ['furn.seat', 'เก้าอี้']];
-const SPEC = 'อ้างอิง: เพดานและเสาปูนเปลือย ผนังสีเทาอ่อนด้าน ผนังล่างโมเสกขาว 5 ซม. สูง 1.05 ม. พื้นอีพ็อกซี่สีเบจ เหล็กและบันไดสีเทาขาว ' +
+const SPEC = 'อ้างอิง: เพดานและเสาปูนเปลือย ผนังสีเทาอ่อนด้าน ผนังล่างโมเสกขาว 5 ซม. สูง 1.05 ม. พื้นโถงและทางเดินคอนกรีตดิบขัดมัน พื้นห้องทำงานกระเบื้อง 60x60 สีเทาครีม เหล็กและบันไดสีเทาขาว ' +
   'วงกบอลูมิเนียมอบสีเงิน ประตูและแพนทรีไม้เบิร์ชพลาย โต๊ะ HPL ดำ ขาโครเมียมแบบ X เก้าอี้หนังดำ ไฟ LED เส้นแขวนลวด 3000K';
 
 const KEEP = /^(sanitary|stainless_tank|pump|machine|tree|ashoka|Plastic_Leather|CarPaint_Matte_Black|cable|Andrasiitti|pond|garden|Vegetation|yard_concrete|site_ground|LED|Glass|PolyCarbonate|Metal_Pattern|chain_link|_3D_knit|material_0#|material_1#|material_2#|aluzinc)/;
@@ -75,11 +75,14 @@ export function faceSlots(pos, ty, key, inside) {
     let s = 0;
     const up = nz > 0.7, dn = nz < -0.7;
     const probe = (d) => (up || dn ? inside(x, y, z + nz * 0.05) : inside(x + nx * d, y + ny * d, z));
-    if (ty === 'steel' || ty === 'guard' || ty === 'steel_placeholder' || ty === 'stair' || steelK) s = inBox(x, y, z) ? S.steel : 0;
+    const flr = up && Math.abs(z - LV(z + 0.01)) < 0.2 ? inside(x, y, z + 0.05) : null;
+    const TILED = { office: 1, mgr: 1, exec: 1, meet: 1, food: 1, wc: 1 };
+    if (flr && ty !== 'steel' && ty !== 'guard' && ty !== 'stair' && ty !== 'door' && !frame) s = TILED[flr] ? S.floort : S.floor;
+    else if (ty === 'steel' || ty === 'guard' || ty === 'steel_placeholder' || ty === 'stair' || steelK) s = inBox(x, y, z) ? S.steel : 0;
     else if (ty === 'door') s = probe(0.25) ? S.door : 0;
     else if (frame) s = probe(0.25) || probe(-0.25) ? S.frame : 0;
     else if (ty === 'roof') s = dn && inside(x, y, z - 0.1) ? S.soffit : 0;
-    else if (up) s = inside(x, y, z + 0.05) && Math.abs(z - LV(z + 0.01)) < 0.2 ? S.floor : 0;
+    else if (up) s = 0;
     else if (dn) s = inside(x, y, z - 0.05) && z - LV(z - 0.05) > 1.9 ? S.ceil : 0;
     else { const k = inside(x + nx * 0.25, y + ny * 0.25, z); s = !k ? 0 : ty === 'structure_rc' ? S.ceil : k === 'wc' ? S.wet : k === 'food' ? S.pantry : k === 'void' ? S.wallp : S.wall; }
     out[f * 3] = out[f * 3 + 1] = out[f * 3 + 2] = s;
@@ -106,7 +109,12 @@ const FS_COLOR = `
     vec3 an = abs(vTN);
     vec2 wuv = vec2(an.x > an.z ? vTP.z : vTP.x, vTP.y);
     if (tS == 2) { c *= 0.84 + 0.22 * tvn(vTP * 1.6) + 0.07 * tvn(vTP * 11.0); }                       // raw concrete, cloudy
-    else if (tS == 1) { c *= 0.97 + 0.05 * tvn(vTP * 0.7); }                                             // resin floor
+    else if (tS == 1) { c *= 0.86 + 0.2 * tvn(vTP * 1.3) + 0.06 * tvn(vTP * 9.0); }                     // raw concrete floor, trowelled
+    else if (tS == 11) {                                                                                 // 600 x 600 porcelain, 3 mm joints
+      vec2 g = vTP.xz / 0.6; vec2 f = fract(g); vec2 fw = fwidth(g);
+      float gr = 1.0 - smoothstep(0.005 - fw.x, 0.005 + fw.x, f.x) * smoothstep(0.005 - fw.y, 0.005 + fw.y, f.y);
+      c *= 0.97 + 0.05 * th31(vec3(floor(g), 3.0)); c = mix(c, c * 0.72, gr);
+    }
     else if (tS == 3 || tS == 7) {
       float lv = vTP.y > 3.62 ? 3.69 : 0.59; float hh = vTP.y - lv;
       if (tS == 7 || (hh > -0.1 && hh < uWain)) {                                                      // 48 mm mosaic + 3 mm grout

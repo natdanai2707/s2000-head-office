@@ -103,6 +103,19 @@ def tiled_wall(name, wall, tile, grout, wain):
     nt.links.new(mul.outputs[0], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
     return m
 
+def tile_floor(name, c1, c2, grout, size=0.6, joint=0.003):
+    m, nt, b = new_mat(name)
+    geo = nt.nodes.new('ShaderNodeNewGeometry'); br = nt.nodes.new('ShaderNodeTexBrick'); br.offset = 0.0; br.squash = 1.0
+    br.inputs['Scale'].default_value = 1.0; br.inputs['Brick Width'].default_value = size; br.inputs['Row Height'].default_value = size
+    br.inputs['Mortar Size'].default_value = joint; br.inputs['Mortar Smooth'].default_value = 0.1; br.inputs['Bias'].default_value = 0.0
+    br.inputs['Color1'].default_value = hexrgb(c1); br.inputs['Color2'].default_value = hexrgb(c2); br.inputs['Mortar'].default_value = hexrgb(grout)
+    nt.links.new(geo.outputs['Position'], br.inputs['Vector']); nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
+    rg = nt.nodes.new('ShaderNodeMapRange'); rg.inputs['To Min'].default_value = 0.6; rg.inputs['To Max'].default_value = 0.28
+    nt.links.new(br.outputs['Fac'], rg.inputs['Value']); nt.links.new(rg.outputs['Result'], b.inputs['Roughness'])
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.3; bp.inputs['Distance'].default_value = 0.002; bp.invert = True
+    nt.links.new(br.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    return m
+
 def birch(name, base='#d6b88a'):
     m, nt, b = new_mat(name)
     tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, 8.0)
@@ -118,7 +131,8 @@ GLASS = principled('glass', '#f4f8f8', rough=0.0, trans=1.0)
 b = GLASS.node_tree.nodes['Principled BSDF']; b.inputs['IOR'].default_value = 1.5
 STEEL = principled('steel_paint', '#d0d2d2', 0.45, 0.25)
 LIB = {
-    'slot_floor': principled('resin_floor', '#cdbfa5', 0.3, coat=0.25),
+    'slot_floor': noise_color('raw_concrete_floor', '#85827c', '#aeaba4', 1.6, 0.5, bump=0.12),     # hall, corridors, service: raw trowelled concrete
+    'slot_floort': tile_floor('porcelain_60', '#dad5cb', '#d3cec3', '#a7a297'),                       # offices, meeting, CEO, pantry, WC: 600 x 600 porcelain
     'slot_ceil': noise_color('raw_concrete', '#76746f', '#a19e98', 2.5, 0.92, bump=0.35),
     'slot_wall': tiled_wall('wall_wainscot', '#d5d7d8', '#ebe6dc', '#b9b4a9', 1.05),
     'slot_wet': tiled_wall('wall_tiled', '#d5d7d8', '#ebe6dc', '#b9b4a9', 99),
