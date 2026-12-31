@@ -20,6 +20,7 @@ RES = [int(v) for v in opt('--res', 2, ['1600', '1000'])]
 PEN = float(opt('--pendant', 1, ['4'])[0])
 EXPO = float(opt('--exposure', 1, ['0.3'])[0])
 DIAG = opt('--diag', 1, [''])[0]
+CHAIRS = opt('--chairs', 1, [''])[0]                          # placements json from the export: Blender chair assets go there
 GLB, OUT = args[0], args[1]
 VIEWS = {   # eye (x, y, z), target, lens fov (deg)
     '1_eng':   ((0.7, 6.5, 1.65), (7.2, 14.5, 1.1), 62),
@@ -168,6 +169,27 @@ for o in list(bpy.data.objects):
         import numpy as np
         co = np.empty(n * 3); nv = np.empty(n * 3); me.vertices.foreach_get('co', co); me.vertices.foreach_get('normal', nv)
         me.vertices.foreach_set('co', co + nv * 0.0008); me.update()
+
+# ------------------------------------------------------------------ chairs
+if CHAIRS:
+    import json
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import chairs as CH
+    CM = CH.mats(); protos = {}
+    def proto(key):
+        if key in protos: return protos[key]
+        root = CH.office_chair(CM, 'p_' + key, headrest=(key == 'high')) if key in ('office', 'high') else CH.dining_chair(CM, 'p_' + key)
+        col = bpy.data.collections.new('proto_' + key)
+        for o in [root] + list(root.children_recursive):
+            for c in list(o.users_collection): c.objects.unlink(o)
+            col.objects.link(o)
+        protos[key] = col; return col
+    pl = json.load(open(CHAIRS))
+    for i, c in enumerate(pl):
+        key = {'meet': 'office', 'ply': 'dining'}.get(c['kind'], c['kind'])
+        e = bpy.data.objects.new(f'chair{i}', None); e.instance_type = 'COLLECTION'; e.instance_collection = proto(key)
+        e.location = c['c']; e.rotation_euler = (0, 0, math.atan2(c['f'][1], c['f'][0])); sc.collection.objects.link(e)
+    print('chairs placed', len(pl), {k: sum(1 for c in pl if c['kind'] == k) for k in set(c['kind'] for c in pl)}, flush=True)
 
 # ------------------------------------------------------------------ lights
 world = bpy.data.worlds.new('sky'); sc.world = world; world.use_nodes = True

@@ -7,6 +7,7 @@ import { createTheme, roomsKey } from './theme.js';
 
 const V = window.S2K_VERSION || 'dev';
 const qs = new URLSearchParams(location.search);
+if (qs.has('export')) window.S2K_CHAIRS = [];                // render export: chairs become placements, not meshes
 const SHOT = qs.has('shot');
 const T = (x, y, z) => new THREE.Vector3(x, z, -y);           // local (x along road, y to factory, z up) -> three
 

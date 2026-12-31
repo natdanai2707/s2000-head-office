@@ -43,5 +43,5 @@ window.S2K_EXPORT = async (box) => {
   src.traverse(walk); pass = 2; uid = 0; src.traverse(walk);
   const glb = await new GLTFExporter().parseAsync(out, { binary: true });
   const u8 = new Uint8Array(glb); let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
-  return { tris, dup, mats: [...cache.keys()], b64: btoa(s) };
+  return { tris, dup, mats: [...cache.keys()], chairs: window.S2K_CHAIRS || [], b64: btoa(s) };
 };

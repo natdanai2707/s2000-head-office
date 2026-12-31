@@ -171,6 +171,8 @@ function obox(c, f, dims, tilt = 0) {
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + (b[2] || 0) * k];
 /** chairs from the reference: k = 'office' | 'high' | 'ply' | 'ghost' | 'meet'; c = seat centre on the floor (x, y, zf), f = facing (unit, horizontal) */
 function chair(by, kind, c, f) {
+  const rec = typeof window !== 'undefined' && window.S2K_CHAIRS;               // offline renders swap in the Blender chair assets
+  if (rec && kind !== 'ghost') { rec.push({ kind, c: c.map(v => +v.toFixed(4)), f: f.map(v => +v.toFixed(4)) }); return; }
   const sd = [-f[1], f[0], 0], zf = c[2], o = [c[0], c[1], zf];
   const at = (u, v, z) => [o[0] + f[0] * u + sd[0] * v, o[1] + f[1] * u + sd[1] * v, zf + z];
   if (kind === 'office' || kind === 'high' || kind === 'meet') {
