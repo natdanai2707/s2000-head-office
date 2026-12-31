@@ -134,10 +134,10 @@ LIB = {
     'slot_floor': noise_color('raw_concrete_floor', '#85827c', '#aeaba4', 1.6, 0.5, bump=0.12),     # hall, corridors, service: raw trowelled concrete
     'slot_floort': tile_floor('porcelain_60', '#dad5cb', '#d3cec3', '#a7a297'),                       # offices, meeting, CEO, pantry, WC: 600 x 600 porcelain
     'slot_ceil': noise_color('raw_concrete', '#76746f', '#a19e98', 2.5, 0.92, bump=0.35),
-    'slot_wall': tiled_wall('wall_wainscot', '#d5d7d8', '#ebe6dc', '#b9b4a9', 1.05),
-    'slot_wet': tiled_wall('wall_tiled', '#d5d7d8', '#ebe6dc', '#b9b4a9', 99),
-    'slot_wallp': principled('wall_paint', '#d5d7d8', 0.88),
-    'slot_pantry': birch('birch_panel'), 'slot_door': birch('birch_door'),
+    'slot_wall': principled('wall_white', '#eeede9', 0.88),                                         # painted concrete, matt white
+    'slot_wet': tiled_wall('wall_tiled', '#eeede9', '#ebe6dc', '#b9b4a9', 99),                        # WC: mosaic full height
+    'slot_wallp': principled('wall_paint', '#eeede9', 0.88),
+    'slot_pantry': principled('wall_white2', '#eeede9', 0.88), 'slot_door': birch('birch_door'),
     'slot_frame': principled('alu_silver', '#b3b6b8', 0.3, 1.0),
     'slot_steel': STEEL, 'steel_bim': STEEL, 'slot_soffit': principled('soffit', '#d6d8d9', 0.6, 0.2),
     'f_top': principled('lino_black', '#222325', 0.7), 'f_wood': birch('birch_ply'),
