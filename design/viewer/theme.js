@@ -273,7 +273,7 @@ function themeFurniture(d, matOpts) {
   const by = { top: [], wood: [], leg: [], seat: [], screen: [], lamp: [], glow: [], dark: [], ghost: [], glass: [], box: [], file: [], scr: [], bindb: [], bindr: [], tape: [], pull: [] };
   const lamps = [];
   for (const s of d.sets) {
-    const name = s.name, work = /^(desk|bench|long|meeting)/.test(name), shelf = /shel/.test(name);
+    const name = s.name, work = /^(desk|bench|workstation|long|meeting)/.test(name), shelf = /shel/.test(name);
     const parts = s.parts;
     const seats = parts.filter(p => p.m === 'fabric' && Math.abs(p.s[0] - 0.48) < 0.01 && Math.abs(p.s[1] - 0.48) < 0.01 && p.s[2] < 0.1);
     const backs = parts.filter(p => p.m === 'fabric' && p.s[2] > 0.3 && Math.min(p.s[0], p.s[1]) < 0.1);
@@ -287,10 +287,10 @@ function themeFurniture(d, matOpts) {
     // chairs
     const isMgr = /^desk/.test(name) && parts.some(p => p.m === 'walnut');
     chairs.forEach((c, i) => {
-      const kind = c.kind = /^bench/.test(name) ? 'office' : isMgr ? (i === 0 ? 'high' : 'ply') : /^desk/.test(name) ? (i === 0 ? 'office' : 'ply')
+      const kind = c.kind = /^(bench|workstation)/.test(name) ? 'office' : isMgr ? (i === 0 ? 'high' : 'ply') : /^desk/.test(name) ? (i === 0 ? 'office' : 'ply')
         : /^long/.test(name) ? 'ply' : /^meeting/.test(name) ? 'meet' : 'ply';
       chair(by, kind, [c.st.c[0], c.st.c[1], c.zf], c.f);
-      if (kind === 'office' && /^bench/.test(name)) {                               // monitor + keyboard on the desk in front
+      if (kind === 'office' && /^(bench|workstation)/.test(name)) {                               // monitor + keyboard on the desk in front
         const m = add([c.st.c[0], c.st.c[1], c.zf + 0.75], [c.f[0], c.f[1], 0], 1.02);
         by.scr.push(obox([m[0], m[1], m[2] + 0.12 + 0.17], c.f, [0.02, 0.6, 0.34]));
         by.dark.push(obox([m[0], m[1], m[2] + 0.12 + 0.17], c.f, [0.03, 0.62, 0.36]));
@@ -352,7 +352,7 @@ function themeFurniture(d, matOpts) {
       } else {
         const ue = Ln / 2 - 0.12, ax = along ? [0, 1] : [1, 0], vx = along ? [1, 0] : [0, 1];
         // the desk's own chair: an office chair facing this top across its long edge -> a fixed 3-drawer filing pedestal on its right
-        const me = /^(desk|bench)/.test(name) && Ln >= 0.9 ? chairs.find(c => (c.kind === 'office' || c.kind === 'high') && Math.hypot(c.st.c[0] - cx, c.st.c[1] - cy) < 1.3
+        const me = /^(desk|bench|workstation)/.test(name) && Ln >= 0.9 ? chairs.find(c => (c.kind === 'office' || c.kind === 'high') && Math.hypot(c.st.c[0] - cx, c.st.c[1] - cy) < 1.3
           && (cx - c.st.c[0]) * c.f[0] + (cy - c.st.c[1]) * c.f[1] > 0.3 && Math.abs(c.f[0] * vx[0] + c.f[1] * vx[1]) > 0.7) : null;
         let pu = 0;
         if (me) {
@@ -417,6 +417,7 @@ export function createTheme({ rooms }) {
   const custom = saved.custom || {};
   const qs = new URLSearchParams(location.search);
   let cur = PALETTES[qs.get('theme')] ? qs.get('theme') : PALETTES[saved.id] ? saved.id : 'orig';
+  const NEWFUR = qs.has('newfur');
   const listeners = [];
   const get = (id, path) => { const c = (custom[id] || {})[path]; if (c) return c; const p = PALETTES[id]; const v = path.includes('.') ? p.furn[path.split('.')[1]] : p[path]; return Array.isArray(v) ? v[0] : v; };
   const save = () => { try { localStorage.setItem(LS, JSON.stringify({ id: cur, custom })); } catch (e) { /* private mode */ } };
@@ -443,13 +444,14 @@ export function createTheme({ rooms }) {
   }
   function paintFurniture() {
     if (!FUR) return;
-    const on = cur !== 'orig'; FUR.grp.visible = on; FUR.origMeshes.forEach(m => m.visible = !on);
+    const on = cur !== 'orig' || NEWFUR; FUR.grp.visible = on; FUR.origMeshes.forEach(m => m.visible = !on);
     if (!on) return;
-    const p = PALETTES[cur], M = FUR.mats;
+    const pid = cur === 'orig' ? 'raw' : cur;            // ?newfur: original building colours with the new furniture (raw palette)
+    const p = PALETTES[pid], M = FUR.mats;
     const set = (k, hex, r, mt) => { if (M[k]) { M[k].color.set(hex); if (r != null) M[k].roughness = r; if (mt != null) M[k].metalness = mt; } };
-    set('top', get(cur, 'furn.top'), 0.5, 0); set('wood', get(cur, 'furn.wood'), 0.55, 0); set('screen', get(cur, 'furn.screen'), 0.8, 0);
-    const leg = new THREE.Color(get(cur, 'furn.leg')), chrome = leg.getHSL({}).l > 0.5;
-    set('leg', get(cur, 'furn.leg'), chrome ? 0.28 : 0.5, chrome ? 0.55 : 0.3); set('seat', get(cur, 'furn.seat'), 0.42, 0);
+    set('top', get(pid, 'furn.top'), 0.5, 0); set('wood', get(pid, 'furn.wood'), 0.55, 0); set('screen', get(pid, 'furn.screen'), 0.8, 0);
+    const leg = new THREE.Color(get(pid, 'furn.leg')), chrome = leg.getHSL({}).l > 0.5;
+    set('leg', get(pid, 'furn.leg'), chrome ? 0.28 : 0.5, chrome ? 0.55 : 0.3); set('seat', get(pid, 'furn.seat'), 0.42, 0);
     set('lamp', p.lamp, 0.5, 0.2); if (M.glow) M.glow.color.set(p.glow);
     set('dark', '#1c1d1f', 0.45, 0.2); set('box', '#c7a983', 0.85, 0); set('file', '#e9e6df', 0.7, 0);
     set('bindb', '#2b3a52', 0.5, 0); set('bindr', '#7a2f2a', 0.5, 0); set('tape', '#b08a58', 0.3, 0); set('pull', '#cfd2d4', 0.3, 0.8);
