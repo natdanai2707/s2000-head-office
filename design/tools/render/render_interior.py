@@ -37,7 +37,7 @@ VIEWS = {   # eye (x, y, z), target, lens fov (deg)
 if PLAN == 'O':                              # original plan: CEO rooms and 2F meeting on the other side, store at the west wing
     VIEWS.update({
         '5_ceo':   ((11.9, 4.3, 5.3), (17.0, 1.4, 4.4), 62),
-        '6_meet2': ((9.6, 5.9, 5.3), (-1.5, 1.3, 4.4), 62),
+        '6_meet2': ((9.2, 5.7, 5.3), (-1.5, 1.6, 4.4), 62),
         '7_meet1': ((7.5, 19.7, 1.65), (0.4, 23.3, 1.0), 62),
         '8_store': ((3.3, 15.35, 1.6), (0.5, 19.0, 1.0), 66),
     })
