@@ -220,20 +220,57 @@ function wireShelf(by, a, b, d, zf, H, shelves) {
   }
   return { pt, L };
 }
-/** files, boxes and binders on a shelf, deterministic */
-function shelfStuff(by, sh, d, zs, seed) {
+/** stock on a wire shelf, deterministic and sized like the real thing: lever-arch files in colour runs, archive boxes,
+ *  books, cartons with labels and the odd stacked box; heavy cartons low, light boxes high. mode 'office' | 'store' */
+function shelfStuff(by, sh, d, zs, seed, mode = 'office') {
   let r = seed; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
-  for (const z of zs) { let s = 0.05;
-    while (s < sh.L - 0.1) { const w = 0.05 + rnd() * 0.3, h = 0.12 + rnd() * 0.2, kind = rnd();
-      if (kind < 0.25) { s += w; continue; }
-      const c = sh.pt(s + w / 2, 0, z + h / 2 + 0.01);
-      (kind < 0.6 ? by.box : kind < 0.85 ? by.file : by.dark).push(box(c, [Math.abs(sh.pt(1, 0, 0)[0] - sh.pt(0, 0, 0)[0]) > 0.5 ? w : d * 0.8, Math.abs(sh.pt(1, 0, 0)[0] - sh.pt(0, 0, 0)[0]) > 0.5 ? d * 0.8 : w, h]));
-      s += w + 0.02; } }
+  const alongX = Math.abs(sh.pt(1, 0, 0)[0] - sh.pt(0, 0, 0)[0]) > 0.5;
+  const put = (bk, s0, w, t0, dd, z, h) => by[bk].push(box(sh.pt(s0 + w / 2, t0, z + h / 2), alongX ? [w, dd, h] : [dd, w, h]));
+  const plan = mode === 'store' ? ['carton', 'carton', 'archive', 'mixed', 'light'] : ['archive', 'binder', 'books', 'archive', 'light'];
+  zs.forEach((z0, li) => {
+    const gap = li + 1 < zs.length ? zs[li + 1] - z0 : 0.32, hmax = gap - 0.05, z = z0 + 0.008, kind = plan[Math.min(li, plan.length - 1)];
+    let s = 0.03 + rnd() * 0.04; const end = sh.L - 0.03;
+    const hole = rnd() < 0.45 ? [0.25 + rnd() * (sh.L - 0.9), 0.2 + rnd() * 0.35] : null;   // a part-empty stretch, as in use
+    let run = 0, col = 'dark';
+    while (s < end) {
+      if (hole && s > hole[0] && s < hole[0] + hole[1]) { s = hole[0] + hole[1]; continue; }
+      const k = kind === 'mixed' ? (rnd() < 0.5 ? 'carton' : 'archive') : kind;
+      if (k === 'binder') {                                                          // 75 mm lever-arch files, 320 x 285
+        if (run-- <= 0) { run = 4 + Math.floor(rnd() * 8); const q = rnd(); col = q < 0.45 ? 'dark' : q < 0.75 ? 'bindb' : q < 0.9 ? 'file' : 'bindr'; }
+        const w = 0.075; if (s + w > end) break; const h = Math.min(0.32, hmax), dd = Math.min(0.285, d - 0.04);
+        put(col, s, w - 0.003, (rnd() - 0.5) * 0.01, dd, z, h);
+        put(col === 'file' ? 'dark' : 'file', s + 0.012, w - 0.027, -dd / 2 - 0.0015, 0.003, z + h * 0.45, h * 0.32);   // spine label
+        put(col === 'file' ? 'dark' : 'file', s + 0.012, w - 0.027, dd / 2 + 0.0015, 0.003, z + h * 0.45, h * 0.32);
+        s += w;
+      } else if (k === 'books') {
+        const w = 0.018 + rnd() * 0.03; if (s + w > end) break; const h = Math.min(0.2 + rnd() * 0.09, hmax), dd = 0.15 + rnd() * 0.08, q = rnd();
+        put(q < 0.35 ? 'dark' : q < 0.55 ? 'file' : q < 0.75 ? 'bindb' : q < 0.88 ? 'box' : 'bindr', s, w, 0, dd, z, h); s += w + (rnd() < 0.1 ? 0.06 : 0.001);
+        if (rnd() < 0.04) s += 0.15;
+      } else if (k === 'archive') {                                                  // archive boxes end-on, 260 x 250 face
+        if (run-- <= 0) { run = 3 + Math.floor(rnd() * 5); col = rnd() < 0.55 ? 'box' : 'file'; }
+        const w = 0.26; if (s + w > end) break; const h = Math.min(0.25, hmax), dd = Math.min(0.37, d - 0.04);
+        put(col, s, w, (rnd() - 0.5) * 0.02, dd, z, h);
+        put(col === 'file' ? 'dark' : 'file', s + 0.08, 0.1, -dd / 2 - 0.0015, 0.003, z + 0.12, 0.07);                 // handle label
+        s += w + 0.006 + rnd() * 0.012;
+      } else if (k === 'carton' || k === 'light') {                                  // kraft cartons, white label, sometimes a smaller one on top
+        const w = k === 'light' ? 0.3 + rnd() * 0.25 : 0.36 + rnd() * 0.26; if (s + w > end) break;
+        const h = Math.min(k === 'light' ? 0.12 + rnd() * 0.12 : 0.24 + rnd() * 0.14, hmax), dd = Math.min(d - 0.03, d * (0.8 + rnd() * 0.2));
+        const bk = rnd() < 0.82 ? 'box' : 'file'; put(bk, s, w, 0, dd, z, h);
+        put(bk === 'file' ? 'box' : 'file', s + w * 0.3, 0.1, -dd / 2 - 0.0015, 0.003, z + h * 0.55, 0.07);
+        put(bk === 'file' ? 'box' : 'file', s + w * 0.3, 0.1, dd / 2 + 0.0015, 0.003, z + h * 0.55, 0.07);
+        put('tape', s, w, 0, 0.05, z + h, 0.002);                                    // packing tape along the top seam
+        if (k === 'carton' && rnd() < 0.35 && hmax - h > 0.16) { const w2 = w * (0.55 + rnd() * 0.3), h2 = Math.min(0.12 + rnd() * 0.1, hmax - h - 0.02);
+          put('box', s + (w - w2) * rnd(), w2, 0, dd * 0.85, z + h, h2); }
+        s += w + 0.01 + rnd() * 0.03;
+      }
+      if (kind === 'light' && rnd() < 0.3) s += 0.3;
+    }
+  });
 }
 /** furniture in the reference style, rebuilt from furniture.json: tops on chrome trestles, office / moulded ply / acrylic chairs,
  *  chrome wire shelving with stock, glass coffee table, monitors, and black linear LED pendants over every work top */
 function themeFurniture(d, matOpts) {
-  const by = { top: [], wood: [], leg: [], seat: [], screen: [], lamp: [], glow: [], dark: [], ghost: [], glass: [], box: [], file: [], scr: [] };
+  const by = { top: [], wood: [], leg: [], seat: [], screen: [], lamp: [], glow: [], dark: [], ghost: [], glass: [], box: [], file: [], scr: [], bindb: [], bindr: [], tape: [], pull: [] };
   const lamps = [];
   for (const s of d.sets) {
     const name = s.name, work = /^(desk|bench|long|meeting)/.test(name), shelf = /shel/.test(name);
@@ -250,8 +287,8 @@ function themeFurniture(d, matOpts) {
     // chairs
     const isMgr = /^desk/.test(name) && parts.some(p => p.m === 'walnut');
     chairs.forEach((c, i) => {
-      const kind = /^bench/.test(name) ? 'office' : isMgr ? (i === 0 ? 'high' : 'ply') : /^desk/.test(name) ? (i === 0 ? 'office' : 'ply')
-        : /^long/.test(name) ? 'ply' : /2F/.test(name) ? 'ghost' : /^meeting/.test(name) ? 'meet' : 'ply';
+      const kind = c.kind = /^bench/.test(name) ? 'office' : isMgr ? (i === 0 ? 'high' : 'ply') : /^desk/.test(name) ? (i === 0 ? 'office' : 'ply')
+        : /^long/.test(name) ? 'ply' : /^meeting/.test(name) ? 'meet' : 'ply';
       chair(by, kind, [c.st.c[0], c.st.c[1], c.zf], c.f);
       if (kind === 'office' && /^bench/.test(name)) {                               // monitor + keyboard on the desk in front
         const m = add([c.st.c[0], c.st.c[1], c.zf + 0.75], [c.f[0], c.f[1], 0], 1.02);
@@ -270,7 +307,7 @@ function themeFurniture(d, matOpts) {
         const along = b.s[0] >= b.s[1], L = Math.max(b.s[0], b.s[1]), D = Math.min(b.s[0], b.s[1]);
         const A = along ? [b.c[0] - L / 2, b.c[1]] : [b.c[0], b.c[1] - L / 2], B = along ? [b.c[0] + L / 2, b.c[1]] : [b.c[0], b.c[1] + L / 2];
         const zs = [0.12, 0.55, 0.98, 1.41, 1.84];
-        const sh = wireShelf(by, A, B, D, zf, 1.95, zs); shelfStuff(by, sh, D, zs.slice(0, 4), Math.round(b.c[0] * 100 + b.c[1] * 7));
+        const sh = wireShelf(by, A, B, D, zf, 1.95, zs); shelfStuff(by, sh, D, zs, Math.round(b.c[0] * 100 + b.c[1] * 7), /^store/.test(name) ? 'store' : 'office');
       }
       continue;
     }
@@ -282,7 +319,7 @@ function themeFurniture(d, matOpts) {
         if (b.c[2] - fl > 0.3) continue;                                            // one unit per footprint: use the lowest board
         const A = along ? [b.c[0] - L / 2, b.c[1]] : [b.c[0], b.c[1] - L / 2], B = along ? [b.c[0] + L / 2, b.c[1]] : [b.c[0], b.c[1] + L / 2];
         const zs = [0.15, 0.6, 1.05, 1.5, 1.95];
-        const sh = wireShelf(by, A, B, D, fl, 2.1, zs); shelfStuff(by, sh, D, zs.slice(0, 4), Math.round(b.c[0] * 31 + b.c[1] * 3));
+        const sh = wireShelf(by, A, B, D, fl, 2.1, zs); shelfStuff(by, sh, D, zs, Math.round(b.c[0] * 31 + b.c[1] * 3), 'store');
       }
       continue;
     }
@@ -303,7 +340,7 @@ function themeFurniture(d, matOpts) {
       const isTop = work && (p.m === 'desk' || p.m === 'walnut' || p.m === 'oak') && p.s[2] <= 0.05;
       if (work && p.m === 'frame' && p.s[2] >= 0.6) continue;                       // old slab/post desk legs
       if (!isTop) { by[p.m === 'frame' ? 'leg' : p.m === 'fabric' || p.m === 'sofa' ? 'seat' : p.m === 'screen' ? 'screen' : 'top'].push(box(p.c, p.s)); continue; }
-      const glassTop = /^meeting/.test(name) && /2F/.test(name);
+      const glassTop = false;                                                         // both meeting rooms: black top on chrome trestles
       if (glassTop) by.glass.push(box([p.c[0], p.c[1], p.c[2] + 0.005], [p.s[0], p.s[1], 0.015]));
       else { by.wood.push(box([p.c[0], p.c[1], p.c[2] - 0.003], [p.s[0], p.s[1], p.s[2] - 0.006])); by.top.push(box([p.c[0], p.c[1], p.c[2] + p.s[2] / 2 - 0.003], [p.s[0] + 0.002, p.s[1] + 0.002, 0.006])); }
       const [cx, cy, cz] = p.c, along = p.s[1] >= p.s[0], Ln = Math.max(p.s[0], p.s[1]), W = Math.min(p.s[0], p.s[1]);
@@ -313,13 +350,36 @@ function themeFurniture(d, matOpts) {
         const n = Math.max(2, Math.round(Ln / 1.6)); for (let i = 0; i < n; i++) { const u = -Ln / 2 + 0.4 + (i * (Ln - 0.8)) / (n - 1), h = W / 2 - 0.12;
           by.dark.push(tube(P(u - 0.25, -h, zf), P(u + 0.25, h, z0 - 0.005), 0.02), tube(P(u - 0.25, h, zf), P(u + 0.25, -h, z0 - 0.005), 0.02)); }
       } else {
-        const ue = Ln / 2 - 0.12;
-        for (const u of [-ue, ue]) {                                                // trapezoid end frames
+        const ue = Ln / 2 - 0.12, ax = along ? [0, 1] : [1, 0], vx = along ? [1, 0] : [0, 1];
+        // the desk's own chair: an office chair facing this top across its long edge -> a fixed 3-drawer filing pedestal on its right
+        const me = /^(desk|bench)/.test(name) && Ln >= 0.9 ? chairs.find(c => (c.kind === 'office' || c.kind === 'high') && Math.hypot(c.st.c[0] - cx, c.st.c[1] - cy) < 1.3
+          && (cx - c.st.c[0]) * c.f[0] + (cy - c.st.c[1]) * c.f[1] > 0.3 && Math.abs(c.f[0] * vx[0] + c.f[1] * vx[1]) > 0.7) : null;
+        let pu = 0;
+        if (me) {
+          const vs = Math.sign((me.st.c[0] - cx) * vx[0] + (me.st.c[1] - cy) * vx[1]) || -1;
+          pu = Math.sign(me.f[1] * ax[0] - me.f[0] * ax[1]) || 1;                     // chair's right hand
+          const pw = 0.42, pd = Math.min(0.6, W - 0.1), uc = pu * (Ln / 2 - 0.02 - pw / 2), vf = vs * (W / 2 - 0.03), vc = vf - vs * pd / 2;
+          const zt = z0 - 0.004, zb = zf + 0.03, H = zt - zb;
+          const B3 = (u, v, z, du, dv, dz) => box(P(u, v, z), along ? [dv, du, dz] : [du, dv, dz]);
+          by.top.push(B3(uc, vc, zb + H / 2, pw, pd, H));                                // black laminate carcass
+          by.dark.push(B3(uc, vc, zf + 0.015, pw - 0.04, pd - 0.06, 0.03));             // recessed plinth
+          let zc = zt - 0.012;
+          for (const hd of [0.13, 0.17, H - 0.13 - 0.17 - 0.03]) {                      // pencil, box and file drawer fronts
+            by.dark.push(B3(uc, vf + vs * 0.009, zc - hd / 2, pw - 0.012, 0.018, hd - 0.004));
+            const zp = zc - 0.035, vp = vf + vs * 0.04;
+            by.pull.push(tube(P(uc - 0.08, vp, zp), P(uc + 0.08, vp, zp), 0.0055));
+            for (const du of [-0.07, 0.07]) by.pull.push(tube(P(uc + du, vf + vs * 0.018, zp), P(uc + du, vp, zp), 0.004));
+            zc -= hd;
+          }
+        }
+        for (const u of [-ue, ue]) {
+          if (pu && Math.sign(u) === pu) continue;                                  // the pedestal carries this end                                                // trapezoid end frames
           const vb = W / 2 - 0.05, vt = W / 2 - 0.14;
           by.leg.push(tube(P(u, -vb, zf), P(u, -vt, z0), r), tube(P(u, vb, zf), P(u, vt, z0), r), tube(P(u, -vt, z0 - 0.01), P(u, vt, z0 - 0.01), r),
             tube(P(u, -vb + 0.04, zf + 0.16), P(u, vb - 0.04, zf + 0.16), r * 0.8));
         }
-        by.leg.push(tube(P(-ue, 0, zf + 0.16), P(ue, 0, z0 - 0.02), r * 0.8), tube(P(-ue, 0, z0 - 0.02), P(ue, 0, zf + 0.16), r * 0.8));
+        if (!pu) by.leg.push(tube(P(-ue, 0, zf + 0.16), P(ue, 0, z0 - 0.02), r * 0.8), tube(P(-ue, 0, z0 - 0.02), P(ue, 0, zf + 0.16), r * 0.8));
+        else by.leg.push(tube(P(-pu * ue, 0, z0 - 0.02), P(pu * (Ln / 2 - 0.44), 0, z0 - 0.02), r * 0.8));   // top rail into the pedestal
       }
       if (Ln >= 0.7) {                                                              // pendant: 50 x 60 bar on wires, 2.17 m over the floor, warm strip under it
         const zl = zf + 2.17, l = Math.min(Ln - 0.04, 2.4);
@@ -392,6 +452,7 @@ export function createTheme({ rooms }) {
     set('leg', get(cur, 'furn.leg'), chrome ? 0.28 : 0.5, chrome ? 0.55 : 0.3); set('seat', get(cur, 'furn.seat'), 0.42, 0);
     set('lamp', p.lamp, 0.5, 0.2); if (M.glow) M.glow.color.set(p.glow);
     set('dark', '#1c1d1f', 0.45, 0.2); set('box', '#c7a983', 0.85, 0); set('file', '#e9e6df', 0.7, 0);
+    set('bindb', '#2b3a52', 0.5, 0); set('bindr', '#7a2f2a', 0.5, 0); set('tape', '#b08a58', 0.3, 0); set('pull', '#cfd2d4', 0.3, 0.8);
   }
   function apply(id) {
     if (!PALETTES[id]) return; cur = id; save();

@@ -19,6 +19,7 @@ SAMPLES = int(opt('--samples', 1, ['128'])[0])
 RES = [int(v) for v in opt('--res', 2, ['1600', '1000'])]
 PEN = float(opt('--pendant', 1, ['4'])[0])
 EXPO = float(opt('--exposure', 1, ['0.3'])[0])
+DLW = float(opt('--downlight', 1, ['10'])[0])
 DIAG = opt('--diag', 1, [''])[0]
 CHAIRS = opt('--chairs', 1, [''])[0]                          # placements json from the export: Blender chair assets go there
 GLB, OUT = args[0], args[1]
@@ -32,7 +33,7 @@ VIEWS = {   # eye (x, y, z), target, lens fov (deg)
     '7_meet1': ((4.3, 16.1, 1.65), (0.4, 23.3, 1.0), 62),
     '8_store': ((7.7, 19.5, 1.6), (4.7, 23.4, 1.1), 64),
 }
-EXV = {'3_hall': 0.9, '6_meet2': -0.2, '8_store': 0.4}      # per-view exposure offset (double-height hall is daylight only)
+EXV = {'3_hall': 0.9, '8_store': -0.1}      # per-view exposure offset (double-height hall is daylight only)
 want = args[2:] or list(VIEWS)
 os.makedirs(OUT, exist_ok=True)
 
@@ -147,7 +148,8 @@ LIB = {
     'f_glow': principled('led_strip', '#ffffff', 0.5, emit='#ffe0bd', estr=6.0),
     'f_ghost': principled('acrylic', '#f2f6f7', 0.02, trans=1.0), 'f_glass': principled('glass_table', '#e3efec', 0.0, trans=1.0),
     'f_box': noise_color('kraft', '#b9996f', '#cfb187', 40, 0.85), 'f_file': principled('paper_white', '#ece9e2', 0.7),
-    'f_scr': principled('screen_off', '#0b0d10', 0.08, coat=1.0), 'f_screen': principled('screen_panel', '#d5d7d8', 0.8),
+    'f_scr': principled('screen_off', '#0b0d10', 0.08, coat=1.0), 'f_bindb': principled('binder_navy', '#27344b', 0.45, coat=0.2), 'f_bindr': principled('binder_red', '#6e2a25', 0.45, coat=0.2),
+    'f_tape': principled('packing_tape', '#a9824f', 0.25, coat=0.5), 'f_pull': principled('satin_pull', '#d8dadc', 0.25, 1.0), 'f_screen': principled('screen_panel', '#d5d7d8', 0.8),
 }
 for o in list(bpy.data.objects):
     if o.type != 'MESH': continue
@@ -222,6 +224,25 @@ for o in list(bpy.data.objects):
         L.energy = PEN * max(hi.x - lo.x, hi.y - lo.y); L.color = (1.0, 0.93, 0.84); L.spread = math.radians(150)
         lo_ = bpy.data.objects.new('pendant', L); lo_.location = ((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z - 0.006); sc.collection.objects.link(lo_)
     bm.free()
+
+# recessed LED downlights on a grid in every office-type room: ceiling found by a ray up from 1.5 m over the floor
+import json as _json
+_rooms = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../model_d/fengshui.json')))['D']['rooms']
+dl_mat = principled('downlight', '#ffffff', 0.5, emit='#fff1e0', estr=12.0); dg = bpy.context.evaluated_depsgraph_get(); ndl = 0
+for rm in _rooms:
+    if rm['k'] not in ('office', 'mgr', 'exec', 'meet', 'food'): continue
+    x0, x1, y0, y1 = rm['r']; fl = 0.59 if rm['fl'] == 1 else 3.69
+    nx = max(1, round((x1 - x0) / 1.9)); ny = max(1, round((y1 - y0) / 1.9))
+    for i in range(nx):
+        for j in range(ny):
+            x = x0 + (x1 - x0) * (i + 0.5) / nx; y = y0 + (y1 - y0) * (j + 0.5) / ny
+            hit, loc, nrm, *_ = sc.ray_cast(dg, Vector((x, y, fl + 2.3)), Vector((0, 0, 1)), distance=3.0)
+            if not hit or loc.z - fl < 2.3: continue
+            L = bpy.data.lights.new('downlight', 'AREA'); L.shape = 'DISK'; L.size = 0.14; L.energy = DLW; L.color = (1.0, 0.94, 0.86); L.spread = math.radians(110)
+            lo_ = bpy.data.objects.new('downlight', L); lo_.location = (x, y, loc.z - 0.012); sc.collection.objects.link(lo_)
+            bpy.ops.mesh.primitive_circle_add(vertices=24, radius=0.075, fill_type='NGON', location=(x, y, loc.z - 0.004))
+            ob = bpy.context.active_object; ob.data.materials.append(dl_mat); ob.visible_shadow = False; ndl += 1
+print('downlights', ndl, flush=True)
 
 # store room: surface LED battens (no pendants there)
 for (x, y) in [(6.2, 20.4), (6.2, 22.5)]:
