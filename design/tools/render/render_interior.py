@@ -21,7 +21,8 @@ PEN = float(opt('--pendant', 1, ['4'])[0])
 EXPO = float(opt('--exposure', 1, ['0.3'])[0])
 DLW = float(opt('--downlight', 1, ['10'])[0])
 DIAG = opt('--diag', 1, [''])[0]
-CHAIRS = opt('--chairs', 1, [''])[0]                          # placements json from the export: Blender chair assets go there
+CHAIRS = opt('--chairs', 1, [''])[0]
+PLAN = opt('--plan', 1, ['D'])[0]                              # fengshui plan key: D = model_d, O = the architect's original (model/)                          # placements json from the export: Blender chair assets go there
 GLB, OUT = args[0], args[1]
 VIEWS = {   # eye (x, y, z), target, lens fov (deg)
     '1_eng':   ((0.7, 6.5, 1.65), (7.2, 14.5, 1.1), 62),
@@ -33,6 +34,13 @@ VIEWS = {   # eye (x, y, z), target, lens fov (deg)
     '7_meet1': ((4.3, 16.1, 1.65), (0.4, 23.3, 1.0), 62),
     '8_store': ((7.7, 19.5, 1.6), (4.7, 23.4, 1.1), 64),
 }
+if PLAN == 'O':                              # original plan: CEO rooms and 2F meeting on the other side, store at the west wing
+    VIEWS.update({
+        '5_ceo':   ((11.9, 4.3, 5.3), (17.0, 1.4, 4.4), 62),
+        '6_meet2': ((9.6, 5.9, 5.3), (-1.5, 1.3, 4.4), 62),
+        '7_meet1': ((7.5, 19.7, 1.65), (0.4, 23.3, 1.0), 62),
+        '8_store': ((3.3, 15.35, 1.6), (0.5, 19.0, 1.0), 66),
+    })
 EXV = {'3_hall': 0.9, '8_store': -0.1}      # per-view exposure offset (double-height hall is daylight only)
 want = args[2:] or list(VIEWS)
 os.makedirs(OUT, exist_ok=True)
@@ -227,7 +235,7 @@ for o in list(bpy.data.objects):
 
 # recessed LED downlights on a grid in every office-type room: ceiling found by a ray up from 1.5 m over the floor
 import json as _json
-_rooms = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../model_d/fengshui.json')))['D']['rooms']
+_rooms = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../' + ('model' if PLAN == 'O' else 'model_d') + '/fengshui.json')))[PLAN]['rooms']
 dl_mat = principled('downlight', '#ffffff', 0.5, emit='#fff1e0', estr=12.0); dg = bpy.context.evaluated_depsgraph_get(); ndl = 0
 for rm in _rooms:
     if rm['k'] not in ('office', 'mgr', 'exec', 'meet', 'food'): continue
@@ -245,7 +253,7 @@ for rm in _rooms:
 print('downlights', ndl, flush=True)
 
 # store room: surface LED battens (no pendants there)
-for (x, y) in [(6.2, 20.4), (6.2, 22.5)]:
+for (x, y) in ([(1.8, 16.2), (1.8, 18.3)] if PLAN == 'O' else [(6.2, 20.4), (6.2, 22.5)]):
     L = bpy.data.lights.new('batten', 'AREA'); L.shape = 'RECTANGLE'; L.size = 1.2; L.size_y = 0.08; L.energy = 45; L.color = (1.0, 0.95, 0.88)
     lo_ = bpy.data.objects.new('batten', L); lo_.location = (x, y, 3.05); sc.collection.objects.link(lo_)
     bat = bpy.data.meshes.new('batten'); bat.from_pydata([(x - 0.6, y - 0.05, 3.06), (x + 0.6, y - 0.05, 3.06), (x + 0.6, y + 0.05, 3.06), (x - 0.6, y + 0.05, 3.06)], [], [(0, 1, 2, 3)])
@@ -275,5 +283,5 @@ for k in want:
     eye, tgt, fov = VIEWS[k]
     cam.location = eye; d = Vector(tgt) - Vector(eye); cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     cam_d.angle = math.radians(fov); sc.view_settings.exposure = EXPO + EXV.get(k, 0.0)
-    sc.render.filepath = os.path.join(OUT, f'D_{k}.jpg'); bpy.ops.render.render(write_still=True)
+    sc.render.filepath = os.path.join(OUT, f'{PLAN}_{k}.jpg'); bpy.ops.render.render(write_still=True)
     print('done', k, flush=True)
