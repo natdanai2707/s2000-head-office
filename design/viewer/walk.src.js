@@ -108,7 +108,7 @@ async function load() {
   }
   if (pv) scene.add(buildPV(pv, new THREE.MeshStandardMaterial({ color: 0x0f2a5c, roughness: 0.25, metalness: 0.4 })));
   // furniture: drawn, and an obstacle with the low rays (a chair seat is never a step)
-  if (furn) { const fg = buildFurniture(furn); scene.add(fg); fg.children.forEach(me => { const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', me.geometry.getAttribute('position')); sg.push(g2); }); THEME.attachFurniture(fg, furn); }
+  if (furn) { const fg = buildFurniture(furn); scene.add(fg); fg.children.forEach(me => { const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', me.geometry.getAttribute('position')); sg.push(g2); }); THEME.attachFurniture(fg, furn, {}, OPEN); }
   const mk = (arr) => { const g = mergeGeometries(arr); g.computeBoundsTree(); const m = new THREE.Mesh(g); m.visible = false; return m; };
   walkMesh = mk(wg); blockMesh = mk(bg); if (sg.length) steelMesh = mk(sg);
   THEME.mountUI(document.getElementById('fs')); THEME.warmLights([HEMI, AMB]); THEME.apply(THEME.current);

@@ -214,7 +214,7 @@ load().then(async ({ meta, faceObj, groups }) => {
   // furniture (design/tools/furniture.py -> model/furniture.json)
   const fub = document.createElement('button'); fub.textContent = 'เฟอร์นิเจอร์'; lbox.appendChild(fub); let FU = null;
   const showFU = async (on) => {
-    if (!FU) { const d = await fetch(`furniture.json?v=${V}`).then(r => r.json()); FU = buildFurniture(d, { clippingPlanes: [clip] }); scene.add(FU); THEME.attachFurniture(FU, d, { clippingPlanes: [clip] }); }
+    if (!FU) { const d = await fetch(`furniture.json?v=${V}`).then(r => r.json()); FU = buildFurniture(d, { clippingPlanes: [clip] }); scene.add(FU); const op = await fetch(`openings.json?v=${V}`).then(r => r.json()).catch(() => []); THEME.attachFurniture(FU, d, { clippingPlanes: [clip] }, op); }
     FU.visible = on; fub.className = on ? 'on' : '';
   };
   fub.onclick = () => showFU(!(FU && FU.visible));

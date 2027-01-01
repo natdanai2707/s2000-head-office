@@ -158,6 +158,10 @@ LIB = {
     'f_box': noise_color('kraft', '#b9996f', '#cfb187', 40, 0.85), 'f_file': principled('paper_white', '#ece9e2', 0.7),
     'f_scr': principled('screen_off', '#0b0d10', 0.08, coat=1.0), 'f_bindb': principled('binder_navy', '#27344b', 0.45, coat=0.2), 'f_bindr': principled('binder_red', '#6e2a25', 0.45, coat=0.2),
     'f_tape': principled('packing_tape', '#a9824f', 0.25, coat=0.5), 'f_pull': principled('satin_pull', '#d8dadc', 0.25, 1.0), 'f_screen': principled('screen_panel', '#d5d7d8', 0.8),
+    'f_leaf': principled('leaf', '#2f4a22', 0.5, coat=0.3), 'f_stem': principled('stem', '#4a3b2a', 0.7), 'f_pot': principled('ceramic_white', '#ecebe6', 0.25, coat=0.4),
+    'f_soil': principled('soil', '#2e241c', 0.95), 'f_coffee': principled('coffee', '#3a2212', 0.1), 'f_dev': principled('device_grey', '#dcdcd8', 0.4),
+    'f_devd': principled('device_dark', '#36383b', 0.5), 'f_water': principled('water_bottle', '#cfe4f0', 0.05, trans=1.0), 'f_board': principled('whiteboard', '#f7f7f4', 0.08, coat=0.6),
+    'f_art': noise_color('canvas_art', '#a8916f', '#cdbb9c', 3.0, 0.85), 'f_art2': principled('canvas_blue', '#4f5f69', 0.85),
 }
 for o in list(bpy.data.objects):
     if o.type != 'MESH': continue
